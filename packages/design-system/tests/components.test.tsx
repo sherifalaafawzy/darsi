@@ -38,9 +38,9 @@ describe("track styles", () => {
     expect(screen.getByText("Data science")).toBeTruthy();
   });
   it("an unknown track falls back to a neutral colour and shows its id", () => {
-    const { container } = render(<TrackChip track="robotics" />);
+    const { container } = render(<TrackChip track="astronomy" />);
     expect(container.firstElementChild!.className).toContain("dr-tr-slate");
-    expect(screen.getByText("robotics")).toBeTruthy();
+    expect(screen.getByText("astronomy")).toBeTruthy();
   });
   it("placement shows as many level segments as the track has", () => {
     const { container } = render(<PlacementResult title="t" levels={[{ track: "ai", level: 2, of: 6, label: "Level 2" }]} />);
