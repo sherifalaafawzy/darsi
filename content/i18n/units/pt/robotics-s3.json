@@ -1,0 +1,2496 @@
+{
+ "title": {
+  "en": "See, reason and plan",
+  "t": "Ver, raciocinar e planejar"
+ },
+ "summary": {
+  "en": "Turn camera pictures into normalised points, boxes and trajectories, understand why reasoning brains and motor controllers are separate, and plan collision-free paths across grids.",
+  "t": "Transforme imagens de câmera em pontos normalizados, caixas e trajetórias, entenda por que o cérebro que raciocina e os controladores dos motores ficam separados e planeje caminhos sem colisão em grades."
+ },
+ "lessons.0.title": {
+  "en": "Cameras and spatial language",
+  "t": "Câmeras e linguagem espacial"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Place four everyday objects on a table, crouch to find a viewpoint where a tall item hides a smaller one, then stand across the table and compare which object is 'left of' another from both sides.",
+  "t": "Coloque quatro objetos do dia a dia numa mesa, agache até achar um ponto de vista em que um objeto alto esconda um menor, depois fique do outro lado da mesa e compare, dos dois lados, qual objeto está “à esquerda de” outro."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "Four everyday tabletop items (such as a tall mug or bottle, a bowl, a piece of fruit and a key or spoon)",
+   "Squared paper (or plain paper and a ruler) and a pencil",
+   "Optional: a phone camera (ask permission first and keep people's faces out of photos)"
+  ],
+  "t": [
+   "Quatro objetos do dia a dia para a mesa (por exemplo, uma caneca alta ou uma garrafa, uma tigela, uma fruta e uma chave ou colher)",
+   "Papel quadriculado (ou papel liso e uma régua) e um lápis",
+   "Opcional: a câmera de um celular (peça permissão antes e deixe o rosto das pessoas fora das fotos)"
+  ]
+ },
+ "lessons.0.steps.0.title": {
+  "en": "Cameras and spatial language",
+  "t": "Câmeras e linguagem espacial"
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Whose left is it?",
+  "t": "A esquerda de quem?"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "A flat grid of pixels",
+  "t": "Uma grade plana de pixels"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "Hidden behind: occlusion",
+  "t": "Escondido atrás: oclusão"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Naming the frame of reference",
+  "t": "Nomear o referencial"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Reading [y, x] from the top-left",
+  "t": "Ler [y, x] a partir do canto superior esquerdo"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "Amina sits directly opposite a tabletop camera looking at a bowl and a mango. On the camera's screen, the mango is to the left of the bowl. Where is the mango from Amina's seat?",
+  "t": "Amina está sentada bem em frente a uma câmera de mesa que olha para uma tigela e uma manga. Na tela da câmera, a manga está à esquerda da tigela. Onde está a manga vista do lugar da Amina?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "To the right of the bowl",
+  "t": "À direita da tigela"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "To the left of the bowl",
+  "t": "À esquerda da tigela"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "Inside the bowl",
+  "t": "Dentro da tigela"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "Because Amina and the camera face each other across the table, their left and right are opposite. Naming whose view you mean stops a robot from reaching to the wrong side.",
+  "t": "Como Amina e a câmera estão frente a frente, cada uma de um lado da mesa, a esquerda e a direita delas são opostas. Dizer de qual ponto de vista você está falando evita que um robô estique o braço para o lado errado."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Through the robot's lens: pixels, viewpoints and [y, x]",
+  "t": "Pela lente do robô: pixels, pontos de vista e [y, x]"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "In Level 2, you saw how rotary encoders measure a robot arm's own joint angles and how a simple distance sensor measures the gap to an obstacle along one narrow beam. Neither sensor can tell a ripe mango from a metal cup on a crowded workbench. A camera gives a robot a wide view of the scene by focusing light onto a flat rectangular grid of tiny squares called pixels. In a greyscale picture, each pixel stores a single number for brightness (typically 0 for black up to 255 for white); in a colour picture, each pixel stores three numbers for red, green and blue.\n\nAlthough a real tabletop has three dimensions—left-to-right width, up-and-down height and front-to-back depth—a single camera flattens that 3D world into a 2D grid from one viewpoint. Depth along the camera's line of sight disappears. Because of this, a small lime sitting close to the lens can cover just as many pixels as a large melon further away. Worse, whenever a tall object stands in front of a smaller one along the camera's line of sight, the closer object blocks the light from the object behind it. Engineers call this occlusion: the hidden object's pixels are replaced by the front object's pixels, so from that single picture alone the robot cannot tell whether anything is waiting behind.\n\nPeople talk about scenes using everyday spatial phrases such as left of, right of, in front of, behind, inside and on top of. Four of those phrases—left of, right of, in front of and behind—depend on a frame of reference: whose viewpoint or base are we using? Imagine sitting opposite a camera mounted on the far side of a desk. A cup to your left appears on the right side of the camera's image, and a notebook in front of you (closer to your edge) is behind the bowl from the camera's side. If a robot arm is bolted to the left end of the desk, its own 'front' points sideways across your view!\n\nOther spatial phrases do not flip when you walk around the desk. Inside (the keys are inside the bowl) and on top of (the mango is on top of the box) depend on containment and gravity rather than where the viewer stands. Even if a second camera looks straight down from the ceiling, the keys are still inside the bowl. Whenever you write or check directional instructions for a robot, either use viewpoint-independent landmarks or state the frame of reference clearly—for example, 'the cup to the right of the bowl in the camera image'.\n\nTo point at an exact spot in an image, computers treat the pixel grid like a table of rows and columns starting at [0, 0] in the top-left corner. Because tables count the row first and the column second, robotics vision tools write a pixel's position in [y, x] order. The first number, y, counts rows downward from the top edge; the second number, x, counts columns rightward from the left edge. Notice the two differences from Ms Salma's school maths graphs (x, y): y comes before x, and y increases downwards instead of upwards. In an image that is 640 pixels wide and 480 pixels tall, [0, 0] is the top-left pixel, [0, 639] is the top-right pixel, and [479, 0] is the bottom-left pixel.\n\nSwapping [y, x] for (x, y), or forgetting whose 'left' you meant, can send a robot arm toward the wrong object or straight into a mug. Whenever you set up objects or adjust a camera near a moving robot kit, switch the robot to a safe stop before your hands enter its reachable workspace—the ring you mapped in Level 2—and keep the emergency stop within easy reach.",
+  "t": "No nível 2, você viu como encoders rotativos medem os ângulos das juntas de um braço robótico e como um sensor de distância simples mede o espaço até um obstáculo ao longo de um feixe estreito. Nenhum desses sensores consegue distinguir uma manga madura de uma caneca de metal numa bancada cheia. Uma câmera dá ao robô uma visão ampla da cena ao concentrar a luz numa grade retangular plana de quadradinhos chamados pixels. Numa imagem em tons de cinza, cada pixel guarda um único número para o brilho (normalmente de 0 para o preto até 255 para o branco); numa imagem colorida, cada pixel guarda três números, para vermelho, verde e azul.\n\nUma mesa de verdade tem três dimensões — a largura da esquerda para a direita, a altura de cima para baixo e a profundidade da frente para trás —, mas uma única câmera achata esse mundo 3D numa grade 2D, vista de um só ponto de vista. A profundidade ao longo da linha de visão da câmera desaparece. Por isso, um limão pequeno bem perto da lente pode cobrir tantos pixels quanto um melão grande mais longe. Pior ainda: sempre que um objeto alto fica na frente de um menor na linha de visão da câmera, o objeto mais próximo bloqueia a luz do que está atrás. Os engenheiros chamam isso de oclusão: os pixels do objeto escondido são substituídos pelos do objeto da frente, então, só com essa imagem, o robô não consegue saber se há algo esperando atrás.\n\nPara falar de uma cena, usamos expressões espaciais do dia a dia como à esquerda de, à direita de, na frente de, atrás de, dentro de e em cima de. Quatro delas — à esquerda de, à direita de, na frente de e atrás de — dependem de um referencial: de que ponto de vista ou de que base estamos falando? Imagine que você está sentado de frente para uma câmera presa do outro lado de uma escrivaninha. Uma caneca à sua esquerda aparece do lado direito da imagem da câmera, e um caderno na sua frente (mais perto da sua borda) fica atrás da tigela vista pela câmera. Se um braço robótico estiver parafusado na ponta esquerda da escrivaninha, a própria “frente” dele aponta para o lado na sua visão!\n\nOutras expressões espaciais não se invertem quando você dá a volta na escrivaninha. Dentro de (as chaves estão dentro da tigela) e em cima de (a manga está em cima da caixa) dependem do que contém o quê e da gravidade, não de onde está quem olha. Mesmo que uma segunda câmera olhe direto para baixo a partir do teto, as chaves continuam dentro da tigela. Sempre que você escrever ou conferir instruções de direção para um robô, use referências que não dependam do ponto de vista ou diga claramente o referencial — por exemplo, “a caneca à direita da tigela na imagem da câmera”.\n\nPara apontar um lugar exato numa imagem, os computadores tratam a grade de pixels como uma tabela de linhas e colunas que começa em [0, 0], no canto superior esquerdo. Como uma tabela conta primeiro a linha e depois a coluna, as ferramentas de visão robótica escrevem a posição de um pixel na ordem [y, x]. O primeiro número, y, conta linhas para baixo a partir da borda de cima; o segundo número, x, conta colunas para a direita a partir da borda esquerda. Repare nas duas diferenças em relação aos gráficos (x, y) das aulas de matemática da professora Salma: y vem antes de x, e y cresce para baixo em vez de para cima. Numa imagem de 640 pixels de largura e 480 pixels de altura, [0, 0] é o pixel do canto superior esquerdo, [0, 639] é o do canto superior direito e [479, 0] é o do canto inferior esquerdo.\n\nTrocar [y, x] por (x, y), ou esquecer de quem era a “esquerda”, pode mandar um braço robótico para o objeto errado ou direto contra uma caneca. Sempre que você arrumar objetos ou ajustar uma câmera perto de um kit robótico em movimento, coloque o robô em parada segura antes que suas mãos entrem na área de trabalho alcançável dele — o anel que você mapeou no nível 2 — e mantenha a parada de emergência ao alcance da mão."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Pixel",
+  "t": "Pixel"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "One tiny square in a digital image grid, storing numbers for brightness or red, green and blue colour.",
+  "t": "Um quadradinho na grade de uma imagem digital, que guarda números para o brilho ou para as cores vermelho, verde e azul."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Viewpoint",
+  "t": "Ponto de vista"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "The exact position and direction from which a camera or person looks at a 3D scene.",
+  "t": "A posição e a direção exatas de onde uma câmera ou uma pessoa olha para uma cena 3D."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Occlusion",
+  "t": "Oclusão"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "When a closer object blocks the camera's line of sight so an object behind it is partly or fully hidden.",
+  "t": "Quando um objeto mais próximo bloqueia a linha de visão da câmera e um objeto atrás dele fica escondido em parte ou por completo."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "Frame of reference",
+  "t": "Referencial"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "The chosen observer or base—you, the camera or the robot—that defines directions like left, right, front and behind.",
+  "t": "O observador ou a base escolhidos — você, a câmera ou o robô — que definem direções como esquerda, direita, frente e atrás."
+ },
+ "lessons.0.steps.1.keyTerms.4.term": {
+  "en": "[y, x] image coordinates",
+  "t": "Coordenadas de imagem [y, x]"
+ },
+ "lessons.0.steps.1.keyTerms.4.def": {
+  "en": "A pixel's position written as [row, column] from [0, 0] at the top-left corner, with y growing downwards and x growing to the right.",
+  "t": "A posição de um pixel escrita como [linha, coluna] a partir de [0, 0] no canto superior esquerdo, com y crescendo para baixo e x para a direita."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "In a camera image that is 400 pixels tall and 600 pixels wide, a bright sticker sits near the top-right corner at row 30, column 550. How is its pixel position written in [y, x] order?",
+  "t": "Numa imagem de câmera com 400 pixels de altura e 600 de largura, um adesivo brilhante está perto do canto superior direito, na linha 30, coluna 550. Como se escreve a posição dele na ordem [y, x]?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "[30, 550]",
+  "t": "[30, 550]"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "[550, 30]",
+  "t": "[550, 30]"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "[370, 550]",
+  "t": "[370, 550]"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "In [y, x] order, y comes first and counts rows down from the top edge (30), while x comes second and counts columns right from the left edge (550). [550, 30] swaps the axes—and row 550 does not even exist in a 400-pixel-tall picture—while [370, 550] counts up from the bottom like a school maths graph.",
+  "t": "Na ordem [y, x], y vem primeiro e conta linhas para baixo a partir da borda de cima (30), enquanto x vem em segundo e conta colunas para a direita a partir da borda esquerda (550). [550, 30] troca os eixos — e a linha 550 nem existe numa imagem de 400 pixels de altura —, enquanto [370, 550] conta de baixo para cima, como um gráfico de matemática."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "Match each tabletop detail or phrase to how a camera and spatial language handle it.",
+  "t": "Associe cada detalhe ou expressão sobre a mesa ao modo como uma câmera e a linguagem espacial lidam com ele."
+ },
+ "lessons.0.steps.3.pairs.0.left": {
+  "en": "A small battery sits directly behind a tall mug along the camera's line of sight",
+  "t": "Uma pilha pequena está bem atrás de uma caneca alta, na linha de visão da câmera"
+ },
+ "lessons.0.steps.3.pairs.0.right": {
+  "en": "Occluded: the mug's pixels hide the battery in that view",
+  "t": "Oclusão: os pixels da caneca escondem a pilha nessa vista"
+ },
+ "lessons.0.steps.3.pairs.1.left": {
+  "en": "'The spoon is inside the bowl'",
+  "t": "“A colher está dentro da tigela”"
+ },
+ "lessons.0.steps.3.pairs.1.right": {
+  "en": "Holds true from your seat, the robot's base and a ceiling camera",
+  "t": "Continua verdade do seu lugar, da base do robô e para uma câmera no teto"
+ },
+ "lessons.0.steps.3.pairs.2.left": {
+  "en": "'The mango is to the left of the plate'",
+  "t": "“A manga está à esquerda do prato”"
+ },
+ "lessons.0.steps.3.pairs.2.right": {
+  "en": "Flips between your seat and a camera facing you across the table",
+  "t": "Inverte entre o seu lugar e uma câmera de frente para você do outro lado da mesa"
+ },
+ "lessons.0.steps.3.pairs.3.left": {
+  "en": "Pixel [0, 0] of the camera frame",
+  "t": "O pixel [0, 0] da imagem da câmera"
+ },
+ "lessons.0.steps.3.pairs.3.right": {
+  "en": "The top-left corner of the 2D image grid",
+  "t": "O canto superior esquerdo da grade da imagem 2D"
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "A closer tall object blocks light from behind it (occlusion). 'Inside' relies on containment so every viewpoint agrees, whereas 'left of' depends on the frame of reference. Every image grid starts counting at [0, 0] in the top-left corner.",
+  "t": "Um objeto alto mais próximo bloqueia a luz do que está atrás dele (oclusão). “Dentro” depende do que contém o quê, então todos os pontos de vista concordam, enquanto “à esquerda de” depende do referencial. Toda grade de imagem começa a contar em [0, 0], no canto superior esquerdo."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "If Fruit A covers more pixels than Fruit B in a single camera photo, Fruit A must be physically larger than Fruit B.",
+  "t": "Se a fruta A cobre mais pixels que a fruta B numa única foto de câmera, a fruta A tem de ser maior que a fruta B na vida real."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "A single 2D camera flattens depth: a small lime sitting right next to the lens can fill many more pixels than a large papaya at the far end of the table. Pixel count alone does not tell true size without knowing how far away each object is.",
+  "t": "Uma única câmera 2D achata a profundidade: um limão pequeno bem ao lado da lente pode ocupar muito mais pixels que um mamão grande na outra ponta da mesa. O número de pixels sozinho não diz o tamanho real se você não sabe a que distância cada objeto está."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Try it: explore the image as a 2D grid of numbers, trace rows downward from the top and columns across from the left, and change pixel brightness values to see how the picture changes",
+  "t": "Experimente: explore a imagem como uma grade 2D de números, siga as linhas de cima para baixo e as colunas da esquerda para a direita, e mude o brilho dos pixels para ver como a imagem muda"
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Four coloured caps are spotted in a 500 × 500 camera image. Put their [y, x] positions in order from highest up in the picture (closest to the top edge) to lowest down (closest to the bottom edge).",
+  "t": "Quatro tampinhas coloridas são detectadas numa imagem de câmera de 500 × 500. Coloque as posições [y, x] em ordem, da mais alta na imagem (mais perto da borda de cima) até a mais baixa (mais perto da borda de baixo)."
+ },
+ "lessons.0.steps.6.steps.0": {
+  "en": "[25, 410] — green cap",
+  "t": "[25, 410] — tampinha verde"
+ },
+ "lessons.0.steps.6.steps.1": {
+  "en": "[140, 80] — blue cap",
+  "t": "[140, 80] — tampinha azul"
+ },
+ "lessons.0.steps.6.steps.2": {
+  "en": "[310, 250] — yellow cap",
+  "t": "[310, 250] — tampinha amarela"
+ },
+ "lessons.0.steps.6.steps.3": {
+  "en": "[460, 15] — red cap",
+  "t": "[460, 15] — tampinha vermelha"
+ },
+ "lessons.0.steps.6.explain": {
+  "en": "In [y, x] coordinates, the first number y is the row measured downward from 0 at the top edge. So y = 25 is near the top, followed by 140, 310 and 460 near the bottom; the second number x only tells how far right each cap sits.",
+  "t": "Nas coordenadas [y, x], o primeiro número, y, é a linha medida para baixo a partir de 0 na borda de cima. Então y = 25 fica perto do topo, seguido de 140, 310 e 460, perto da base; o segundo número, x, só diz quanto para a direita cada tampinha está."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "You sit at a workbench, a wall camera faces you from the opposite side, and a robot arm sits on the right end of the bench. Which of these descriptions identify the exact same object for everyone without confusion? Choose all that apply.",
+  "t": "Você está sentado numa bancada, uma câmera de parede olha para você do lado oposto, e um braço robótico fica na ponta direita da bancada. Quais destas descrições identificam exatamente o mesmo objeto para todo mundo, sem confusão? Escolha todas as corretas."
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "The eraser inside the metal cup",
+  "t": "A borracha dentro da caneca de metal"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "The tape roll to the left of the bowl",
+  "t": "O rolo de fita adesiva à esquerda da tigela"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "The battery pack on top of the wooden block",
+  "t": "A bateria em cima do bloco de madeira"
+ },
+ "lessons.0.steps.7.options.3.text": {
+  "en": "The marker pen in front of the water bottle",
+  "t": "A caneta hidrográfica na frente da garrafa de água"
+ },
+ "lessons.0.steps.7.options.4.text": {
+  "en": "The lime to the right of the bowl in the wall camera's image",
+  "t": "O limão à direita da tigela na imagem da câmera de parede"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "'Inside' and 'on top of' do not flip when you change sides, and option e explicitly names the wall camera's image as its frame of reference. Bare 'left of' and 'in front of' mean different directions from your seat, the wall camera and the robot's base.",
+  "t": "“Dentro” e “em cima de” não se invertem quando você troca de lado, e a opção e nomeia explicitamente a imagem da câmera de parede como referencial. “À esquerda de” e “na frente de”, sozinhos, indicam direções diferentes a partir do seu lugar, da câmera de parede e da base do robô."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Complete the summary of how a robot's camera represents a tabletop scene.",
+  "t": "Complete o resumo de como a câmera de um robô representa uma cena sobre a mesa."
+ },
+ "lessons.0.steps.8.sentence": {
+  "en": [
+   "A camera flattens a 3D scene into a 2D grid of ",
+   {
+    "blank": 0
+   },
+   ", loses sight of objects behind taller ones through ",
+   {
+    "blank": 1
+   },
+   ", and counts [y, x] positions starting at the ",
+   {
+    "blank": 2
+   },
+   " corner."
+  ],
+  "t": [
+   "Uma câmera achata uma cena 3D numa grade 2D de ",
+   {
+    "blank": 0
+   },
+   ", perde de vista objetos atrás de outros mais altos por causa da ",
+   {
+    "blank": 1
+   },
+   " e conta as posições [y, x] a partir do canto ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.0.steps.8.bank": {
+  "en": [
+   "pixels",
+   "occlusion",
+   "top-left",
+   "bottom-left",
+   "servos"
+  ],
+  "t": [
+   "pixels",
+   "oclusão",
+   "superior esquerdo",
+   "inferior esquerdo",
+   "servos"
+  ]
+ },
+ "lessons.0.steps.8.answers": {
+  "en": [
+   "pixels",
+   "occlusion",
+   "top-left"
+  ],
+  "t": [
+   "pixels",
+   "oclusão",
+   "superior esquerdo"
+  ]
+ },
+ "lessons.0.steps.8.explain": {
+  "en": "Images are 2D grids of pixels, closer objects hide farther ones through occlusion, and image coordinates start at [0, 0] in the top-left corner (unlike maths graphs, which start at the bottom-left, or servos, which are actuators).",
+  "t": "Imagens são grades 2D de pixels, objetos mais próximos escondem os mais distantes por oclusão, e as coordenadas de imagem começam em [0, 0] no canto superior esquerdo (ao contrário dos gráficos de matemática, que começam no canto inferior esquerdo, ou dos servos, que são atuadores)."
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "O que Tariq deve fazer?"
+ },
+ "lessons.0.steps.9.who": {
+  "en": "Tariq, 14",
+  "t": "Tariq, 14 anos"
+ },
+ "lessons.0.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.0.steps.9.situation": {
+  "en": "Tariq's school club set a phone camera low at the front edge of a table to spot seed packets for a small sorting arm. Whenever a tall glue bottle sits near the camera, a seed packet behind it goes unseen—and teammates standing on opposite sides keep arguing over which packet is 'on the left' while leaning over the powered arm.",
+  "t": "O clube da escola de Tariq colocou a câmera de um celular bem baixa, na borda da frente de uma mesa, para detectar pacotinhos de sementes para um pequeno braço separador. Sempre que um frasco alto de cola fica perto da câmera, um pacotinho atrás dele passa despercebido — e colegas em lados opostos da mesa vivem discutindo qual pacotinho está “à esquerda” enquanto se debruçam sobre o braço ligado."
+ },
+ "lessons.0.steps.9.choices.0.label": {
+  "en": "Keep the camera low and reach a finger next to the powered arm to point at the 'left' packet.",
+  "t": "Deixar a câmera baixa e esticar um dedo ao lado do braço ligado para apontar o pacotinho “da esquerda”."
+ },
+ "lessons.0.steps.9.choices.0.consequence": {
+  "en": "Putting hands inside a powered robot's workspace is unsafe if the arm moves suddenly, and pointing does nothing to fix the blind spot behind the glue bottle.",
+  "t": "Colocar as mãos na área de trabalho de um robô ligado é perigoso se o braço se mover de repente, e apontar não resolve o ponto cego atrás do frasco de cola."
+ },
+ "lessons.0.steps.9.choices.1.label": {
+  "en": "Stop the arm safely first, mount the camera higher looking down so tall bottles don't hide packets, and agree to name directions using the camera's image.",
+  "t": "Primeiro parar o braço com segurança, prender a câmera mais alto, olhando para baixo, para que frascos altos não escondam os pacotinhos, e combinar de nomear as direções pela imagem da câmera."
+ },
+ "lessons.0.steps.9.choices.1.consequence": {
+  "en": "Stopping the arm protects everyone's hands, a higher viewpoint clears the occlusion behind the bottle, and sharing the camera's frame of reference makes 'left' and 'right' mean one exact side.",
+  "t": "Parar o braço protege as mãos de todos, um ponto de vista mais alto acaba com a oclusão atrás do frasco, e compartilhar o referencial da câmera faz “esquerda” e “direita” significarem um único lado exato."
+ },
+ "lessons.0.steps.9.choices.2.label": {
+  "en": "Move only today's glue bottle away, leave the low camera angle, and let each person use their own seat's left and right.",
+  "t": "Tirar só o frasco de cola de hoje, manter a câmera baixa e deixar cada pessoa usar a esquerda e a direita do próprio lugar."
+ },
+ "lessons.0.steps.9.choices.2.consequence": {
+  "en": "Any slightly taller packet or tool placed later will cause occlusion again, and using two opposite seats as frames of reference guarantees more mix-ups.",
+  "t": "Qualquer pacotinho ou ferramenta um pouco mais alta colocada depois vai causar oclusão de novo, e usar dois lugares opostos como referenciais garante ainda mais confusão."
+ },
+ "lessons.0.steps.10.prompt": {
+  "en": "Think of a place in your home, school or neighbourhood—such as a shop counter, kitchen shelf or school gate—where a single camera would miss something important because of occlusion. How would changing its viewpoint help, and what might still stay hidden?",
+  "t": "Pense num lugar da sua casa, da sua escola ou do seu bairro — como o balcão de uma loja, uma prateleira da cozinha ou o portão da escola — onde uma única câmera deixaria de ver algo importante por causa da oclusão. Como mudar o ponto de vista dela ajudaria, e o que ainda poderia ficar escondido?"
+ },
+ "lessons.0.steps.10.placeholder": {
+  "en": "For example: 'A camera looking sideways along our kitchen shelf misses small spice tins behind cooking oil bottles. Raising it to look down from above shows the tins, though labels on their sides become harder to read.'",
+  "t": "Por exemplo: “Uma câmera olhando de lado ao longo da prateleira da nossa cozinha não vê as latinhas de tempero atrás das garrafas de óleo. Colocá-la mais alto, olhando de cima, mostra as latinhas, mas os rótulos nas laterais ficam mais difíceis de ler.”"
+ },
+ "lessons.0.steps.11.prompt": {
+  "en": "Project: Three-viewpoint tabletop map",
+  "t": "Projeto: mapa da mesa vista de três pontos de vista"
+ },
+ "lessons.0.steps.11.task": {
+  "en": "Arrange four everyday objects on a table at home or school—include one tall item (like a mug or bottle), one container (like a bowl) and two smaller items (like a fruit and a key). First, crouch at table height to find a viewpoint where the tall item partly or completely hides a smaller item (occlusion), then stand higher so all four items are clearly visible; make two quick sketches (or take two photos with permission, keeping people's faces out). Second, write three spatial sentences comparing the objects from your seat, rewrite those same three sentences from the opposite side of the table (as a facing camera sees them), and add one sentence using 'inside' or 'on top of' that stays true from both views. Third, draw a 10 × 10 grid numbered 0 to 9 from the top-left corner [0, 0] over your clear sketch and list each object's centre cell in [y, x] order. If you do this near any school robot kit, keep it powered off whenever hands are on the table.",
+  "t": "Arrume quatro objetos do dia a dia numa mesa em casa ou na escola — um objeto alto (como uma caneca ou garrafa), um recipiente (como uma tigela) e dois objetos menores (como uma fruta e uma chave). Primeiro, agache na altura da mesa até achar um ponto de vista em que o objeto alto esconda em parte ou totalmente um objeto menor (oclusão), depois fique mais alto para que os quatro objetos fiquem bem visíveis; faça dois esboços rápidos (ou duas fotos com permissão, sem rostos). Depois, escreva três frases espaciais comparando os objetos a partir do seu lugar, reescreva essas mesmas três frases a partir do lado oposto da mesa (como uma câmera de frente as veria) e acrescente uma frase com “dentro de” ou “em cima de” que continue verdadeira dos dois pontos de vista. Por fim, desenhe sobre o seu esboço nítido uma grade de 10 × 10 numerada de 0 a 9 a partir do canto superior esquerdo [0, 0] e anote a casa central de cada objeto na ordem [y, x]. Se fizer isso perto de algum kit robótico da escola, mantenha-o desligado enquanto houver mãos sobre a mesa."
+ },
+ "lessons.0.steps.11.deliverable": {
+  "en": "Your two viewpoint sketches (or photos with no faces), your table of spatial sentences from both sides plus one viewpoint-independent sentence, and the four [y, x] grid positions.",
+  "t": "Seus dois esboços de pontos de vista (ou fotos sem rostos), sua tabela de frases espaciais dos dois lados mais uma frase que não depende do ponto de vista, e as quatro posições [y, x] na grade."
+ },
+ "lessons.0.steps.11.rubric.0.criterion": {
+  "en": "I can: show with two viewpoints how occlusion hides an object from a low angle and disappears from a higher angle.",
+  "t": "Eu consigo: mostrar com dois pontos de vista como a oclusão esconde um objeto de um ângulo baixo e desaparece de um ângulo mais alto."
+ },
+ "lessons.0.steps.11.rubric.1.criterion": {
+  "en": "I can: name the frame of reference when using left, right, in front of and behind, and contrast them with inside or on top of.",
+  "t": "Eu consigo: nomear o referencial quando uso esquerda, direita, na frente e atrás, e comparar essas expressões com dentro de ou em cima de."
+ },
+ "lessons.0.steps.11.rubric.2.criterion": {
+  "en": "I can: record all four objects' positions on my 10 × 10 grid in [y, x] row-first order from [0, 0] at the top-left.",
+  "t": "Eu consigo: anotar as posições dos quatro objetos na minha grade de 10 × 10 na ordem [y, x], linha primeiro, a partir de [0, 0] no canto superior esquerdo."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "Cameras and spatial language",
+  "t": "Câmeras e linguagem espacial"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "Robotics, Level 3, Lesson 1",
+  "t": "Robótica · Nível 3 · Lição 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "When you tell a robot 'pick up the mango on the left', whose left does its camera see?",
+  "t": "Quando você diz a um robô “pegue a manga da esquerda”, a esquerda de quem a câmera dele vê?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "Today you will",
+  "t": "Hoje você vai"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Explain how a camera captures a 3D scene as a flat 2D grid of pixels and why objects behind others get hidden.",
+   "Use phrases like left of, behind, inside and on top of accurately by naming the frame of reference.",
+   "Read image positions in [y, x] order starting from [0, 0] at the top-left corner."
+  ],
+  "t": [
+   "Explicar como uma câmera captura uma cena 3D como uma grade 2D plana de pixels e por que objetos atrás de outros ficam escondidos.",
+   "Usar com precisão expressões como à esquerda de, atrás de, dentro de e em cima de, nomeando o referencial.",
+   "Ler posições numa imagem na ordem [y, x], começando em [0, 0] no canto superior esquerdo."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Seeing in 2D",
+  "t": "Ver em 2D"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "One viewpoint flattens 3D depth into a 2D pixel grid",
+   "Occlusion: closer tall objects hide things behind them",
+   "Left, right, front and behind need a named frame of reference",
+   "[y, x] counts row y down and column x right from top-left [0, 0]"
+  ],
+  "t": [
+   "Um único ponto de vista achata a profundidade 3D numa grade 2D de pixels",
+   "Oclusão: objetos altos mais próximos escondem o que está atrás deles",
+   "Esquerda, direita, frente e atrás precisam de um referencial nomeado",
+   "[y, x] conta a linha y para baixo e a coluna x para a direita a partir de [0, 0] no canto superior esquerdo"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Three-viewpoint tabletop map",
+  "t": "Mapa da mesa vista de três pontos de vista"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Place a tall item, a bowl and two small items on a table",
+   "Sketch a low side view showing occlusion, then a higher clear view",
+   "Write spatial sentences from your side and the opposite side",
+   "Add one 'inside' or 'on top of' sentence that never flips",
+   "Draw a 10 × 10 grid from top-left [0, 0] and list [y, x] cells"
+  ],
+  "t": [
+   "Coloque um objeto alto, uma tigela e dois objetos pequenos numa mesa",
+   "Esboce uma vista lateral baixa que mostre a oclusão e depois uma vista nítida mais alta",
+   "Escreva frases espaciais do seu lado e do lado oposto",
+   "Acrescente uma frase com “dentro de” ou “em cima de” que nunca se inverte",
+   "Desenhe uma grade de 10 × 10 a partir de [0, 0] no canto superior esquerdo e anote as casas [y, x]"
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Set four everyday items on a desk or table: for example a tall bottle or mug, a bowl, a mango and a key.",
+   "Lower your eyes to table height until the bottle hides the key or mango, sketch what you see, then stand higher and sketch the full scene.",
+   "Stand on your side and write three sentences using 'left of', 'right of', 'in front of' or 'behind'; walk to the opposite side and rewrite how an opposite camera sees them.",
+   "Place one item inside the bowl or on top of a box and verify that both viewpoints describe it with the exact same words.",
+   "Rule a 10 × 10 grid numbered 0 to 9 over your clear sketch starting at [0, 0] in the top-left corner, and write each object's position as [y, x]."
+  ],
+  "t": [
+   "Coloque quatro objetos do dia a dia numa escrivaninha ou mesa: por exemplo, uma garrafa alta ou caneca, uma tigela, uma manga e uma chave.",
+   "Abaixe os olhos até a altura da mesa até a garrafa esconder a chave ou a manga, esboce o que você vê, depois fique de pé e esboce a cena inteira.",
+   "Do seu lado, escreva três frases com “à esquerda de”, “à direita de”, “na frente de” ou “atrás de”; vá para o lado oposto e reescreva como uma câmera de frente as vê.",
+   "Coloque um objeto dentro da tigela ou em cima de uma caixa e confira se os dois pontos de vista o descrevem exatamente com as mesmas palavras.",
+   "Trace sobre o seu esboço nítido uma grade de 10 × 10 numerada de 0 a 9 a partir de [0, 0] no canto superior esquerdo e escreva a posição de cada objeto como [y, x]."
+  ]
+ },
+ "lessons.0.slides.3.note": {
+  "en": "If a real robot kit is on the table, switch it off before arranging objects inside its workspace. Ask permission before using a phone camera, and do not photograph anyone's face.",
+  "t": "Se houver um kit robótico de verdade na mesa, desligue-o antes de arrumar objetos na área de trabalho dele. Peça permissão antes de usar a câmera de um celular e não fotografe o rosto de ninguém."
+ },
+ "lessons.0.slides.3.narration": {
+  "en": "Notice which words flip when you walk around the table, and make sure row y comes first!",
+  "t": "Repare em quais palavras se invertem quando você dá a volta na mesa, e garanta que a linha y venha primeiro!"
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos conversar"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why can a ceiling camera solve tabletop occlusion from tall bottles, yet still miss whether a cup has a handle on its side?",
+   "When two people work with one robot arm, which frame of reference is safest for everyone to share, and why?",
+   "What mistake would a robot make if its programmer fed (x, y) coordinates into a tool expecting [y, x]?"
+  ],
+  "t": [
+   "Por que uma câmera no teto consegue resolver a oclusão causada por garrafas altas numa mesa, mas ainda assim não vê se uma caneca tem alça do lado?",
+   "Quando duas pessoas trabalham com um mesmo braço robótico, qual referencial é o mais seguro para todos compartilharem, e por quê?",
+   "Que erro um robô cometeria se quem o programa passasse coordenadas (x, y) para uma ferramenta que espera [y, x]?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Confira o que aprendeu"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "Where is pixel [0, 0] in a camera image, which direction does y grow, and name one spatial phrase that flips across a table versus one that does not."
+  ],
+  "t": [
+   "Onde fica o pixel [0, 0] numa imagem de câmera, para que lado y cresce, e cite uma expressão espacial que se inverte de um lado ao outro da mesa e uma que não se inverte."
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "[0, 0] is the top-left corner and y grows downwards; 'left of' flips across a table, while 'inside' stays the same.",
+  "t": "[0, 0] é o canto superior esquerdo e y cresce para baixo; “à esquerda de” se inverte de um lado ao outro da mesa, enquanto “dentro de” continua igual."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: Cameras and spatial language",
+  "t": "Slides para revisar: Câmeras e linguagem espacial"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Worksheet and notes: Cameras and spatial language",
+  "t": "Folha de atividades e notas: Câmeras e linguagem espacial"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.1.title": {
+  "en": "Points, boxes and trajectories",
+  "t": "Pontos, caixas e trajetórias"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Take a photo of a desk or kitchen counter with a mug and a plate, overlay a rough 0–1000 grid on paper, and write the mug's box_2d plus a 4-waypoint lift path over it.",
+  "t": "Tire uma foto de uma escrivaninha ou de uma bancada de cozinha com uma caneca e um prato, sobreponha no papel uma grade aproximada de 0 a 1000 e anote a box_2d da caneca e uma trajetória de elevação de 4 pontos de passagem por cima dela."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "Squared paper or a clear plastic sheet drawn with a 10 × 10 grid",
+   "A pencil, ruler and plain paper for sketching a tabletop scene",
+   "Four everyday tabletop objects: a cup, a bowl, a banana (or another fruit) and a small bag"
+  ],
+  "t": [
+   "Papel quadriculado ou uma folha de plástico transparente com uma grade de 10 × 10",
+   "Um lápis, uma régua e papel liso para desenhar uma cena sobre uma mesa",
+   "Quatro objetos do dia a dia para a mesa: uma caneca, uma tigela, uma banana (ou outra fruta) e um saquinho"
+  ]
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Points, boxes and trajectories",
+  "t": "Pontos, caixas e trajetórias"
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "A banana, a cup and a bowl",
+  "t": "Uma banana, uma caneca e uma tigela"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Why 0 to 1000 works on any screen",
+  "t": "Por que 0 a 1000 funciona em qualquer tela"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "Points and 2D boxes",
+  "t": "Pontos e caixas 2D"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Lifting over obstacles: trajectories",
+  "t": "Passar por cima de obstáculos: trajetórias"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Check the numbers before acting",
+  "t": "Conferir os números antes de agir"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "On a 0–1000 normalised grid where [0, 0] is top-left, a model outputs {\"point\": [200, 800], \"label\": \"cup\"}. Where is the cup in the photo?",
+  "t": "Numa grade normalizada de 0 a 1000 em que [0, 0] fica no canto superior esquerdo, um modelo retorna {\"point\": [200, 800], \"label\": \"cup\"}. Onde está a caneca na foto?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Near the top-right",
+  "t": "Perto do canto superior direito"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "Near the bottom-left",
+  "t": "Perto do canto inferior esquerdo"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "Near the bottom-right",
+  "t": "Perto do canto inferior direito"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "Remember [y, x] order: y = 200 is only 20% down from the top, and x = 800 is 80% across from the left, so the cup sits near the top-right.",
+  "t": "Lembre-se da ordem [y, x]: y = 200 está só 20 % abaixo da borda de cima, e x = 800 está a 80 % da esquerda, então a caneca fica perto do canto superior direito."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Describing a scene with points, boxes and paths",
+  "t": "Descrever uma cena com pontos, caixas e caminhos"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "In Lesson 1 you saw that a camera turns a 3D table into a 2D pixel grid starting at [0, 0] in the top-left corner, always with y before x. Yet different cameras save images of very different sizes: an older phone might take a 640 × 480 photo, while a newer tablet saves 1920 × 1080 pixels. If a robot used raw pixels, the same cup would have completely different coordinates on every camera.\n\nTo avoid that, embodied-reasoning models use normalised coordinates on a fixed scale from 0 to 1000 along both axes. In this scale, [0, 0] is always the top-left corner and [1000, 1000] is always the bottom-right corner, no matter how many pixels the photo contains. A single point is written as JSON text in [y, x] order, such as {\"point\": [620, 280], \"label\": \"banana\"}. Here y = 620 means 62% of the way down from the top, and x = 280 means 28% of the way across from the left.\n\nA single point marks a good spot to grasp, yet it does not show how tall or wide an obstacle is. For that, a model outputs a 2D bounding box called box_2d using four numbers in [ymin, xmin, ymax, xmax] order: top edge, left edge, bottom edge and right edge. For example, {\"box_2d\": [410, 460, 710, 590], \"label\": \"cup\"} tells you the cup reaches as high as y = 410 and stretches across from x = 460 to x = 590. Notice that ymin must always be less than ymax, and xmin must be less than xmax.\n\nWhen you want to draw those coordinates onto a specific picture, converting back to pixels takes two quick multiplications. For an image of width W and height H, pixel_y = (y / 1000) × H and pixel_x = (x / 1000) × W. On an 800 × 600 image (W = 800, H = 600), the normalised point [250, 700] lands at pixel_y = (250 / 1000) × 600 = 150 and pixel_x = (700 / 1000) × 800 = 560. On a sharper 1600 × 1200 photo of the same table, [250, 700] scales cleanly to [300, 1120].\n\nOnce objects and obstacles are located, how do you describe a pick-and-place motion? A straight line from the banana at [680, 220] to a bowl at [660, 780] would smash straight through a tall cup standing between them. Instead, you plot a trajectory: an ordered list of [y, x] waypoints that guide the motion step by step. First approach just above the banana, grasp it, lift straight up until y is smaller than the cup's top edge ymin (remember: smaller y is higher up in the picture), move across above the cup to above the bowl, and finally lower to place the banana inside.\n\nAlways inspect model outputs before trusting them. Models sometimes swap y and x, print numbers outside 0–1000, draw a box that clips off part of a cup handle, or plot a waypoint inside an obstacle. Check every point, box and waypoint on paper or in the simulator first—and if you ever test physical equipment later, keep your hands completely clear of the moving workspace.",
+  "t": "Na lição 1, você viu que uma câmera transforma uma mesa em 3D numa grade 2D de pixels que começa em [0, 0] no canto superior esquerdo, sempre com y antes de x. Só que cada câmera salva imagens de tamanhos bem diferentes: um celular antigo pode tirar uma foto de 640 × 480, enquanto um tablet novo salva 1920 × 1080 pixels. Se um robô usasse pixels brutos, a mesma caneca teria coordenadas totalmente diferentes em cada câmera.\n\nPara evitar isso, os modelos de raciocínio incorporado usam coordenadas normalizadas numa escala fixa de 0 a 1000 nos dois eixos. Nessa escala, [0, 0] é sempre o canto superior esquerdo e [1000, 1000] é sempre o canto inferior direito, não importa quantos pixels a foto tenha. Um único ponto é escrito como texto JSON na ordem [y, x], por exemplo {\"point\": [620, 280], \"label\": \"banana\"}. Aqui, y = 620 significa 62 % do caminho de cima para baixo, e x = 280 significa 28 % do caminho a partir da esquerda.\n\nUm único ponto marca um bom lugar para pegar, mas não mostra a altura ou a largura de um obstáculo. Para isso, um modelo retorna uma caixa delimitadora 2D chamada box_2d com quatro números na ordem [ymin, xmin, ymax, xmax]: borda de cima, borda esquerda, borda de baixo e borda direita. Por exemplo, {\"box_2d\": [410, 460, 710, 590], \"label\": \"cup\"} diz que a caneca vai até y = 410 e se estende de x = 460 a x = 590. Repare que ymin sempre tem de ser menor que ymax, e xmin menor que xmax.\n\nQuando você quer desenhar essas coordenadas numa imagem específica, voltar para pixels exige só duas multiplicações rápidas. Para uma imagem de largura W e altura H, pixel_y = (y / 1000) × H e pixel_x = (x / 1000) × W. Numa imagem de 800 × 600 (W = 800, H = 600), o ponto normalizado [250, 700] cai em pixel_y = (250 / 1000) × 600 = 150 e pixel_x = (700 / 1000) × 800 = 560. Numa foto mais nítida de 1600 × 1200 da mesma mesa, [250, 700] se ajusta certinho para [300, 1120].\n\nDepois de localizar objetos e obstáculos, como você descreve um movimento de pegar e colocar? Uma linha reta da banana em [680, 220] até uma tigela em [660, 780] bateria em cheio numa caneca alta que está entre as duas. Em vez disso, você traça uma trajetória: uma lista ordenada de pontos de passagem [y, x] que guiam o movimento passo a passo. Primeiro, aproxime-se logo acima da banana, pegue-a, levante-a na vertical até y ficar menor que a borda de cima da caneca, ymin (lembre-se: y menor fica mais alto na imagem), passe por cima da caneca até ficar sobre a tigela e, por fim, desça para colocar a banana dentro.\n\nSempre revise as saídas de um modelo antes de confiar nelas. Às vezes os modelos trocam y e x, escrevem números fora de 0–1000, desenham uma caixa que corta parte da alça de uma caneca ou colocam um ponto de passagem dentro de um obstáculo. Confira cada ponto, cada caixa e cada ponto de passagem primeiro no papel ou no simulador e, se um dia testar equipamentos reais, mantenha as mãos totalmente fora da área de trabalho em movimento."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Normalised coordinates",
+  "t": "Coordenadas normalizadas"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "Positions scaled from 0 to 1000 along each axis so they work unchanged on images of any pixel resolution.",
+  "t": "Posições escaladas de 0 a 1000 em cada eixo para funcionarem sem mudanças em imagens de qualquer resolução."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Point [y, x]",
+  "t": "Ponto [y, x]"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "A pair of normalised numbers marking one spot in an image, vertical y from top first, then horizontal x from left.",
+  "t": "Um par de números normalizados que marca um lugar numa imagem: primeiro o y vertical a partir de cima, depois o x horizontal a partir da esquerda."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "2D bounding box (box_2d)",
+  "t": "Caixa delimitadora 2D (box_2d)"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "Four normalised numbers [ymin, xmin, ymax, xmax] giving the top, left, bottom and right edges around an object.",
+  "t": "Quatro números normalizados [ymin, xmin, ymax, xmax] que dão as bordas de cima, esquerda, de baixo e direita em volta de um objeto."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "Trajectory",
+  "t": "Trajetória"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "An ordered sequence of waypoints that guides a grasp-to-place motion cleanly around obstacles.",
+  "t": "Uma sequência ordenada de pontos de passagem que guia um movimento de pegar e colocar de forma limpa em volta dos obstáculos."
+ },
+ "lessons.1.steps.1.keyTerms.4.term": {
+  "en": "Waypoint",
+  "t": "Ponto de passagem"
+ },
+ "lessons.1.steps.1.keyTerms.4.def": {
+  "en": "One [y, x] stop along a trajectory, such as an approach point, lift height or placement spot.",
+  "t": "Uma parada [y, x] ao longo de uma trajetória, como um ponto de aproximação, uma altura de elevação ou um lugar para soltar."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "A camera takes a photo that is 800 pixels wide and 600 pixels tall. A model spots a banana at normalised point [500, 250]. Which pixel position [pixel_y, pixel_x] matches that point?",
+  "t": "Uma câmera tira uma foto de 800 pixels de largura e 600 de altura. Um modelo detecta uma banana no ponto normalizado [500, 250]. Que posição de pixel [pixel_y, pixel_x] corresponde a esse ponto?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "[300, 200]",
+  "t": "[300, 200]"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "[400, 150]",
+  "t": "[400, 150]"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "[200, 300]",
+  "t": "[200, 300]"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "In [y, x] order, y = 500 scales against the image height (500 / 1000 × 600 = 300 px), and x = 250 scales against the width (250 / 1000 × 800 = 200 px). Using width for y or swapping the two numbers puts the grasp point in the wrong place.",
+  "t": "Na ordem [y, x], y = 500 é escalado pela altura da imagem (500 / 1000 × 600 = 300 px), e x = 250 pela largura (250 / 1000 × 800 = 200 px). Usar a largura para y ou trocar os dois números coloca o ponto de pegada no lugar errado."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "To lift a banana higher above a table in normalised image coordinates, the trajectory's y values should get larger.",
+  "t": "Para levantar uma banana mais alto sobre uma mesa em coordenadas de imagem normalizadas, os valores de y da trajetória deveriam ficar maiores."
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "In image coordinates, y = 0 is at the top edge and y = 1000 is at the bottom. Lifting higher in the picture moves toward the top edge, so y gets smaller—for example, from y = 700 up to y = 300.",
+  "t": "Em coordenadas de imagem, y = 0 fica na borda de cima e y = 1000 na borda de baixo. Subir na imagem significa chegar mais perto da borda de cima, então y fica menor, por exemplo de y = 700 para y = 300."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Match each scene description or scale to what it represents.",
+  "t": "Associe cada descrição de cena ou escala ao que ela representa."
+ },
+ "lessons.1.steps.4.pairs.0.left": {
+  "en": "{\"point\": [620, 300], \"label\": \"banana\"}",
+  "t": "{\"point\": [620, 300], \"label\": \"banana\"}"
+ },
+ "lessons.1.steps.4.pairs.0.right": {
+  "en": "Marks one exact spot on the banana, 62% down and 30% from the left",
+  "t": "Marca um lugar exato na banana, 62 % para baixo e 30 % a partir da esquerda"
+ },
+ "lessons.1.steps.4.pairs.1.left": {
+  "en": "{\"box_2d\": [400, 450, 720, 590], \"label\": \"cup\"}",
+  "t": "{\"box_2d\": [400, 450, 720, 590], \"label\": \"cup\"}"
+ },
+ "lessons.1.steps.4.pairs.1.right": {
+  "en": "Draws a rectangle around the cup from y = 400..720 and x = 450..590",
+  "t": "Desenha um retângulo em volta da caneca de y = 400..720 e x = 450..590"
+ },
+ "lessons.1.steps.4.pairs.2.left": {
+  "en": "[[550, 250], [320, 250], [320, 760], [640, 760]]",
+  "t": "[[550, 250], [320, 250], [320, 760], [640, 760]]"
+ },
+ "lessons.1.steps.4.pairs.2.right": {
+  "en": "An ordered list of waypoints guiding a motion from start to goal",
+  "t": "Uma lista ordenada de pontos de passagem que guia um movimento do início até o objetivo"
+ },
+ "lessons.1.steps.4.pairs.3.left": {
+  "en": "[0, 0] to [1000, 1000]",
+  "t": "[0, 0] a [1000, 1000]"
+ },
+ "lessons.1.steps.4.pairs.3.right": {
+  "en": "A fixed scale that keeps coordinates identical across different camera resolutions",
+  "t": "Uma escala fixa que mantém as coordenadas idênticas em câmeras de resoluções diferentes"
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "A point gives a single [y, x] spot, a 2D box gives all four edges [ymin, xmin, ymax, xmax] to show an object's size, a trajectory strings waypoints in order, and the 0–1000 scale makes coordinates independent of pixel resolution.",
+  "t": "Um ponto dá um único lugar [y, x], uma caixa 2D dá as quatro bordas [ymin, xmin, ymax, xmax] para mostrar o tamanho de um objeto, uma trajetória encadeia pontos de passagem em ordem, e a escala 0–1000 deixa as coordenadas independentes da resolução em pixels."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "Try it: open the tabletop scene, point at an object, draw its 2D box, and plot a grasp-to-place trajectory from the banana to the bowl that clears the cup",
+  "t": "Experimente: abra a cena da mesa, aponte para um objeto, desenhe a caixa 2D dele e trace uma trajetória de pegar e colocar da banana até a tigela que passe por cima da caneca"
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "A banana sits at [680, 220], a tall cup's top edge is at ymin = 420 in between, and a bowl is at [660, 780]. Put the waypoints of a safe trajectory in order.",
+  "t": "Uma banana está em [680, 220], a borda de cima de uma caneca alta no meio do caminho está em ymin = 420, e uma tigela está em [660, 780]. Coloque em ordem os pontos de passagem de uma trajetória segura."
+ },
+ "lessons.1.steps.6.steps.0": {
+  "en": "Approach just above the banana at [560, 220]",
+  "t": "Aproximar-se logo acima da banana em [560, 220]"
+ },
+ "lessons.1.steps.6.steps.1": {
+  "en": "Lower and grasp the banana at [680, 220]",
+  "t": "Descer e pegar a banana em [680, 220]"
+ },
+ "lessons.1.steps.6.steps.2": {
+  "en": "Lift straight up clear of the cup's top edge to [320, 220]",
+  "t": "Subir na vertical acima da borda de cima da caneca até [320, 220]"
+ },
+ "lessons.1.steps.6.steps.3": {
+  "en": "Move sideways above the cup to above the bowl at [320, 780]",
+  "t": "Mover-se de lado por cima da caneca até ficar sobre a tigela em [320, 780]"
+ },
+ "lessons.1.steps.6.steps.4": {
+  "en": "Lower the banana into the bowl at [660, 780]",
+  "t": "Baixar a banana dentro da tigela em [660, 780]"
+ },
+ "lessons.1.steps.6.explain": {
+  "en": "A safe grasp-to-place trajectory approaches above the target ([560, 220]), grasps it ([680, 220]), lifts to y = 320 so it clears the cup's top edge at ymin = 420, moves across to [320, 780], and finally lowers into the bowl ([660, 780]).",
+  "t": "Uma trajetória segura de pegar e colocar se aproxima por cima do alvo ([560, 220]), pega-o ([680, 220]), sobe até y = 320 para passar acima da borda de cima da caneca em ymin = 420, atravessa até [320, 780] e, por fim, desce dentro da tigela ([660, 780])."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "A tall cup sits on a table at box_2d [400, 450, 720, 580]. A model outputs the four annotations below. Which ones contain an error that must be fixed? Choose all that apply.",
+  "t": "Uma caneca alta está sobre uma mesa com box_2d [400, 450, 720, 580]. Um modelo retorna as quatro anotações abaixo. Quais têm um erro que precisa ser corrigido? Escolha todas as corretas."
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "{\"box_2d\": [700, 200, 450, 500], \"label\": \"bowl\"}",
+  "t": "{\"box_2d\": [700, 200, 450, 500], \"label\": \"bowl\"}"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "{\"point\": [500, 1200], \"label\": \"bag\"}",
+  "t": "{\"point\": [500, 1200], \"label\": \"bag\"}"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "{\"box_2d\": [590, 140, 730, 310], \"label\": \"banana\"}",
+  "t": "{\"box_2d\": [590, 140, 730, 310], \"label\": \"banana\"}"
+ },
+ "lessons.1.steps.7.options.3.text": {
+  "en": "Trajectory [[650, 220], [650, 800]] to move from left of the cup to right of it",
+  "t": "Trajetória [[650, 220], [650, 800]] para ir da esquerda da caneca até a direita dela"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Three outputs fail basic checks: the bowl's box has ymin (700) bigger than ymax (450); the bag's point has x = 1200 outside the 0–1000 range; and the flat trajectory at y = 650 passes straight through the cup (which spans y = 400..720 and x = 450..580). Only the banana's box [590, 140, 730, 310] is valid.",
+  "t": "Três saídas falham nas verificações básicas: a caixa da tigela tem ymin (700) maior que ymax (450); o ponto do saquinho tem x = 1200, fora do intervalo 0–1000; e a trajetória reta em y = 650 atravessa a caneca (que ocupa y = 400..720 e x = 450..580). Só a caixa da banana [590, 140, 730, 310] é válida."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Complete the rules for pixel conversion, bounding boxes and trajectories.",
+  "t": "Complete as regras de conversão para pixels, caixas delimitadoras e trajetórias."
+ },
+ "lessons.1.steps.8.sentence": {
+  "en": [
+   "To convert a normalised y coordinate into pixels, divide by 1000 and multiply by the image ",
+   {
+    "blank": 0
+   },
+   "; to describe an object's four edges, use a ",
+   {
+    "blank": 1
+   },
+   "; and to steer around obstacles, plan an ordered list of ",
+   {
+    "blank": 2
+   },
+   "."
+  ],
+  "t": [
+   "Para converter uma coordenada y normalizada em pixels, divida por 1000 e multiplique pela ",
+   {
+    "blank": 0
+   },
+   " da imagem; para descrever as quatro bordas de um objeto, use uma ",
+   {
+    "blank": 1
+   },
+   "; e para contornar obstáculos, planeje uma lista ordenada de ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.1.steps.8.bank": {
+  "en": [
+   "height",
+   "2D box",
+   "waypoints",
+   "width",
+   "single point"
+  ],
+  "t": [
+   "altura",
+   "caixa 2D",
+   "pontos de passagem",
+   "largura",
+   "ponto único"
+  ]
+ },
+ "lessons.1.steps.8.answers": {
+  "en": [
+   "height",
+   "2D box",
+   "waypoints"
+  ],
+  "t": [
+   "altura",
+   "caixa 2D",
+   "pontos de passagem"
+  ]
+ },
+ "lessons.1.steps.8.explain": {
+  "en": "The vertical y coordinate always scales by the image height (while x scales by width); a 2D box gives the four edges [ymin, xmin, ymax, xmax] instead of a single point; and waypoints define the ordered stops of a trajectory.",
+  "t": "A coordenada vertical y é sempre escalada pela altura da imagem (e x pela largura); uma caixa 2D dá as quatro bordas [ymin, xmin, ymax, xmax] em vez de um ponto único; e os pontos de passagem definem as paradas ordenadas de uma trajetória."
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "How should Tala set up her coordinates?",
+  "t": "Como Tala deveria preparar as coordenadas?"
+ },
+ "lessons.1.steps.9.who": {
+  "en": "Tala, 15",
+  "t": "Tala, 15 anos"
+ },
+ "lessons.1.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.1.steps.9.situation": {
+  "en": "Tala takes two photos of a science table to test a coordinate overlay: one on an older phone at 640 × 480 pixels and one on a tablet at 1280 × 960 pixels. She wants to mark the cup's grasp point and plan a path over a water bottle without rewriting all the numbers for each camera.",
+  "t": "Tala tira duas fotos de uma mesa do laboratório de ciências para testar uma sobreposição de coordenadas: uma com um celular antigo a 640 × 480 pixels e outra com um tablet a 1280 × 960 pixels. Ela quer marcar o ponto de pegada da caneca e planejar um caminho por cima de uma garrafa de água sem reescrever todos os números para cada câmera."
+ },
+ "lessons.1.steps.9.choices.0.label": {
+  "en": "Measure raw pixels in the 640 × 480 photo and copy those exact pixel numbers onto the tablet photo.",
+  "t": "Medir pixels brutos na foto de 640 × 480 e copiar exatamente esses números de pixel para a foto do tablet."
+ },
+ "lessons.1.steps.9.choices.0.consequence": {
+  "en": "Copying raw pixels fails when the resolution doubles: [240, 320] sits near the centre of a 640 × 480 image, but lands in the top-left quarter of a 1280 × 960 image.",
+  "t": "Copiar pixels brutos falha quando a resolução dobra: [240, 320] fica perto do centro de uma imagem de 640 × 480, mas cai no quarto superior esquerdo de uma imagem de 1280 × 960."
+ },
+ "lessons.1.steps.9.choices.1.label": {
+  "en": "Use normalised 0–1000 coordinates for the cup's point, the bottle's box_2d and the lift waypoints, then convert each to pixels only when drawing on a specific photo.",
+  "t": "Usar coordenadas normalizadas de 0 a 1000 para o ponto da caneca, a box_2d da garrafa e os pontos de passagem de elevação, convertendo cada um em pixels só na hora de desenhar numa foto específica."
+ },
+ "lessons.1.steps.9.choices.1.consequence": {
+  "en": "Smart choice. Normalised 0–1000 coordinates stay identical across cameras, and checking the bottle's box_2d ensures her waypoints lift high enough (smaller y) to clear it.",
+  "t": "Boa escolha. Coordenadas normalizadas de 0 a 1000 são idênticas em todas as câmeras, e conferir a box_2d da garrafa garante que os pontos de passagem subam o suficiente (y menor) para passar por cima dela."
+ },
+ "lessons.1.steps.9.choices.2.label": {
+  "en": "Use a 0–1000 scale only for the cup's point, and skip drawing a box around the bottle because one point is enough.",
+  "t": "Usar a escala 0–1000 só para o ponto da caneca e não desenhar uma caixa em volta da garrafa, porque um ponto basta."
+ },
+ "lessons.1.steps.9.choices.2.consequence": {
+  "en": "A single point cannot tell you how tall or wide the water bottle is. Without a box_2d showing the top edge ymin and side edges xmin to xmax, a trajectory can still clip the bottle.",
+  "t": "Um único ponto não diz a altura nem a largura da garrafa de água. Sem uma box_2d mostrando a borda de cima ymin e as bordas laterais de xmin a xmax, uma trajetória ainda pode raspar na garrafa."
+ },
+ "lessons.1.steps.10.prompt": {
+  "en": "Why is it easy to make a mistake with y coordinates when planning a lift trajectory on a photo, and how can you double-check your numbers before anything moves?",
+  "t": "Por que é fácil errar as coordenadas y ao planejar uma trajetória de elevação numa foto, e como você pode conferir de novo os seus números antes de qualquer coisa se mover?"
+ },
+ "lessons.1.steps.10.placeholder": {
+  "en": "For example: “On screen, lifting up means y gets smaller, not bigger. I check by marking the cup's ymin edge and making sure my lift waypoint has a smaller y.”",
+  "t": "Por exemplo: \"Na tela, subir significa que y fica menor, não maior. Eu confiro marcando a borda ymin da caneca e garantindo que o meu ponto de passagem de elevação tenha um y menor.\""
+ },
+ "lessons.1.steps.11.prompt": {
+  "en": "Project: Tabletop coordinate map and safe trajectory",
+  "t": "Projeto: mapa de coordenadas de uma mesa e trajetória segura"
+ },
+ "lessons.1.steps.11.task": {
+  "en": "Set a cup, a bowl, a banana (or another fruit) and a small bag on a table at home or school, and sketch or photograph the scene from the front. Lay a 10 × 10 grid over your drawing or photo (each square stands for 100 units from 0 to 1000, with [0, 0] at the top-left). Write one [y, x] point for the banana, one [ymin, xmin, ymax, xmax] box_2d for the cup acting as an obstacle and one for the bowl, and plot an ordered 5-waypoint trajectory to lift the banana over the cup into the bowl. Also convert your banana's point into pixel coordinates for an image 1000 pixels wide and 800 pixels tall. Safety note: use only everyday household items or paper props on a clear table, and if you ever work near a real robot arm later, keep hands completely outside its workspace.",
+  "t": "Coloque uma caneca, uma tigela, uma banana (ou outra fruta) e um saquinho sobre uma mesa em casa ou na escola, e desenhe ou fotografe a cena de frente. Sobreponha uma grade de 10 × 10 ao seu desenho ou foto (cada quadrado vale 100 unidades de 0 a 1000, com [0, 0] no canto superior esquerdo). Anote um ponto [y, x] para a banana, uma box_2d [ymin, xmin, ymax, xmax] para a caneca, que é o obstáculo, e outra para a tigela, e trace uma trajetória ordenada de 5 pontos de passagem para levantar a banana por cima da caneca e colocá-la na tigela. Converta também o ponto da banana em coordenadas de pixel para uma imagem de 1000 pixels de largura e 800 de altura. Nota de segurança: use só objetos do dia a dia ou peças de papel sobre uma mesa livre e, se um dia trabalhar perto de um braço robótico real, mantenha as mãos totalmente fora da área de trabalho dele."
+ },
+ "lessons.1.steps.11.deliverable": {
+  "en": "A photo of your gridded tabletop sketch (no faces needed), your written points, boxes, 5-waypoint trajectory, and the pixel conversion calculation.",
+  "t": "Uma foto do seu esboço da mesa com a grade (não precisa aparecer rosto), os seus pontos, caixas e trajetória de 5 pontos de passagem anotados, e o cálculo de conversão para pixels."
+ },
+ "lessons.1.steps.11.rubric.0.criterion": {
+  "en": "I can: write accurate [y, x] points and [ymin, xmin, ymax, xmax] 2D boxes on a 0–1000 grid starting from [0, 0] at the top-left.",
+  "t": "Eu consigo: anotar pontos [y, x] e caixas 2D [ymin, xmin, ymax, xmax] precisos numa grade de 0 a 1000 que começa em [0, 0] no canto superior esquerdo."
+ },
+ "lessons.1.steps.11.rubric.1.criterion": {
+  "en": "I can: convert normalised 0–1000 coordinates accurately into pixel positions for a given image width and height.",
+  "t": "Eu consigo: converter com precisão coordenadas normalizadas de 0 a 1000 em posições de pixel para uma largura e uma altura de imagem dadas."
+ },
+ "lessons.1.steps.11.rubric.2.criterion": {
+  "en": "I can: plot an ordered grasp-to-place trajectory of waypoints that lifts an object above an obstacle's ymin edge and places it safely into a target container.",
+  "t": "Eu consigo: traçar uma trajetória ordenada de pontos de passagem, de pegar a colocar, que levante um objeto acima da borda ymin de um obstáculo e o coloque com segurança num recipiente de destino."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Points, boxes and trajectories",
+  "t": "Pontos, caixas e trajetórias"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "Robotics, Level 3, Lesson 2",
+  "t": "Robótica · Nível 3 · Lição 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "How can one set of numbers locate a cup on both a small phone screen and a wide monitor?",
+  "t": "Como a mesma sequência de números pode localizar uma caneca tanto na tela pequena de um celular quanto num monitor largo?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "Today you will",
+  "t": "Hoje você vai"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Describe a tabletop scene with normalised 0–1000 [y, x] points and [ymin, xmin, ymax, xmax] 2D boxes.",
+   "Convert normalised coordinates into pixel positions on photos of different sizes.",
+   "Plot an ordered grasp-to-place trajectory of waypoints that lifts an item clear over an obstacle."
+  ],
+  "t": [
+   "Descrever uma cena de mesa com pontos [y, x] e caixas 2D [ymin, xmin, ymax, xmax] normalizados de 0 a 1000.",
+   "Converter coordenadas normalizadas em posições de pixel em fotos de tamanhos diferentes.",
+   "Traçar uma trajetória ordenada de pontos de passagem, de pegar a colocar, que passe um objeto por cima de um obstáculo."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "The 0–1000 scene language",
+  "t": "A linguagem de cena 0–1000"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Top-left is [0, 0], bottom-right is [1000, 1000], always y before x",
+   "Pixel conversion: y / 1000 × height, and x / 1000 × width",
+   "box_2d gives [ymin, xmin, ymax, xmax] so obstacles are not clipped",
+   "Moving upward in a picture makes y smaller"
+  ],
+  "t": [
+   "Canto superior esquerdo é [0, 0], inferior direito é [1000, 1000], sempre y antes de x",
+   "Conversão para pixels: y / 1000 × altura e x / 1000 × largura",
+   "box_2d dá [ymin, xmin, ymax, xmax] para não cortar os obstáculos",
+   "Subir numa imagem deixa y menor"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Tabletop grid map",
+  "t": "Mapa em grade de uma mesa"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Arrange a cup, bowl, banana and bag on a table",
+   "Sketch or photograph the table and overlay a 10 × 10 grid",
+   "Write a [y, x] point for the banana and box_2d for the cup and bowl",
+   "Plot 5 ordered waypoints lifting the banana over the cup",
+   "Convert the banana point to pixels on a 1000 × 800 screen"
+  ],
+  "t": [
+   "Coloque uma caneca, uma tigela, uma banana e um saquinho sobre uma mesa",
+   "Desenhe ou fotografe a mesa e sobreponha uma grade de 10 × 10",
+   "Anote um ponto [y, x] para a banana e uma box_2d para a caneca e a tigela",
+   "Trace 5 pontos de passagem ordenados que passem a banana por cima da caneca",
+   "Converta o ponto da banana em pixels numa tela de 1000 × 800"
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Place a cup between a banana and a bowl on a clear tabletop, with a small bag off to one side.",
+   "Draw the scene from the front or take a photo, then place a 10 × 10 grid over it so each grid step equals 100 units on the 0–1000 scale.",
+   "Record one [y, x] grasp point for the banana and full [ymin, xmin, ymax, xmax] 2D boxes for the cup and bowl.",
+   "Write five ordered waypoints—approach, grasp, lift above the cup's ymin edge, cross over, and lower into the bowl—making sure y gets smaller when lifting.",
+   "Convert your banana's [y, x] point into pixel coordinates for an image 1000 pixels wide and 800 pixels tall, then compare notes with a friend to catch errors."
+  ],
+  "t": [
+   "Coloque uma caneca entre uma banana e uma tigela numa mesa livre, com um saquinho ao lado.",
+   "Desenhe a cena de frente ou tire uma foto e coloque por cima uma grade de 10 × 10, para que cada quadrado valha 100 unidades na escala 0–1000.",
+   "Anote um ponto de pegada [y, x] para a banana e caixas 2D completas [ymin, xmin, ymax, xmax] para a caneca e a tigela.",
+   "Escreva cinco pontos de passagem ordenados — aproximação, pegada, elevação acima da borda ymin da caneca, travessia e descida na tigela —, conferindo que y fica menor ao subir.",
+   "Converta o ponto [y, x] da sua banana em coordenadas de pixel para uma imagem de 1000 pixels de largura e 800 de altura, e compare com um colega para achar erros."
+  ]
+ },
+ "lessons.1.slides.3.note": {
+  "en": "Use paper or everyday household items on a clear table; if you ever test a real robot arm later, keep hands completely outside its workspace.",
+  "t": "Use papel ou objetos do dia a dia numa mesa livre; se um dia testar um braço robótico real, mantenha as mãos totalmente fora da área de trabalho dele."
+ },
+ "lessons.1.slides.3.narration": {
+  "en": "Check the cup's top edge ymin first—your lift waypoint needs an even smaller y so the banana clears it cleanly.",
+  "t": "Confira primeiro a borda de cima ymin da caneca: o seu ponto de passagem de elevação precisa de um y ainda menor para a banana passar limpa por cima."
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos conversar"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why is a 0–1000 grid better than raw pixel numbers when two cameras have different resolutions?",
+   "When is a single [y, x] point not enough, making a full [ymin, xmin, ymax, xmax] box necessary?",
+   "What happens if someone forgets that upward motion in an image means smaller y values?"
+  ],
+  "t": [
+   "Por que uma grade de 0 a 1000 é melhor que números de pixel brutos quando duas câmeras têm resoluções diferentes?",
+   "Quando um único ponto [y, x] não basta e você precisa de uma caixa completa [ymin, xmin, ymax, xmax]?",
+   "O que acontece se alguém esquecer que subir numa imagem significa valores de y menores?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Confira o que aprendeu"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "On an image 1200 pixels wide by 900 pixels tall, where does [500, 250] land in pixels, and how does y change if you lift straight up?"
+  ],
+  "t": [
+   "Numa imagem de 1200 pixels de largura por 900 de altura, onde [500, 250] cai em pixels, e como y muda se você subir na vertical?"
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "Half of 900 height is 450 pixels down, a quarter of 1200 width is 300 pixels across—and lifting up makes y smaller.",
+  "t": "Metade de 900 de altura são 450 pixels para baixo, um quarto de 1200 de largura são 300 pixels para a direita, e subir deixa y menor."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Points, boxes and trajectories",
+  "t": "Slides para revisar: Pontos, caixas e trajetórias"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Worksheet and notes: Points, boxes and trajectories",
+  "t": "Folha de atividades e notas: Pontos, caixas e trajetórias"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.2.title": {
+  "en": "Brain versus motors",
+  "t": "Cérebro e motores"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Pick a simple tabletop task at home or school—like moving a spoon into a bowl while clearing a cup. Write a four-step text plan with an upward clearance waypoint on paper, and ask a friend or family member to check your plan for mistakes before their hand acts out the arm's move.",
+  "t": "Escolha uma tarefa simples numa mesa em casa ou na escola, como colocar uma colher numa tigela desviando de uma caneca. Escreva no papel um plano em texto de quatro passos com um ponto de passagem de folga para cima, e peça a um amigo ou a alguém da família para conferir se o seu plano tem erros antes de a mão dele representar o movimento do braço."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "Paper, a pencil and a ruler for sketching a 0–1000 tabletop grid",
+   "Four harmless everyday objects (such as a plastic cup, a bowl, a banana and a small bag)",
+   "Your cardboard two-link arm from Level 2 (or two paper strips joined with a pin or pencil)"
+  ],
+  "t": [
+   "Papel, um lápis e uma régua para esboçar uma grade de mesa de 0 a 1000",
+   "Quatro objetos do dia a dia inofensivos (por exemplo, um copo de plástico, uma tigela, uma banana e um saquinho)",
+   "O seu braço de papelão com dois elos do nível 2 (ou duas tiras de papel unidas com um alfinete ou um lápis)"
+  ]
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Brain versus motors",
+  "t": "Cérebro e motores"
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "Why didn't the arm move?",
+  "t": "Por que o braço não se mexeu?"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "What an ER brain outputs",
+  "t": "O que um cérebro ER produz"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "Controllers and VLA models",
+  "t": "Controladores e modelos VLA"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "Spotting wrong points and paths",
+  "t": "Identificar pontos e caminhos errados"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Verify first, move safely",
+  "t": "Conferir primeiro, mover com segurança"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Joseph sends a photo of a table to Gemini Robotics-ER 2 and receives a JSON trajectory from the banana to the bowl. If no separate controller or VLA is connected yet, what happens on the table?",
+  "t": "O professor Joseph envia a foto de uma mesa para o Gemini Robotics-ER 2 e recebe uma trajetória em JSON da banana até a tigela. Se ainda não houver nenhum controlador separado nem VLA conectado, o que acontece na mesa?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "The arm reads the JSON by itself and starts lifting the banana.",
+  "t": "O braço lê o JSON sozinho e começa a levantar a banana."
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "Nothing moves on the table, because the ER model only outputs text and cannot drive motors or simulate physics.",
+  "t": "Nada se mexe na mesa, porque o modelo ER só produz texto e não consegue acionar motores nem simular a física."
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "The camera steers the joints directly using the pixel grid from Lesson 1.",
+  "t": "A câmera comanda as juntas diretamente usando a grade de pixels da lição 1."
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "An embodied-reasoning model such as Gemini Robotics-ER 2 is a vision-language reasoning brain: it takes images and text and outputs text or JSON. It neither sends signals to motors nor simulates collisions, so nothing moves until a separate controller (or a VLA model) translates the plan into joint actions.",
+  "t": "Um modelo de raciocínio incorporado como o Gemini Robotics-ER 2 é um cérebro de raciocínio de visão e linguagem: recebe imagens e texto e produz texto ou JSON. Ele não envia sinais aos motores nem simula colisões, então nada se mexe até que um controlador separado (ou um modelo VLA) traduza o plano em ações das juntas."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Two jobs: reasoning about a scene and moving hardware",
+  "t": "Dois trabalhos: raciocinar sobre uma cena e mover o hardware"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "In Lesson 2, you saw how a robot describes a tabletop on a normalised 0–1000 grid using points, 2D boxes and ordered waypoints. Back in Level 1, you traced the sense–decide–act loop, and in Level 2 you used inverse kinematics to find the shoulder and elbow angles that put a two-link arm on target. Now look at the link between them: when a vision model prints coordinates on a screen, what actually turns the motors?\n\nAn embodied-reasoning (ER) vision-language model—such as Gemini Robotics-ER 2 (gemini-robotics-er-2-preview)—serves as the scene-reasoning brain. You feed it camera images and a prompt, and it responds only in text or JSON: [y, x] points, box_2d regions, ordered waypoint trajectories or step-by-step plans. It never sends voltage to a servo, never reads an encoder and never runs a physics simulator to feel weight, friction or collisions.\n\nTo move real joints, a second system must act on that plan. In a modular setup, a separate robot controller reads the ER model's text output, maps the coordinates onto the table, checks workspace limits and uses inverse kinematics to calculate exact joint angles for every waypoint before commanding the motors. Alternatively, a vision-language-action (VLA) model—such as Gemini Robotics—is trained end to end to take camera frames and instructions and output low-level robot actions directly.\n\nKeeping the reasoning brain separate from the motor controller makes robot systems easier to check. Because an ER model writes readable JSON first, you can inspect where it plans to grasp and where it plans to travel before a single gear turns. Even when a VLA model drives actions directly, engineers still wrap it in fast sensor feedback and strict speed and position bounds so heavy links stay safe.\n\nVision-language models can still get things wrong—sometimes very confidently. A model may drop a [y, x] grasp point onto empty table next to a banana, swap the labels on a cup and a bowl, aim outside the arm's reachable workspace ring from Level 2, or plot a straight trajectory straight through a bottle of water. Because an ER model does not simulate physics, it cannot know by itself that a collision is about to happen.\n\nThat is why a person must stay in charge. Always verify points, labels and clearance before passing a plan to hardware, and test new trajectories in simulation before running a physical arm. Whenever you work near real robots, follow core workshop safety: keep hands outside the moving workspace, locate the emergency stop, use low-voltage student kits only, and ask an adult to handle sharp tools.",
+  "t": "Na lição 2, você viu como um robô descreve uma mesa numa grade normalizada de 0 a 1000 usando pontos, caixas 2D e pontos de passagem ordenados. No nível 1, você acompanhou o ciclo de perceber, decidir e agir, e no nível 2 usou a cinemática inversa para encontrar os ângulos de ombro e cotovelo que levam um braço de dois elos até o alvo. Agora olhe para a ligação entre os dois: quando um modelo de visão mostra coordenadas na tela, o que de fato faz os motores girarem?\n\nUm modelo de visão e linguagem de raciocínio incorporado (ER), como o Gemini Robotics-ER 2 (gemini-robotics-er-2-preview), funciona como o cérebro que raciocina sobre a cena. Você dá a ele imagens da câmera e uma instrução, e ele responde só em texto ou JSON: pontos [y, x], regiões box_2d, trajetórias ordenadas de pontos de passagem ou planos passo a passo. Ele nunca envia tensão a um servo, nunca lê um encoder e nunca roda um simulador físico para sentir peso, atrito ou colisões.\n\nPara mover juntas de verdade, um segundo sistema precisa executar esse plano. Numa montagem modular, um controlador de robô separado lê a saída em texto do modelo ER, transfere as coordenadas para a mesa, verifica os limites da área de trabalho e usa a cinemática inversa para calcular os ângulos exatos das juntas em cada ponto de passagem antes de comandar os motores. Outra opção é um modelo de visão, linguagem e ação (VLA), como o Gemini Robotics, treinado de ponta a ponta para receber imagens da câmera e instruções e produzir diretamente ações de baixo nível para o robô.\n\nManter o cérebro que raciocina separado do controlador dos motores deixa os sistemas robóticos mais fáceis de conferir. Como um modelo ER escreve primeiro um JSON legível, você pode examinar onde ele pretende pegar e por onde pretende passar antes que uma única engrenagem gire. Mesmo quando um modelo VLA comanda as ações diretamente, os engenheiros o cercam de retorno rápido dos sensores e de limites rígidos de velocidade e posição para que os elos pesados continuem seguros.\n\nOs modelos de visão e linguagem ainda podem errar, às vezes com muita confiança. Um modelo pode colocar um ponto de pegada [y, x] na mesa vazia ao lado de uma banana, trocar as etiquetas de uma caneca e de uma tigela, mirar fora do anel alcançável da área de trabalho do braço que você viu no nível 2, ou traçar uma trajetória em linha reta atravessando uma garrafa de água. Como um modelo ER não simula a física, ele não consegue saber sozinho que uma colisão está prestes a acontecer.\n\nPor isso, uma pessoa precisa estar no comando. Sempre confira os pontos, as etiquetas e a folga antes de passar um plano para o hardware, e teste trajetórias novas em simulação antes de rodar um braço físico. Sempre que trabalhar perto de robôs reais, siga as regras básicas de segurança da oficina: mantenha as mãos fora da área de trabalho em movimento, localize a parada de emergência, use só kits escolares de baixa tensão e peça a um adulto para manusear ferramentas afiadas."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Embodied-reasoning model (ER)",
+  "t": "Modelo de raciocínio incorporado (ER)"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "A vision-language model (such as Gemini Robotics-ER 2) that inspects images and outputs text or JSON descriptions and plans, without moving motors or simulating physics.",
+  "t": "Um modelo de visão e linguagem (como o Gemini Robotics-ER 2) que examina imagens e produz descrições e planos em texto ou JSON, sem mover motores nem simular a física."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Controller",
+  "t": "Controlador"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "The software and hardware unit that converts verified plans or waypoints into joint commands and checks limits using sensors.",
+  "t": "A unidade de software e hardware que converte planos ou pontos de passagem conferidos em comandos para as juntas e verifica limites usando sensores."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Vision-language-action model (VLA)",
+  "t": "Modelo de visão, linguagem e ação (VLA)"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "A robot model trained to take images and text commands and output robot movement actions directly.",
+  "t": "Um modelo de robô treinado para receber imagens e comandos em texto e produzir diretamente ações de movimento do robô."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Inverse kinematics (IK)",
+  "t": "Cinemática inversa (IK)"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "Calculating the joint angles needed to place a robot arm's gripper at a target coordinate.",
+  "t": "Calcular os ângulos das juntas necessários para colocar a garra de um braço robótico numa coordenada alvo."
+ },
+ "lessons.2.steps.1.keyTerms.4.term": {
+  "en": "Human oversight",
+  "t": "Supervisão humana"
+ },
+ "lessons.2.steps.1.keyTerms.4.def": {
+  "en": "Checking a model's points, labels and trajectories—and testing in simulation—before letting physical hardware move.",
+  "t": "Conferir os pontos, as etiquetas e as trajetórias de um modelo, e testar em simulação, antes de deixar o hardware físico se mover."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "An ER model outputs a safe 4-waypoint trajectory to place an orange into a basket. Which idea from Level 2 does a separate controller use to turn each target waypoint into shoulder and elbow angles?",
+  "t": "Um modelo ER produz uma trajetória segura de 4 pontos de passagem para colocar uma laranja num cesto. Que ideia do nível 2 um controlador separado usa para transformar cada ponto de passagem alvo em ângulos de ombro e cotovelo?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "Drawing a larger box_2d around the camera lens",
+  "t": "Desenhar uma box_2d maior em volta da lente da câmera"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "Inverse kinematics, solving for joint angles that reach each waypoint",
+  "t": "Cinemática inversa, que calcula os ângulos das juntas para alcançar cada ponto de passagem"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "Open-loop guessing, spinning motors for a random number of seconds",
+  "t": "Chutar em malha aberta, girando os motores por um número aleatório de segundos"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "The ER model gives target coordinates (waypoints), and inverse kinematics from Level 2 works backwards from a target position to find valid shoulder and elbow angles (elbow up or elbow down). Open-loop timing drifts and misses the basket, and drawing boxes only describes the image.",
+  "t": "O modelo ER dá coordenadas alvo (pontos de passagem), e a cinemática inversa do nível 2 parte de uma posição alvo para encontrar ângulos de ombro e cotovelo válidos (cotovelo para cima ou cotovelo para baixo). A temporização em malha aberta se desvia e erra o cesto, e desenhar caixas só descreve a imagem."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Match each part of a tabletop robot system to its role.",
+  "t": "Associe cada parte de um sistema robótico de mesa à sua função."
+ },
+ "lessons.2.steps.3.pairs.0.left": {
+  "en": "Gemini Robotics-ER 2",
+  "t": "Gemini Robotics-ER 2"
+ },
+ "lessons.2.steps.3.pairs.0.right": {
+  "en": "Reads a scene image and outputs points, boxes and waypoint plans in JSON",
+  "t": "Lê a imagem de uma cena e produz pontos, caixas e planos de pontos de passagem em JSON"
+ },
+ "lessons.2.steps.3.pairs.1.left": {
+  "en": "Vision-language-action (VLA) model",
+  "t": "Modelo de visão, linguagem e ação (VLA)"
+ },
+ "lessons.2.steps.3.pairs.1.right": {
+  "en": "Maps images and instructions directly to robot action commands",
+  "t": "Transforma diretamente imagens e instruções em comandos de ação do robô"
+ },
+ "lessons.2.steps.3.pairs.2.left": {
+  "en": "Separate robot controller",
+  "t": "Controlador de robô separado"
+ },
+ "lessons.2.steps.3.pairs.2.right": {
+  "en": "Checks workspace limits and computes joint angles from verified waypoints",
+  "t": "Verifica os limites da área de trabalho e calcula os ângulos das juntas a partir de pontos de passagem conferidos"
+ },
+ "lessons.2.steps.3.pairs.3.left": {
+  "en": "Servo motor and gripper",
+  "t": "Servomotor e garra"
+ },
+ "lessons.2.steps.3.pairs.3.right": {
+  "en": "Moves the physical links and closes around an object",
+  "t": "Move os elos físicos e se fecha em volta de um objeto"
+ },
+ "lessons.2.steps.3.pairs.4.left": {
+  "en": "Human supervisor",
+  "t": "Supervisor humano"
+ },
+ "lessons.2.steps.3.pairs.4.right": {
+  "en": "Catches bad labels or collision paths and keeps an emergency stop ready",
+  "t": "Identifica etiquetas erradas ou caminhos de colisão e mantém a parada de emergência à mão"
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "Reasoning models (ER) produce structured text plans, controllers or VLAs translate plans/observations into joint commands, motors move the links, and people supervise safety and check for errors.",
+  "t": "Os modelos de raciocínio (ER) produzem planos estruturados em texto, os controladores ou os VLA traduzem planos ou observações em comandos para as juntas, os motores movem os elos e as pessoas supervisionam a segurança e procuram erros."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Because Gemini Robotics-ER 2 prints exact 0–1000 coordinates, it automatically simulates physical forces and collisions before returning its answer.",
+  "t": "Como o Gemini Robotics-ER 2 mostra coordenadas exatas de 0 a 1000, ele simula automaticamente as forças físicas e as colisões antes de dar a resposta."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "Gemini Robotics-ER 2 is a vision-language model, not a physics simulator. It estimates coordinates and plans from images and text, so it cannot feel weight or check real collisions on its own—human inspection and simulation testing are still essential.",
+  "t": "O Gemini Robotics-ER 2 é um modelo de visão e linguagem, não um simulador físico. Ele estima coordenadas e planos a partir de imagens e texto, então não consegue sentir peso nem verificar colisões reais sozinho: a inspeção humana e os testes em simulação continuam sendo essenciais."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "Try it: in the ER Scene lab, inspect the cup, bowl, banana and bag, create points and boxes, plan a grasp-to-place trajectory from the banana to the bowl that clears the cup, and watch how the model outputs text while the separate controller turns your checked plan into arm movement.",
+  "t": "Experimente: no lab Cena ER, examine a caneca, a tigela, a banana e o saquinho, crie pontos e caixas, planeje uma trajetória de pegar e colocar da banana até a tigela que passe por cima da caneca, e veja como o modelo produz texto enquanto o controlador separado transforma o seu plano conferido em movimento do braço."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "A school arm needs to move a chalk eraser into a tray on a table. Put the steps from camera frame to safe motor motion in order.",
+  "t": "Um braço da escola precisa colocar um apagador de quadro numa bandeja sobre uma mesa. Coloque em ordem os passos, da imagem da câmera até o movimento seguro dos motores."
+ },
+ "lessons.2.steps.6.steps.0": {
+  "en": "The overhead camera captures a fresh image of the table",
+  "t": "A câmera acima da mesa captura uma imagem nova"
+ },
+ "lessons.2.steps.6.steps.1": {
+  "en": "The ER model outputs JSON points and a suggested trajectory in text",
+  "t": "O modelo ER produz pontos em JSON e uma trajetória sugerida em texto"
+ },
+ "lessons.2.steps.6.steps.2": {
+  "en": "You verify that the labels, grasp point and clearance above cups are safe",
+  "t": "Você confere se as etiquetas, o ponto de pegada e a folga acima das canecas são seguros"
+ },
+ "lessons.2.steps.6.steps.3": {
+  "en": "The controller converts verified waypoints into joint angles with inverse kinematics",
+  "t": "O controlador converte os pontos de passagem conferidos em ângulos das juntas com cinemática inversa"
+ },
+ "lessons.2.steps.6.steps.4": {
+  "en": "The actuators move the links while encoders confirm each joint reached its angle",
+  "t": "Os atuadores movem os elos enquanto os encoders confirmam que cada junta chegou ao seu ângulo"
+ },
+ "lessons.2.steps.6.explain": {
+  "en": "Sensing starts with the camera image, then the ER brain reasons in text/JSON, a human verifies the plan, the controller computes joint angles via inverse kinematics, and the actuators move under closed-loop encoder feedback.",
+  "t": "A percepção começa com a imagem da câmera; depois o cérebro ER raciocina em texto/JSON, uma pessoa confere o plano, o controlador calcula os ângulos das juntas com cinemática inversa e os atuadores se movem com retorno dos encoders em malha fechada."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "Before sending an ER model's JSON plan to a robot controller, you check the preview on screen. Which outputs MUST make you stop and fix the plan first? Choose all that apply.",
+  "t": "Antes de enviar o plano em JSON de um modelo ER para um controlador de robô, você confere a prévia na tela. Quais saídas OBRIGAM você a parar e corrigir o plano primeiro? Escolha todas as corretas."
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "The point labelled 'cup' actually sits on empty table beside the cup",
+  "t": "O ponto com a etiqueta 'cup' na verdade está na mesa vazia ao lado da caneca"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "The JSON swaps the labels for 'banana' and 'bowl'",
+  "t": "O JSON troca as etiquetas 'banana' e 'bowl'"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Waypoint 2 cuts directly through a tall water bottle's box",
+  "t": "O ponto de passagem 2 atravessa direto a caixa de uma garrafa de água alta"
+ },
+ "lessons.2.steps.7.options.3.text": {
+  "en": "The coordinates are written as integers from 0 to 1000 instead of centimetres",
+  "t": "As coordenadas estão escritas como números inteiros de 0 a 1000 em vez de centímetros"
+ },
+ "lessons.2.steps.7.options.4.text": {
+  "en": "Waypoint 3 lies outside the arm's reachable workspace ring",
+  "t": "O ponto de passagem 3 fica fora do anel alcançável da área de trabalho do braço"
+ },
+ "lessons.2.steps.7.options.5.text": {
+  "en": "Waypoint 2 rises high enough to clear the bowl's rim safely",
+  "t": "O ponto de passagem 2 sobe o suficiente para passar com segurança acima da borda da tigela"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "An off-target point, swapped labels, an obstacle collision and an unreachable waypoint are real errors that cause misses or crashes. Normalised 0–1000 integers are the expected ER output format, and rising over the bowl's rim is safe clearance.",
+  "t": "Um ponto fora do alvo, etiquetas trocadas, uma colisão com um obstáculo e um ponto de passagem inalcançável são erros reais que causam falhas ou batidas. Inteiros normalizados de 0 a 1000 são o formato de saída esperado de um modelo ER, e subir acima da borda da tigela é uma folga segura."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Complete the comparison between an ER brain, a controller and a VLA model.",
+  "t": "Complete a comparação entre um cérebro ER, um controlador e um modelo VLA."
+ },
+ "lessons.2.steps.8.sentence": {
+  "en": [
+   "An embodied-reasoning model outputs ",
+   {
+    "blank": 0
+   },
+   " rather than motor voltages, so a separate ",
+   {
+    "blank": 1
+   },
+   " uses inverse kinematics to move the joints, while a ",
+   {
+    "blank": 2
+   },
+   " model predicts robot actions directly from images and instructions."
+  ],
+  "t": [
+   "Um modelo de raciocínio incorporado produz ",
+   {
+    "blank": 0
+   },
+   " em vez de tensões para os motores, então um ",
+   {
+    "blank": 1
+   },
+   " separado usa a cinemática inversa para mover as juntas, enquanto um modelo ",
+   {
+    "blank": 2
+   },
+   " prevê as ações do robô diretamente a partir de imagens e instruções."
+  ]
+ },
+ "lessons.2.steps.8.bank": {
+  "en": [
+   "text",
+   "controller",
+   "VLA",
+   "battery",
+   "encoder"
+  ],
+  "t": [
+   "texto",
+   "controlador",
+   "VLA",
+   "bateria",
+   "encoder"
+  ]
+ },
+ "lessons.2.steps.8.answers": {
+  "en": [
+   "text",
+   "controller",
+   "VLA"
+  ],
+  "t": [
+   "texto",
+   "controlador",
+   "VLA"
+  ]
+ },
+ "lessons.2.steps.8.explain": {
+  "en": "ER models answer in text (such as JSON points and plans), a separate controller turns waypoints into joint angles with inverse kinematics, and a VLA model outputs robot actions directly from vision and language. A battery supplies power and an encoder measures joint angle.",
+  "t": "Os modelos ER respondem em texto (como pontos e planos em JSON), um controlador separado transforma pontos de passagem em ângulos das juntas com cinemática inversa, e um modelo VLA produz ações do robô diretamente a partir da visão e da linguagem. Uma bateria fornece energia e um encoder mede o ângulo de uma junta."
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "O que Tariq deveria fazer?"
+ },
+ "lessons.2.steps.9.who": {
+  "en": "Tariq, 15",
+  "t": "Tariq, 15 anos"
+ },
+ "lessons.2.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.2.steps.9.situation": {
+  "en": "In his school robotics club, Tariq tests a simulated desk-tidying arm on a bench photo showing a cup of water, a wooden spoon and a bowl. The ER model outputs a JSON plan to move the spoon to the bowl, but Tariq spots that it labelled the cup as 'bowl' and put Waypoint 2 straight across the cup's rim.",
+  "t": "No clube de robótica da escola, Tariq testa um braço simulado que arruma escrivaninhas usando a foto de uma bancada com um copo de água, uma colher de pau e uma tigela. O modelo ER produz um plano em JSON para levar a colher até a tigela, mas Tariq percebe que ele etiquetou o copo como 'bowl' e colocou o ponto de passagem 2 bem em cima da borda do copo."
+ },
+ "lessons.2.steps.9.choices.0.label": {
+  "en": "Start the real arm anyway and hold his hand ready near the cup to catch any splash.",
+  "t": "Ligar o braço real mesmo assim e deixar a mão pronta perto do copo para segurar qualquer respingo."
+ },
+ "lessons.2.steps.9.choices.0.consequence": {
+  "en": "Two hazards at once: the wrong label and crossing waypoint would knock the cup over, and placing hands inside a moving arm's workspace breaks basic robot safety. Never reach near moving links—use the emergency stop and fix the plan first.",
+  "t": "Dois perigos de uma vez: a etiqueta errada e o ponto de passagem que cruza o copo o derrubariam, e colocar as mãos na área de trabalho de um braço em movimento quebra a segurança básica com robôs. Nunca chegue perto de elos em movimento: use a parada de emergência e corrija o plano primeiro."
+ },
+ "lessons.2.steps.9.choices.1.label": {
+  "en": "Keep hardware powered off, flag the swapped label and collision waypoint, fix the path over clear space and test it in simulation first.",
+  "t": "Manter o hardware desligado, sinalizar a etiqueta trocada e o ponto de passagem com colisão, corrigir o caminho por um espaço livre e testá-lo primeiro em simulação."
+ },
+ "lessons.2.steps.9.choices.1.consequence": {
+  "en": "Right call. Catching bad JSON outputs before the controller runs protects both people and equipment, and testing in simulation confirms clearance without risking spills.",
+  "t": "Boa decisão. Identificar saídas JSON erradas antes de o controlador rodar protege as pessoas e o equipamento, e testar em simulação confirma a folga sem risco de derramar nada."
+ },
+ "lessons.2.steps.9.choices.2.label": {
+  "en": "Keep the same waypoints and tell the ER model to drive the servo motors directly without JSON.",
+  "t": "Manter os mesmos pontos de passagem e mandar o modelo ER acionar os servomotores diretamente, sem JSON."
+ },
+ "lessons.2.steps.9.choices.2.consequence": {
+  "en": "An ER model cannot drive motors at all—it outputs text/JSON only—and keeping the colliding waypoint still leaves a crash waiting to happen once a controller runs.",
+  "t": "Um modelo ER não consegue acionar motores de jeito nenhum: ele só produz texto/JSON. E manter o ponto de passagem com colisão deixa uma batida prestes a acontecer assim que um controlador rodar."
+ },
+ "lessons.2.steps.10.prompt": {
+  "en": "Think of a job at home, in a clinic or at school where a robot arm works near fragile items. Why is it helpful to see an ER model's text/JSON plan before a controller moves the joints?",
+  "t": "Pense num trabalho em casa, numa clínica ou na escola em que um braço robótico trabalha perto de objetos frágeis. Por que é útil ver o plano em texto/JSON de um modelo ER antes de um controlador mover as juntas?"
+ },
+ "lessons.2.steps.10.placeholder": {
+  "en": "For example: “In a clinic sorting medicine bottles, checking the JSON lets a person catch a swapped label or a path that hits a glass bottle before any servo moves.”",
+  "t": "Por exemplo: \"Numa clínica que separa frascos de remédio, conferir o JSON permite que uma pessoa identifique uma etiqueta trocada ou um caminho que bate num frasco de vidro antes de qualquer servo se mexer.\""
+ },
+ "lessons.2.steps.11.prompt": {
+  "en": "Project: Paper brain, human controller",
+  "t": "Projeto: cérebro de papel, controlador humano"
+ },
+ "lessons.2.steps.11.task": {
+  "en": "Work with a classmate, friend or family member to act out the brain-versus-motors split at school or at home. Place four unbreakable items on a table (cup, bowl, banana or pencil, and a small bag) and sketch a 0–1000 tabletop grid on paper. First, you play the 'ER Brain': write a text-only JSON card with one [y, x] grasp point, one box_2d obstacle box and four ordered waypoints to place the banana in the bowl—but hide one realistic mistake inside your card (an off-centre point, swapped labels or a waypoint colliding with the cup). Hand only the text card to your partner, who plays the 'Safety Checker and Arm Controller' using the cardboard two-link arm from Level 2 (or paper strips). Your partner must inspect the JSON card, spot and fix your mistake before moving, then show the elbow-up or elbow-down angles that carry the item safely. Use safe unbreakable objects only, and never use mains electricity or sharp tools without an adult.",
+  "t": "Com um colega de turma, um amigo ou alguém da família, encene a separação entre cérebro e motores, na escola ou em casa. Coloque quatro objetos inquebráveis sobre uma mesa (uma caneca, uma tigela, uma banana ou um lápis, e um saquinho) e esboce no papel uma grade de mesa de 0 a 1000. Primeiro, você faz o papel do \"cérebro ER\": escreva um cartão JSON só de texto com um ponto de pegada [y, x], uma caixa de obstáculo box_2d e quatro pontos de passagem ordenados para colocar a banana na tigela, mas esconda no cartão um erro realista (um ponto fora do centro, etiquetas trocadas ou um ponto de passagem que colide com a caneca). Entregue só o cartão de texto para a sua dupla, que faz o papel de \"verificador de segurança e controlador do braço\" usando o braço de papelão com dois elos do nível 2 (ou tiras de papel). A sua dupla precisa examinar o cartão JSON, encontrar e corrigir o seu erro antes de se mexer, e depois mostrar os ângulos de cotovelo para cima ou cotovelo para baixo que levam o objeto com segurança. Use só objetos inquebráveis e seguros, e nunca use a eletricidade da tomada nem ferramentas afiadas sem um adulto."
+ },
+ "lessons.2.steps.11.deliverable": {
+  "en": "A photo of your paper grid and tabletop setup (no faces needed), your JSON card showing the hidden mistake circled and fixed, and three sentences explaining why checking the ER plan before moving the controller prevented a crash.",
+  "t": "Uma foto da sua grade de papel e da montagem na mesa (não precisa aparecer rosto), o seu cartão JSON com o erro escondido circulado e corrigido, e três frases explicando por que conferir o plano ER antes de mover o controlador evitou uma batida."
+ },
+ "lessons.2.steps.11.rubric.0.criterion": {
+  "en": "I can: write an ER-style JSON scene plan and explain why text alone does not move motors.",
+  "t": "Eu consigo: escrever um plano de cena em JSON no estilo ER e explicar por que o texto sozinho não move os motores."
+ },
+ "lessons.2.steps.11.rubric.1.criterion": {
+  "en": "I can: catch a wrong point, swapped label or collision waypoint before hardware moves.",
+  "t": "Eu consigo: identificar um ponto errado, etiquetas trocadas ou um ponto de passagem com colisão antes de o hardware se mover."
+ },
+ "lessons.2.steps.11.rubric.2.criterion": {
+  "en": "I can: trace how a controller uses inverse kinematics to turn verified waypoints into safe joint postures.",
+  "t": "Eu consigo: explicar como um controlador usa a cinemática inversa para transformar pontos de passagem conferidos em posturas seguras das juntas."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Brain versus motors",
+  "t": "Cérebro e motores"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "Robotics, Level 3, Lesson 3",
+  "t": "Robótica · Nível 3 · Lição 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "The model printed a plan on screen. Why hasn't the robot arm moved yet?",
+  "t": "O modelo mostrou um plano na tela. Por que o braço robótico ainda não se mexeu?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "Today you will",
+  "t": "Hoje você vai"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Explain why an ER vision-language model outputs text and JSON instead of driving motors or simulating physics.",
+   "Trace how a separate controller (using inverse kinematics) or a VLA model turns plans into joint commands.",
+   "Spot wrong points, swapped labels and unsafe trajectories before any hardware moves."
+  ],
+  "t": [
+   "Explicar por que um modelo de visão e linguagem ER produz texto e JSON em vez de acionar motores ou simular a física.",
+   "Acompanhar como um controlador separado (com cinemática inversa) ou um modelo VLA transforma planos em comandos para as juntas.",
+   "Identificar pontos errados, etiquetas trocadas e trajetórias perigosas antes de o hardware se mover."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "From scene text to joint angles",
+  "t": "Do texto da cena aos ângulos das juntas"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "ER model (like Gemini Robotics-ER 2): sees images, answers in text and JSON",
+   "Separate controller: checks limits and solves inverse kinematics for each waypoint",
+   "VLA model: maps images and language directly to robot actions",
+   "Human oversight: verify points, labels and clearance before motion"
+  ],
+  "t": [
+   "Modelo ER (como o Gemini Robotics-ER 2): vê imagens e responde em texto e JSON",
+   "Controlador separado: verifica limites e resolve a cinemática inversa para cada ponto de passagem",
+   "Modelo VLA: transforma diretamente imagens e linguagem em ações do robô",
+   "Supervisão humana: conferir pontos, etiquetas e folga antes de qualquer movimento"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Paper brain and controller",
+  "t": "Cérebro de papel e controlador"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Set four safe items on a 0–1000 paper grid",
+   "Write an ER JSON card with one hidden mistake",
+   "Pass only the text card to your controller partner",
+   "Catch and fix the error before moving the arm",
+   "Show safe inverse-kinematics postures along the path"
+  ],
+  "t": [
+   "Coloque quatro objetos seguros numa grade de papel de 0 a 1000",
+   "Escreva um cartão JSON ER com um erro escondido",
+   "Entregue só o cartão de texto para a sua dupla controladora",
+   "Encontre e corrija o erro antes de mover o braço",
+   "Mostre posturas seguras de cinemática inversa ao longo do caminho"
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Arrange a plastic cup, a bowl, a banana or pencil, and a small bag on a table, and draw their layout on a 0–1000 paper grid.",
+   "Play the ER Brain: write a JSON card with a [y, x] grasp point, an obstacle box_2d and four waypoints—hiding one wrong point, swapped label or cup collision.",
+   "Hand only the text card to your partner so they feel how a controller relies on readable coordinates.",
+   "Your partner plays Safety Checker first: circle the mistake in the JSON and rewrite safe waypoints clearing the cup.",
+   "Finally, move your Level 2 cardboard arm (or paper strips) through each verified waypoint, naming elbow-up or elbow-down postures."
+  ],
+  "t": [
+   "Arrume um copo de plástico, uma tigela, uma banana ou um lápis, e um saquinho sobre uma mesa, e desenhe a disposição deles numa grade de papel de 0 a 1000.",
+   "Faça o papel do cérebro ER: escreva um cartão JSON com um ponto de pegada [y, x], uma box_2d de obstáculo e quatro pontos de passagem, escondendo um ponto errado, uma etiqueta trocada ou uma colisão com a caneca.",
+   "Entregue só o cartão de texto para a sua dupla, para que ela sinta como um controlador depende de coordenadas legíveis.",
+   "A sua dupla faz primeiro o papel de verificador de segurança: circula o erro no JSON e reescreve pontos de passagem seguros que passem por cima da caneca.",
+   "Por fim, mova o seu braço de papelão do nível 2 (ou as tiras de papel) por cada ponto de passagem conferido, dizendo o nome das posturas cotovelo para cima ou cotovelo para baixo."
+  ]
+ },
+ "lessons.2.slides.3.note": {
+  "en": "Safety first: use unbreakable items only; never place hands inside a real robot's workspace, know the emergency stop, stick to low-voltage student kits, and let adults handle sharp tools.",
+  "t": "Segurança em primeiro lugar: use só objetos inquebráveis; nunca coloque as mãos na área de trabalho de um robô real, saiba onde fica a parada de emergência, use só kits escolares de baixa tensão e deixe os adultos manusearem ferramentas afiadas."
+ },
+ "lessons.2.slides.3.narration": {
+  "en": "Never trust a coordinate blindly: catch the bad waypoint on paper before a joint ever moves.",
+  "t": "Nunca confie cegamente numa coordenada: encontre o ponto de passagem errado no papel antes que qualquer junta se mexa."
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let's discuss",
+  "t": "Vamos conversar"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why is it useful that an ER model answers in readable JSON before a controller moves the arm?",
+   "When might an ER-brain plus controller setup be easier to audit than a single VLA model?",
+   "If a tabletop arm knocks over a cup, which checks along the chain failed?"
+  ],
+  "t": [
+   "Por que é útil que um modelo ER responda em JSON legível antes de um controlador mover o braço?",
+   "Quando uma montagem de cérebro ER mais controlador pode ser mais fácil de auditar do que um único modelo VLA?",
+   "Se um braço de mesa derruba uma caneca, quais verificações falharam ao longo da cadeia?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Confira o que aprendeu"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "Name one thing Gemini Robotics-ER 2 outputs, one thing it cannot do by itself, and one error to check before a controller moves the arm."
+  ],
+  "t": [
+   "Diga uma coisa que o Gemini Robotics-ER 2 produz, uma coisa que ele não consegue fazer sozinho e um erro a conferir antes de um controlador mover o braço."
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "An ER model reasons in text and JSON; a controller or VLA drives the joints; and you always verify safety first.",
+  "t": "Um modelo ER raciocina em texto e JSON; um controlador ou um VLA aciona as juntas; e você sempre confere a segurança primeiro."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Brain versus motors",
+  "t": "Slides para revisar: Cérebro e motores"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Worksheet and notes: Brain versus motors",
+  "t": "Folha de atividades e notas: Cérebro e motores"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.3.title": {
+  "en": "Planning a safe path on a grid",
+  "t": "Planejar um caminho seguro numa grade"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Draw a 10 × 10 grid of your room at home or your classroom, shade every desk or chair plus a one-square safety margin, and compare how many squares Breadth-First Search and A* explore from the door to your seat.",
+  "t": "Desenhe uma grade de 10 × 10 do seu quarto ou da sua sala de aula, pinte cada mesa ou cadeira mais uma margem de segurança de uma casa, e compare quantas casas a busca em largura e o A* exploram da porta até o seu lugar."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "Squared paper (or plain paper ruled into 2 cm squares)",
+   "A pencil, an eraser and two coloured pencils",
+   "A small bottle cap or cardboard square to act as your robot"
+  ],
+  "t": [
+   "Papel quadriculado (ou papel liso dividido em quadrados de 2 cm)",
+   "Um lápis, uma borracha e dois lápis de cor",
+   "Uma tampinha de garrafa ou um quadrado de papelão para fazer o papel do robô"
+  ]
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Planning a safe path on a grid",
+  "t": "Planejar um caminho seguro numa grade"
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "A clipped desk corner",
+  "t": "A quina de uma mesa raspada"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Occupancy grids and safety margins",
+  "t": "Grades de ocupação e margens de segurança"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Breadth-First Search versus A*",
+  "t": "Busca em largura versus A*"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "Path length versus sharp turns",
+  "t": "Comprimento do caminho versus curvas fechadas"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Plan and check before moving",
+  "t": "Planejar e conferir antes de mover"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Joseph's delivery cart is 40 cm wide, and each grid square is 20 cm across. If the cart drives along a square right next to a table leg with no safety margin, what happens?",
+  "t": "O carrinho de entregas do professor Joseph tem 40 cm de largura, e cada casa da grade tem 20 cm de lado. Se o carrinho andar por uma casa bem ao lado do pé de uma mesa, sem margem de segurança, o que acontece?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "The edge of the cart sticks out past its centre square and clips the table leg.",
+  "t": "A borda do carrinho passa para fora da casa central e raspa no pé da mesa."
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "The cart automatically shrinks to fit inside one 20 cm square.",
+  "t": "O carrinho encolhe automaticamente para caber numa única casa de 20 cm."
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "The cart drives faster because it stays close to the obstacle.",
+  "t": "O carrinho anda mais rápido porque fica perto do obstáculo."
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "Grid planners usually track the centre point of the robot. Because a 40 cm cart extends 20 cm to each side of its centre, passing straight beside an unbuffered obstacle causes the cart's side to hit it. Adding a safety margin around obstacles protects the cart's full width.",
+  "t": "Os planejadores em grade costumam acompanhar o ponto central do robô. Como um carrinho de 40 cm se estende 20 cm para cada lado do centro, passar reto ao lado de um obstáculo sem margem faz a lateral do carrinho bater nele. Adicionar uma margem de segurança em volta dos obstáculos protege toda a largura do carrinho."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Grids, safety margins and smart searches",
+  "t": "Grades, margens de segurança e buscas espertas"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "Earlier in this level, you used cameras and [y, x] points to describe a scene, and you saw how a reasoning brain hands plans to a separate controller. To move safely across a room or a tabletop without bumping into things, a robot planner first turns the space into an occupancy grid: a map of equal squares where each square is marked free or occupied. Unlike a road-graph map—which connects street junctions with thin lines for cars and buses—an occupancy grid checks every square of space the robot's physical body actually passes through.\n\nIn a grid planner, a robot is usually tracked as a single point at its centre, yet a real delivery cart or robot gripper has width. If the planner aims the robot's centre straight along a square touching a cup or a desk leg, the side of the robot will clip the obstacle. To prevent this, the planner adds a safety margin: it inflates every real obstacle outward by blocking extra bordering squares equal to at least half the robot's width plus a little extra room. Once obstacles have that buffer, any path along the remaining free squares keeps the whole robot safe.\n\nWith the grid ready, how does the planner find a route from start to goal? One classic method is Breadth-First Search (BFS). BFS begins at the robot's square and expands outward evenly like ripples on a pond: first every square 1 step away, then 2 steps, then 3 steps, in all directions—even away from the goal. When every step costs the same, BFS guarantees a shortest path because it checks every closer ring before moving further, but in a big room it wastes time exploring hundreds of squares in the wrong direction.\n\nA* search keeps the promise of finding the lowest-cost path while cutting out most of the wasted work. For each open square, A* adds two numbers together: the exact steps taken so far from the start, plus a distance-to-goal estimate (such as straight-line or grid steps left) that never exaggerates the true distance. Because it always explores the square with the lowest combined total next, A* aims toward the goal, explores far fewer squares than BFS, and still finds an optimal route.\n\nCounting squares alone does not decide the best path for real hardware. Every sharp 90-degree turn forces a wheeled robot to slow down, rotate, spend extra battery power and risk skidding or spilling what it carries. Suppose Route A takes 10 squares with 6 sharp turns, while Route B takes 12 squares with only 1 turn. If each turn carries a turn cost equal to 2 extra squares of time and effort, Route A costs 22 while Route B costs only 14, so the smoother path wins.\n\nFinally, remember that an occupancy grid only shows static obstacles from the moment it was made. It cannot warn you if a classmate walks across the hallway or pulls out a chair. Before any controller drives the motors, look over the planned path yourself, make sure the safety margin matches the widest load the robot carries, stay clear of its moving path and keep the emergency stop within reach.",
+  "t": "Antes neste nível, você usou câmeras e pontos [y, x] para descrever uma cena e viu como um cérebro que raciocina passa planos para um controlador separado. Para atravessar uma sala ou uma mesa com segurança sem bater em nada, um planejador de robô primeiro transforma o espaço numa grade de ocupação: um mapa de casas iguais em que cada casa é marcada como livre ou ocupada. Diferente de um mapa de grafo de ruas, que liga cruzamentos com linhas finas para carros e ônibus, uma grade de ocupação verifica cada casa de espaço por onde o corpo físico do robô realmente passa.\n\nNum planejador em grade, o robô costuma ser acompanhado como um único ponto no centro, mas um carrinho de entregas ou uma garra de robô de verdade têm largura. Se o planejador manda o centro do robô reto por uma casa que encosta numa caneca ou no pé de uma mesa, a lateral do robô vai raspar no obstáculo. Para evitar isso, o planejador adiciona uma margem de segurança: ele incha cada obstáculo real para fora, bloqueando casas vizinhas extras, pelo menos metade da largura do robô mais um pouco de folga. Depois que os obstáculos ganham essa proteção, qualquer caminho pelas casas livres que sobram mantém o robô inteiro em segurança.\n\nCom a grade pronta, como o planejador encontra uma rota da partida até o objetivo? Um método clássico é a busca em largura (BFS). A busca em largura começa na casa do robô e se espalha para fora por igual, como ondas num lago: primeiro todas as casas a 1 passo, depois a 2 passos, depois a 3, em todas as direções, até para longe do objetivo. Quando todo passo custa o mesmo, a busca em largura garante um caminho mais curto, porque verifica cada anel mais próximo antes de ir mais longe; mas, numa sala grande, ela perde tempo explorando centenas de casas na direção errada.\n\nA busca A* mantém a promessa de encontrar o caminho de menor custo e corta a maior parte do trabalho desperdiçado. Para cada casa aberta, o A* soma dois números: os passos exatos dados desde a partida, mais uma estimativa da distância até o objetivo (como a linha reta ou os passos de grade que faltam) que nunca exagera a distância real. Como ele sempre explora em seguida a casa com o menor total combinado, o A* mira o objetivo, explora bem menos casas que a busca em largura e ainda assim encontra uma rota ótima.\n\nContar casas não basta para decidir o melhor caminho para um hardware de verdade. Cada curva fechada de 90 graus obriga um robô com rodas a frear, girar, gastar mais bateria e correr o risco de derrapar ou derramar o que carrega. Imagine que a rota A tem 10 casas com 6 curvas fechadas, enquanto a rota B tem 12 casas com só 1 curva. Se cada curva tiver um custo de curva igual a 2 casas extras de tempo e esforço, a rota A custa 22 e a rota B só 14, então o caminho mais suave vence.\n\nPor fim, lembre-se de que uma grade de ocupação só mostra os obstáculos fixos do momento em que foi feita. Ela não consegue avisar se um colega atravessar o corredor ou puxar uma cadeira. Antes de um controlador acionar os motores, examine você mesmo o caminho planejado, garanta que a margem de segurança corresponda à carga mais larga que o robô leva, fique fora do caminho dele e mantenha a parada de emergência ao alcance."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Occupancy grid",
+  "t": "Grade de ocupação"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "A map divided into equal squares, marking each square as free or occupied by an obstacle.",
+  "t": "Um mapa dividido em casas iguais que marca cada casa como livre ou ocupada por um obstáculo."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Safety margin",
+  "t": "Margem de segurança"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "Extra blocked squares added around obstacles so a wide robot cannot clip corners.",
+  "t": "Casas bloqueadas extras adicionadas em volta dos obstáculos para que um robô largo não consiga raspar nas quinas."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Breadth-First Search (BFS)",
+  "t": "Busca em largura (BFS)"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "A grid search that checks squares outward evenly in rings without looking toward the goal.",
+  "t": "Uma busca em grade que verifica casas para fora por igual, em anéis, sem olhar na direção do objetivo."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "A* search",
+  "t": "Busca A*"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "A search that adds steps taken so far to a distance-to-goal estimate so it finds an optimal path faster.",
+  "t": "Uma busca que soma os passos dados até agora a uma estimativa da distância até o objetivo, para encontrar mais rápido um caminho ótimo."
+ },
+ "lessons.3.steps.1.keyTerms.4.term": {
+  "en": "Distance-to-goal estimate",
+  "t": "Estimativa da distância até o objetivo"
+ },
+ "lessons.3.steps.1.keyTerms.4.def": {
+  "en": "A quick lower-bound guess of how far a square is from the goal, used by A* to steer its search.",
+  "t": "Um palpite rápido, que nunca passa do valor real, de quão longe uma casa está do objetivo; o A* o usa para orientar a busca."
+ },
+ "lessons.3.steps.1.keyTerms.5.term": {
+  "en": "Turn cost",
+  "t": "Custo de curva"
+ },
+ "lessons.3.steps.1.keyTerms.5.def": {
+  "en": "An extra penalty added whenever a path changes direction, favouring smoother routes.",
+  "t": "Uma penalidade extra somada sempre que um caminho muda de direção, para favorecer rotas mais suaves."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "Ms Salma puts Start on the left of a wide school hall grid and Goal on the right, with a single table in the middle. Why does A* explore fewer squares than Breadth-First Search?",
+  "t": "A professora Salma coloca a partida à esquerda da grade de um salão amplo da escola e o objetivo à direita, com uma única mesa no meio. Por que o A* explora menos casas que a busca em largura?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "A* scores squares using steps taken plus an estimate of the distance left to the goal, steering away from squares behind the start.",
+  "t": "O A* pontua as casas com os passos dados mais uma estimativa da distância que falta até o objetivo, afastando-se das casas que ficam atrás da partida."
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "A* ignores blocked squares on the grid and cuts straight through the table.",
+  "t": "O A* ignora as casas bloqueadas da grade e atravessa a mesa em linha reta."
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "A* checks only diagonal jumps and refuses to step orthogonally along grid rows.",
+  "t": "O A* só verifica saltos na diagonal e se recusa a andar em linha pelas fileiras da grade."
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Adding the distance-to-goal estimate tells A* which direction leads toward the goal, so it avoids wasting time searching far behind the start as Breadth-First Search does. It still obeys every obstacle and safety margin on the grid.",
+  "t": "Somar a estimativa da distância até o objetivo diz ao A* qual direção leva ao objetivo, então ele não perde tempo procurando muito atrás da partida, como faz a busca em largura. Ele continua respeitando todos os obstáculos e margens de segurança da grade."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "Match each path-planning job to the idea that handles it.",
+  "t": "Associe cada tarefa de planejamento de caminho à ideia que cuida dela."
+ },
+ "lessons.3.steps.3.pairs.0.left": {
+  "en": "Dividing a tabletop photo into free and blocked squares",
+  "t": "Dividir a foto de uma mesa em casas livres e bloqueadas"
+ },
+ "lessons.3.steps.3.pairs.0.right": {
+  "en": "Occupancy grid",
+  "t": "Grade de ocupação"
+ },
+ "lessons.3.steps.3.pairs.1.left": {
+  "en": "Swelling every cup and bowl outward so a wide gripper clears corners",
+  "t": "Inchar cada caneca e cada tigela para fora para que uma garra larga passe longe das quinas"
+ },
+ "lessons.3.steps.3.pairs.1.right": {
+  "en": "Safety margin",
+  "t": "Margem de segurança"
+ },
+ "lessons.3.steps.3.pairs.2.left": {
+  "en": "Expanding outward evenly in all directions without knowing where the goal is",
+  "t": "Espalhar-se por igual em todas as direções sem saber onde está o objetivo"
+ },
+ "lessons.3.steps.3.pairs.2.right": {
+  "en": "Breadth-First Search (BFS)",
+  "t": "Busca em largura (BFS)"
+ },
+ "lessons.3.steps.3.pairs.3.left": {
+  "en": "Combining steps taken so far with estimated steps remaining to the goal",
+  "t": "Combinar os passos dados até agora com uma estimativa dos passos que faltam até o objetivo"
+ },
+ "lessons.3.steps.3.pairs.3.right": {
+  "en": "A* search",
+  "t": "Busca A*"
+ },
+ "lessons.3.steps.3.pairs.4.left": {
+  "en": "Penalising 90-degree bends so a cart glides smoothly through doorways",
+  "t": "Penalizar curvas de 90 graus para que um carrinho passe pelas portas com suavidade"
+ },
+ "lessons.3.steps.3.pairs.4.right": {
+  "en": "Turn cost",
+  "t": "Custo de curva"
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "An occupancy grid maps free and blocked cells; a safety margin swells obstacles for the robot's size; BFS searches in even rings; A* guides search with a goal estimate; and turn cost trades extra bends for smoother travel.",
+  "t": "Uma grade de ocupação mapeia células livres e bloqueadas; uma margem de segurança incha os obstáculos de acordo com o tamanho do robô; a busca em largura procura em anéis regulares; o A* guia a busca com uma estimativa até o objetivo; e o custo de curva troca curvas a mais por um deslocamento mais suave."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "The path with the fewest grid squares is always the fastest and safest route for a real wheeled robot.",
+  "t": "O caminho com menos casas na grade é sempre a rota mais rápida e mais segura para um robô de verdade com rodas."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "A path with fewer squares may zig-zag around furniture with many sharp 90-degree turns or pass too close to corners. Each sharp turn slows the robot down, uses extra energy and risks spilling or skidding, so a slightly longer route with fewer turns and a proper safety margin is often faster and safer.",
+  "t": "Um caminho com menos casas pode ziguezaguear entre os móveis com muitas curvas fechadas de 90 graus ou passar perto demais das quinas. Cada curva fechada freia o robô, gasta energia extra e traz o risco de derramar ou derrapar; por isso, uma rota um pouco mais longa, com menos curvas e uma margem de segurança adequada, muitas vezes é mais rápida e mais segura."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "Try it: place a start, goal and obstacles on the occupancy grid, add a safety margin, compare how many squares Breadth-First Search and A* explore, and test how changing the turn cost affects the chosen route.",
+  "t": "Experimente: coloque uma partida, um objetivo e obstáculos na grade de ocupação, adicione uma margem de segurança, compare quantas casas a busca em largura e o A* exploram, e teste como mudar o custo de curva altera a rota escolhida."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Put the steps for planning a safe robot path across a room in the right order.",
+  "t": "Coloque em ordem os passos para planejar um caminho seguro de robô através de uma sala."
+ },
+ "lessons.3.steps.6.steps.0": {
+  "en": "Divide the room floor plan into an occupancy grid of free and occupied squares",
+  "t": "Dividir a planta do piso da sala numa grade de ocupação de casas livres e ocupadas"
+ },
+ "lessons.3.steps.6.steps.1": {
+  "en": "Add a safety margin around every obstacle so the robot's full width stays clear",
+  "t": "Adicionar uma margem de segurança em volta de cada obstáculo para que toda a largura do robô fique livre"
+ },
+ "lessons.3.steps.6.steps.2": {
+  "en": "Set the start square, goal square and the extra cost of each sharp turn",
+  "t": "Definir a casa de partida, a casa do objetivo e o custo extra de cada curva fechada"
+ },
+ "lessons.3.steps.6.steps.3": {
+  "en": "Run A* search using distance-to-goal estimates to find the lowest-cost path",
+  "t": "Rodar a busca A* com estimativas da distância até o objetivo para encontrar o caminho de menor custo"
+ },
+ "lessons.3.steps.6.steps.4": {
+  "en": "Visually check the planned route for new obstacles before the motor controller moves",
+  "t": "Conferir visualmente a rota planejada em busca de obstáculos novos antes de o controlador dos motores se mover"
+ },
+ "lessons.3.steps.6.explain": {
+  "en": "First build the grid and inflate obstacles with a safety margin, next set the goal and turn cost so A* can find the best route, and finally check the route visually before any physical controller acts.",
+  "t": "Primeiro monte a grade e inche os obstáculos com uma margem de segurança, depois defina o objetivo e o custo de curva para que o A* encontre a melhor rota, e por fim confira a rota visualmente antes que qualquer controlador físico aja."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "A health clinic wants a small wheeled cart to carry medicine along a furnished corridor. Which statements accurately explain how occupancy-grid planning differs from a city road-graph map here? Choose all that apply.",
+  "t": "Um posto de saúde quer que um pequeno carrinho com rodas leve remédios por um corredor mobiliado. Quais afirmações explicam corretamente como o planejamento com grade de ocupação difere aqui de um mapa de grafo de ruas de uma cidade? Escolha todas as corretas."
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "A road-graph map connects junctions with thin lines, whereas an occupancy grid models every square of floor space around benches and tables.",
+  "t": "Um mapa de grafo de ruas liga cruzamentos com linhas finas, enquanto uma grade de ocupação representa cada casa do piso em volta de bancos e mesas."
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "An indoor cart needs a safety margin around obstacles so its body does not clip corners.",
+  "t": "Um carrinho de ambiente interno precisa de uma margem de segurança em volta dos obstáculos para que o corpo dele não raspe nas quinas."
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Weighing square count against turn cost helps keep medicine bottles steady through doorways.",
+  "t": "Pesar o número de casas contra o custo de curva ajuda a manter os frascos de remédio firmes ao passar pelas portas."
+ },
+ "lessons.3.steps.7.options.3.text": {
+  "en": "A city road-graph map automatically measures corridor width and inflates chairs by half a robot.",
+  "t": "Um mapa de grafo de ruas de uma cidade mede automaticamente a largura do corredor e incha as cadeiras em meio robô."
+ },
+ "lessons.3.steps.7.options.4.text": {
+  "en": "Occupancy grids work only on outdoor highways and cannot represent indoor floors.",
+  "t": "As grades de ocupação só funcionam em rodovias ao ar livre e não conseguem representar pisos internos."
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "Road-graph routing tracks connections between intersections without checking a robot's physical clearance around furniture. Indoor occupancy grids track every square of space, inflate obstacles with a safety margin and weigh path length against turn costs. The last two statements reverse how these two tools work.",
+  "t": "O cálculo de rotas com grafo de ruas acompanha as ligações entre cruzamentos sem verificar a folga física de um robô em volta dos móveis. As grades de ocupação internas acompanham cada casa de espaço, incham os obstáculos com uma margem de segurança e pesam o comprimento do caminho contra os custos de curva. As duas últimas afirmações invertem o funcionamento dessas duas ferramentas."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Complete this summary of how grid planners find fast, collision-free routes.",
+  "t": "Complete este resumo de como os planejadores em grade encontram rotas rápidas e sem colisão."
+ },
+ "lessons.3.steps.8.sentence": {
+  "en": [
+   "To avoid searching wasted squares, ",
+   {
+    "blank": 0
+   },
+   " adds steps taken so far to a ",
+   {
+    "blank": 1
+   },
+   ", while adding a ",
+   {
+    "blank": 2
+   },
+   " prevents a wide robot from clipping obstacles."
+  ],
+  "t": [
+   "Para não procurar em casas inúteis, a ",
+   {
+    "blank": 0
+   },
+   " soma os passos dados até agora a uma ",
+   {
+    "blank": 1
+   },
+   ", enquanto adicionar uma ",
+   {
+    "blank": 2
+   },
+   " impede que um robô largo raspe nos obstáculos."
+  ]
+ },
+ "lessons.3.steps.8.bank": {
+  "en": [
+   "A* search",
+   "distance-to-goal estimate",
+   "safety margin",
+   "Breadth-First Search",
+   "turn cost"
+  ],
+  "t": [
+   "busca A*",
+   "estimativa da distância até o objetivo",
+   "margem de segurança",
+   "busca em largura",
+   "custo de curva"
+  ]
+ },
+ "lessons.3.steps.8.answers": {
+  "en": [
+   "A* search",
+   "distance-to-goal estimate",
+   "safety margin"
+  ],
+  "t": [
+   "busca A*",
+   "estimativa da distância até o objetivo",
+   "margem de segurança"
+  ]
+ },
+ "lessons.3.steps.8.explain": {
+  "en": "A* search pairs actual steps taken with a distance-to-goal estimate so it skips squares leading away from the target—unlike Breadth-First Search. A safety margin swells obstacles to match the robot's width, whereas turn cost penalises sharp bends.",
+  "t": "A busca A* junta os passos realmente dados com uma estimativa da distância até o objetivo, então pula as casas que se afastam do alvo, diferente da busca em largura. Uma margem de segurança incha os obstáculos de acordo com a largura do robô, enquanto o custo de curva penaliza curvas fechadas."
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "O que Tariq deveria fazer?"
+ },
+ "lessons.3.steps.9.who": {
+  "en": "Tariq, 15",
+  "t": "Tariq, 15 anos"
+ },
+ "lessons.3.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.3.steps.9.situation": {
+  "en": "Tariq's science club built a low-voltage wheeled cart, 40 cm wide, to carry open cups of water across a lab floor mapped into 20 cm squares. A classmate suggests turning off the safety margin so the cart can squeeze through a shorter zig-zag gap with six 90-degree turns.",
+  "t": "O clube de ciências de Tariq construiu um carrinho com rodas de baixa tensão, com 40 cm de largura, para levar copos de água abertos pelo piso de um laboratório dividido em casas de 20 cm. Um colega sugere desligar a margem de segurança para que o carrinho passe espremido por uma brecha em zigue-zague mais curta, com seis curvas de 90 graus."
+ },
+ "lessons.3.steps.9.choices.0.label": {
+  "en": "Turn off the safety margin: saving two squares is always best.",
+  "t": "Desligar a margem de segurança: economizar duas casas é sempre o melhor."
+ },
+ "lessons.3.steps.9.choices.0.consequence": {
+  "en": "A 40 cm cart stretches beyond a 20 cm centre square, so zero safety margin makes it scrape desk legs—and six sharp turns risk sloshing and spilling the water.",
+  "t": "Um carrinho de 40 cm passa para fora de uma casa central de 20 cm, então sem margem de segurança ele raspa nos pés das mesas, e seis curvas fechadas podem fazer a água balançar e derramar."
+ },
+ "lessons.3.steps.9.choices.1.label": {
+  "en": "Keep a safety margin for the cart's width, add a turn cost so A* picks a smoother two-turn corridor, and clear the floor with the emergency stop ready.",
+  "t": "Manter uma margem de segurança de acordo com a largura do carrinho, adicionar um custo de curva para que o A* escolha um corredor mais suave com duas curvas, e liberar o piso com a parada de emergência pronta."
+ },
+ "lessons.3.steps.9.choices.1.consequence": {
+  "en": "This protects the cart's physical body, keeps the water cups steady through smooth turns and keeps everyone safe around moving hardware.",
+  "t": "Isso protege o corpo físico do carrinho, mantém os copos de água firmes com curvas suaves e garante a segurança de todos em volta do hardware em movimento."
+ },
+ "lessons.3.steps.9.choices.2.label": {
+  "en": "Keep zero safety margin, but switch from A* to Breadth-First Search.",
+  "t": "Manter a margem de segurança em zero, mas trocar o A* pela busca em largura."
+ },
+ "lessons.3.steps.9.choices.2.consequence": {
+  "en": "BFS checks more squares than A* and still produces the exact same risky, unbuffered zig-zag route unless you add a safety margin and turn cost.",
+  "t": "A busca em largura verifica mais casas que o A* e ainda produz exatamente a mesma rota arriscada em zigue-zague e sem margem, a não ser que você adicione uma margem de segurança e um custo de curva."
+ },
+ "lessons.3.steps.10.prompt": {
+  "en": "Think of a busy space at school or home, such as a classroom aisle, kitchen or shop. Where would a delivery robot need the widest safety margin, and what moving hazard would still require a human watch?",
+  "t": "Pense num espaço movimentado da escola ou de casa, como um corredor da sala de aula, uma cozinha ou uma loja. Onde um robô de entregas precisaria da maior margem de segurança, e que perigo em movimento ainda exigiria que uma pessoa ficasse de olho?"
+ },
+ "lessons.3.steps.10.placeholder": {
+  "en": "For example: “Around the school water tap and chair corners, because carts can clip legs. Students walking past at break time aren't on the map, so a person must watch.”",
+  "t": "Por exemplo: \"Em volta do bebedouro da escola e das quinas das cadeiras, porque os carrinhos podem raspar nos pés. Os alunos que passam no intervalo não estão no mapa, então uma pessoa precisa vigiar.\""
+ },
+ "lessons.3.steps.11.prompt": {
+  "en": "Project: Paper occupancy-grid route",
+  "t": "Projeto: rota numa grade de ocupação de papel"
+ },
+ "lessons.3.steps.11.task": {
+  "en": "Sketch a real space at school or home (a tabletop or room floor) on squared paper at least 10 × 10 squares wide. Pick a bottle cap or small cardboard square as your robot, measure its width against your grid squares, shade blocked furniture or cups, and shade an extra safety-margin border around them. Mark Start and Goal, then trace in two colours: (1) count how many squares Breadth-First Search checks versus A* using distance-to-goal estimates, and (2) compare the shortest zig-zag path with a smoother route where each 90-degree turn costs 2 extra squares. If you ever test on a real low-voltage kit, keep hands clear of moving parts and keep a switch or stop button within reach.",
+  "t": "Esboce um espaço real da escola ou de casa (uma mesa ou o piso de uma sala) em papel quadriculado com pelo menos 10 × 10 casas. Escolha uma tampinha de garrafa ou um quadradinho de papelão como robô, meça a largura dele em casas da sua grade, pinte os móveis ou canecas que bloqueiam a passagem e pinte em volta deles uma borda extra de margem de segurança. Marque a partida e o objetivo e depois trace em duas cores: (1) conte quantas casas a busca em largura verifica em comparação com o A* usando estimativas da distância até o objetivo, e (2) compare o caminho em zigue-zague mais curto com uma rota mais suave em que cada curva de 90 graus custa 2 casas extras. Se um dia testar num kit real de baixa tensão, mantenha as mãos longe das peças em movimento e deixe um interruptor ou botão de parada ao alcance."
+ },
+ "lessons.3.steps.11.deliverable": {
+  "en": "A photo of your two-colour grid map (no faces needed) and 3–4 sentences comparing the BFS and A* square counts and explaining which route won once turn cost was included.",
+  "t": "Uma foto do seu mapa em grade de duas cores (não precisa aparecer rosto) e 3 ou 4 frases comparando o número de casas da busca em largura e do A* e explicando qual rota venceu quando o custo de curva entrou na conta."
+ },
+ "lessons.3.steps.11.rubric.0.criterion": {
+  "en": "I can: turn a real room or tabletop into an occupancy grid and add a safety margin matching my robot's width.",
+  "t": "Eu consigo: transformar uma sala ou uma mesa de verdade numa grade de ocupação e adicionar uma margem de segurança de acordo com a largura do meu robô."
+ },
+ "lessons.3.steps.11.rubric.1.criterion": {
+  "en": "I can: show why A* explores fewer squares than Breadth-First Search by using a distance-to-goal estimate.",
+  "t": "Eu consigo: mostrar por que o A* explora menos casas que a busca em largura usando uma estimativa da distância até o objetivo."
+ },
+ "lessons.3.steps.11.rubric.2.criterion": {
+  "en": "I can: compare two paths using both square count and turn cost to pick the safer, smoother route.",
+  "t": "Eu consigo: comparar dois caminhos pelo número de casas e pelo custo de curva para escolher a rota mais segura e mais suave."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Planning a safe path on a grid",
+  "t": "Planejar um caminho seguro numa grade"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "Robotics, Level 3, Lesson 4",
+  "t": "Robótica · Nível 3 · Lição 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "Why did a robot that checked only its centre square clip the corner of a desk?",
+  "t": "Por que um robô que só conferia a casa central raspou na quina de uma mesa?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "Today you will",
+  "t": "Hoje você vai"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Model a room or tabletop as an occupancy grid with a safety margin around obstacles.",
+   "Compare Breadth-First Search with A* search and see why A* explores fewer squares.",
+   "Weigh path length against the cost of sharp turns to choose a smoother, safer route."
+  ],
+  "t": [
+   "Representar uma sala ou uma mesa como uma grade de ocupação com margem de segurança em volta dos obstáculos.",
+   "Comparar a busca em largura com a busca A* e ver por que o A* explora menos casas.",
+   "Pesar o comprimento do caminho contra o custo das curvas fechadas para escolher uma rota mais suave e segura."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "How safe planners think",
+  "t": "Como pensam os planejadores seguros"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Occupancy grids check every square of space, unlike city road graphs",
+   "Safety margins swell obstacles for the robot's real width",
+   "BFS searches all rings equally; A* steers using distance-to-goal",
+   "Turn cost favours smooth paths over sharp zig-zags"
+  ],
+  "t": [
+   "As grades de ocupação verificam cada casa de espaço, diferente dos grafos de ruas das cidades",
+   "As margens de segurança incham os obstáculos de acordo com a largura real do robô",
+   "A busca em largura percorre todos os anéis por igual; o A* se orienta pela distância até o objetivo",
+   "O custo de curva favorece caminhos suaves em vez de zigue-zagues fechados"
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Paper occupancy-grid route",
+  "t": "Rota numa grade de ocupação de papel"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Draw a 10 × 10 grid of a room or tabletop",
+   "Add a safety margin around obstacles for your robot cap",
+   "Count squares checked by BFS versus A*",
+   "Score two routes using 1 sharp turn = 2 squares",
+   "Check your chosen path visually for moving hazards"
+  ],
+  "t": [
+   "Desenhe uma grade de 10 × 10 de uma sala ou de uma mesa",
+   "Adicione uma margem de segurança em volta dos obstáculos para o seu robô tampinha",
+   "Conte as casas verificadas pela busca em largura e pelo A*",
+   "Pontue duas rotas com 1 curva fechada = 2 casas",
+   "Confira visualmente o caminho escolhido em busca de perigos em movimento"
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Draw a 10 × 10 grid on squared paper and mark fixed objects such as desks, chairs or cups as occupied.",
+   "Measure your bottle-cap or cardboard robot against the squares and shade a safety-margin border around each obstacle.",
+   "Mark Start and Goal, then lightly shade the rings Breadth-First Search explores compared with the focused squares A* explores using distance-to-goal.",
+   "Trace the shortest zig-zag path and one smoother alternative, then add 2 extra squares of cost for every 90-degree turn to find the real winner.",
+   "Check the final path with a partner or family member: which moving people or objects are missing from the static grid?"
+  ],
+  "t": [
+   "Desenhe uma grade de 10 × 10 em papel quadriculado e marque como ocupados os objetos fixos, como mesas, cadeiras ou canecas.",
+   "Meça o seu robô tampinha ou de papelão pelas casas e pinte uma borda de margem de segurança em volta de cada obstáculo.",
+   "Marque a partida e o objetivo e depois pinte de leve os anéis que a busca em largura explora, em comparação com as casas focadas que o A* explora usando a distância até o objetivo.",
+   "Trace o caminho em zigue-zague mais curto e uma alternativa mais suave, e some 2 casas de custo para cada curva de 90 graus para achar o vencedor de verdade.",
+   "Confira o caminho final com um colega ou alguém da família: que pessoas ou objetos em movimento estão faltando na grade fixa?"
+  ]
+ },
+ "lessons.3.slides.3.note": {
+  "en": "If testing any path with a real low-voltage kit, keep fingers and clothes clear of moving wheels and know where the stop switch is. Ask before sketching someone else's workspace.",
+  "t": "Se testar algum caminho com um kit real de baixa tensão, mantenha os dedos e as roupas longe das rodas em movimento e saiba onde fica o interruptor de parada. Peça permissão antes de desenhar o espaço de trabalho de outra pessoa."
+ },
+ "lessons.3.slides.3.narration": {
+  "en": "First widen every obstacle for the robot's real body, then let distance-to-goal and turn cost pick a smooth path.",
+  "t": "Primeiro alargue cada obstáculo para o corpo real do robô e depois deixe a distância até o objetivo e o custo de curva escolherem um caminho suave."
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos conversar"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "When would you make a robot's safety margin extra wide, even if that closes off a shortcut?",
+   "Why can a human still spot danger on a planned path that looks clean on an occupancy grid?",
+   "How is walking through a crowded market like balancing path length and sharp turns?"
+  ],
+  "t": [
+   "Quando você deixaria a margem de segurança de um robô extralarga, mesmo que isso fechasse um atalho?",
+   "Por que uma pessoa ainda consegue notar um perigo num caminho planejado que parece limpo numa grade de ocupação?",
+   "Em que atravessar uma feira lotada se parece com equilibrar o comprimento do caminho e as curvas fechadas?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Confira o que aprendeu"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "Explain three checks that turn a raw grid into a safe route: safety margin, A* search and turn cost."
+  ],
+  "t": [
+   "Explique três verificações que transformam uma grade bruta numa rota segura: margem de segurança, busca A* e custo de curva."
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "A safety margin keeps the robot's width clear of corners, A* uses a goal estimate to search fewer squares, and turn cost avoids slow zig-zags.",
+  "t": "Uma margem de segurança mantém a largura do robô longe das quinas, o A* usa uma estimativa até o objetivo para procurar em menos casas, e o custo de curva evita zigue-zagues lentos."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Planning a safe path on a grid",
+  "t": "Slides para revisar: Planejar um caminho seguro numa grade"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Worksheet and notes: Planning a safe path on a grid",
+  "t": "Folha de atividades e notas: Planejar um caminho seguro numa grade"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.4.title": {
+  "en": "See, reason and plan: unit check",
+  "t": "Verificação: ver, raciocinar e planejar"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Take a photo of three objects on your table at home, sketch a 0–1000 grid over it on paper, and write the [y, x] point of one item and a safe path around the others—then explain the brain-versus-motors split to someone at home in two minutes.",
+  "t": "Tire uma foto de três objetos na sua mesa em casa, esboce por cima uma grade de 0 a 1000 no papel e anote o ponto [y, x] de um objeto e um caminho seguro em volta dos outros; depois explique em dois minutos para alguém de casa a separação entre cérebro e motores."
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "You are sitting across a table facing a robot whose camera points straight toward you. From where you sit, a mango is to your left and a cup is to your right. Which statement is true?",
+  "t": "Você está sentado do outro lado de uma mesa, de frente para um robô cuja câmera aponta direto para você. Do seu lugar, uma manga está à sua esquerda e uma caneca à sua direita. Qual afirmação é verdadeira?"
+ },
+ "lessons.4.steps.0.options.0.text": {
+  "en": "The mango also appears on the left side of the robot's camera view.",
+  "t": "A manga também aparece do lado esquerdo da imagem da câmera do robô."
+ },
+ "lessons.4.steps.0.options.1.text": {
+  "en": "From the robot's camera viewpoint, the mango is to the right of the cup.",
+  "t": "Do ponto de vista da câmera do robô, a manga está à direita da caneca."
+ },
+ "lessons.4.steps.0.options.2.text": {
+  "en": "Words like 'left of' and 'behind' stay the same from every side of the table.",
+  "t": "Palavras como \"à esquerda de\" e \"atrás\" continuam iguais de qualquer lado da mesa."
+ },
+ "lessons.4.steps.0.options.3.text": {
+  "en": "A robot camera mirrors every picture horizontally to match the person facing it.",
+  "t": "A câmera de um robô espelha cada imagem na horizontal para combinar com a pessoa à frente dela."
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "Left, right, in front and behind depend on the frame of reference. Because the robot faces the opposite way across the table, what sits to your left is on the right side of the robot's camera view, so always name whose viewpoint you mean.",
+  "t": "Esquerda, direita, na frente e atrás dependem do referencial. Como o robô olha no sentido oposto, do outro lado da mesa, o que está à sua esquerda fica do lado direito da imagem da câmera dele; por isso, diga sempre de que ponto de vista você está falando."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "Match each embodied-reasoning (ER) scene description on a 0–1000 scale to what it means.",
+  "t": "Associe cada descrição de cena de raciocínio incorporado (ER) numa escala de 0 a 1000 ao que ela significa."
+ },
+ "lessons.4.steps.1.pairs.0.left": {
+  "en": "{\"point\": [620, 280], \"label\": \"banana\"}",
+  "t": "{\"point\": [620, 280], \"label\": \"banana\"}"
+ },
+ "lessons.4.steps.1.pairs.0.right": {
+  "en": "One spot 62% down from the top and 28% across from the left",
+  "t": "Um lugar 62 % para baixo a partir do topo e 28 % a partir da esquerda"
+ },
+ "lessons.4.steps.1.pairs.1.left": {
+  "en": "{\"box_2d\": [180, 120, 520, 410], \"label\": \"cup\"}",
+  "t": "{\"box_2d\": [180, 120, 520, 410], \"label\": \"cup\"}"
+ },
+ "lessons.4.steps.1.pairs.1.right": {
+  "en": "A rectangle from top y = 180, left x = 120 to bottom y = 520, right x = 410",
+  "t": "Um retângulo de cima y = 180 e esquerda x = 120 até embaixo y = 520 e direita x = 410"
+ },
+ "lessons.4.steps.1.pairs.2.left": {
+  "en": "[0, 0] on a normalised 0–1000 grid",
+  "t": "[0, 0] numa grade normalizada de 0 a 1000"
+ },
+ "lessons.4.steps.1.pairs.2.right": {
+  "en": "The very top-left corner of any image, regardless of pixel size",
+  "t": "O canto superior esquerdo de qualquer imagem, seja qual for o tamanho em pixels"
+ },
+ "lessons.4.steps.1.pairs.3.left": {
+  "en": "An ordered list of [y, x] waypoints",
+  "t": "Uma lista ordenada de pontos de passagem [y, x]"
+ },
+ "lessons.4.steps.1.pairs.3.right": {
+  "en": "A grasp-to-place path stepping from start to goal",
+  "t": "Um caminho de pegar e colocar que avança passo a passo da partida até o objetivo"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "Points and waypoints use [y, x] order on a fixed 0–1000 grid starting at [0, 0] in the top-left corner. A 2D box lists four edges in [ymin, xmin, ymax, xmax] order.",
+  "t": "Pontos e pontos de passagem seguem a ordem [y, x] numa grade fixa de 0 a 1000 que começa em [0, 0] no canto superior esquerdo. Uma caixa 2D lista quatro bordas na ordem [ymin, xmin, ymax, xmax]."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "Because a single camera flattens a 3D table onto a 2D pixel grid, a small lime sitting close to the lens can cover just as many pixels as a large bowl sitting further back.",
+  "t": "Como uma única câmera achata uma mesa em 3D numa grade de pixels em 2D, um limão pequeno perto da lente pode cobrir tantos pixels quanto uma tigela grande mais atrás."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "A single camera loses depth along its line of sight. Nearby objects fill more of the pixel grid than faraway ones, so pixel size alone cannot tell a close small fruit from a distant big bowl.",
+  "t": "Uma única câmera perde a profundidade ao longo da linha de visão. Objetos próximos ocupam mais da grade de pixels do que os distantes, então o tamanho em pixels sozinho não distingue uma fruta pequena e próxima de uma tigela grande e distante."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "Convert the normalised point to raw pixels.",
+  "t": "Converta o ponto normalizado em pixels brutos."
+ },
+ "lessons.4.steps.3.sentence": {
+  "en": [
+   "On an image 1200 pixels wide and 800 pixels tall, the point {\"point\": [250, 500], \"label\": \"cup\"} sits ",
+   {
+    "blank": 0
+   },
+   " pixels down from the top edge and ",
+   {
+    "blank": 1
+   },
+   " pixels across from the left edge."
+  ],
+  "t": [
+   "Numa imagem de 1200 pixels de largura e 800 pixels de altura, o ponto {\"point\": [250, 500], \"label\": \"cup\"} fica ",
+   {
+    "blank": 0
+   },
+   " pixels abaixo da borda de cima e ",
+   {
+    "blank": 1
+   },
+   " pixels a partir da borda esquerda."
+  ]
+ },
+ "lessons.4.steps.3.bank": {
+  "en": [
+   "200",
+   "600",
+   "300",
+   "400"
+  ],
+  "t": [
+   "200",
+   "600",
+   "300",
+   "400"
+  ]
+ },
+ "lessons.4.steps.3.answers": {
+  "en": [
+   "200",
+   "600"
+  ],
+  "t": [
+   "200",
+   "600"
+  ]
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Points follow [y, x] order. First, y = 250 is 25% of the 800-pixel height, or 200 pixels down. Second, x = 500 is 50% of the 1200-pixel width, or 600 pixels across. Picking 300 or 400 swaps y and x.",
+  "t": "Os pontos seguem a ordem [y, x]. Primeiro, y = 250 é 25 % dos 800 pixels de altura, ou seja, 200 pixels para baixo. Depois, x = 500 é 50 % dos 1200 pixels de largura, ou seja, 600 pixels para a direita. Escolher 300 ou 400 troca y e x."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "An embodied-reasoning model inspects a photo of your table and prints JSON points, boxes and waypoints to pick up a banana beside a glass cup. Before a controller moves the arm, which checks should a person or safety check perform? Choose all that apply.",
+  "t": "Um modelo de raciocínio incorporado examina uma foto da sua mesa e mostra pontos, caixas e pontos de passagem em JSON para pegar uma banana ao lado de um copo de vidro. Antes de um controlador mover o braço, quais verificações uma pessoa ou um controle de segurança deve fazer? Escolha todas as corretas."
+ },
+ "lessons.4.steps.4.options.0.text": {
+  "en": "Check that each point and box actually lands on the named item, not on the cup beside it",
+  "t": "Conferir se cada ponto e cada caixa caem mesmo no objeto indicado, e não no copo ao lado"
+ },
+ "lessons.4.steps.4.options.1.text": {
+  "en": "Verify that the waypoints lift high enough to clear the cup and other obstacles",
+  "t": "Verificar se os pontos de passagem sobem o suficiente para passar por cima do copo e de outros obstáculos"
+ },
+ "lessons.4.steps.4.options.2.text": {
+  "en": "Trust the JSON blindly because vision-language models simulate gravity and collisions internally",
+  "t": "Confiar cegamente no JSON, porque os modelos de visão e linguagem simulam a gravidade e as colisões internamente"
+ },
+ "lessons.4.steps.4.options.3.text": {
+  "en": "Confirm the coordinates follow [y, x] order rather than swapping x and y",
+  "t": "Confirmar que as coordenadas seguem a ordem [y, x], em vez de trocar x e y"
+ },
+ "lessons.4.steps.4.options.4.text": {
+  "en": "Send the raw text directly to servo pins without a controller or angle limits",
+  "t": "Enviar o texto bruto direto para os pinos dos servos, sem controlador nem limites de ângulo"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "Embodied-reasoning models output text and JSON only—they can mislabel objects, swap axes or propose unsafe paths, and they do not simulate physics or move motors. Always inspect the coordinates, keep a person in charge and pass verified waypoints to a controller.",
+  "t": "Os modelos de raciocínio incorporado só produzem texto e JSON: podem etiquetar objetos errado, trocar eixos ou propor caminhos perigosos, e não simulam a física nem movem motores. Sempre examine as coordenadas, mantenha uma pessoa no comando e passe pontos de passagem conferidos para um controlador."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Put the steps in order to move a banana into a bowl using an embodied-reasoning (ER) brain and a separate arm controller.",
+  "t": "Coloque em ordem os passos para colocar uma banana numa tigela usando um cérebro de raciocínio incorporado (ER) e um controlador de braço separado."
+ },
+ "lessons.4.steps.5.steps.0": {
+  "en": "The camera captures a 2D picture of the banana, cup and bowl on the table",
+  "t": "A câmera captura uma imagem 2D da banana, da caneca e da tigela na mesa"
+ },
+ "lessons.4.steps.5.steps.1": {
+  "en": "The ER model outputs JSON points, boxes and ordered waypoints in text",
+  "t": "O modelo ER produz em texto pontos, caixas e pontos de passagem ordenados em JSON"
+ },
+ "lessons.4.steps.5.steps.2": {
+  "en": "A person or safety check verifies the labels and checks that the path clears the cup",
+  "t": "Uma pessoa ou um controle de segurança confere as etiquetas e verifica se o caminho passa por cima da caneca"
+ },
+ "lessons.4.steps.5.steps.3": {
+  "en": "The controller uses inverse kinematics to turn the waypoints into shoulder and elbow angles",
+  "t": "O controlador usa a cinemática inversa para transformar os pontos de passagem em ângulos de ombro e cotovelo"
+ },
+ "lessons.4.steps.5.steps.4": {
+  "en": "The motors move the arm and gripper while encoders track the actual joint angles",
+  "t": "Os motores movem o braço e a garra enquanto os encoders acompanham os ângulos reais das juntas"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "First the camera senses the scene, then the ER brain describes a plan in text, then a human check verifies it, and finally the controller applies inverse kinematics (from Level 2) so motors and encoders execute the move.",
+  "t": "Primeiro a câmera percebe a cena, depois o cérebro ER descreve um plano em texto, em seguida uma verificação humana o confere e, por fim, o controlador aplica a cinemática inversa (do nível 2) para que os motores e os encoders executem o movimento."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "A square delivery robot is 40 cm wide. Its grid planner tracks the robot's centre as a single point on 10 cm squares. How should the planner represent a desk leg on the map?",
+  "t": "Um robô de entregas quadrado tem 40 cm de largura. O planejador em grade dele acompanha o centro do robô como um único ponto em casas de 10 cm. Como o planejador deve representar o pé de uma mesa no mapa?"
+ },
+ "lessons.4.steps.6.options.0.text": {
+  "en": "Mark only the exact squares touched by the desk leg so paths stay as short as possible",
+  "t": "Marcar só as casas exatas tocadas pelo pé da mesa, para que os caminhos fiquem os mais curtos possíveis"
+ },
+ "lessons.4.steps.6.options.1.text": {
+  "en": "Erase the desk leg from the grid and let the wheel motors push around it",
+  "t": "Apagar o pé da mesa da grade e deixar os motores das rodas contorná-lo empurrando"
+ },
+ "lessons.4.steps.6.options.2.text": {
+  "en": "Inflate the obstacle outward by at least 20 cm (half the robot's width) as a safety margin",
+  "t": "Inchar o obstáculo para fora em pelo menos 20 cm (metade da largura do robô) como margem de segurança"
+ },
+ "lessons.4.steps.6.options.3.text": {
+  "en": "Replace the grid with thin street lines like a city road graph without checking width",
+  "t": "Trocar a grade por linhas finas de ruas, como um grafo de ruas de uma cidade, sem verificar a largura"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Because the robot extends 20 cm to each side of its centre, a centre point passing 10 cm from the leg would crash the side of the robot into it. Inflating obstacles by at least half the robot's width keeps the whole body clear.",
+  "t": "Como o robô se estende 20 cm para cada lado do centro, um ponto central passando a 10 cm do pé faria a lateral do robô bater nele. Inchar os obstáculos em pelo menos metade da largura do robô mantém o corpo inteiro livre."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "An embodied-reasoning model such as Gemini Robotics-ER 2 simulates exact object weight and friction, then sends voltage straight to the robot's servo motors.",
+  "t": "Um modelo de raciocínio incorporado como o Gemini Robotics-ER 2 simula o peso e o atrito exatos dos objetos e depois envia tensão diretamente para os servomotores do robô."
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Gemini Robotics-ER 2 takes images and text prompts and responds only in text or JSON (points, 2D boxes, trajectories and plans). It neither simulates physics nor drives motors itself—a separate controller or a vision-language-action (VLA) model acts on the hardware.",
+  "t": "O Gemini Robotics-ER 2 recebe imagens e instruções em texto e responde só em texto ou JSON (pontos, caixas 2D, trajetórias e planos). Ele não simula a física nem aciona os motores sozinho: um controlador separado ou um modelo de visão, linguagem e ação (VLA) é que age sobre o hardware."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "You place a start square and a goal square across a large, mostly open classroom grid. How does A* search differ from Breadth-First Search (BFS)?",
+  "t": "Você coloca uma casa de partida e uma casa de objetivo em lados opostos da grade de uma sala de aula grande e quase vazia. Em que a busca A* difere da busca em largura (BFS)?"
+ },
+ "lessons.4.steps.8.options.0.text": {
+  "en": "BFS ignores desks and walks straight through occupied squares.",
+  "t": "A busca em largura ignora as mesas e atravessa em linha reta as casas ocupadas."
+ },
+ "lessons.4.steps.8.options.1.text": {
+  "en": "A* uses a distance-to-goal estimate to explore toward the target first, usually checking far fewer squares than BFS.",
+  "t": "O A* usa uma estimativa da distância até o objetivo para explorar primeiro na direção do alvo, e geralmente verifica bem menos casas que a busca em largura."
+ },
+ "lessons.4.steps.8.options.2.text": {
+  "en": "A* searches outward in equal rings in all directions without knowing where the goal is.",
+  "t": "O A* procura para fora em anéis iguais em todas as direções sem saber onde está o objetivo."
+ },
+ "lessons.4.steps.8.options.3.text": {
+  "en": "BFS always finds a shorter path than A*, while A* picks random detours.",
+  "t": "A busca em largura sempre encontra um caminho mais curto que o A*, enquanto o A* escolhe desvios aleatórios."
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "BFS expands evenly in every direction, checking many squares far away from the target. A* combines path cost so far with a distance-to-goal estimate, focusing search toward the goal and visiting far fewer squares while still finding a shortest path.",
+  "t": "A busca em largura se espalha por igual em todas as direções e verifica muitas casas longe do alvo. O A* combina o custo do caminho até agora com uma estimativa da distância até o objetivo, concentra a busca na direção do objetivo e visita bem menos casas, sem deixar de encontrar um caminho mais curto."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "Which statements about planning a robot's path on an occupancy grid are true? Choose all that apply.",
+  "t": "Quais afirmações sobre planejar o caminho de um robô numa grade de ocupação são verdadeiras? Escolha todas as corretas."
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "A route with fewer sharp turns can be faster and smoother than a zigzag route of the same length",
+  "t": "Uma rota com menos curvas fechadas pode ser mais rápida e mais suave que uma rota em zigue-zague do mesmo comprimento"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "An occupancy grid divides a floor or tabletop into free and occupied squares, unlike a city road graph",
+  "t": "Uma grade de ocupação divide um piso ou uma mesa em casas livres e ocupadas, diferente de um grafo de ruas de uma cidade"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "Adding a turn cost helps a planner prefer straighter paths over constant left-right stair-stepping",
+  "t": "Adicionar um custo de curva ajuda um planejador a preferir caminhos mais retos a uma escadinha constante para a esquerda e para a direita"
+ },
+ "lessons.4.steps.9.options.3.text": {
+  "en": "Making a 90-degree turn takes zero time and zero energy for a physical robot",
+  "t": "Fazer uma curva de 90 graus não custa nem tempo nem energia para um robô físico"
+ },
+ "lessons.4.steps.9.options.4.text": {
+  "en": "Occupancy grids work only on highways and cannot represent a classroom or table",
+  "t": "As grades de ocupação só funcionam em rodovias e não conseguem representar uma sala de aula ou uma mesa"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "Occupancy grids represent every square of physical space inside a room or on a table, unlike thin-line road graphs. Because real robots must slow down and pivot at every corner, adding a turn cost trades extra zigzags for a smoother, safer route.",
+  "t": "As grades de ocupação representam cada casa de espaço físico dentro de uma sala ou sobre uma mesa, diferente dos grafos de ruas feitos de linhas finas. Como os robôs reais precisam frear e girar em cada canto, adicionar um custo de curva troca zigue-zagues a mais por uma rota mais suave e segura."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "See, reason and plan: review",
+  "t": "Revisão: ver, raciocinar e planejar"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "Robotics · Level 3 · Unit check",
+  "t": "Robótica · Nível 3 · Verificação da unidade"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Look back at how robots turn camera scenes into coordinates, reasoning plans and collision-free paths.",
+  "t": "Relembre como os robôs transformam cenas da câmera em coordenadas, planos raciocinados e caminhos sem colisão."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this course",
+  "t": "Neste curso"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "Cameras and spatial language",
+   "Points, boxes and trajectories",
+   "Brain versus motors",
+   "Planning a safe path on a grid"
+  ],
+  "t": [
+   "Câmeras e linguagem espacial",
+   "Pontos, caixas e trajetórias",
+   "Cérebro e motores",
+   "Planejar um caminho seguro numa grade"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "As grandes ideias"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "A single camera flattens 3D space onto a 2D [y, x] pixel grid, so spatial words depend on viewpoint",
+   "Normalised 0–1000 [y, x] points, box_2d rectangles and waypoints work across any camera resolution",
+   "An embodied-reasoning model outputs text and JSON only; a controller or VLA moves joints after a human check",
+   "Occupancy grids inflate obstacles for robot width, while A* and turn costs guide safer, smoother paths"
+  ],
+  "t": [
+   "Uma única câmera achata o espaço 3D numa grade de pixels [y, x] em 2D, então as palavras espaciais dependem do ponto de vista",
+   "Pontos [y, x] normalizados de 0 a 1000, retângulos box_2d e pontos de passagem funcionam com qualquer resolução de câmera",
+   "Um modelo de raciocínio incorporado só produz texto e JSON; um controlador ou um VLA move as juntas depois de uma verificação humana",
+   "As grades de ocupação incham os obstáculos de acordo com a largura do robô, enquanto o A* e o custo de curva levam a caminhos mais seguros e suaves"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Quiz yourself",
+  "t": "Teste-se"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Answer all 10 questions on paper first, before checking",
+   "Read every explanation, especially if you swapped y and x",
+   "Redo the er-scene or planpath lab for any topic you found hard",
+   "Trace one full path from camera photo to robot joints out loud"
+  ],
+  "t": [
+   "Responda primeiro às 10 perguntas no papel, antes de conferir",
+   "Leia cada explicação, principalmente se você trocou y e x",
+   "Refaça o lab Cena ER ou o lab de trajetos para qualquer tema que achou difícil",
+   "Descreva em voz alta um caminho completo, da foto da câmera até as juntas do robô"
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos conversar"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Why is it risky to send a vision model's coordinates straight to motors without checking them?",
+   "When is a slightly longer route with fewer turns better than a shorter zigzag route?",
+   "How could a single camera viewpoint mislead a robot on a crowded table, and how would you solve it?"
+  ],
+  "t": [
+   "Por que é arriscado enviar as coordenadas de um modelo de visão direto para os motores sem conferi-las?",
+   "Quando uma rota um pouco mais longa com menos curvas é melhor que uma rota mais curta em zigue-zague?",
+   "Como um único ponto de vista de câmera poderia enganar um robô numa mesa cheia de coisas, e como você resolveria isso?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Confira o que aprendeu"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One thing I can explain about robot vision and planning, and one safety check I will always run before a robot moves"
+  ],
+  "t": [
+   "Uma coisa que consigo explicar sobre a visão e o planejamento dos robôs, e uma verificação de segurança que sempre vou fazer antes de um robô se mover"
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: See, reason and plan",
+  "t": "Slides para revisar: Ver, raciocinar e planejar"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Quiz sheet: See, reason and plan",
+  "t": "Folha de quiz: Ver, raciocinar e planejar"
+ }
+}

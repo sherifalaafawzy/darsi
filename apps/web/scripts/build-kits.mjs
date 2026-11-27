@@ -41,7 +41,7 @@ const STARTER_ORG = /STARTER_ORG\s*=\s*"([^"]+)"/.exec(readFileSync(join(ROOT, "
 
 const C = { ink: "1E1A33", muted: "5C5470", paper: "F2F2F2", kola: "FF6A2B", kolaSoft: "FFE2D2", kolaDeep: "B43C0A", line: "EAD9C4" };
 // Each built-in track's colour family (content/tracks.ts), from the design tokens: solid, soft, ink. Other tracks get slate.
-const TONES = { ai: "sunbird", iot: "lagoon", cyber: "hibiscus", code: "sky", data: "leaf", agents: "lilac", opt: "clay", aisec: "slate" };
+const TONES = { ai: "sunbird", iot: "lagoon", cyber: "hibiscus", code: "sky", data: "leaf", agents: "lilac", opt: "clay", aisec: "slate", robotics: "clay" };
 const TOKENS = Object.fromEntries(JSON.parse(readFileSync(join(DS, "src/tokens/tokens.json"), "utf8")).color.tokens.map((t) => [t.name, t.value.light.slice(1).toUpperCase()]));
 const trackColours = (track) => { const tone = TONES[track] ?? "slate"; return [TOKENS[tone], TOKENS[`${tone}-soft`], TOKENS[`${tone}-ink`]]; };
 const pick = (t, lang) => (t ? t[lang] ?? t.en : "");

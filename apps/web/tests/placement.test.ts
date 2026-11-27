@@ -40,7 +40,7 @@ describe("placement.json", () => {
   it("covers every built-in track, and includes every question of the track files", () => {
     expect(new Set(questions.map((q) => q.track))).toEqual(new Set(BUILTIN_TRACKS.map((t) => t.id)));
     const ids = new Set(questions.map((q) => q.id));
-    for (const track of ["code", "data", "agents", "opt", "aisec", "data-science"]) {
+    for (const track of ["code", "data", "agents", "opt", "aisec", "data-science", "robotics"]) {
       const file = JSON.parse(readFileSync(join(__dirname, `../../../content/placement/${track}.json`), "utf8")) as Pick<Placement, "questions">;
       for (const q of file.questions) {
         expect(ids.has(q.id), q.id).toBe(true);
@@ -112,7 +112,7 @@ describe("placement.json", () => {
 
   it("is the same as the track files (content/placement) for every question they hold", () => {
     const byId = new Map(questions.map((q) => [q.id, q]));
-    for (const track of ["code", "data", "agents", "opt", "aisec", "data-science"]) {
+    for (const track of ["code", "data", "agents", "opt", "aisec", "data-science", "robotics"]) {
       const file = JSON.parse(readFileSync(join(__dirname, `../../../content/placement/${track}.json`), "utf8")) as Pick<Placement, "questions">;
       for (const q of file.questions) expect(byId.get(q.id), q.id).toEqual(q);
     }

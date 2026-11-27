@@ -1,7 +1,7 @@
 /** Labs: hands-on apps that really compute on the phone. Each app lives in labs/apps/<id>/ (meta.ts + index.tsx). */
 /** Labs belong to the built-in tracks (content/tracks.ts). */
-export type Track = "ai" | "iot" | "cyber" | "code" | "data" | "agents" | "opt" | "aisec" | "data-science";
-export const LAB_TRACKS: Track[] = ["ai", "iot", "cyber", "code", "data", "agents", "opt", "aisec", "data-science"];
+export type Track = "ai" | "iot" | "cyber" | "code" | "data" | "agents" | "opt" | "aisec" | "data-science" | "robotics";
+export const LAB_TRACKS: Track[] = ["ai", "iot", "cyber", "code", "data", "agents", "opt", "aisec", "data-science", "robotics"];
 /** Labs text is always written in both languages (a LocalText that requires Arabic too). */
 export type LocalStr = { en: string; ar: string } & Partial<Record<string, string>>;
 
@@ -14,7 +14,8 @@ export type CategoryId =
   | "agents-how" | "agents-practice"
   | "opt-models" | "opt-search"
   | "aisec-apps" | "aisec-models"
-  | "ds-explore" | "ds-models";
+  | "ds-explore" | "ds-models"
+  | "rob-motion" | "rob-perception";
 
 export interface LabMeta {
   /** Same as the folder name; also what a lesson's `lab` step stores. */

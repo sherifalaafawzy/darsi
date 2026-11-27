@@ -1,0 +1,2506 @@
+{
+ "title": {
+  "en": "How robot arms move",
+  "t": "Wie sich Roboterarme bewegen"
+ },
+ "summary": {
+  "en": "Build a cardboard arm, compare motors and servos with encoders and sensors, and master forward kinematics, inverse kinematics and reachable workspaces.",
+  "t": "Baue einen Arm aus Pappe, vergleiche Motoren und Servos mit Encodern und Sensoren und meistere Vorwärtskinematik, inverse Kinematik und erreichbare Arbeitsräume."
+ },
+ "lessons.0.title": {
+  "en": "Links, joints and muscles",
+  "t": "Glieder, Gelenke und Muskeln"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Cut two stiff cardboard strips from an old box, join them with paper fasteners as a shoulder and an elbow, and find three hinged or sliding tools at home—counting each tool's links, joints and degrees of freedom.",
+  "t": "Schneide zwei Streifen feste Pappe aus einem alten Karton, verbinde sie mit Musterbeutelklammern zu Schulter und Ellbogen und suche zu Hause drei Werkzeuge mit Scharnier oder Schiebeführung – zähle bei jedem Glieder, Gelenke und Freiheitsgrade."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "Stiff cardboard from an old cereal or soap box",
+   "Two paper fasteners (split pins), or paperclips and tape for pivots",
+   "A ruler, a pencil, and an adult to help pierce pivot holes safely"
+  ],
+  "t": [
+   "Feste Pappe aus einer alten Müsli- oder Waschmittelschachtel",
+   "Zwei Musterbeutelklammern oder Büroklammern und Klebeband für die Drehpunkte",
+   "Ein Lineal, ein Bleistift und ein Erwachsener, der beim sicheren Stechen der Drehlöcher hilft"
+  ]
+ },
+ "lessons.0.steps.0.title": {
+  "en": "Links, joints and muscles",
+  "t": "Glieder, Gelenke und Muskeln"
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Why the fan motor stalled",
+  "t": "Warum der Ventilatormotor stehen blieb"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "Rigid links and two kinds of joints",
+  "t": "Starre Glieder und zwei Gelenkarten"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "Counting degrees of freedom",
+  "t": "Freiheitsgrade zählen"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Gears, torque and hobby servos",
+  "t": "Zahnräder, Drehmoment und Modellbau-Servos"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Cardboard arm and safe pins",
+  "t": "Papparm und sichere Stifte"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "Amina connects a small 12-tooth gear on a fast DC motor to a larger 60-tooth gear on her robot's shoulder joint. Compared with the motor shaft, how does the shoulder joint turn?",
+  "t": "Amina verbindet ein kleines Zahnrad mit 12 Zähnen an einem schnellen Gleichstrommotor mit einem größeren Zahnrad mit 60 Zähnen am Schultergelenk ihres Roboters. Wie dreht sich das Schultergelenk im Vergleich zur Motorwelle?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "Five times slower, with about five times more torque",
+  "t": "Fünfmal langsamer, mit etwa fünfmal mehr Drehmoment"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "Five times faster, with about five times more torque",
+  "t": "Fünfmal schneller, mit etwa fünfmal mehr Drehmoment"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "At the same speed, because both gears share the same battery",
+  "t": "Gleich schnell, weil beide Zahnräder dieselbe Batterie teilen"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "The 12-tooth gear must spin five full turns to rotate the 60-tooth gear once. Gears cannot create extra energy out of nowhere: slowing the rotation to one-fifth multiplies the turning force (torque) by nearly five, minus a little friction.",
+  "t": "Das Zahnrad mit 12 Zähnen muss sich fünfmal ganz drehen, damit sich das Zahnrad mit 60 Zähnen einmal dreht. Zahnräder erzeugen keine Energie aus dem Nichts: Wird die Drehung auf ein Fünftel verlangsamt, vervielfacht sich die Drehkraft (das Drehmoment) fast um fünf, abzüglich etwas Reibung."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Inside the robot's body: links, joints and actuators",
+  "t": "Im Körper des Roboters: Glieder, Gelenke und Aktoren"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "In Level 1, you saw that every robot follows a sense–decide–act loop, and that the act stage changes something physical in the world. Look closely at an excavator digging a roadside trench, a clinic medicine-sorting arm or a community borehole hand-pump, and you will spot a skeleton built from rigid links and moving joints. A link is a stiff segment—steel, hard plastic, wood or folded cardboard—that holds its exact length without bending under load, just as the bone in your upper arm stays rigid between your shoulder and your elbow.\n\nWhere two links meet, a joint guides how one link can move relative to the next. Most robot arms rely on two main types of joints. A rotating joint (also called a revolute joint) swings around a pin or axle through an angle, like a classroom door hinge, tailor's scissors or your elbow. A sliding joint (also called a prismatic joint) travels in a straight line along a rail or cylinder, like a metal school gate rolling along its track, a desk drawer or the plunger of a syringe.\n\nEngineers count how many independent ways a mechanism can move and call that number its degrees of freedom (DoF). Each independent joint motion adds one degree of freedom. A simple door hinge has 1 DoF because it only swings open or closed. Pin two cardboard strips onto a flat sheet—one paper fastener at the shoulder and a second at the elbow—and your flat arm has 2 DoF. To place a hand anywhere in 3D space and tilt it in any direction, factory robot arms usually combine 6 joints for 6 DoF, while your own arm from shoulder to wrist has 7 DoF so you can reach around obstacles on a table.\n\nLinks and joints still need muscles—actuators—to move them. A plain DC motor spins very fast, often thousands of revolutions per minute, when low-voltage direct current flows through it, and reverses when a motor-driver chip flips the voltage direction. On its own, though, a bare DC motor produces very little torque (turning force): attach a cardboard arm directly to its thin shaft and even a small eraser can stall it. Adding a gearbox solves this through a clear trade-off. When a small 10-tooth gear on the motor drives a 50-tooth gear on the joint, the joint turns five times slower, but pushes with nearly five times the torque—just like shifting a bicycle into a low gear to climb a steep hill.\n\nMany robot joints do not need endless spinning; they need to move to a chosen angle and hold still. A hobby servo combines a small DC motor, a reduction gearbox and a control circuit inside one compact case with three wires: power, ground (GND) and signal. A microcontroller pin never supplies heavy motor power itself—drawing motor current straight from a logic pin can ruin the board. Instead, a separate low-voltage battery pack (such as 4.8 V to 6 V) feeds the motor, its ground connects to the board's GND, and the controller pin sends clean, timed pulses called PWM (pulse-width modulation) telling the servo which angle between 0° and 180° to hold. In the next lesson, you will open the feedback loop to see how sensors measure that motion.\n\nWhenever hands work near links and gears, treat pinch points with respect—just as you practised staying clear of workspaces in Level 1. Gearboxes multiply force, so scissoring links or meshing teeth can trap fingers, loose sleeves or braids. Keep hands clear whenever the battery is connected, never twist a powered servo horn by hand (that can strip its internal gears), stick to low-voltage battery packs rather than mains power, and always ask an adult to help pierce pivot holes in thick cardboard onto a scrap pad rather than your palm.",
+  "t": "Auf Niveau 1 hast du gesehen, dass jeder Roboter einer Schleife aus Wahrnehmen, Entscheiden und Handeln folgt und dass das Handeln etwas Körperliches in der Welt verändert. Schau dir einen Bagger an, der am Straßenrand einen Graben aushebt, einen Arm, der in einer Klinik Medikamente sortiert, oder die Handpumpe am Brunnen im Viertel, und du entdeckst ein Skelett aus starren Gliedern und beweglichen Gelenken. Ein Glied ist ein steifes Teil – aus Stahl, hartem Kunststoff, Holz oder gefalteter Pappe –, das unter Last genau seine Länge behält, ohne sich zu biegen, so wie der Knochen in deinem Oberarm zwischen Schulter und Ellbogen starr bleibt.\n\nWo zwei Glieder zusammentreffen, bestimmt ein Gelenk, wie sich das eine gegenüber dem anderen bewegen kann. Die meisten Roboterarme nutzen zwei Hauptarten von Gelenken. Ein Drehgelenk (auch rotatorisches Gelenk) schwenkt um einen Stift oder eine Achse um einen Winkel, wie ein Türscharnier im Klassenzimmer, eine Schneiderschere oder dein Ellbogen. Ein Schubgelenk (auch prismatisches Gelenk) fährt geradlinig an einer Schiene oder in einem Zylinder entlang, wie ein Schultor aus Metall auf seiner Laufschiene, eine Schreibtischschublade oder der Kolben einer Spritze.\n\nIngenieure zählen, auf wie viele unabhängige Arten sich ein Mechanismus bewegen kann, und nennen diese Zahl seine Freiheitsgrade (FG). Jede unabhängige Gelenkbewegung fügt einen Freiheitsgrad hinzu. Ein einfaches Türscharnier hat 1 FG, denn es geht nur auf oder zu. Befestige zwei Pappstreifen flach auf einem Blatt – eine Musterbeutelklammer an der Schulter und eine zweite am Ellbogen –, und dein flacher Arm hat 2 FG. Um eine Hand an jeden Punkt im 3D-Raum zu bringen und in jede Richtung zu neigen, kombinieren Industrieroboterarme meist 6 Gelenke für 6 FG, während dein eigener Arm von der Schulter bis zum Handgelenk 7 FG hat, damit du auf einem Tisch um Hindernisse herumgreifen kannst.\n\nGlieder und Gelenke brauchen trotzdem Muskeln – Aktoren –, um sich zu bewegen. Ein einfacher Gleichstrommotor dreht sich sehr schnell, oft tausende Umdrehungen pro Minute, wenn Kleinspannungs-Gleichstrom durch ihn fließt, und er dreht sich andersherum, wenn ein Motortreiber-Chip die Spannung umpolt. Allein liefert ein nackter Gleichstrommotor aber sehr wenig Drehmoment (Drehkraft): Befestige einen Papparm direkt an seiner dünnen Welle, und schon ein kleiner Radiergummi kann ihn stoppen. Ein Getriebe löst das mit einem klaren Tausch. Wenn ein kleines Zahnrad mit 10 Zähnen am Motor ein Zahnrad mit 50 Zähnen am Gelenk antreibt, dreht sich das Gelenk fünfmal langsamer, drückt aber mit fast fünfmal so viel Drehmoment – genau wie beim Fahrrad, wenn du für einen steilen Berg in einen kleinen Gang schaltest.\n\nViele Robotergelenke müssen sich nicht endlos drehen; sie müssen einen gewählten Winkel anfahren und stillhalten. Ein Modellbau-Servo vereint einen kleinen Gleichstrommotor, ein Untersetzungsgetriebe und eine Steuerschaltung in einem kompakten Gehäuse mit drei Drähten: Strom, Masse (GND) und Signal. Ein Mikrocontroller-Pin liefert nie selbst die Leistung für einen Motor – Motorstrom direkt aus einem Logik-Pin zu ziehen, kann die Platine zerstören. Stattdessen versorgt ein eigener Kleinspannungs-Akku (zum Beispiel 4,8 V bis 6 V) den Motor, seine Masse wird mit GND der Platine verbunden, und der Pin des Controllers sendet saubere, getaktete Pulse namens PWM (Pulsweitenmodulation), die dem Servo sagen, welchen Winkel zwischen 0° und 180° er halten soll. In der nächsten Lektion öffnest du den Regelkreis und siehst, wie Sensoren diese Bewegung messen.\n\nWann immer deine Hände in der Nähe von Gliedern und Zahnrädern arbeiten, nimm Quetschstellen ernst – so wie du auf Niveau 1 geübt hast, Arbeitsbereichen fernzubleiben. Getriebe vervielfachen Kraft, deshalb können scherenartig schließende Glieder oder ineinandergreifende Zähne Finger, weite Ärmel oder Zöpfe einklemmen. Halte die Hände fern, solange der Akku angeschlossen ist, dreh nie von Hand am Hebel eines eingeschalteten Servos (das kann seine inneren Zahnräder zerstören), nutze nur Kleinspannungs-Akkus statt Netzstrom und bitte immer einen Erwachsenen, beim Stechen der Drehlöcher in dicke Pappe zu helfen – auf einer Restpappe als Unterlage, nie auf deiner Handfläche."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Link",
+  "t": "Glied"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "A rigid body segment between joints that keeps its shape and length under load.",
+  "t": "Ein starres Körperteil zwischen Gelenken, das unter Last Form und Länge behält."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Rotating and sliding joints",
+  "t": "Dreh- und Schubgelenke"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "Connections that let links either swing through an angle around a pin or move in a straight line.",
+  "t": "Verbindungen, mit denen Glieder entweder um einen Stift um einen Winkel schwenken oder sich geradlinig bewegen."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Degrees of freedom (DoF)",
+  "t": "Freiheitsgrade (FG)"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "The number of independent ways a robot arm or mechanism can move.",
+  "t": "Die Anzahl der unabhängigen Arten, wie sich ein Roboterarm oder Mechanismus bewegen kann."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "Torque",
+  "t": "Drehmoment"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "Turning force around an axle or joint; reduction gears trade speed to multiply torque.",
+  "t": "Drehkraft um eine Achse oder ein Gelenk; Untersetzungsgetriebe tauschen Tempo gegen mehr Drehmoment."
+ },
+ "lessons.0.steps.1.keyTerms.4.term": {
+  "en": "Hobby servo",
+  "t": "Modellbau-Servo"
+ },
+ "lessons.0.steps.1.keyTerms.4.def": {
+  "en": "A compact actuator combining a DC motor, gearbox and control circuit to move to and hold a target angle.",
+  "t": "Ein kompakter Aktor aus Gleichstrommotor, Getriebe und Steuerschaltung, der einen Zielwinkel anfährt und hält."
+ },
+ "lessons.0.steps.1.keyTerms.5.term": {
+  "en": "Pinch point",
+  "t": "Quetschstelle"
+ },
+ "lessons.0.steps.1.keyTerms.5.def": {
+  "en": "A gap between moving links or meshing gears where fingers, hair or clothing can get caught.",
+  "t": "Ein Spalt zwischen beweglichen Gliedern oder ineinandergreifenden Zahnrädern, in dem Finger, Haare oder Kleidung eingeklemmt werden können."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "A warehouse picking robot rises straight up a vertical rail (1 sliding joint), swings its upper arm horizontally around a post (1 rotating joint), and bends its elbow horizontally (1 rotating joint). How many degrees of freedom does this arm mechanism have before the gripper?",
+  "t": "Ein Kommissionierroboter im Lager fährt an einer senkrechten Schiene gerade nach oben (1 Schubgelenk), schwenkt seinen Oberarm waagerecht um einen Pfosten (1 Drehgelenk) und beugt seinen Ellbogen waagerecht (1 Drehgelenk). Wie viele Freiheitsgrade hat dieser Armmechanismus vor dem Greifer?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "2, because only rotating joints count as degrees of freedom",
+  "t": "2, weil nur Drehgelenke als Freiheitsgrade zählen"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "3, because each independent sliding or rotating joint adds one degree of freedom",
+  "t": "3, weil jedes unabhängige Schub- oder Drehgelenk einen Freiheitsgrad hinzufügt"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "6, because every warehouse robot automatically has six degrees of freedom",
+  "t": "6, weil jeder Lagerroboter automatisch sechs Freiheitsgrade hat"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "Both sliding and rotating joints add degrees of freedom whenever they move independently. One vertical slide plus two horizontal rotations gives 1 + 1 + 1 = 3 degrees of freedom.",
+  "t": "Schub- und Drehgelenke fügen beide Freiheitsgrade hinzu, sobald sie sich unabhängig bewegen. Eine senkrechte Schubbewegung plus zwei waagerechte Drehungen ergeben 1 + 1 + 1 = 3 Freiheitsgrade."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "Match each robot part to the mechanical job it does.",
+  "t": "Ordne jedes Roboterteil seiner mechanischen Aufgabe zu."
+ },
+ "lessons.0.steps.3.pairs.0.left": {
+  "en": "Rigid cardboard or metal link",
+  "t": "Starres Glied aus Pappe oder Metall"
+ },
+ "lessons.0.steps.3.pairs.0.right": {
+  "en": "Keeps a fixed distance between joints without bending",
+  "t": "Hält einen festen Abstand zwischen Gelenken, ohne sich zu biegen"
+ },
+ "lessons.0.steps.3.pairs.1.left": {
+  "en": "Rotating joint (split pin or hinge)",
+  "t": "Drehgelenk (Klammer oder Scharnier)"
+ },
+ "lessons.0.steps.3.pairs.1.right": {
+  "en": "Lets one link swing through an angle around an axle",
+  "t": "Lässt ein Glied um eine Achse um einen Winkel schwenken"
+ },
+ "lessons.0.steps.3.pairs.2.left": {
+  "en": "Sliding joint (linear rail or plunger)",
+  "t": "Schubgelenk (Linearschiene oder Kolben)"
+ },
+ "lessons.0.steps.3.pairs.2.right": {
+  "en": "Guides a part forward and back in a straight line",
+  "t": "Führt ein Teil geradlinig vor und zurück"
+ },
+ "lessons.0.steps.3.pairs.3.left": {
+  "en": "Reduction gearbox on a DC motor",
+  "t": "Untersetzungsgetriebe an einem Gleichstrommotor"
+ },
+ "lessons.0.steps.3.pairs.3.right": {
+  "en": "Slows down fast spinning to multiply turning torque",
+  "t": "Bremst schnelles Drehen ab, um das Drehmoment zu vervielfachen"
+ },
+ "lessons.0.steps.3.pairs.4.left": {
+  "en": "Hobby servo",
+  "t": "Modellbau-Servo"
+ },
+ "lessons.0.steps.3.pairs.4.right": {
+  "en": "Moves to a commanded angle such as 90° and holds it",
+  "t": "Fährt einen befohlenen Winkel wie 90° an und hält ihn"
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "Links form the stiff skeleton, rotating and sliding joints define the allowed motion, gearboxes trade extra motor speed for stronger torque, and hobby servos hold chosen joint angles.",
+  "t": "Glieder bilden das starre Skelett, Dreh- und Schubgelenke legen die erlaubte Bewegung fest, Getriebe tauschen überschüssiges Motortempo gegen mehr Drehmoment, und Modellbau-Servos halten gewählte Gelenkwinkel."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "To keep wiring tidy, you should connect a heavy DC motor directly across two microcontroller signal pins with no separate battery pack or motor driver.",
+  "t": "Damit die Verkabelung ordentlich bleibt, solltest du einen kräftigen Gleichstrommotor direkt zwischen zwei Signal-Pins des Mikrocontrollers anschließen, ohne eigenen Akku oder Motortreiber."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "Microcontroller pins supply only tiny currents meant for clean control signals—enough to command a servo's signal wire or a motor-driver chip, never to power a heavy motor load directly. Wiring a motor straight across logic pins can overload and permanently damage the board.",
+  "t": "Mikrocontroller-Pins liefern nur winzige Ströme für saubere Steuersignale – genug, um die Signalleitung eines Servos oder einen Motortreiber-Chip anzusteuern, aber nie, um einen kräftigen Motor direkt zu versorgen. Ein Motor direkt an Logik-Pins kann die Platine überlasten und dauerhaft beschädigen."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Try it: on the virtual Raspberry Pi Pico, switch digital output pins ON and OFF and test pulsed PWM outputs to see how a controller sends clean actuator signals",
+  "t": "Probier es aus: Schalte am virtuellen Raspberry Pi Pico digitale Ausgangs-Pins EIN und AUS und teste gepulste PWM-Ausgänge, um zu sehen, wie ein Controller saubere Signale an Aktoren sendet"
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Put the steps in order when a microcontroller moves a hobby-servo shoulder joint to 60°.",
+  "t": "Bring die Schritte in die richtige Reihenfolge, wenn ein Mikrocontroller ein Servo-Schultergelenk auf 60° fährt."
+ },
+ "lessons.0.steps.6.steps.0": {
+  "en": "The microcontroller sends a timed PWM pulse for 60° along the servo's signal wire",
+  "t": "Der Mikrocontroller sendet über die Signalleitung des Servos einen getakteten PWM-Puls für 60°"
+ },
+ "lessons.0.steps.6.steps.1": {
+  "en": "The servo's control circuit powers its small internal DC motor from the separate battery pack",
+  "t": "Die Steuerschaltung des Servos versorgt seinen kleinen inneren Gleichstrommotor aus dem eigenen Akku"
+ },
+ "lessons.0.steps.6.steps.2": {
+  "en": "Reduction gears inside the servo slow the fast motor spin down and multiply torque",
+  "t": "Die Untersetzungszahnräder im Servo bremsen die schnelle Motordrehung und vervielfachen das Drehmoment"
+ },
+ "lessons.0.steps.6.steps.3": {
+  "en": "The servo horn swings the rigid cardboard link smoothly around the shoulder pivot",
+  "t": "Der Servohebel schwenkt das starre Pappglied sanft um den Schulter-Drehpunkt"
+ },
+ "lessons.0.steps.6.steps.4": {
+  "en": "When the joint reaches 60°, the servo stops turning and holds that angle steady",
+  "t": "Erreicht das Gelenk 60°, hört der Servo auf zu drehen und hält diesen Winkel fest"
+ },
+ "lessons.0.steps.6.explain": {
+  "en": "Clean low-current signal first, battery power to the DC motor second, gear reduction for torque third, link rotation fourth, and holding the commanded angle last.",
+  "t": "Zuerst das saubere Signal mit wenig Strom, dann Akkustrom für den Gleichstrommotor, danach die Untersetzung für Drehmoment, dann die Drehung des Glieds und zuletzt das Halten des befohlenen Winkels."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "Which of these rely on a sliding (prismatic) joint for the motion described? Choose all that apply.",
+  "t": "Welche davon nutzen für die beschriebene Bewegung ein Schubgelenk (prismatisches Gelenk)? Wähle alle zutreffenden aus."
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "A clinic syringe plunger pushing medicine straight along the barrel",
+  "t": "Der Kolben einer Klinikspritze, der das Medikament geradlinig durch den Zylinder drückt"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "A classroom door swinging open on wall hinges",
+  "t": "Eine Klassenzimmertür, die an ihren Wandscharnieren aufschwingt"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "A metal school gate rolling straight sideways along a ground rail",
+  "t": "Ein Schultor aus Metall, das geradlinig seitwärts auf einer Bodenschiene rollt"
+ },
+ "lessons.0.steps.7.options.3.text": {
+  "en": "A pair of tailor's scissors cutting cloth around its centre screw",
+  "t": "Eine Schneiderschere, die Stoff um ihre Mittelschraube schneidet"
+ },
+ "lessons.0.steps.7.options.4.text": {
+  "en": "A hydraulic cylinder rod extending straight out on a roadside excavator",
+  "t": "Die Kolbenstange eines Hydraulikzylinders, die an einem Bagger an der Straße gerade herausfährt"
+ },
+ "lessons.0.steps.7.options.5.text": {
+  "en": "A cardboard forearm swinging around a paper-fastener elbow",
+  "t": "Ein Unterarm aus Pappe, der um einen Ellbogen aus einer Musterbeutelklammer schwenkt"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "The syringe plunger, the track-mounted gate and the hydraulic rod all move in a straight line, so they are sliding joints. The door hinges, scissors screw and paper-fastener elbow all turn through an angle around a pivot, making them rotating joints.",
+  "t": "Der Spritzenkolben, das Tor auf der Schiene und die Hydraulikstange bewegen sich alle geradlinig, sind also Schubgelenke. Die Türscharniere, die Scherenschraube und der Klammer-Ellbogen drehen sich alle um einen Winkel um einen Drehpunkt, sind also Drehgelenke."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Complete the summary of how a geared robot joint works.",
+  "t": "Vervollständige die Zusammenfassung, wie ein Robotergelenk mit Getriebe funktioniert."
+ },
+ "lessons.0.steps.8.sentence": {
+  "en": [
+   "Rigid ",
+   {
+    "blank": 0
+   },
+   " meet at the joints, and a gearbox lowers motor ",
+   {
+    "blank": 1
+   },
+   " so the joint gains enough ",
+   {
+    "blank": 2
+   },
+   " to lift the load."
+  ],
+  "t": [
+   "Starre ",
+   {
+    "blank": 0
+   },
+   " treffen sich an den Gelenken, und ein Getriebe senkt das ",
+   {
+    "blank": 1
+   },
+   " des Motors, damit das Gelenk genug ",
+   {
+    "blank": 2
+   },
+   " bekommt, um die Last zu heben."
+  ]
+ },
+ "lessons.0.steps.8.bank": {
+  "en": [
+   "links",
+   "speed",
+   "torque",
+   "sensors",
+   "voltage"
+  ],
+  "t": [
+   "Glieder",
+   "Tempo",
+   "Drehmoment",
+   "Sensoren",
+   "Spannung"
+  ]
+ },
+ "lessons.0.steps.8.answers": {
+  "en": [
+   "links",
+   "speed",
+   "torque"
+  ],
+  "t": [
+   "Glieder",
+   "Tempo",
+   "Drehmoment"
+  ]
+ },
+ "lessons.0.steps.8.explain": {
+  "en": "Rigid links form the arm's body segments, and a mechanical gearbox does not change electrical voltage—it trades down rotational speed so the output shaft delivers higher torque.",
+  "t": "Starre Glieder bilden die Abschnitte des Arms, und ein mechanisches Getriebe ändert nicht die elektrische Spannung – es tauscht Drehtempo, damit die Ausgangswelle mehr Drehmoment liefert."
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "Was sollte Tariq tun?"
+ },
+ "lessons.0.steps.9.who": {
+  "en": "Tariq, 14",
+  "t": "Tariq, 14"
+ },
+ "lessons.0.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.0.steps.9.situation": {
+  "en": "Tariq wired a 6 V battery pack and microcontroller to a small hobby servo driving his cardboard arm. The arm stopped at 90°, and his younger cousin reaches in to twist the cardboard link by hand to 180° while the power is still on.",
+  "t": "Tariq hat einen 6-V-Akku und einen Mikrocontroller an einen kleinen Modellbau-Servo angeschlossen, der seinen Papparm bewegt. Der Arm hat bei 90° angehalten, und sein jüngerer Cousin greift hinein, um das Pappglied von Hand auf 180° zu drehen, während der Strom noch an ist."
+ },
+ "lessons.0.steps.9.choices.0.label": {
+  "en": "Let him twist it—cardboard is light, and moving it by hand will teach the servo the new angle.",
+  "t": "Ihn drehen lassen – Pappe ist leicht, und das Bewegen von Hand bringt dem Servo den neuen Winkel bei."
+ },
+ "lessons.0.steps.9.choices.0.consequence": {
+  "en": "A standard hobby servo fights back to hold its 90° command, and forcing the output horn backwards through the gearbox often strips its small internal gear teeth while putting fingers inside an active pinch point.",
+  "t": "Ein normaler Modellbau-Servo hält mit Kraft dagegen, um seinen 90°-Befehl zu halten, und wer den Hebel rückwärts durch das Getriebe zwingt, zerstört oft die kleinen Zähne der inneren Zahnräder – und hat die Finger in einer aktiven Quetschstelle."
+ },
+ "lessons.0.steps.9.choices.1.label": {
+  "en": "Ask him to keep hands outside the arm's reach, then command 180° in code—or unplug the battery first before adjusting anything by hand.",
+  "t": "Ihn bitten, die Hände außerhalb der Reichweite des Arms zu halten, und dann 180° im Code befehlen – oder zuerst den Akku abstecken, bevor man etwas von Hand verstellt."
+ },
+ "lessons.0.steps.9.choices.1.consequence": {
+  "en": "Keeping fingers clear while powered prevents pinches, and changing the PWM command—or disconnecting power before touching the linkage—protects both people and the servo's gears.",
+  "t": "Finger fernhalten, solange Strom anliegt, verhindert Quetschungen, und den PWM-Befehl zu ändern – oder vor dem Anfassen des Gestänges den Strom zu trennen – schützt Menschen und die Zahnräder des Servos."
+ },
+ "lessons.0.steps.9.choices.2.label": {
+  "en": "Connect a higher-voltage adapter so the servo pushes back harder than his cousin's hand.",
+  "t": "Ein Netzteil mit höherer Spannung anschließen, damit der Servo stärker dagegendrückt als die Hand des Cousins."
+ },
+ "lessons.0.steps.9.choices.2.consequence": {
+  "en": "Exceeding a servo's rated voltage can burn out its motor and circuit, and increasing force against someone's fingers makes the safety hazard worse.",
+  "t": "Mehr als die Nennspannung kann Motor und Schaltung eines Servos durchbrennen lassen, und mehr Kraft gegen die Finger eines Menschen macht die Gefahr nur größer."
+ },
+ "lessons.0.steps.10.prompt": {
+  "en": "Think of a heavy job in your community—such as pumping borehole water, lifting grain sacks or opening a workshop gate. Where do you spot rigid links, joints, and a speed-for-torque trade-off?",
+  "t": "Denk an eine schwere Arbeit in deinem Umfeld – etwa Wasser aus einem Brunnen pumpen, Getreidesäcke heben oder ein Werkstatttor öffnen. Wo entdeckst du starre Glieder, Gelenke und einen Tausch von Tempo gegen Drehmoment?"
+ },
+ "lessons.0.steps.10.placeholder": {
+  "en": "For example: “On our neighbourhood borehole pump, the long steel handle is a rigid link on a rotating pin joint, trading a wide hand swing for strong lifting force on the sliding pump rod.”",
+  "t": "Zum Beispiel: „An der Brunnenpumpe in unserem Viertel ist der lange Stahlgriff ein starres Glied an einem Drehgelenk mit Stift – er tauscht einen weiten Handschwung gegen eine starke Hubkraft an der Pumpenstange, die sich in einem Schubgelenk bewegt.“"
+ },
+ "lessons.0.steps.11.prompt": {
+  "en": "Project: Two-link cardboard arm and joint audit",
+  "t": "Projekt: Papparm mit zwei Gliedern und Gelenk-Check"
+ },
+ "lessons.0.steps.11.task": {
+  "en": "Cut two stiff cardboard strips (for example, 14 cm for the upper arm and 10 cm for the forearm) from an old box. Ask an adult to help pierce neat pivot holes onto a scrap cardboard pad or eraser—never against your palm. Pin the shoulder to a sheet of paper and join the elbow with a second paper fastener (or bent paperclip) so both rotating joints swing smoothly without bending the links. Mark 0°, 90° and 180° around each joint to feel a servo's range, and draw a warning circle at the elbow pinch point. Finally, inspect four tools or machines at home or school and write a table showing each item's rigid links, rotating or sliding joints, degrees of freedom, and whether gears or levers multiply its force.",
+  "t": "Schneide zwei Streifen feste Pappe aus einem alten Karton (zum Beispiel 14 cm für den Oberarm und 10 cm für den Unterarm). Bitte einen Erwachsenen, dir beim Stechen sauberer Drehlöcher zu helfen – auf einer Restpappe oder einem Radiergummi, nie gegen deine Handfläche. Befestige die Schulter auf einem Blatt Papier und verbinde den Ellbogen mit einer zweiten Musterbeutelklammer (oder einer gebogenen Büroklammer), sodass beide Drehgelenke leicht schwenken, ohne die Glieder zu biegen. Markiere 0°, 90° und 180° um jedes Gelenk, um den Bereich eines Servos zu spüren, und zeichne einen Warnkreis um die Quetschstelle am Ellbogen. Untersuche zum Schluss vier Werkzeuge oder Maschinen zu Hause oder in der Schule und erstelle eine Tabelle mit den starren Gliedern jedes Geräts, seinen Dreh- oder Schubgelenken, seinen Freiheitsgraden und ob Zahnräder oder Hebel seine Kraft vervielfachen."
+ },
+ "lessons.0.steps.11.deliverable": {
+  "en": "A photo of your two-link cardboard arm showing its marked angle arcs and circled pinch point (no faces needed), plus your four-item mechanisms table.",
+  "t": "Ein Foto deines Papparms mit zwei Gliedern, auf dem die Winkelbögen und die eingekreiste Quetschstelle zu sehen sind (keine Gesichter nötig), dazu deine Tabelle mit vier Mechanismen."
+ },
+ "lessons.0.steps.11.rubric.0.criterion": {
+  "en": "I can: build a rigid two-link cardboard arm with two working rotating joints and marked 0°–180° angle arcs.",
+  "t": "Ich kann: einen starren Papparm mit zwei Gliedern, zwei funktionierenden Drehgelenken und markierten Winkelbögen von 0° bis 180° bauen."
+ },
+ "lessons.0.steps.11.rubric.1.criterion": {
+  "en": "I can: identify rotating joints, sliding joints and degrees of freedom across at least four everyday tools.",
+  "t": "Ich kann: an mindestens vier Alltagswerkzeugen Drehgelenke, Schubgelenke und Freiheitsgrade erkennen."
+ },
+ "lessons.0.steps.11.rubric.2.criterion": {
+  "en": "I can: mark pinch points and explain how gears or levers trade speed or distance for torque and force.",
+  "t": "Ich kann: Quetschstellen markieren und erklären, wie Zahnräder oder Hebel Tempo oder Weg gegen Drehmoment und Kraft tauschen."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "Links, joints and muscles",
+  "t": "Glieder, Gelenke und Muskeln"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "Robotics, Level 2, Lesson 1",
+  "t": "Robotik, Niveau 2, Lektion 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "Why did a fast toy-fan motor stall the moment we asked it to lift a cardboard robot arm?",
+  "t": "Warum blieb ein schneller Spielzeug-Ventilatormotor sofort stehen, als er einen Roboterarm aus Pappe heben sollte?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Identify rigid links, rotating and sliding joints, and degrees of freedom in robot arms and everyday tools.",
+   "Explain how gears trade speed for torque in a DC motor and how a hobby servo holds a chosen angle.",
+   "Build a two-link cardboard arm safely and test clean controller output signals."
+  ],
+  "t": [
+   "Starre Glieder, Dreh- und Schubgelenke und Freiheitsgrade an Roboterarmen und Alltagswerkzeugen erkennen.",
+   "Erklären, wie Zahnräder bei einem Gleichstrommotor Tempo gegen Drehmoment tauschen und wie ein Modellbau-Servo einen gewählten Winkel hält.",
+   "Sicher einen Papparm mit zwei Gliedern bauen und saubere Ausgangssignale eines Controllers testen."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Skeleton, joints and muscles",
+  "t": "Skelett, Gelenke und Muskeln"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Rigid links act like stiff bones between joints",
+   "Rotating joints turn; sliding joints move in a line",
+   "Each independent joint motion adds 1 degree of freedom",
+   "Gearboxes trade speed for torque; servos hold an angle"
+  ],
+  "t": [
+   "Starre Glieder wirken wie Knochen zwischen Gelenken",
+   "Drehgelenke drehen; Schubgelenke bewegen sich geradlinig",
+   "Jede unabhängige Gelenkbewegung fügt 1 Freiheitsgrad hinzu",
+   "Getriebe tauschen Tempo gegen Drehmoment; Servos halten einen Winkel"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Build a two-link cardboard arm",
+  "t": "Baue einen Papparm mit zwei Gliedern"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Cut stiff upper-arm and forearm cardboard links",
+   "Pierce pivot holes safely with an adult's help",
+   "Pin shoulder and elbow joints onto a paper base",
+   "Mark 0°, 90° and 180° arcs and circle pinch points",
+   "Audit four home or school tools in a table"
+  ],
+  "t": [
+   "Schneide Oberarm- und Unterarmglied aus fester Pappe",
+   "Stich die Drehlöcher sicher mit Hilfe eines Erwachsenen",
+   "Befestige Schulter- und Ellbogengelenk auf einer Papierunterlage",
+   "Markiere Bögen bei 0°, 90° und 180° und kreise Quetschstellen ein",
+   "Untersuche vier Werkzeuge von zu Hause oder aus der Schule in einer Tabelle"
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Cut two stiff strips from an old cereal or soap carton—about 14 cm for link 1 and 10 cm for link 2. Fold a crease lengthwise if the card bends.",
+   "Ask an adult to pierce small pivot holes near the ends of each strip against a scrap cardboard pad or eraser, never holding the card in your palm.",
+   "Push one paper fastener through the shoulder hole into a sheet of paper, and use a second fastener to join the elbow so both rotating joints give 2 degrees of freedom.",
+   "Draw 0°, 90° and 180° marks around each joint to match a hobby servo's range, and circle the scissoring gap at the elbow where a powered arm could pinch.",
+   "Find four everyday items (such as scissors, a sliding gate, a syringe or a bicycle gear) and record their links, joint types and degrees of freedom."
+  ],
+  "t": [
+   "Schneide zwei feste Streifen aus einer alten Müsli- oder Waschmittelschachtel – etwa 14 cm für Glied 1 und 10 cm für Glied 2. Falte der Länge nach eine Kante, wenn sich die Pappe biegt.",
+   "Bitte einen Erwachsenen, nahe den Enden jedes Streifens kleine Drehlöcher zu stechen – auf einer Restpappe oder einem Radiergummi, die Pappe nie in der Handfläche halten.",
+   "Stecke eine Musterbeutelklammer durch das Schulterloch in ein Blatt Papier und verbinde den Ellbogen mit einer zweiten Klammer, sodass beide Drehgelenke 2 Freiheitsgrade ergeben.",
+   "Zeichne um jedes Gelenk Markierungen bei 0°, 90° und 180°, passend zum Bereich eines Modellbau-Servos, und kreise den scherenartigen Spalt am Ellbogen ein, in dem ein motorisierter Arm quetschen könnte.",
+   "Suche vier Alltagsgegenstände (etwa eine Schere, ein Schiebetor, eine Spritze oder ein Fahrradritzel) und notiere ihre Glieder, Gelenkarten und Freiheitsgrade."
+  ]
+ },
+ "lessons.0.slides.3.note": {
+  "en": "Safety: ask an adult before piercing cardboard, keep fingers and loose sleeves clear of moving joints and gears, never force a powered servo by hand, and use low-voltage batteries only.",
+  "t": "Sicherheit: Frag einen Erwachsenen, bevor du Pappe durchstichst, halte Finger und weite Ärmel von beweglichen Gelenken und Zahnrädern fern, zwinge nie einen eingeschalteten Servo von Hand und nutze nur Kleinspannungs-Batterien."
+ },
+ "lessons.0.slides.3.narration": {
+  "en": "Hold the shoulder still and move only the elbow, then move both—feel what two degrees of freedom really mean.",
+  "t": "Halte die Schulter still und bewege nur den Ellbogen, dann beide – spür, was zwei Freiheitsgrade wirklich bedeuten."
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why would a flexible rubber ruler make a poor link for a picking robot arm?",
+   "When is a fast ungeared DC motor a better choice than a slower geared servo, and why?",
+   "Why does your human arm have 7 degrees of freedom when 6 are already enough to reach a point and tilt?"
+  ],
+  "t": [
+   "Warum wäre ein biegsames Gummilineal ein schlechtes Glied für den Arm eines Kommissionierroboters?",
+   "Wann ist ein schneller Gleichstrommotor ohne Getriebe die bessere Wahl als ein langsamerer Servo mit Getriebe, und warum?",
+   "Warum hat dein Arm 7 Freiheitsgrade, obwohl 6 schon reichen, um einen Punkt zu erreichen und die Hand zu neigen?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "Pick one hinged or sliding object near you: name its links and joint type, count its degrees of freedom, and say whether a robot version would need speed or torque."
+  ],
+  "t": [
+   "Wähle einen Gegenstand mit Scharnier oder Schiebeführung in deiner Nähe: Nenne seine Glieder und seine Gelenkart, zähle seine Freiheitsgrade und sag, ob eine Roboterversion Tempo oder Drehmoment bräuchte."
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "A classroom door: the frame and door leaf are rigid links, the hinge is one rotating joint with 1 degree of freedom, and opening a heavy door smoothly needs geared torque rather than high spin speed.",
+  "t": "Eine Klassenzimmertür: Rahmen und Türblatt sind starre Glieder, das Scharnier ist ein Drehgelenk mit 1 Freiheitsgrad, und eine schwere Tür sanft zu öffnen braucht Drehmoment über ein Getriebe statt hohem Drehtempo."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: Links, joints and muscles",
+  "t": "Folien zum Wiederholen: Glieder, Gelenke und Muskeln"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Worksheet and notes: Links, joints and muscles",
+  "t": "Arbeitsblatt und Notizen: Glieder, Gelenke und Muskeln"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.1.title": {
+  "en": "Motors versus sensors: feeling the move",
+  "t": "Motoren und Sensoren: Bewegung fühlen"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Try the blind-reach challenge at home or school: tap a coin on your desk five times with your eyes open, then five times with your eyes shut while holding a full water bottle, and measure in millimetres how much closed-loop feedback shrinks your error.",
+  "t": "Mach zu Hause oder in der Schule die Blindgriff-Challenge: Tippe fünfmal mit offenen Augen auf eine Münze auf deinem Tisch, dann fünfmal mit geschlossenen Augen, während du eine volle Wasserflasche hältst, und miss in Millimetern, wie stark Rückmeldung im geschlossenen Regelkreis deinen Fehler verkleinert."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "Your two-link cardboard arm from Lesson 1 (or two strips of stiff cardboard and paper fasteners)",
+   "A scrap circle of cardboard, a ruler and a marker pen to make an encoder disc",
+   "A coin or bottle cap and a full water bottle for the blind-reach test"
+  ],
+  "t": [
+   "Dein Papparm mit zwei Gliedern aus Lektion 1 (oder zwei Streifen feste Pappe und Musterbeutelklammern)",
+   "Ein Kreis aus Restpappe, ein Lineal und ein Filzstift für eine Encoderscheibe",
+   "Eine Münze oder ein Flaschendeckel und eine volle Wasserflasche für den Blindgriff-Test"
+  ]
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Motors versus sensors: feeling the move",
+  "t": "Motoren und Sensoren: Bewegung fühlen"
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "Why the arm missed the mango",
+  "t": "Warum der Arm die Mango verfehlte"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Muscles versus senses inside an arm",
+  "t": "Muskeln und Sinne in einem Arm"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "Open-loop timing versus closed-loop feedback",
+  "t": "Steuerung nach Zeit gegen Regelung mit Rückmeldung"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Turning smooth angles into digital steps",
+  "t": "Aus stufenlosen Winkeln werden digitale Schritte"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Safe habits and your challenge",
+  "t": "Sichere Gewohnheiten und deine Challenge"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Okafor's sorting arm lifts an empty cup to shoulder height in 2 seconds, but when he puts a heavy mango in the cup, the same 2-second timer stops halfway up. What is missing?",
+  "t": "Der Sortierarm von Herrn Okafor hebt eine leere Tasse in 2 Sekunden auf Schulterhöhe, doch wenn er eine schwere Mango in die Tasse legt, stoppt derselbe 2-Sekunden-Timer auf halber Höhe. Was fehlt?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Feedback from an angle sensor so the controller knows whether the joint actually reached the target",
+  "t": "Rückmeldung von einem Winkelsensor, damit der Controller weiß, ob das Gelenk das Ziel wirklich erreicht hat"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "A shorter timer of 1 second so the motor stops even earlier",
+  "t": "Ein kürzerer Timer von 1 Sekunde, damit der Motor noch früher stoppt"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "A loudspeaker that beeps when the 2 seconds finish",
+  "t": "Ein Lautsprecher, der piept, wenn die 2 Sekunden vorbei sind"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "Running a motor on a timer alone is open-loop control: the controller never checks where the arm really is, so a heavier mango slows the motor down and makes it stop short. Adding an angle sensor closes the loop so the controller keeps driving the motor until the joint reaches the target angle.",
+  "t": "Einen Motor nur nach Timer laufen zu lassen, ist Steuerung im offenen Regelkreis: Der Controller prüft nie, wo der Arm wirklich ist, also bremst eine schwerere Mango den Motor und er bleibt zu früh stehen. Ein Winkelsensor schließt den Kreis: Der Controller treibt den Motor so lange an, bis das Gelenk den Zielwinkel erreicht."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Muscles, senses and closing the loop",
+  "t": "Muskeln, Sinne und der geschlossene Regelkreis"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "In Level 1 you met the robot loop—sense, decide, act—and in Lesson 1 you saw how rigid links, joints, geared DC motors and servos build an arm's body. Inside any robot arm, components divide into two clear jobs. Actuators are the muscles: DC motors, servos and motorized grippers spend electrical energy to push, pull and turn joints. Sensors never push or lift anything at all; instead, they measure physical quantities and turn them into numbers for the controller.\n\nShut your eyes for a second and touch the tip of your nose with your index finger. You succeeded without looking because tiny stretch sensors inside your muscles and joints constantly tell your brain how bent your shoulder and elbow are. Engineers give robots two families of sensors for the same reason. Internal sensors feel the robot's own body: a rotary encoder counts ticks on a spinning shaft, a potentiometer inside a servo measures the joint's angle, and a limit switch clicks when a link reaches the end of its safe travel. External sensors measure the outside world: a touch switch on a gripper feels when fingers close on a mango, an ultrasonic or infrared distance sensor measures how many centimetres away a crate sits, and a camera captures a view of the table (which you will explore in Level 3).\n\nWhy bother measuring a joint if your code already told the motor to move? Suppose you drive a geared DC motor using open-loop control: \"spin forward at half power for 2 seconds, then stop.\" No sensor checks the outcome. With an empty gripper and a full battery pack, 2 seconds might lift the link neatly to 90 degrees. Place a full water bottle in the gripper, or let the battery drain by afternoon, and the motor turns more slowly—after 2 seconds the arm stops around 55 degrees. If a delivery cart's wheel slips on a dusty clinic corridor, a timed program never notices and every turn after that drifts further off line.\n\nClosed-loop control solves this by feeding sensor readings back to the controller many times each second. If the target angle is 90 degrees and the rotary encoder currently reads 74 degrees, the controller subtracts to find a 16-degree error and keeps powering the motor until that error shrinks near zero. That is what happens inside the hobby servo you met in Lesson 1: hidden under its small plastic shell sit a DC motor, reduction gears, a controller circuit and an angle sensor working as a closed-loop team. Pull a powered servo horn slightly off target with a heavier load and it immediately pushes back.\n\nIn the physical world, an angle sweeps smoothly through every fraction of a degree, yet a microcontroller only stores whole digital numbers. A slotted encoder disc or an analog-to-digital converter (ADC) slices smooth readings into fixed steps, and the fineness of those steps is its resolution. Cut 20 slots around a 360-degree cardboard disc and each count equals 18 degrees—any wiggle smaller than 18 degrees is invisible to the controller. Likewise, a 3-bit ADC splits a sensor's voltage into just 8 steps (0 to 7), covering 22.5 degrees per step across a 180-degree joint, whereas a 10-bit ADC splits the same range into 1,024 steps (0 to 1,023), finer than a fifth of a degree. Sampling speed matters too: read a sensor too slowly while an arm swings fast, and the arm can overshoot between checks (and on fast-changing signals, slow sampling creates false slow readings called aliasing).\n\nFeedback makes robots reliable, but broken feedback creates a real hazard. If an angle sensor's wire shakes loose so its reading stays stuck at zero while the arm moves, the controller believes the joint has not budged and drives the motor at full strength into the frame. Real robots prevent runaway motion with mechanical stops, limit switches and emergency stops. In school projects, always use low-voltage battery packs only, unplug power before fixing loose wires, check sensor readings by hand before turning motors on, and keep hands outside a powered arm's reach.",
+  "t": "Auf Niveau 1 hast du die Roboterschleife kennengelernt – wahrnehmen, entscheiden, handeln –, und in Lektion 1 hast du gesehen, wie starre Glieder, Gelenke, Getriebemotoren und Servos den Körper eines Arms bilden. In jedem Roboterarm teilen sich die Bauteile zwei klare Aufgaben. Aktoren sind die Muskeln: Gleichstrommotoren, Servos und motorisierte Greifer verbrauchen elektrische Energie, um Gelenke zu drücken, zu ziehen und zu drehen. Sensoren drücken oder heben nie etwas; stattdessen messen sie physikalische Größen und machen daraus Zahlen für den Controller.\n\nSchließ für eine Sekunde die Augen und berühre mit dem Zeigefinger deine Nasenspitze. Das klappt ohne Hinsehen, weil winzige Dehnungssensoren in deinen Muskeln und Gelenken deinem Gehirn ständig melden, wie stark Schulter und Ellbogen gebeugt sind. Ingenieure geben Robotern aus demselben Grund zwei Familien von Sensoren. Interne Sensoren fühlen den eigenen Körper des Roboters: Ein Drehgeber (Encoder) zählt Striche auf einer drehenden Welle, ein Potentiometer in einem Servo misst den Gelenkwinkel, und ein Endschalter klickt, wenn ein Glied das Ende seines sicheren Wegs erreicht. Externe Sensoren messen die Außenwelt: Ein Tastschalter am Greifer spürt, wann sich die Finger um eine Mango schließen, ein Ultraschall- oder Infrarot-Abstandssensor misst, wie viele Zentimeter eine Kiste entfernt ist, und eine Kamera nimmt ein Bild des Tisches auf (das erkundest du auf Niveau 3).\n\nWarum ein Gelenk messen, wenn dein Code dem Motor schon gesagt hat, dass er sich bewegen soll? Angenommen, du steuerst einen Getriebe-Gleichstrommotor im offenen Regelkreis: „Dreh 2 Sekunden lang mit halber Kraft vorwärts, dann stopp.“ Kein Sensor prüft das Ergebnis. Mit leerem Greifer und vollem Akku heben 2 Sekunden das Glied vielleicht sauber auf 90 Grad. Leg eine volle Wasserflasche in den Greifer oder lass den Akku bis zum Nachmittag leerer werden, und der Motor dreht langsamer – nach 2 Sekunden bleibt der Arm bei etwa 55 Grad stehen. Rutscht das Rad eines Lieferwagens auf einem staubigen Klinikflur durch, merkt ein zeitgesteuertes Programm das nie, und jede weitere Kurve weicht noch mehr von der Linie ab.\n\nRegelung im geschlossenen Regelkreis löst das, indem sie Sensorwerte viele Male pro Sekunde an den Controller zurückmeldet. Ist der Zielwinkel 90 Grad und zeigt der Drehgeber gerade 74 Grad, rechnet der Controller die Differenz aus, findet einen Fehler von 16 Grad und versorgt den Motor weiter, bis dieser Fehler fast null ist. Genau das passiert im Modellbau-Servo aus Lektion 1: Unter seinem kleinen Kunststoffgehäuse arbeiten ein Gleichstrommotor, Untersetzungszahnräder, eine Steuerschaltung und ein Winkelsensor als Team im geschlossenen Regelkreis. Zieh den Hebel eines eingeschalteten Servos mit einer schwereren Last ein wenig vom Ziel weg, und er drückt sofort zurück.\n\nIn der echten Welt durchläuft ein Winkel stufenlos jeden Bruchteil eines Grads, doch ein Mikrocontroller speichert nur ganze digitale Zahlen. Eine geschlitzte Encoderscheibe oder ein Analog-Digital-Wandler (ADC) zerlegt stufenlose Messwerte in feste Schritte, und wie fein diese Schritte sind, ist seine Auflösung. Schneide 20 Schlitze in eine 360-Grad-Pappscheibe, und jeder Zählschritt entspricht 18 Grad – jede Bewegung unter 18 Grad ist für den Controller unsichtbar. Ebenso teilt ein 3-Bit-ADC die Spannung eines Sensors in nur 8 Schritte (0 bis 7), also 22,5 Grad pro Schritt bei einem 180-Grad-Gelenk, während ein 10-Bit-ADC denselben Bereich in 1.024 Schritte (0 bis 1.023) teilt – feiner als ein Fünftel Grad. Auch die Abtastrate zählt: Liest du einen Sensor zu langsam aus, während ein Arm schnell schwenkt, kann der Arm zwischen zwei Messungen übers Ziel hinausschießen (und bei sich schnell ändernden Signalen erzeugt langsames Abtasten falsche, scheinbar langsame Werte – das nennt man Aliasing).\n\nRückmeldung macht Roboter zuverlässig, aber eine kaputte Rückmeldung ist eine echte Gefahr. Löst sich der Draht eines Winkelsensors und bleibt sein Wert bei null hängen, während sich der Arm bewegt, glaubt der Controller, das Gelenk habe sich nicht gerührt, und treibt den Motor mit voller Kraft in den Rahmen. Echte Roboter verhindern solches Durchgehen mit mechanischen Anschlägen, Endschaltern und Not-Aus-Schaltern. Bei Schulprojekten gilt: nur Kleinspannungs-Akkus verwenden, vor dem Reparieren loser Drähte den Strom trennen, Sensorwerte von Hand prüfen, bevor die Motoren eingeschaltet werden, und die Hände aus der Reichweite eines eingeschalteten Arms halten."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Rotary encoder",
+  "t": "Drehgeber (Encoder)"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "An internal sensor on a joint or wheel shaft that counts ticks to measure how far and how fast it turns.",
+  "t": "Ein interner Sensor an der Welle eines Gelenks oder Rads, der Striche zählt, um zu messen, wie weit und wie schnell sie sich dreht."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Open-loop control",
+  "t": "Offener Regelkreis (Steuerung)"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "Driving an actuator by timing or power alone without checking a sensor to see whether it reached the goal.",
+  "t": "Einen Aktor nur nach Zeit oder Leistung ansteuern, ohne mit einem Sensor zu prüfen, ob er das Ziel erreicht hat."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "Closed-loop control",
+  "t": "Geschlossener Regelkreis (Regelung)"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "Feeding sensor readings back to the controller so it compares actual position with the target and corrects errors.",
+  "t": "Sensorwerte an den Controller zurückmelden, damit er die tatsächliche Position mit dem Ziel vergleicht und Fehler korrigiert."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "Analog-to-digital converter (ADC)",
+  "t": "Analog-Digital-Wandler (ADC)"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "A circuit that samples a smooth electrical signal from a sensor and turns it into whole digital numbers.",
+  "t": "Eine Schaltung, die ein stufenloses elektrisches Sensorsignal abtastet und in ganze digitale Zahlen umwandelt."
+ },
+ "lessons.1.steps.1.keyTerms.4.term": {
+  "en": "Resolution",
+  "t": "Auflösung"
+ },
+ "lessons.1.steps.1.keyTerms.4.def": {
+  "en": "The smallest change in angle or distance a digital sensor can detect; smaller steps give higher resolution.",
+  "t": "Die kleinste Änderung von Winkel oder Abstand, die ein digitaler Sensor erkennen kann; kleinere Schritte bedeuten höhere Auflösung."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "You cut a cardboard encoder disc with 12 evenly spaced slots around the full 360° circle and attach it to your cardboard arm's shoulder joint. What is the smallest rotation a single slot count can detect?",
+  "t": "Du schneidest eine Encoderscheibe aus Pappe mit 12 gleichmäßig verteilten Schlitzen rund um den vollen 360°-Kreis und befestigst sie am Schultergelenk deines Papparms. Welche kleinste Drehung kann ein einzelner Schlitz-Zählschritt erkennen?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "12°",
+  "t": "12°"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "30°",
+  "t": "30°"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "360°",
+  "t": "360°"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "Dividing the full 360° circle into 12 equal wedges gives 360° ÷ 12 = 30° per slot. Any movement smaller than 30° stays inside a single gap, so the digital count does not change until the next slot passes the pointer or light beam.",
+  "t": "Den vollen 360°-Kreis in 12 gleiche Stücke zu teilen, ergibt 360° ÷ 12 = 30° pro Schlitz. Jede Bewegung unter 30° bleibt innerhalb einer Lücke, also ändert sich der digitale Zählwert erst, wenn der nächste Schlitz am Zeiger oder Lichtstrahl vorbeikommt."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Match each part of a tomato-packing robot arm to the exact job it performs.",
+  "t": "Ordne jedes Teil eines Roboterarms zum Verpacken von Tomaten genau seiner Aufgabe zu."
+ },
+ "lessons.1.steps.3.pairs.0.left": {
+  "en": "Geared DC motor at the shoulder",
+  "t": "Getriebe-Gleichstrommotor an der Schulter"
+ },
+ "lessons.1.steps.3.pairs.0.right": {
+  "en": "Actuator: turns electrical power into torque to lift the heavy arm",
+  "t": "Aktor: wandelt elektrische Leistung in Drehmoment, um den schweren Arm zu heben"
+ },
+ "lessons.1.steps.3.pairs.1.left": {
+  "en": "Rotary encoder on the elbow shaft",
+  "t": "Drehgeber an der Ellbogenwelle"
+ },
+ "lessons.1.steps.3.pairs.1.right": {
+  "en": "Internal sensor: counts shaft ticks to measure how bent the elbow is",
+  "t": "Interner Sensor: zählt Wellenstriche, um zu messen, wie stark der Ellbogen gebeugt ist"
+ },
+ "lessons.1.steps.3.pairs.2.left": {
+  "en": "Limit switch at the base stop",
+  "t": "Endschalter am Anschlag der Basis"
+ },
+ "lessons.1.steps.3.pairs.2.right": {
+  "en": "Internal sensor: clicks when a joint reaches the edge of its safe range",
+  "t": "Interner Sensor: klickt, wenn ein Gelenk den Rand seines sicheren Bereichs erreicht"
+ },
+ "lessons.1.steps.3.pairs.3.left": {
+  "en": "Touch switch on the gripper pads",
+  "t": "Tastschalter an den Greiferpolstern"
+ },
+ "lessons.1.steps.3.pairs.3.right": {
+  "en": "External sensor: feels the moment the fingers grip a tomato",
+  "t": "Externer Sensor: spürt den Moment, in dem die Finger eine Tomate greifen"
+ },
+ "lessons.1.steps.3.pairs.4.left": {
+  "en": "Ultrasonic sensor on the wrist",
+  "t": "Ultraschallsensor am Handgelenk"
+ },
+ "lessons.1.steps.3.pairs.4.right": {
+  "en": "External sensor: measures how many centimetres away a crate sits",
+  "t": "Externer Sensor: misst, wie viele Zentimeter eine Kiste entfernt ist"
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "Only the geared DC motor spends power to move the arm, making it an actuator. The rotary encoder and base limit switch measure the arm's own joints (internal sensors), while the gripper touch switch and ultrasonic wrist sensor measure objects outside the robot (external sensors).",
+  "t": "Nur der Getriebemotor verbraucht Energie, um den Arm zu bewegen – er ist ein Aktor. Drehgeber und Endschalter an der Basis messen die eigenen Gelenke des Arms (interne Sensoren), während Tastschalter am Greifer und Ultraschallsensor am Handgelenk Gegenstände außerhalb des Roboters messen (externe Sensoren)."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "A hobby servo holds a 60° angle even when you clip a heavier weight onto its link, because it uses open-loop timing with no sensor inside.",
+  "t": "Ein Modellbau-Servo hält einen Winkel von 60°, auch wenn du ein schwereres Gewicht an sein Glied hängst, weil er mit einem Timer im offenen Regelkreis ohne Sensor im Inneren arbeitet."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "A hobby servo is a closed-loop system: inside its case, an angle sensor continually reports the shaft's real angle to a small controller circuit. When extra weight pulls the link below 60°, the sensor spots the drop and the controller feeds more power to the motor to push it back. Open-loop timing has no sensor, so it could never notice the sag.",
+  "t": "Ein Modellbau-Servo ist ein geschlossener Regelkreis: In seinem Gehäuse meldet ein Winkelsensor ständig den echten Wellenwinkel an eine kleine Steuerschaltung. Zieht zusätzliches Gewicht das Glied unter 60°, bemerkt der Sensor das Absinken, und der Controller gibt dem Motor mehr Leistung, um es zurückzudrücken. Ein Timer im offenen Regelkreis hat keinen Sensor und könnte das Absacken nie bemerken."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "Try it: adjust the bit depth (resolution) and sampling rate to see how a smooth sensor signal turns into digital steps, and spot when coarse steps or slow sampling hide real motion",
+  "t": "Probier es aus: Stelle Bittiefe (Auflösung) und Abtastrate ein, um zu sehen, wie ein stufenloses Sensorsignal zu digitalen Schritten wird, und erkenne, wann grobe Schritte oder langsames Abtasten echte Bewegung verbergen"
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "A closed-loop robot arm lifts a medicine box to a target shoulder angle of 90°. Put one feedback cycle in order.",
+  "t": "Ein Roboterarm mit geschlossenem Regelkreis hebt eine Medikamentenbox auf einen Schulter-Zielwinkel von 90°. Bring einen Rückmeldezyklus in die richtige Reihenfolge."
+ },
+ "lessons.1.steps.6.steps.0": {
+  "en": "The main program sets the shoulder's target angle to 90°",
+  "t": "Das Hauptprogramm setzt den Zielwinkel der Schulter auf 90°"
+ },
+ "lessons.1.steps.6.steps.1": {
+  "en": "The rotary encoder measures the shoulder's current angle as 74°",
+  "t": "Der Drehgeber misst den aktuellen Schulterwinkel: 74°"
+ },
+ "lessons.1.steps.6.steps.2": {
+  "en": "The controller subtracts 74° from 90° to find a 16° error",
+  "t": "Der Controller zieht 74° von 90° ab und findet einen Fehler von 16°"
+ },
+ "lessons.1.steps.6.steps.3": {
+  "en": "The controller powers the shoulder motor upward to shrink the error",
+  "t": "Der Controller treibt den Schultermotor nach oben, um den Fehler zu verkleinern"
+ },
+ "lessons.1.steps.6.steps.4": {
+  "en": "The encoder reads again, and once the joint reaches 90° the controller holds it steady",
+  "t": "Der Drehgeber misst erneut, und sobald das Gelenk 90° erreicht, hält der Controller es ruhig"
+ },
+ "lessons.1.steps.6.explain": {
+  "en": "Closed-loop control always compares the target with a fresh sensor reading first, calculates the error, drives the actuator to reduce that error, and immediately measures again so the arm stops on target instead of guessing.",
+  "t": "Regelung im geschlossenen Kreis vergleicht immer zuerst das Ziel mit einem frischen Sensorwert, berechnet den Fehler, treibt den Aktor an, um ihn zu verkleinern, und misst sofort wieder – so stoppt der Arm am Ziel, statt zu raten."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Tunde upgrades a robot arm's joint angle sensor from a 3-bit ADC (8 levels across 180°) to a 10-bit ADC (1,024 levels across 180°). Which of these statements are true? Choose all that apply.",
+  "t": "Tunde rüstet den Winkelsensor eines Robotergelenks von einem 3-Bit-ADC (8 Stufen über 180°) auf einen 10-Bit-ADC (1.024 Stufen über 180°) auf. Welche Aussagen stimmen? Wähle alle zutreffenden aus."
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "With the 3-bit ADC, the arm can shift by 10° inside one step without the digital reading changing.",
+  "t": "Mit dem 3-Bit-ADC kann sich der Arm innerhalb eines Schritts um 10° bewegen, ohne dass sich der digitale Wert ändert."
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "With the 10-bit ADC, each digital step covers less than 0.2°, giving much finer resolution.",
+  "t": "Mit dem 10-Bit-ADC deckt jeder digitale Schritt weniger als 0,2° ab, also eine viel feinere Auflösung."
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "Upgrading the ADC automatically doubles the motor's lifting torque without changing gears.",
+  "t": "Der bessere ADC verdoppelt automatisch das Hebe-Drehmoment des Motors, ohne die Zahnräder zu ändern."
+ },
+ "lessons.1.steps.7.options.3.text": {
+  "en": "Even with a 10-bit ADC, reading the sensor only once every 5 seconds during a fast swing lets the arm overshoot.",
+  "t": "Selbst mit einem 10-Bit-ADC lässt das Auslesen des Sensors nur alle 5 Sekunden bei einem schnellen Schwenk den Arm übers Ziel hinausschießen."
+ },
+ "lessons.1.steps.7.options.4.text": {
+  "en": "The 10-bit ADC turns the sensor into an actuator that can push the link by itself.",
+  "t": "Der 10-Bit-ADC macht den Sensor zu einem Aktor, der das Glied selbst bewegen kann."
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Across 180°, 8 levels equal 22.5° per step (so a 10° shift can hide inside one step), whereas 1,024 levels equal about 0.18° per step. However, fine bit depth still needs fast enough sampling to catch rapid movement, and better sensing never adds motor torque or turns a sensor into an actuator.",
+  "t": "Über 180° ergeben 8 Stufen 22,5° pro Schritt (eine Bewegung um 10° kann sich also in einem Schritt verstecken), während 1.024 Stufen etwa 0,18° pro Schritt ergeben. Eine hohe Bittiefe braucht aber trotzdem eine ausreichend schnelle Abtastung, um rasche Bewegungen zu erfassen, und besseres Messen fügt nie Motordrehmoment hinzu oder macht aus einem Sensor einen Aktor."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Complete the summary of how a closed-loop joint stays accurate.",
+  "t": "Vervollständige die Zusammenfassung, wie ein Gelenk mit geschlossenem Regelkreis genau bleibt."
+ },
+ "lessons.1.steps.8.sentence": {
+  "en": [
+   "In a closed-loop arm, an ",
+   {
+    "blank": 0
+   },
+   " like a motor creates motion, a ",
+   {
+    "blank": 1
+   },
+   " like an encoder reports the real angle, and finer digital steps give higher ",
+   {
+    "blank": 2
+   },
+   "."
+  ],
+  "t": [
+   "In einem Arm mit geschlossenem Regelkreis erzeugt ein ",
+   {
+    "blank": 0
+   },
+   " wie ein Motor die Bewegung, ein ",
+   {
+    "blank": 1
+   },
+   " wie ein Drehgeber meldet den echten Winkel, und feinere digitale Schritte ergeben eine höhere ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.1.steps.8.bank": {
+  "en": [
+   "actuator",
+   "sensor",
+   "resolution",
+   "open-loop timer",
+   "gearbox"
+  ],
+  "t": [
+   "Aktor",
+   "Sensor",
+   "Auflösung",
+   "Timer im offenen Kreis",
+   "Getriebe"
+  ]
+ },
+ "lessons.1.steps.8.answers": {
+  "en": [
+   "actuator",
+   "sensor",
+   "resolution"
+  ],
+  "t": [
+   "Aktor",
+   "Sensor",
+   "Auflösung"
+  ]
+ },
+ "lessons.1.steps.8.explain": {
+  "en": "Actuators produce physical movement, sensors measure what actually happened, and resolution describes how fine each digital measurement step is. A gearbox trades speed for torque, and an open-loop timer guesses without checking.",
+  "t": "Aktoren erzeugen körperliche Bewegung, Sensoren messen, was wirklich passiert ist, und die Auflösung beschreibt, wie fein jeder digitale Messschritt ist. Ein Getriebe tauscht Tempo gegen Drehmoment, und ein Timer im offenen Kreis rät, ohne zu prüfen."
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "What should Mina do first?",
+  "t": "Was sollte Mina zuerst tun?"
+ },
+ "lessons.1.steps.9.who": {
+  "en": "Mina, 14",
+  "t": "Mina, 14"
+ },
+ "lessons.1.steps.9.initial": {
+  "en": "M",
+  "t": "M"
+ },
+ "lessons.1.steps.9.situation": {
+  "en": "Mina and her science club test a battery-powered arm built to lift seed packets to 45°. As soon as they switch it on, the arm slams past 45° into its wooden stop and keeps buzzing hard. Mina spots a loose wire hanging off the joint's angle sensor.",
+  "t": "Mina und ihr Wissenschaftsclub testen einen batteriebetriebenen Arm, der Samentütchen auf 45° heben soll. Sobald sie ihn einschalten, schießt der Arm über 45° hinaus, knallt gegen seinen Holzanschlag und brummt weiter heftig. Mina entdeckt einen losen Draht, der vom Winkelsensor des Gelenks herunterhängt."
+ },
+ "lessons.1.steps.9.choices.0.label": {
+  "en": "Grab the arm with her hand to force it back to 45° while a friend pushes the loose sensor wire in.",
+  "t": "Den Arm mit der Hand packen und auf 45° zurückzwingen, während eine Freundin den losen Sensordraht wieder einsteckt."
+ },
+ "lessons.1.steps.9.choices.0.consequence": {
+  "en": "Never put hands on a live, straining robot arm or rewire a powered circuit. Because the disconnected sensor reports no motion, the closed-loop controller is driving the motor at full torque and can pinch fingers or strip gears.",
+  "t": "Fass nie einen eingeschalteten, kraftvoll drückenden Roboterarm an und verkabele nie eine Schaltung unter Strom neu. Weil der getrennte Sensor keine Bewegung meldet, treibt der Controller den Motor mit vollem Drehmoment an und kann Finger quetschen oder Zahnräder zerstören."
+ },
+ "lessons.1.steps.9.choices.1.label": {
+  "en": "Hit the stop switch and unplug the battery pack first, refasten the sensor wire once everything is still, then test sensor readings by hand before powering the motor.",
+  "t": "Den Stoppschalter drücken und zuerst den Akku abstecken, den Sensordraht wieder befestigen, wenn alles stillsteht, und dann die Sensorwerte von Hand prüfen, bevor der Motor Strom bekommt."
+ },
+ "lessons.1.steps.9.choices.1.consequence": {
+  "en": "Cutting power immediately stops the runaway actuator safely. Checking that the sensor numbers change smoothly while moving the unpowered joint gently proves the feedback loop works before the motor gets power again.",
+  "t": "Den Strom zu trennen, stoppt den durchgehenden Aktor sofort und sicher. Zu prüfen, ob sich die Sensorzahlen gleichmäßig ändern, während man das stromlose Gelenk sanft bewegt, beweist, dass die Rückmeldung funktioniert, bevor der Motor wieder Strom bekommt."
+ },
+ "lessons.1.steps.9.choices.2.label": {
+  "en": "Leave the sensor wire unplugged and add more batteries so the motor pushes past the buzzing.",
+  "t": "Den Sensordraht abgesteckt lassen und mehr Batterien einsetzen, damit der Motor über das Brummen hinaus drückt."
+ },
+ "lessons.1.steps.9.choices.2.consequence": {
+  "en": "Extra voltage can overheat a low-voltage motor and snap the frame. Without the sensor connected, closed-loop feedback stays blind and the motor will keep driving into the stop.",
+  "t": "Mehr Spannung kann einen Kleinspannungsmotor überhitzen und den Rahmen brechen lassen. Ohne angeschlossenen Sensor bleibt die Rückmeldung blind, und der Motor drückt weiter gegen den Anschlag."
+ },
+ "lessons.1.steps.10.prompt": {
+  "en": "Think of a machine or job in your home, farm, clinic or town that runs on a blind timer or guesswork today. Which sensor would turn it into a closed-loop system, and what mistake would that prevent?",
+  "t": "Denk an eine Maschine oder Aufgabe bei dir zu Hause, auf dem Hof, in der Klinik oder in deinem Ort, die heute mit einem blinden Timer oder nach Gefühl läuft. Welcher Sensor würde daraus einen geschlossenen Regelkreis machen, und welchen Fehler würde das verhindern?"
+ },
+ "lessons.1.steps.10.placeholder": {
+  "en": "For example: “Our rooftop water pump runs on a 30-minute timer and sometimes overflows when pressure is high. A float switch near the top of the tank would stop the pump right when the tank is full.”",
+  "t": "Zum Beispiel: „Unsere Wasserpumpe auf dem Dach läuft mit einem 30-Minuten-Timer und läuft bei hohem Druck manchmal über. Ein Schwimmerschalter oben im Tank würde die Pumpe genau dann stoppen, wenn der Tank voll ist.“"
+ },
+ "lessons.1.steps.11.prompt": {
+  "en": "Project: Blind reach and cardboard encoder",
+  "t": "Projekt: Blindgriff und Encoder aus Pappe"
+ },
+ "lessons.1.steps.11.task": {
+  "en": "Part 1 (Open-loop vs closed-loop test): Place a coin 25 cm in front of you on a flat desk. First, tap the centre of the coin 5 times with your eyes open and record your miss distance in millimetres. Second, look at the coin once, shut your eyes, touch your shoulder and try to tap the coin 5 times, having a friend or family member measure each miss in millimetres. Third, repeat the eyes-shut test while holding a full water bottle in that hand so extra load pulls your arm down.\n\nPart 2 (Cardboard encoder): Cut a 6 cm cardboard circle, divide its rim into equal wedges with a ruler and marker (such as 12 wedges of 30° or 24 wedges of 15°), slip it onto the shoulder paper fastener of your Lesson 1 cardboard arm with a fixed pointer drawn on the base, and calculate its resolution in degrees per wedge. Cut cardboard carefully on a desk, and if you also try an optional micro:bit or Arduino servo, use low-voltage batteries only, unplug before rewiring, and keep fingers clear of moving links.",
+  "t": "Teil 1 (Test offener gegen geschlossenen Regelkreis): Leg eine Münze 25 cm vor dir auf einen flachen Tisch. Tippe zuerst 5-mal mit offenen Augen auf die Mitte der Münze und notiere deine Abweichung in Millimetern. Schau dir dann die Münze einmal an, schließ die Augen, berühre deine Schulter und versuche 5-mal, die Münze zu treffen, während ein Freund oder ein Familienmitglied jede Abweichung in Millimetern misst. Wiederhole drittens den Test mit geschlossenen Augen und halte dabei eine volle Wasserflasche in dieser Hand, damit die zusätzliche Last deinen Arm nach unten zieht.\n\nTeil 2 (Encoder aus Pappe): Schneide einen Pappkreis mit 6 cm Durchmesser aus, teile seinen Rand mit Lineal und Filzstift in gleiche Stücke (zum Beispiel 12 Stücke à 30° oder 24 Stücke à 15°), steck ihn auf die Schulterklammer deines Papparms aus Lektion 1, zeichne einen festen Zeiger auf die Unterlage und berechne seine Auflösung in Grad pro Stück. Schneide die Pappe vorsichtig auf einem Tisch, und wenn du zusätzlich einen optionalen micro:bit- oder Arduino-Servo ausprobierst, nutze nur Kleinspannungs-Batterien, trenne vor dem Umstecken den Strom und halte die Finger von beweglichen Gliedern fern."
+ },
+ "lessons.1.steps.11.deliverable": {
+  "en": "A photo of your 3-trial error table next to your cardboard arm with its encoder disc, plus three sentences explaining how the water bottle changed your eyes-shut accuracy and what resolution your disc achieved.",
+  "t": "Ein Foto deiner Fehlertabelle mit 3 Versuchen neben deinem Papparm mit Encoderscheibe, dazu drei Sätze, die erklären, wie die Wasserflasche deine Genauigkeit mit geschlossenen Augen verändert hat und welche Auflösung deine Scheibe erreicht."
+ },
+ "lessons.1.steps.11.rubric.0.criterion": {
+  "en": "I can: run and record an open-loop versus closed-loop reach test with and without a heavy load.",
+  "t": "Ich kann: einen Greiftest im offenen gegen den geschlossenen Regelkreis mit und ohne schwere Last durchführen und aufzeichnen."
+ },
+ "lessons.1.steps.11.rubric.1.criterion": {
+  "en": "I can: attach a divided encoder disc to a cardboard joint and calculate its resolution in degrees per step.",
+  "t": "Ich kann: eine eingeteilte Encoderscheibe an einem Pappgelenk befestigen und ihre Auflösung in Grad pro Schritt berechnen."
+ },
+ "lessons.1.steps.11.rubric.2.criterion": {
+  "en": "I can: separate actuators, internal sensors and external sensors in a robot arm and explain safe sensor checks.",
+  "t": "Ich kann: Aktoren, interne Sensoren und externe Sensoren in einem Roboterarm unterscheiden und sichere Sensorprüfungen erklären."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Motors versus sensors: feeling the move",
+  "t": "Motoren und Sensoren: Bewegung fühlen"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "Robotics, Level 2, Lesson 2",
+  "t": "Robotik, Niveau 2, Lektion 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "How does a robot arm know its elbow really reached 90 degrees when a heavy mango pulls it down?",
+  "t": "Woher weiß ein Roboterarm, dass sein Ellbogen wirklich 90 Grad erreicht hat, wenn eine schwere Mango ihn nach unten zieht?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Separate actuators that create motion from internal and external sensors that measure the robot and its world.",
+   "Explain why closed-loop feedback beats blind open-loop timing when loads change or bumps happen.",
+   "See how smooth physical angles and distances turn into whole digital numbers with limited resolution."
+  ],
+  "t": [
+   "Aktoren, die Bewegung erzeugen, von internen und externen Sensoren unterscheiden, die den Roboter und seine Umgebung messen.",
+   "Erklären, warum Rückmeldung im geschlossenen Regelkreis blinde Zeitsteuerung schlägt, wenn sich die Last ändert oder es Stöße gibt.",
+   "Sehen, wie stufenlose physikalische Winkel und Abstände zu ganzen digitalen Zahlen mit begrenzter Auflösung werden."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Closing the loop",
+  "t": "Den Regelkreis schließen"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Actuators move; internal and external sensors measure",
+   "Open-loop timers guess and drift under heavy loads",
+   "Closed-loop feedback measures error and corrects it fast",
+   "More encoder slots and ADC bits give finer resolution"
+  ],
+  "t": [
+   "Aktoren bewegen; interne und externe Sensoren messen",
+   "Zeitsteuerung im offenen Kreis rät und driftet unter schwerer Last",
+   "Der geschlossene Kreis misst den Fehler und korrigiert ihn schnell",
+   "Mehr Encoderschlitze und ADC-Bits ergeben feinere Auflösung"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Blind reach and cardboard encoder",
+  "t": "Blindgriff und Encoder aus Pappe"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Place a coin 25 cm away and tap 5 times eyes open",
+   "Shut your eyes and tap 5 times; measure each miss in mm",
+   "Repeat eyes shut while holding a full water bottle",
+   "Divide a 6 cm cardboard disc into equal angle wedges",
+   "Fit the disc to your cardboard arm and find its resolution"
+  ],
+  "t": [
+   "Leg eine Münze 25 cm weit weg und tippe 5-mal mit offenen Augen",
+   "Schließ die Augen und tippe 5-mal; miss jede Abweichung in mm",
+   "Wiederhole mit geschlossenen Augen und voller Wasserflasche in der Hand",
+   "Teile eine 6-cm-Pappscheibe in gleiche Winkelstücke",
+   "Setz die Scheibe auf deinen Papparm und bestimme ihre Auflösung"
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Draw a table with three rows: eyes open (closed-loop), eyes shut unloaded (open-loop), and eyes shut holding a water bottle (open-loop under load).",
+   "Place a coin 25 cm in front of you on your desk. Touch your shoulder before every reach, then tap the coin 5 times for each row while a partner measures each miss in millimetres.",
+   "Compare your average miss across the three rows and notice which direction the heavy water bottle pulled your hand when your eyes could not correct it.",
+   "Cut a 6 cm cardboard circle and mark 12 equal wedges (30° each) or 24 equal wedges (15° each) around its edge.",
+   "Slip the disc under the shoulder paper fastener of your Lesson 1 cardboard arm, draw a pointer arrow on the base, and test how far the arm can wiggle inside one wedge without crossing a line."
+  ],
+  "t": [
+   "Zeichne eine Tabelle mit drei Zeilen: Augen offen (geschlossener Kreis), Augen zu ohne Last (offener Kreis) und Augen zu mit Wasserflasche (offener Kreis unter Last).",
+   "Leg eine Münze 25 cm vor dir auf den Tisch. Berühre vor jedem Griff deine Schulter und tippe dann für jede Zeile 5-mal auf die Münze, während ein Partner jede Abweichung in Millimetern misst.",
+   "Vergleiche deine durchschnittliche Abweichung in den drei Zeilen und achte darauf, in welche Richtung die schwere Flasche deine Hand gezogen hat, als deine Augen nicht korrigieren konnten.",
+   "Schneide einen Pappkreis mit 6 cm Durchmesser aus und markiere 12 gleiche Stücke (je 30°) oder 24 gleiche Stücke (je 15°) am Rand.",
+   "Schieb die Scheibe unter die Schulterklammer deines Papparms aus Lektion 1, zeichne einen Zeigerpfeil auf die Unterlage und teste, wie weit sich der Arm innerhalb eines Stücks bewegen kann, ohne eine Linie zu überqueren."
+  ]
+ },
+ "lessons.1.slides.3.note": {
+  "en": "Cut cardboard carefully on a flat desk. If you test an optional servo kit, use low-voltage batteries only, unplug power before changing wires, and keep fingers out of moving links.",
+  "t": "Schneide die Pappe vorsichtig auf einem flachen Tisch. Wenn du ein optionales Servo-Set testest, nutze nur Kleinspannungs-Batterien, trenne vor dem Umstecken der Drähte den Strom und halte die Finger aus beweglichen Gliedern heraus."
+ },
+ "lessons.1.slides.3.narration": {
+  "en": "Notice how quickly an unmeasured error grows as soon as a real load pulls on your arm.",
+  "t": "Achte darauf, wie schnell ein ungemessener Fehler wächst, sobald eine echte Last an deinem Arm zieht."
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let's discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "When is cheap open-loop control still good enough, and when is closed-loop feedback worth the extra sensor?",
+   "Why would a surgical robot need much higher encoder resolution than a gate barrier arm?",
+   "What safety layer stops a closed-loop arm from causing harm if its angle sensor wire breaks?"
+  ],
+  "t": [
+   "Wann reicht eine billige Steuerung im offenen Kreis noch aus, und wann lohnt sich der zusätzliche Sensor für den geschlossenen Kreis?",
+   "Warum bräuchte ein Operationsroboter eine viel höhere Encoder-Auflösung als eine Schranke an einer Einfahrt?",
+   "Welche Sicherheitsschicht verhindert, dass ein Arm mit geschlossenem Regelkreis Schaden anrichtet, wenn der Draht seines Winkelsensors reißt?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "Name one actuator, one internal sensor and one external sensor on a robot arm, and say what happens if a 360° encoder has only 10 slots."
+  ],
+  "t": [
+   "Nenne einen Aktor, einen internen Sensor und einen externen Sensor an einem Roboterarm, und sag, was passiert, wenn ein 360°-Encoder nur 10 Schlitze hat."
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "A motor moves the joint, an encoder feels its angle, a touch switch feels the object, and 10 slots give a coarse 36-degree step that misses smaller moves.",
+  "t": "Ein Motor bewegt das Gelenk, ein Drehgeber fühlt seinen Winkel, ein Tastschalter fühlt den Gegenstand, und 10 Schlitze ergeben einen groben Schritt von 36 Grad, der kleinere Bewegungen übersieht."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Motors versus sensors: feeling the move",
+  "t": "Folien zum Wiederholen: Motoren und Sensoren: Bewegung fühlen"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Worksheet and notes: Motors versus sensors: feeling the move",
+  "t": "Arbeitsblatt und Notizen: Motoren und Sensoren: Bewegung fühlen"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.2.title": {
+  "en": "Forward kinematics and the workspace",
+  "t": "Vorwärtskinematik und Arbeitsraum"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Pin your two-link cardboard arm to a sheet of paper, predict where the tip will land at three angle pairs, then sweep a pencil at the tip to trace its full workspace ring and inner dead zone.",
+  "t": "Befestige deinen Papparm mit zwei Gliedern auf einem Blatt Papier, sag voraus, wo die Spitze bei drei Winkelpaaren landet, und fahr dann mit einem Bleistift an der Spitze herum, um den ganzen Ring seines Arbeitsraums und die innere tote Zone nachzuzeichnen."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "Your two-link cardboard arm from Lesson 1 (two unequal cardboard strips and two split pins or paper fasteners)",
+   "A large sheet of paper or four notebook pages taped together, a ruler and a pencil",
+   "An adult to help if piercing thick cardboard, plus clear desk space"
+  ],
+  "t": [
+   "Dein Papparm mit zwei Gliedern aus Lektion 1 (zwei unterschiedlich lange Pappstreifen und zwei Musterbeutelklammern)",
+   "Ein großes Blatt Papier oder vier zusammengeklebte Heftseiten, ein Lineal und ein Bleistift",
+   "Ein Erwachsener, der beim Durchstechen dicker Pappe hilft, und ein freier Tisch"
+  ]
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Forward kinematics and the workspace",
+  "t": "Vorwärtskinematik und Arbeitsraum"
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "Too close to reach?",
+  "t": "Zu nah, um es zu erreichen?"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Angles to hand position",
+  "t": "Von Winkeln zur Handposition"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "Tracing the workspace ring",
+  "t": "Den Arbeitsraum-Ring nachzeichnen"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "Joint limits and safety lines",
+  "t": "Gelenkgrenzen und Sicherheitslinien"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Recap and try it",
+  "t": "Rückblick und ausprobieren"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Okafor's tabletop sorting arm has a 25 cm upper link and a 15 cm forearm link. Even if both joints spun a full 360°, which tray distance from the shoulder pin could the gripper NEVER reach?",
+  "t": "Der Tisch-Sortierarm von Herrn Okafor hat ein 25 cm langes Oberglied und einen 15 cm langen Unterarm. Selbst wenn sich beide Gelenke ganz um 360° drehen könnten: Welchen Abstand vom Schulterstift könnte der Greifer NIE erreichen?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "6 cm from the shoulder pin",
+  "t": "6 cm vom Schulterstift"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "15 cm from the shoulder pin",
+  "t": "15 cm vom Schulterstift"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "35 cm from the shoulder pin",
+  "t": "35 cm vom Schulterstift"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "When the 15 cm forearm folds all the way back along the 25 cm upper link, the gripper stops at 25 − 15 = 10 cm from the shoulder. Anything closer than 10 cm sits inside the inner dead zone, while 15 cm and 35 cm sit inside the 10 cm to 40 cm workspace ring.",
+  "t": "Wenn sich der 15-cm-Unterarm ganz am 25-cm-Oberglied zurückfaltet, endet der Greifer bei 25 − 15 = 10 cm von der Schulter. Alles, was näher als 10 cm liegt, ist in der inneren toten Zone, während 15 cm und 35 cm im Arbeitsraum-Ring zwischen 10 cm und 40 cm liegen."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "From joint angles to reachable space",
+  "t": "Von Gelenkwinkeln zum erreichbaren Raum"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "In Lesson 1 you built a robot arm from rigid links and rotating joints, and in Lesson 2 you saw how rotary encoders report the exact angle of each joint back to the controller. Once the controller knows those joint angles and the fixed length of every link, how does it know where its hand—called the end-effector—actually sits above the table? Calculating the end-effector's position from known link lengths and joint angles is called forward kinematics.\n\nPicture a flat two-joint arm pinned to a grid desk at the origin (0, 0), where +x points right along the desk edge and +y points straight ahead. Suppose Link 1 (the upper arm) is L1 = 25 cm long and Link 2 (the forearm) is L2 = 15 cm long. Turning the shoulder swings both links together around (0, 0), while bending the elbow turns only Link 2 relative to the direction Link 1 is already pointing. If the shoulder is at 0° and the elbow is straight at 0°, both links line up along +x and the hand lands at (40, 0). Keep the elbow at 0° and turn the shoulder to 90°, and the hand swings straight ahead to (0, 40). Now set the shoulder back to 0° so the elbow sits at (25, 0), and bend the elbow +90° counterclockwise: Link 2 points straight ahead from the elbow, placing the hand at (25, 15). For angles in between, such as 35°, the microcontroller uses cosine and sine—first with the shoulder angle to locate the elbow, then with the combined angle (shoulder + elbow) to step from the elbow to the hand.\n\nIf you hold a pencil in the end-effector and sweep both joints through every angle they allow, the shaded region of every point the tip can touch is the arm's workspace. When both joints can spin a full 360°, stretching the elbow straight (0°) draws an outer circle of radius L1 + L2 (here 25 + 15 = 40 cm). Nothing beyond 40 cm can ever be touched unless you unbolt and move the robot's base. Now try to touch right next to the shoulder pin by folding the elbow all the way back (180°): the 15 cm forearm folds back over the 25 cm upper link and stops at 25 − 15 = 10 cm from (0, 0). Whenever L1 and L2 are unequal, a circular inner dead zone of radius |L1 − L2| opens around the base where the hand cannot reach. Only when the two links have the exact same length (L1 = L2) does |L1 − L2| drop to zero.\n\nReal robot arms rarely trace a complete doughnut ring. Wires, brackets and servo gear stops create joint limits—for instance, a hobby servo often rotates only from 0° to 180°, and the forearm frame hits the upper link before folding flat to 180°. Those joint limits slice wedges out of the outer circle and widen the inner dead zone, turning the workspace into a curved fan or crescent.\n\nEngineers map the workspace before switching any robot on, whether it sorts medicine packs in a clinic dispensary or stacks cartons in a warehouse. Remembering Level 1 safety, nobody should ever stand or reach inside a moving robot's workspace. Safety tape, guards and the red emergency stop button must sit outside L1 + L2—plus the length of any object held in the gripper and a clearance margin—so an operator can stop the machine without entering danger. At the same time, every feeder tray or bin the robot serves must sit inside the shaded workspace, never beyond the outer edge and never trapped inside the inner dead zone.",
+  "t": "In Lektion 1 hast du einen Roboterarm aus starren Gliedern und Drehgelenken gebaut, und in Lektion 2 hast du gesehen, wie Drehgeber dem Controller den genauen Winkel jedes Gelenks melden. Wenn der Controller diese Gelenkwinkel und die feste Länge jedes Glieds kennt – woher weiß er dann, wo seine Hand, der sogenannte Endeffektor, wirklich über dem Tisch ist? Die Position des Endeffektors aus bekannten Gliedlängen und Gelenkwinkeln zu berechnen, heißt Vorwärtskinematik.\n\nStell dir einen flachen Arm mit zwei Gelenken vor, der im Ursprung (0, 0) auf einem karierten Tisch befestigt ist; +x zeigt nach rechts entlang der Tischkante, +y zeigt geradeaus nach vorn. Angenommen, Glied 1 (der Oberarm) ist L1 = 25 cm lang und Glied 2 (der Unterarm) L2 = 15 cm. Dreht sich die Schulter, schwenken beide Glieder zusammen um (0, 0), während das Beugen des Ellbogens nur Glied 2 gegenüber der Richtung dreht, in die Glied 1 schon zeigt. Steht die Schulter auf 0° und ist der Ellbogen gestreckt auf 0°, liegen beide Glieder entlang +x und die Hand landet bei (40, 0). Lass den Ellbogen auf 0° und dreh die Schulter auf 90°, und die Hand schwenkt geradeaus nach (0, 40). Stell die Schulter jetzt zurück auf 0°, sodass der Ellbogen bei (25, 0) liegt, und beuge den Ellbogen um +90° gegen den Uhrzeigersinn: Glied 2 zeigt vom Ellbogen aus geradeaus, und die Hand liegt bei (25, 15). Für Winkel dazwischen, etwa 35°, nutzt der Mikrocontroller Kosinus und Sinus – zuerst mit dem Schulterwinkel, um den Ellbogen zu finden, dann mit dem kombinierten Winkel (Schulter + Ellbogen), um vom Ellbogen zur Hand zu gehen.\n\nHältst du einen Bleistift im Endeffektor und fährst beide Gelenke durch alle erlaubten Winkel, ist die schraffierte Fläche aller Punkte, die die Spitze berühren kann, der Arbeitsraum des Arms. Können sich beide Gelenke ganz um 360° drehen, zeichnet der gestreckte Ellbogen (0°) einen äußeren Kreis mit Radius L1 + L2 (hier 25 + 15 = 40 cm). Nichts jenseits von 40 cm ist je erreichbar, außer du schraubst die Basis des Roboters ab und versetzt sie. Versuch jetzt, direkt neben dem Schulterstift etwas zu berühren, indem du den Ellbogen ganz zurückfaltest (180°): Der 15-cm-Unterarm klappt über das 25-cm-Oberglied zurück und endet bei 25 − 15 = 10 cm von (0, 0). Immer wenn L1 und L2 unterschiedlich lang sind, öffnet sich um die Basis eine kreisförmige innere tote Zone mit Radius |L1 − L2|, die die Hand nicht erreicht. Nur wenn beide Glieder genau gleich lang sind (L1 = L2), sinkt |L1 − L2| auf null.\n\nEchte Roboterarme zeichnen selten einen vollständigen Ring. Kabel, Halterungen und Anschläge in Servos erzeugen Gelenkgrenzen – ein Modellbau-Servo dreht sich zum Beispiel oft nur von 0° bis 180°, und der Unterarmrahmen stößt an das Oberglied, bevor er sich ganz auf 180° falten kann. Diese Gelenkgrenzen schneiden Keile aus dem äußeren Kreis und vergrößern die innere tote Zone, sodass der Arbeitsraum zu einem gebogenen Fächer oder einer Sichel wird.\n\nIngenieure kartieren den Arbeitsraum, bevor sie einen Roboter einschalten – egal, ob er in einer Klinikapotheke Medikamentenpackungen sortiert oder in einem Lager Kartons stapelt. Denk an die Sicherheit aus Niveau 1: Niemand darf im Arbeitsraum eines sich bewegenden Roboters stehen oder hineingreifen. Absperrband, Schutzgitter und der rote Not-Aus-Taster müssen außerhalb von L1 + L2 liegen – plus der Länge jedes Gegenstands im Greifer und einem Sicherheitsabstand –, damit jemand die Maschine stoppen kann, ohne die Gefahrenzone zu betreten. Gleichzeitig muss jede Ablage und jeder Behälter, den der Roboter bedient, im schraffierten Arbeitsraum liegen, nie jenseits des äußeren Rands und nie in der inneren toten Zone gefangen."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Forward kinematics",
+  "t": "Vorwärtskinematik"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "Calculating where the robot's end-effector lands when you know its link lengths and joint angles.",
+  "t": "Berechnen, wo der Endeffektor eines Roboters landet, wenn man seine Gliedlängen und Gelenkwinkel kennt."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "End-effector",
+  "t": "Endeffektor"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "The hand or tool at the tip of a robot arm, such as a gripper, suction cup or marker.",
+  "t": "Die Hand oder das Werkzeug an der Spitze eines Roboterarms, etwa ein Greifer, ein Saugnapf oder ein Stift."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Workspace",
+  "t": "Arbeitsraum"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "The complete region of points that a robot's end-effector can reach.",
+  "t": "Der gesamte Bereich der Punkte, die der Endeffektor eines Roboters erreichen kann."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Inner dead zone",
+  "t": "Innere tote Zone"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "The unreachable space around a two-link arm's base when its links have different lengths, with radius |L1 − L2|.",
+  "t": "Der unerreichbare Raum um die Basis eines Arms mit zwei unterschiedlich langen Gliedern, mit Radius |L1 − L2|."
+ },
+ "lessons.2.steps.1.keyTerms.4.term": {
+  "en": "Joint limits",
+  "t": "Gelenkgrenzen"
+ },
+ "lessons.2.steps.1.keyTerms.4.def": {
+  "en": "The minimum and maximum angles a physical joint can safely turn before stops, wires or brackets block it.",
+  "t": "Der kleinste und größte Winkel, den ein echtes Gelenk sicher drehen kann, bevor Anschläge, Kabel oder Halterungen es blockieren."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "A two-joint arm is pinned at (0, 0) on a flat grid desk, where +x points right and +y points straight ahead. Link 1 is 20 cm and Link 2 is 10 cm. When the shoulder angle is 0° (pointing right) and the elbow bends +90° (pointing straight ahead), where does the gripper land?",
+  "t": "Ein Arm mit zwei Gelenken ist bei (0, 0) auf einem flachen karierten Tisch befestigt; +x zeigt nach rechts, +y geradeaus. Glied 1 ist 20 cm lang, Glied 2 ist 10 cm lang. Wenn der Schulterwinkel 0° ist (nach rechts) und der Ellbogen um +90° gebeugt ist (geradeaus), wo landet der Greifer?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "(30, 0)",
+  "t": "(30, 0)"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "(20, 10)",
+  "t": "(20, 10)"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "(0, 30)",
+  "t": "(0, 30)"
+ },
+ "lessons.2.steps.2.options.3.text": {
+  "en": "(10, 20)",
+  "t": "(10, 20)"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "Link 1 starts at (0, 0) and stretches 20 cm right along +x to place the elbow at (20, 0). Bending the elbow +90° points the 10 cm forearm straight ahead along +y, adding 10 to y while x stays 20, so the gripper lands at (20, 10).",
+  "t": "Glied 1 beginnt bei (0, 0) und reicht 20 cm nach rechts entlang +x, sodass der Ellbogen bei (20, 0) liegt. Das Beugen um +90° richtet den 10-cm-Unterarm geradeaus entlang +y aus: y wächst um 10, x bleibt 20, also landet der Greifer bei (20, 10)."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "For a planar arm pinned at (0, 0) with L1 = 30 cm and L2 = 12 cm, match each joint setup to what happens on the table.",
+  "t": "Für einen ebenen Arm, der bei (0, 0) befestigt ist, mit L1 = 30 cm und L2 = 12 cm: Ordne jede Gelenkeinstellung dem zu, was auf dem Tisch passiert."
+ },
+ "lessons.2.steps.3.pairs.0.left": {
+  "en": "Stretching the elbow completely straight (0°)",
+  "t": "Den Ellbogen ganz strecken (0°)"
+ },
+ "lessons.2.steps.3.pairs.0.right": {
+  "en": "Puts the tip on the outer workspace edge at 42 cm from the base",
+  "t": "Setzt die Spitze auf den äußeren Rand des Arbeitsraums, 42 cm von der Basis"
+ },
+ "lessons.2.steps.3.pairs.1.left": {
+  "en": "Folding the elbow completely back (180°)",
+  "t": "Den Ellbogen ganz zurückfalten (180°)"
+ },
+ "lessons.2.steps.3.pairs.1.right": {
+  "en": "Touches the rim of the inner dead zone at 18 cm from the base",
+  "t": "Berührt den Rand der inneren toten Zone, 18 cm von der Basis"
+ },
+ "lessons.2.steps.3.pairs.2.left": {
+  "en": "Turning only the shoulder while locking the elbow at one fixed angle",
+  "t": "Nur die Schulter drehen, während der Ellbogen in einem festen Winkel gesperrt ist"
+ },
+ "lessons.2.steps.3.pairs.2.right": {
+  "en": "Swings the tip along a circle around (0, 0) at a constant distance",
+  "t": "Lässt die Spitze in konstantem Abstand einen Kreis um (0, 0) ziehen"
+ },
+ "lessons.2.steps.3.pairs.3.left": {
+  "en": "Adding servo stops that block angles past 180°",
+  "t": "Servo-Anschläge einbauen, die Winkel über 180° sperren"
+ },
+ "lessons.2.steps.3.pairs.3.right": {
+  "en": "Slices wedges out of the full ring to leave a crescent workspace",
+  "t": "Schneidet Keile aus dem vollen Ring und lässt einen sichelförmigen Arbeitsraum übrig"
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "Maximum reach is L1 + L2 = 30 + 12 = 42 cm, minimum reach is |L1 − L2| = 30 − 12 = 18 cm, locking the elbow turns the whole bent arm like a single rigid compass around (0, 0), and physical joint limits cut away parts of the full ring.",
+  "t": "Die größte Reichweite ist L1 + L2 = 30 + 12 = 42 cm, die kleinste |L1 − L2| = 30 − 12 = 18 cm; ein gesperrter Ellbogen dreht den ganzen gebeugten Arm wie einen starren Zirkel um (0, 0), und echte Gelenkgrenzen schneiden Teile aus dem vollen Ring."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "If a two-joint planar arm has two links of the exact same length (such as 20 cm and 20 cm) and its parts can fold without colliding, its inner dead zone shrinks to zero so the tip can fold right back to (0, 0).",
+  "t": "Hat ein ebener Arm mit zwei Gelenken zwei genau gleich lange Glieder (etwa 20 cm und 20 cm) und können sich seine Teile ohne Zusammenstoß falten, schrumpft seine innere tote Zone auf null und die Spitze kann bis (0, 0) zurückfalten."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "Because |L1 − L2| = |20 − 20| = 0 cm, an equal-length forearm folded 180° reaches all the way back to the shoulder pin. On real hardware, motor housings and joint brackets usually stop the elbow slightly early, leaving a small practical gap.",
+  "t": "Weil |L1 − L2| = |20 − 20| = 0 cm ist, reicht ein gleich langer, um 180° gefalteter Unterarm bis zum Schulterstift zurück. Bei echter Hardware stoppen Motorgehäuse und Gelenkhalterungen den Ellbogen meist etwas früher, sodass in der Praxis eine kleine Lücke bleibt."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "Try it: move the shoulder and elbow sliders in the arm lab to land on targets with forward kinematics, then sweep both joints to trace the workspace ring and spot unreachable points",
+  "t": "Probier es aus: Bewege im Arm-Lab die Schieberegler für Schulter und Ellbogen, um mit Vorwärtskinematik Ziele zu treffen, und fahr dann beide Gelenke durch, um den Arbeitsraum-Ring nachzuzeichnen und unerreichbare Punkte zu finden"
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Put the steps in order for a controller to calculate where a two-joint arm's gripper sits using forward kinematics.",
+  "t": "Bring die Schritte in die richtige Reihenfolge, mit denen ein Controller per Vorwärtskinematik berechnet, wo der Greifer eines Arms mit zwei Gelenken ist."
+ },
+ "lessons.2.steps.6.steps.0": {
+  "en": "Set the shoulder pin as the origin (0, 0) and store fixed link lengths L1 and L2",
+  "t": "Den Schulterstift als Ursprung (0, 0) festlegen und die festen Gliedlängen L1 und L2 speichern"
+ },
+ "lessons.2.steps.6.steps.1": {
+  "en": "Read the current shoulder angle and elbow angle from the joint encoders",
+  "t": "Den aktuellen Schulter- und Ellbogenwinkel von den Gelenk-Drehgebern lesen"
+ },
+ "lessons.2.steps.6.steps.2": {
+  "en": "Step out by length L1 along the shoulder angle to find the elbow's coordinates",
+  "t": "Um die Länge L1 entlang des Schulterwinkels gehen, um die Koordinaten des Ellbogens zu finden"
+ },
+ "lessons.2.steps.6.steps.3": {
+  "en": "Add the elbow angle to the shoulder angle to get Link 2's direction on the desk",
+  "t": "Den Ellbogenwinkel zum Schulterwinkel addieren, um die Richtung von Glied 2 auf dem Tisch zu erhalten"
+ },
+ "lessons.2.steps.6.steps.4": {
+  "en": "Step from the elbow by length L2 along that combined direction to get the gripper's (x, y)",
+  "t": "Vom Ellbogen um die Länge L2 in diese kombinierte Richtung gehen, um (x, y) des Greifers zu erhalten"
+ },
+ "lessons.2.steps.6.explain": {
+  "en": "Links form a chain: the controller needs the origin and encoder readings first, then finds where Link 1 puts the elbow, combines both angles to know which way Link 2 points, and finally adds Link 2's step to locate the gripper.",
+  "t": "Glieder bilden eine Kette: Der Controller braucht zuerst den Ursprung und die Drehgeberwerte, findet dann, wo Glied 1 den Ellbogen hinsetzt, kombiniert beide Winkel, um zu wissen, wohin Glied 2 zeigt, und addiert schließlich den Schritt von Glied 2, um den Greifer zu finden."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "A hospital pharmacy uses a planar sorting arm bolted at (0, 0) with L1 = 35 cm and L2 = 20 cm. The gripper holds a 5 cm medicine box sticking straight out. Which workspace and safety decisions are sound? Choose all that apply.",
+  "t": "Eine Krankenhausapotheke nutzt einen ebenen Sortierarm, der bei (0, 0) verschraubt ist, mit L1 = 35 cm und L2 = 20 cm. Der Greifer hält eine 5 cm lange Medikamentenschachtel, die gerade herausragt. Welche Entscheidungen zu Arbeitsraum und Sicherheit sind sinnvoll? Wähle alle zutreffenden aus."
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Install the safety guard at 70 cm from the base, outside the arm plus held box",
+  "t": "Das Schutzgitter 70 cm von der Basis aufstellen, außerhalb von Arm plus gehaltener Schachtel"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Place the pickup tray 40 cm ahead of the base inside the reachable ring",
+  "t": "Die Abholablage 40 cm vor der Basis platzieren, im erreichbaren Ring"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Tape the safety line at exactly 55 cm because L1 + L2 equals 55 cm",
+  "t": "Die Sicherheitslinie genau bei 55 cm kleben, weil L1 + L2 gleich 55 cm ist"
+ },
+ "lessons.2.steps.7.options.3.text": {
+  "en": "Put the drop-off bin 8 cm from the shoulder pin so the arm travels less",
+  "t": "Den Abgabebehälter 8 cm vom Schulterstift aufstellen, damit der Arm weniger Weg hat"
+ },
+ "lessons.2.steps.7.options.4.text": {
+  "en": "Mount the emergency stop button outside the 70 cm guard where staff can press it safely",
+  "t": "Den Not-Aus-Taster außerhalb des 70-cm-Gitters montieren, wo das Personal ihn sicher drücken kann"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "The gripper tip reaches 35 + 20 = 55 cm and the held box extends to 60 cm, so a 55 cm line would get swept by the box while a 70 cm guard adds safe clearance with the emergency stop outside it. Meanwhile, the inner dead zone has radius 35 − 20 = 15 cm, so 40 cm is reachable whereas 8 cm is trapped inside the dead zone.",
+  "t": "Die Greiferspitze reicht 35 + 20 = 55 cm, die gehaltene Schachtel bis 60 cm – eine Linie bei 55 cm würde also von der Schachtel überstrichen, während ein Gitter bei 70 cm einen sicheren Abstand schafft, mit dem Not-Aus draußen. Außerdem hat die innere tote Zone einen Radius von 35 − 20 = 15 cm: 40 cm ist erreichbar, 8 cm liegt in der toten Zone gefangen."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Fill in the workspace rules for a freely rotating two-link arm.",
+  "t": "Ergänze die Regeln für den Arbeitsraum eines frei drehenden Arms mit zwei Gliedern."
+ },
+ "lessons.2.steps.8.sentence": {
+  "en": [
+   "The farthest reach from the shoulder equals the ",
+   {
+    "blank": 0
+   },
+   " of the two link lengths, the radius of the inner dead zone equals the ",
+   {
+    "blank": 1
+   },
+   " between them, and safety barriers must always sit ",
+   {
+    "blank": 2
+   },
+   " the maximum reach."
+  ],
+  "t": [
+   "Die größte Reichweite von der Schulter ist die ",
+   {
+    "blank": 0
+   },
+   " der beiden Gliedlängen, der Radius der inneren toten Zone ist ihre ",
+   {
+    "blank": 1
+   },
+   ", und Sicherheitsbarrieren müssen immer ",
+   {
+    "blank": 2
+   },
+   " der größten Reichweite stehen."
+  ]
+ },
+ "lessons.2.steps.8.bank": {
+  "en": [
+   "sum",
+   "difference",
+   "outside",
+   "product",
+   "inside"
+  ],
+  "t": [
+   "Summe",
+   "Differenz",
+   "außerhalb",
+   "Produkt",
+   "innerhalb"
+  ]
+ },
+ "lessons.2.steps.8.answers": {
+  "en": [
+   "sum",
+   "difference",
+   "outside"
+  ],
+  "t": [
+   "Summe",
+   "Differenz",
+   "außerhalb"
+  ]
+ },
+ "lessons.2.steps.8.explain": {
+  "en": "Stretching both links straight adds their lengths (L1 + L2), folding them back subtracts the shorter from the longer (|L1 − L2|), and barriers sit outside the outer circle so nobody stands where the arm or its load can swing.",
+  "t": "Beide Glieder gestreckt addieren ihre Längen (L1 + L2), zurückgefaltet zieht man das kürzere vom längeren ab (|L1 − L2|), und Barrieren stehen außerhalb des äußeren Kreises, damit niemand dort steht, wo der Arm oder seine Last hinschwenken kann."
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "What should Kofi do?",
+  "t": "Was sollte Kofi tun?"
+ },
+ "lessons.2.steps.9.who": {
+  "en": "Kofi, 14",
+  "t": "Kofi, 14"
+ },
+ "lessons.2.steps.9.initial": {
+  "en": "K",
+  "t": "K"
+ },
+ "lessons.2.steps.9.situation": {
+  "en": "Kofi's science club built a low-voltage two-servo cardboard arm with L1 = 18 cm and L2 = 10 cm to drop plastic bottle caps into a cup. During a test run, the arm keeps missing a cup placed 5 cm from the shoulder pin, and Kofi's friend starts reaching across the moving arm to push the cup.",
+  "t": "Kofis Wissenschaftsclub hat einen Kleinspannungs-Papparm mit zwei Servos gebaut, mit L1 = 18 cm und L2 = 10 cm, der Flaschendeckel in einen Becher fallen lassen soll. Beim Testlauf verfehlt der Arm immer wieder einen Becher, der 5 cm vom Schulterstift entfernt steht, und Kofis Freund fängt an, über den sich bewegenden Arm zu greifen, um den Becher zu verschieben."
+ },
+ "lessons.2.steps.9.choices.0.label": {
+  "en": "Grab the moving forearm by hand to hold it still while his friend slides the cup even closer to the base.",
+  "t": "Den sich bewegenden Unterarm mit der Hand festhalten, während sein Freund den Becher noch näher an die Basis schiebt."
+ },
+ "lessons.2.steps.9.choices.0.consequence": {
+  "en": "Forcing a powered servo strips its plastic gears and risks pinched fingers, and sliding the cup closer than 5 cm pushes it even deeper inside the 18 − 10 = 8 cm inner dead zone.",
+  "t": "Einen eingeschalteten Servo zu zwingen, zerstört seine Kunststoffzahnräder und riskiert gequetschte Finger, und den Becher näher als 5 cm zu schieben, bringt ihn noch tiefer in die innere tote Zone von 18 − 10 = 8 cm."
+ },
+ "lessons.2.steps.9.choices.1.label": {
+  "en": "Disconnect battery power first, draw a safety line outside 28 cm, and move the cup into the reachable zone between 8 cm and 28 cm before powering on.",
+  "t": "Zuerst den Akku trennen, eine Sicherheitslinie außerhalb von 28 cm ziehen und den Becher vor dem Einschalten in den erreichbaren Bereich zwischen 8 cm und 28 cm stellen."
+ },
+ "lessons.2.steps.9.choices.1.consequence": {
+  "en": "Cutting power before hands enter the workspace keeps fingers and servos safe, the line outside 18 + 10 = 28 cm marks the danger zone, and placing the cup between 8 cm and 28 cm puts it cleanly inside the workspace.",
+  "t": "Den Strom zu trennen, bevor Hände in den Arbeitsraum kommen, schützt Finger und Servos, die Linie außerhalb von 18 + 10 = 28 cm markiert die Gefahrenzone, und ein Becher zwischen 8 cm und 28 cm steht sauber im Arbeitsraum."
+ },
+ "lessons.2.steps.9.choices.2.label": {
+  "en": "Connect a stronger battery pack so the servos push harder and reach the 5 cm spot.",
+  "t": "Einen stärkeren Akku anschließen, damit die Servos kräftiger drücken und die Stelle bei 5 cm erreichen."
+ },
+ "lessons.2.steps.9.choices.2.consequence": {
+  "en": "Extra voltage can burn out low-voltage hobby servos, and motor power cannot beat link geometry: an 18 cm link and a 10 cm link can never fold closer than 8 cm from the shoulder.",
+  "t": "Mehr Spannung kann Kleinspannungs-Servos durchbrennen lassen, und Motorkraft schlägt keine Geometrie: Ein 18-cm-Glied und ein 10-cm-Glied können sich nie näher als 8 cm an die Schulter falten."
+ },
+ "lessons.2.steps.10.prompt": {
+  "en": "Keep your shoulder still against the back of your chair and sweep your arm over your desk. Where is your outer workspace boundary, and why are there spots close to your shoulder or behind you that your hand cannot touch?",
+  "t": "Halte deine Schulter still an der Stuhllehne und streich mit dem Arm über deinen Tisch. Wo ist die äußere Grenze deines Arbeitsraums, und warum gibt es Stellen nahe deiner Schulter oder hinter dir, die deine Hand nicht berühren kann?"
+ },
+ "lessons.2.steps.10.placeholder": {
+  "en": "For example: “With my elbow straight my fingertips trace an arc near the front of my desk, while my elbow and shoulder joint limits stop me from reaching behind my shoulder.”",
+  "t": "Zum Beispiel: „Mit gestrecktem Ellbogen ziehen meine Fingerspitzen einen Bogen nahe der Vorderkante meines Tisches, und die Grenzen von Ellbogen und Schultergelenk hindern mich daran, hinter meine Schulter zu greifen.“"
+ },
+ "lessons.2.steps.11.prompt": {
+  "en": "Project: Map your cardboard arm's workspace",
+  "t": "Projekt: Kartiere den Arbeitsraum deines Papparms"
+ },
+ "lessons.2.steps.11.task": {
+  "en": "Pin a two-link cardboard arm with two different link lengths (for example, L1 = 16 cm and L2 = 10 cm) at (0, 0) on a large sheet of paper, drawing +x to the right and +y straight ahead. Ask an adult for help if cutting thick cardboard or piercing holes, and if you attach optional low-voltage servos, disconnect batteries before touching the links. First, use forward kinematics to predict and mark stars where the tip will land at (shoulder 0°, elbow 0°), (shoulder 90°, elbow 0°) and (shoulder 0°, elbow +90°), then move the arm to check your predictions. Next, sweep a pencil at the tip through all reachable angles to shade the workspace, label the outer reach (L1 + L2) and inner dead zone (|L1 − L2|), draw a dashed safety barrier outside the outer circle, and mark one reachable target spot and one unreachable spot.",
+  "t": "Befestige einen Papparm mit zwei unterschiedlich langen Gliedern (zum Beispiel L1 = 16 cm und L2 = 10 cm) bei (0, 0) auf einem großen Blatt; zeichne +x nach rechts und +y geradeaus. Bitte einen Erwachsenen um Hilfe, wenn du dicke Pappe schneidest oder Löcher stichst, und wenn du optionale Kleinspannungs-Servos anbringst, trenne die Batterien, bevor du die Glieder anfasst. Sag zuerst mit Vorwärtskinematik voraus, wo die Spitze bei (Schulter 0°, Ellbogen 0°), (Schulter 90°, Ellbogen 0°) und (Schulter 0°, Ellbogen +90°) landet, markiere diese Stellen mit Sternen und prüfe deine Vorhersagen dann mit dem Arm. Fahr danach mit einem Bleistift an der Spitze alle erreichbaren Winkel ab, um den Arbeitsraum zu schraffieren, beschrifte die äußere Reichweite (L1 + L2) und die innere tote Zone (|L1 − L2|), zeichne eine gestrichelte Sicherheitsbarriere außerhalb des äußeren Kreises und markiere eine erreichbare und eine unerreichbare Zielstelle."
+ },
+ "lessons.2.steps.11.deliverable": {
+  "en": "A clear photo of your workspace map (no faces needed) showing your link lengths, three predicted stars, inner dead zone, outer safety line, and two sentences explaining why the inner dead zone appeared.",
+  "t": "Ein deutliches Foto deiner Arbeitsraumkarte (keine Gesichter nötig) mit deinen Gliedlängen, den drei vorhergesagten Sternen, der inneren toten Zone und der äußeren Sicherheitslinie, dazu zwei Sätze, die erklären, warum die innere tote Zone entstanden ist."
+ },
+ "lessons.2.steps.11.rubric.0.criterion": {
+  "en": "I can: predict and check three end-effector coordinates from my arm's link lengths and joint angles.",
+  "t": "Ich kann: aus den Gliedlängen und Gelenkwinkeln meines Arms drei Endeffektor-Koordinaten vorhersagen und prüfen."
+ },
+ "lessons.2.steps.11.rubric.1.criterion": {
+  "en": "I can: trace the workspace and accurately label both the outer reach (L1 + L2) and the inner dead zone (|L1 − L2|).",
+  "t": "Ich kann: den Arbeitsraum nachzeichnen und die äußere Reichweite (L1 + L2) sowie die innere tote Zone (|L1 − L2|) richtig beschriften."
+ },
+ "lessons.2.steps.11.rubric.2.criterion": {
+  "en": "I can: draw a safety barrier outside maximum reach and mark reachable versus unreachable target spots.",
+  "t": "Ich kann: eine Sicherheitsbarriere außerhalb der größten Reichweite zeichnen und erreichbare und unerreichbare Zielstellen markieren."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Forward kinematics and the workspace",
+  "t": "Vorwärtskinematik und Arbeitsraum"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "Robotics, Level 2, Lesson 3",
+  "t": "Robotik, Niveau 2, Lektion 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "Why could the sorting arm reach across the desk, yet miss a tray sitting right against its own base?",
+  "t": "Warum konnte der Sortierarm quer über den Tisch greifen, aber eine Ablage direkt an seiner eigenen Basis verfehlen?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Predict where a two-joint arm's hand lands from its link lengths and shoulder and elbow angles.",
+   "Sweep both joints to trace the ring-shaped workspace and explain why unequal links leave an inner dead zone.",
+   "Place target trays inside the workspace and safety barriers outside maximum reach."
+  ],
+  "t": [
+   "Aus Gliedlängen sowie Schulter- und Ellbogenwinkel vorhersagen, wo die Hand eines Arms mit zwei Gelenken landet.",
+   "Beide Gelenke durchfahren, um den ringförmigen Arbeitsraum nachzuzeichnen, und erklären, warum ungleiche Glieder eine innere tote Zone lassen.",
+   "Zielablagen in den Arbeitsraum stellen und Sicherheitsbarrieren außerhalb der größten Reichweite."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Geometry of reach",
+  "t": "Die Geometrie der Reichweite"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "Forward kinematics: link lengths + angles → hand (x, y)",
+   "Outer reach circle has radius L1 + L2",
+   "Inner dead zone has radius |L1 − L2|",
+   "Joint limits cut wedges; safety lines sit outside L1 + L2"
+  ],
+  "t": [
+   "Vorwärtskinematik: Gliedlängen + Winkel → Hand (x, y)",
+   "Der äußere Reichweitenkreis hat den Radius L1 + L2",
+   "Die innere tote Zone hat den Radius |L1 − L2|",
+   "Gelenkgrenzen schneiden Keile heraus; Sicherheitslinien liegen außerhalb von L1 + L2"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Trace your arm's workspace",
+  "t": "Zeichne den Arbeitsraum deines Arms"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Pin unequal cardboard links L1 and L2 at (0, 0)",
+   "Predict and star three right-angle tip positions",
+   "Check your stars with the cardboard arm",
+   "Sweep a pencil to shade the workspace ring and dead zone",
+   "Draw a dashed safety line outside maximum reach"
+  ],
+  "t": [
+   "Befestige ungleiche Pappglieder L1 und L2 bei (0, 0)",
+   "Sag drei rechtwinklige Spitzenpositionen voraus und markiere sie mit Sternen",
+   "Prüfe deine Sterne mit dem Papparm",
+   "Schraffiere mit dem Bleistift den Ring und die tote Zone",
+   "Zeichne eine gestrichelte Sicherheitslinie außerhalb der größten Reichweite"
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Measure two unequal cardboard links (for example 16 cm and 10 cm), join them with split pins, and pin the shoulder at (0, 0) on a large sheet with +x right and +y ahead.",
+   "Before moving the arm, calculate and mark stars where the tip should land for (0°, 0°), (90°, 0°) and (0°, +90°).",
+   "Swing your cardboard arm to each angle pair with a ruler or protractor and see how closely the tip matches your three stars.",
+   "Hold a pencil at the tip and sweep both joints through every angle they can turn to trace the outer circle, inner dead zone and any joint-limit wedges.",
+   "Add a dashed safety barrier outside L1 + L2 (plus room for any held object) and mark where an emergency stop button and a reachable target cup belong."
+  ],
+  "t": [
+   "Miss zwei ungleiche Pappglieder ab (zum Beispiel 16 cm und 10 cm), verbinde sie mit Musterbeutelklammern und befestige die Schulter bei (0, 0) auf einem großen Blatt, mit +x nach rechts und +y nach vorn.",
+   "Berechne, bevor du den Arm bewegst, wo die Spitze bei (0°, 0°), (90°, 0°) und (0°, +90°) landen sollte, und markiere diese Stellen mit Sternen.",
+   "Bring deinen Papparm mit Lineal oder Winkelmesser in jedes Winkelpaar und sieh nach, wie genau die Spitze deine drei Sterne trifft.",
+   "Halte einen Bleistift an die Spitze und fahr beide Gelenke durch alle möglichen Winkel, um den äußeren Kreis, die innere tote Zone und alle Keile durch Gelenkgrenzen nachzuzeichnen.",
+   "Füge außerhalb von L1 + L2 eine gestrichelte Sicherheitsbarriere hinzu (plus Platz für gehaltene Gegenstände) und markiere, wo ein Not-Aus-Taster und ein erreichbarer Zielbecher hingehören."
+  ]
+ },
+ "lessons.2.slides.3.note": {
+  "en": "Ask an adult before piercing thick cardboard with sharp points. If testing with low-voltage servos, always disconnect batteries before placing hands inside the workspace.",
+  "t": "Frag einen Erwachsenen, bevor du dicke Pappe mit spitzen Gegenständen durchstichst. Wenn du mit Kleinspannungs-Servos testest, trenne immer die Batterien, bevor deine Hände in den Arbeitsraum kommen."
+ },
+ "lessons.2.slides.3.narration": {
+  "en": "Predict the three stars first, then let your cardboard arm prove your geometry right.",
+  "t": "Sag zuerst die drei Sterne voraus, dann lass deinen Papparm beweisen, dass deine Geometrie stimmt."
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let's discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why might an engineer deliberately choose two equal link lengths for a tabletop arm, and what might still block (0, 0)?",
+   "How does picking up a long ruler or tool change where the safety barrier around a robot arm needs to go?",
+   "If a target bin sits 3 cm outside your robot's workspace, what can you change without buying bigger motors?"
+  ],
+  "t": [
+   "Warum könnte eine Ingenieurin für einen Tischarm absichtlich zwei gleich lange Glieder wählen, und was könnte (0, 0) trotzdem blockieren?",
+   "Wie verändert das Greifen eines langen Lineals oder Werkzeugs, wo die Sicherheitsbarriere um einen Roboterarm stehen muss?",
+   "Wenn ein Zielbehälter 3 cm außerhalb des Arbeitsraums deines Roboters steht, was kannst du ändern, ohne größere Motoren zu kaufen?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "A planar arm has L1 = 22 cm and L2 = 14 cm: state its outer reach, its inner dead zone radius, and where the safety tape must go."
+  ],
+  "t": [
+   "Ein ebener Arm hat L1 = 22 cm und L2 = 14 cm: Nenne seine äußere Reichweite, den Radius seiner inneren toten Zone und wo das Absperrband hin muss."
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Outer reach is 36 cm, the inner dead zone radius is 8 cm, and the safety tape goes outside 36 cm plus any gripped object.",
+  "t": "Die äußere Reichweite ist 36 cm, der Radius der inneren toten Zone 8 cm, und das Absperrband kommt außerhalb von 36 cm, plus jeden gegriffenen Gegenstand."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Forward kinematics and the workspace",
+  "t": "Folien zum Wiederholen: Vorwärtskinematik und Arbeitsraum"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Worksheet and notes: Forward kinematics and the workspace",
+  "t": "Arbeitsblatt und Notizen: Vorwärtskinematik und Arbeitsraum"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.3.title": {
+  "en": "Inverse kinematics: reaching a target",
+  "t": "Inverse Kinematik: ein Ziel erreichen"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Pin your two-link cardboard arm on a sheet of paper, place an empty cup beside a target dot, and use a protractor to find which of the two inverse-kinematics postures reaches the dot without touching the cup.",
+  "t": "Befestige deinen Papparm mit zwei Gliedern auf einem Blatt, stell einen leeren Becher neben einen Zielpunkt und finde mit einem Winkelmesser heraus, welche der beiden Haltungen aus der inversen Kinematik den Punkt erreicht, ohne den Becher zu berühren."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "Your two-link cardboard arm with paper fasteners (for example, 12 cm and 8 cm links)",
+   "A sheet of paper, a pencil, a ruler and a protractor",
+   "An empty plastic cup or bottle cap to act as a tabletop obstacle",
+   "An adult to help if you need to punch holes in stiff cardboard"
+  ],
+  "t": [
+   "Dein Papparm mit zwei Gliedern und Musterbeutelklammern (zum Beispiel Glieder mit 12 cm und 8 cm)",
+   "Ein Blatt Papier, ein Bleistift, ein Lineal und ein Winkelmesser",
+   "Ein leerer Plastikbecher oder ein Flaschendeckel als Hindernis auf dem Tisch",
+   "Ein Erwachsener, der hilft, wenn Löcher in feste Pappe gestochen werden müssen"
+  ]
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Inverse kinematics: reaching a target",
+  "t": "Inverse Kinematik: ein Ziel erreichen"
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Target first, angles second",
+  "t": "Erst das Ziel, dann die Winkel"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Working backwards with triangles",
+  "t": "Rückwärts rechnen mit Dreiecken"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Elbow up or elbow down?",
+  "t": "Ellbogen oben oder Ellbogen unten?"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "One answer or none at all",
+  "t": "Eine Antwort oder gar keine"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Safe choices in practice",
+  "t": "Sichere Entscheidungen in der Praxis"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "A two-link robot arm has an upper link of 10 cm and a forearm of 6 cm. You place a bottle cap 16 cm from the shoulder joint. Ignoring joint stops, how many postures can reach the cap?",
+  "t": "Ein Roboterarm mit zwei Gliedern hat ein 10 cm langes Oberglied und einen 6 cm langen Unterarm. Du legst einen Flaschendeckel 16 cm vom Schultergelenk entfernt hin. Wie viele Haltungen können den Deckel erreichen, wenn man Anschläge nicht beachtet?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "One posture, with the arm stretched completely straight",
+  "t": "Eine Haltung, mit vollständig gestrecktem Arm"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "Two postures: elbow up and elbow down",
+  "t": "Zwei Haltungen: Ellbogen oben und Ellbogen unten"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "Zero postures, because 16 cm is outside the workspace",
+  "t": "Keine Haltung, weil 16 cm außerhalb des Arbeitsraums liegt"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "Because 10 cm + 6 cm = 16 cm, the cap sits right on the outer edge of the workspace. The upper link and forearm must line up in one straight line to touch it, leaving only one possible posture instead of two.",
+  "t": "Weil 10 cm + 6 cm = 16 cm ist, liegt der Deckel genau auf dem äußeren Rand des Arbeitsraums. Oberglied und Unterarm müssen sich zu einer einzigen geraden Linie ausrichten, um ihn zu berühren – es bleibt also nur eine mögliche Haltung statt zwei."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Working backwards from target to joint angles",
+  "t": "Vom Ziel rückwärts zu den Gelenkwinkeln"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "In Lesson 3, forward kinematics started with known shoulder and elbow angles and worked out where the gripper landed. Real jobs ask the opposite question. When a clinic arm lifts a blood-sample tube from a rack, or a farm sorting arm taps a damaged bean on a table, nobody hands the robot a list of angles. Instead, you know the target coordinate (x, y) on the table, measured in centimetres from the shoulder, and the robot must calculate the shoulder and elbow angles that put the gripper right on that spot. Working backwards from a target position to joint angles is called inverse kinematics (IK).\n\nForward kinematics always gives one exact hand position, because a chosen pair of angles puts a rigid arm in one place. Inverse kinematics is trickier: depending on where the target sits, there can be two, one or zero valid answers. Picture your cardboard arm pinned at (0, 0) with upper link L1 = 12 cm and forearm L2 = 8 cm. The elbow joint must stay 12 cm from the shoulder, so it lies on a circle of radius 12 cm around (0, 0). To reach the target, that same elbow must also sit 8 cm from the target, on a second circle of radius 8 cm around (x, y). For most reachable points—say 14 cm from the shoulder—those two circles cross at two distinct points.\n\nEach crossing point gives a complete, valid posture for the arm. In one posture the elbow bends to one side, called elbow up; in the mirrored posture it bends to the other side, called elbow down. Both postures place the gripper on the exact same target coordinate! Having two choices is a huge help on a busy worktable. If a tall cup sits to the right of the target, the elbow-down forearm might smash straight into the cup, whereas the elbow-up posture arches cleanly around it.\n\nEven without obstacles, physical hardware narrows your options. As you saw in Lesson 1, hobby servos and industrial joints have joint limits: a servo might turn only from 0° to 180°, or a wire harness might stop the elbow from folding backwards. If one mathematical posture asks for an angle beyond a joint limit, the controller must cross it off. When both elbow up and elbow down are safe and within joint limits, a smart controller picks whichever posture is closer to the arm's current angles so the robot moves less and finishes faster.\n\nWhat happens right on the edges of the workspace ring you mapped in Lesson 3? Push the target out to distance d = L1 + L2 (here 12 + 8 = 20 cm). Now the two circles touch at just one point: the upper link and forearm must stretch completely straight with a 0° bend at the elbow, leaving only one posture. Pull the target inward to the rim of the inner dead zone at d = |L1 - L2| (here 12 - 8 = 4 cm), and the forearm must fold straight back along the upper link at 180°—again at most one posture, and zero if the hinge hits itself.\n\nFinally, if a target sits further away than L1 + L2 (say 23 cm) or closer to the shoulder than |L1 - L2| inside the inner hole (say 2 cm), the two circles never meet at all. Inverse kinematics returns zero solutions: no angles in geometry can put the gripper there. A safe robot controller always checks for a valid, collision-free solution before moving any motor, refuses unreachable targets cleanly instead of straining servos against hard stops, uses rotary encoders (from Lesson 2) to verify the move, and expects every person nearby to keep hands outside the workspace ring.",
+  "t": "In Lektion 3 begann die Vorwärtskinematik mit bekannten Schulter- und Ellbogenwinkeln und berechnete, wo der Greifer landet. Echte Aufgaben stellen die umgekehrte Frage. Wenn ein Klinikarm ein Blutprobenröhrchen aus einem Ständer hebt oder ein Sortierarm auf einem Hof auf eine beschädigte Bohne auf dem Tisch tippt, gibt niemand dem Roboter eine Liste von Winkeln. Bekannt ist stattdessen die Zielkoordinate (x, y) auf dem Tisch, in Zentimetern von der Schulter aus gemessen, und der Roboter muss die Schulter- und Ellbogenwinkel berechnen, die den Greifer genau auf diese Stelle bringen. Von einer Zielposition rückwärts zu den Gelenkwinkeln zu rechnen, heißt inverse Kinematik.\n\nDie Vorwärtskinematik liefert immer genau eine Handposition, weil ein gewähltes Winkelpaar einen starren Arm an genau einen Ort bringt. Die inverse Kinematik ist kniffliger: Je nachdem, wo das Ziel liegt, kann es zwei, eine oder null gültige Antworten geben. Stell dir deinen Papparm vor, der bei (0, 0) befestigt ist, mit einem Oberglied L1 = 12 cm und einem Unterarm L2 = 8 cm. Der Ellbogen muss 12 cm von der Schulter entfernt bleiben, liegt also auf einem Kreis mit Radius 12 cm um (0, 0). Um das Ziel zu erreichen, muss derselbe Ellbogen außerdem 8 cm vom Ziel entfernt sein, auf einem zweiten Kreis mit Radius 8 cm um (x, y). Für die meisten erreichbaren Punkte – etwa 14 cm von der Schulter – schneiden sich diese beiden Kreise in zwei verschiedenen Punkten.\n\nJeder Schnittpunkt ergibt eine vollständige, gültige Haltung für den Arm. In der einen Haltung knickt der Ellbogen zur einen Seite ab – das heißt Ellbogen oben; in der gespiegelten Haltung knickt er zur anderen Seite ab – das heißt Ellbogen unten. Beide Haltungen bringen den Greifer auf genau dieselbe Zielkoordinate! Zwei Möglichkeiten zu haben, hilft auf einem vollen Arbeitstisch enorm. Steht ein hoher Becher rechts vom Ziel, könnte der Unterarm in der Haltung Ellbogen unten direkt gegen den Becher schlagen, während die Haltung Ellbogen oben sauber darüber hinwegschwingt.\n\nAuch ohne Hindernisse schränkt echte Hardware die Möglichkeiten ein. Wie du in Lektion 1 gesehen hast, haben Modellbau-Servos und Industriegelenke Gelenkgrenzen: Ein Servo dreht sich vielleicht nur von 0° bis 180°, oder ein Kabelstrang verhindert, dass der Ellbogen nach hinten knickt. Verlangt eine mathematische Haltung einen Winkel jenseits einer Gelenkgrenze, muss der Controller sie streichen. Sind Ellbogen oben und Ellbogen unten beide sicher und innerhalb der Grenzen, wählt ein kluger Controller die Haltung, die näher an den aktuellen Winkeln des Arms liegt – so bewegt sich der Roboter weniger und ist schneller fertig.\n\nWas passiert genau an den Rändern des Arbeitsraum-Rings, den du in Lektion 3 kartiert hast? Schieb das Ziel auf den Abstand d = L1 + L2 hinaus (hier 12 + 8 = 20 cm). Jetzt berühren sich die beiden Kreise nur in einem Punkt: Oberglied und Unterarm müssen sich vollständig strecken, mit 0° Knick im Ellbogen, und es bleibt nur eine Haltung. Zieh das Ziel nach innen bis an den Rand der inneren toten Zone bei d = |L1 - L2| (hier 12 - 8 = 4 cm), und der Unterarm muss sich bei 180° gerade am Oberglied zurückfalten – wieder höchstens eine Haltung, und keine, wenn das Scharnier an sich selbst anstößt.\n\nLiegt ein Ziel schließlich weiter weg als L1 + L2 (etwa 23 cm) oder näher an der Schulter als |L1 - L2| im inneren Loch (etwa 2 cm), treffen sich die beiden Kreise nie. Die inverse Kinematik liefert null Lösungen: Kein Winkel der Geometrie kann den Greifer dorthin bringen. Ein sicherer Roboter-Controller prüft immer, ob es eine gültige, kollisionsfreie Lösung gibt, bevor er einen Motor bewegt, lehnt unerreichbare Ziele sauber ab, statt Servos gegen harte Anschläge zu zwingen, nutzt Drehgeber (aus Lektion 2), um die Bewegung zu überprüfen, und erwartet von allen Menschen in der Nähe, dass sie die Hände aus dem Arbeitsraum-Ring heraushalten."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Inverse kinematics (IK)",
+  "t": "Inverse Kinematik"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "Working backwards from a desired target coordinate to calculate the joint angles that place the gripper there.",
+  "t": "Von einer gewünschten Zielkoordinate rückwärts die Gelenkwinkel berechnen, die den Greifer dorthin bringen."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Posture",
+  "t": "Haltung"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "A specific combination of joint angles that holds the links of a robot arm in a particular shape.",
+  "t": "Eine bestimmte Kombination von Gelenkwinkeln, die die Glieder eines Roboterarms in einer bestimmten Form hält."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Elbow up and elbow down",
+  "t": "Ellbogen oben und Ellbogen unten"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "The two mirrored joint postures that reach the exact same point inside a two-link arm's workspace.",
+  "t": "Die beiden gespiegelten Gelenkhaltungen, die im Arbeitsraum eines Arms mit zwei Gliedern genau denselben Punkt erreichen."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Joint limit",
+  "t": "Gelenkgrenze"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "The minimum and maximum angle a physical joint or servo can safely turn without hitting stops or pulling wires.",
+  "t": "Der kleinste und größte Winkel, den ein echtes Gelenk oder ein Servo sicher drehen kann, ohne an Anschläge zu stoßen oder an Kabeln zu ziehen."
+ },
+ "lessons.3.steps.1.keyTerms.4.term": {
+  "en": "Unreachable target",
+  "t": "Unerreichbares Ziel"
+ },
+ "lessons.3.steps.1.keyTerms.4.def": {
+  "en": "A target point with zero valid postures because it sits outside the workspace, inside the inner hole, or beyond joint limits.",
+  "t": "Ein Zielpunkt ohne gültige Haltung, weil er außerhalb des Arbeitsraums, im inneren Loch oder jenseits der Gelenkgrenzen liegt."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "Tunde's two-link arm (12 cm and 8 cm links) needs to pick up a seed packet at coordinate (12, 5). Both elbow up and elbow down are within joint limits, but a water beaker sits right where the forearm swings in the elbow-down posture. What should the controller do?",
+  "t": "Tundes Arm mit zwei Gliedern (12 cm und 8 cm) soll ein Samentütchen bei der Koordinate (12, 5) aufheben. Ellbogen oben und Ellbogen unten liegen beide innerhalb der Gelenkgrenzen, aber genau dort, wo der Unterarm in der Haltung Ellbogen unten schwenkt, steht ein Becherglas mit Wasser. Was sollte der Controller tun?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "Choose the elbow-up posture so the gripper reaches (12, 5) while keeping the forearm clear of the beaker",
+  "t": "Die Haltung Ellbogen oben wählen, damit der Greifer (12, 5) erreicht und der Unterarm dem Becherglas fernbleibt"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "Average the elbow-up and elbow-down angles together to steer safely halfway between them",
+  "t": "Die Winkel von Ellbogen oben und Ellbogen unten mitteln, um sicher in der Mitte zwischen beiden zu fahren"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "Reject (12, 5) as unreachable, because both postures must be clear for inverse kinematics to work",
+  "t": "(12, 5) als unerreichbar ablehnen, weil für die inverse Kinematik beide Haltungen frei sein müssen"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Elbow up and elbow down are two independent solutions that each place the gripper on (12, 5). The robot only needs one safe posture to succeed, so picking elbow up avoids the beaker cleanly. Averaging the two angle pairs would bend the elbow less and land the gripper on the wrong point altogether!",
+  "t": "Ellbogen oben und Ellbogen unten sind zwei unabhängige Lösungen, die den Greifer jeweils auf (12, 5) bringen. Der Roboter braucht nur eine sichere Haltung, also umgeht Ellbogen oben das Becherglas sauber. Die beiden Winkelpaare zu mitteln, würde den Ellbogen weniger beugen und den Greifer an einer ganz falschen Stelle landen lassen!"
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "A planar arm has an upper link of 12 cm and a forearm of 7 cm, with full rotation and no obstacles. Match each target's distance from the shoulder to what inverse kinematics finds.",
+  "t": "Ein ebener Arm hat ein 12 cm langes Oberglied und einen 7 cm langen Unterarm, mit voller Drehung und ohne Hindernisse. Ordne den Abstand jedes Ziels von der Schulter dem zu, was die inverse Kinematik findet."
+ },
+ "lessons.3.steps.3.pairs.0.left": {
+  "en": "14 cm from the shoulder, in the middle of the ring",
+  "t": "14 cm von der Schulter, mitten im Ring"
+ },
+ "lessons.3.steps.3.pairs.0.right": {
+  "en": "Two postures: elbow up and elbow down",
+  "t": "Zwei Haltungen: Ellbogen oben und Ellbogen unten"
+ },
+ "lessons.3.steps.3.pairs.1.left": {
+  "en": "19 cm from the shoulder, right on the outer rim",
+  "t": "19 cm von der Schulter, genau auf dem äußeren Rand"
+ },
+ "lessons.3.steps.3.pairs.1.right": {
+  "en": "One posture: arm stretched completely straight",
+  "t": "Eine Haltung: Arm vollständig gestreckt"
+ },
+ "lessons.3.steps.3.pairs.2.left": {
+  "en": "22 cm from the shoulder, past the edge of the tray",
+  "t": "22 cm von der Schulter, jenseits des Rands der Ablage"
+ },
+ "lessons.3.steps.3.pairs.2.right": {
+  "en": "Zero postures: target is beyond maximum reach",
+  "t": "Keine Haltung: Das Ziel liegt jenseits der größten Reichweite"
+ },
+ "lessons.3.steps.3.pairs.3.left": {
+  "en": "3 cm from the shoulder, right beside the base pin",
+  "t": "3 cm von der Schulter, direkt neben dem Basisstift"
+ },
+ "lessons.3.steps.3.pairs.3.right": {
+  "en": "Zero postures: target sits inside the inner dead zone",
+  "t": "Keine Haltung: Das Ziel liegt in der inneren toten Zone"
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "With link lengths 12 cm and 7 cm, the workspace runs from |12 - 7| = 5 cm out to 12 + 7 = 19 cm. At 14 cm, both postures work; at 19 cm, only one straight-line posture reaches; 22 cm is beyond 19 cm, and 3 cm is closer than the 5 cm inner hole.",
+  "t": "Mit Gliedlängen von 12 cm und 7 cm reicht der Arbeitsraum von |12 - 7| = 5 cm bis 12 + 7 = 19 cm. Bei 14 cm funktionieren beide Haltungen; bei 19 cm erreicht nur eine gerade Haltung das Ziel; 22 cm liegt jenseits von 19 cm, und 3 cm liegt näher als das innere Loch von 5 cm."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "If a target coordinate lies inside the ring between |L1 - L2| and L1 + L2, a real servo robot arm is always guaranteed to reach it.",
+  "t": "Liegt eine Zielkoordinate im Ring zwischen |L1 - L2| und L1 + L2, erreicht ein echter Roboterarm mit Servos sie garantiert immer."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "The full ring assumes joints can spin 360° with nothing in the way. Real servos have mechanical joint limits (such as 0° to 180°), cables and tabletop obstacles that can block one or both mathematical postures, making parts of that ring unreachable.",
+  "t": "Der volle Ring setzt voraus, dass sich die Gelenke ungehindert um 360° drehen können. Echte Servos haben mechanische Gelenkgrenzen (etwa 0° bis 180°), Kabel und Hindernisse auf dem Tisch, die eine oder beide mathematischen Haltungen blockieren können – so werden Teile des Rings unerreichbar."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "Try it: tap targets in the 2-joint arm lab to compare elbow-up and elbow-down inverse-kinematics angles, test a boundary point on the outer edge, and tap outside the workspace ring to see when no solution exists",
+  "t": "Probier es aus: Tippe im Lab für den Arm mit 2 Gelenken auf Ziele, um die Winkel der inversen Kinematik für Ellbogen oben und Ellbogen unten zu vergleichen, teste einen Punkt auf dem äußeren Rand und tippe außerhalb des Arbeitsraum-Rings, um zu sehen, wann es keine Lösung gibt"
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Put the steps in order for a robot controller safely moving a two-link arm to a requested target coordinate (x, y).",
+  "t": "Bring die Schritte eines Roboter-Controllers in die richtige Reihenfolge, der einen Arm mit zwei Gliedern sicher zu einer angeforderten Zielkoordinate (x, y) bewegt."
+ },
+ "lessons.3.steps.6.steps.0": {
+  "en": "Read the desired target coordinate (x, y) on the worktable",
+  "t": "Die gewünschte Zielkoordinate (x, y) auf dem Arbeitstisch einlesen"
+ },
+ "lessons.3.steps.6.steps.1": {
+  "en": "Check whether the distance from the shoulder lies between |L1 - L2| and L1 + L2",
+  "t": "Prüfen, ob der Abstand von der Schulter zwischen |L1 - L2| und L1 + L2 liegt"
+ },
+ "lessons.3.steps.6.steps.2": {
+  "en": "Calculate the candidate elbow-up and elbow-down joint angles using inverse kinematics",
+  "t": "Mit inverser Kinematik die möglichen Winkel für Ellbogen oben und Ellbogen unten berechnen"
+ },
+ "lessons.3.steps.6.steps.3": {
+  "en": "Rule out any posture that exceeds joint limits or hits an obstacle, and pick the safest remaining one",
+  "t": "Jede Haltung streichen, die Gelenkgrenzen überschreitet oder gegen ein Hindernis stößt, und die sicherste verbleibende wählen"
+ },
+ "lessons.3.steps.6.steps.4": {
+  "en": "Command the joint servos to move while everyone stays outside the workspace",
+  "t": "Den Gelenk-Servos den Befehl zur Bewegung geben, während alle außerhalb des Arbeitsraums bleiben"
+ },
+ "lessons.3.steps.6.explain": {
+  "en": "Planning comes before motion: the controller reads the goal, checks reachability, solves inverse kinematics for candidate postures, and filters out joint-limit or obstacle clashes before sending a single command to the motors.",
+  "t": "Erst planen, dann bewegen: Der Controller liest das Ziel, prüft die Erreichbarkeit, löst die inverse Kinematik für die möglichen Haltungen und filtert Konflikte mit Gelenkgrenzen oder Hindernissen heraus, bevor er auch nur einen Befehl an die Motoren schickt."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "Which of these situations can reduce a two-link arm's usable postures for a target from two down to one or zero? Choose all that apply.",
+  "t": "Welche dieser Situationen können die brauchbaren Haltungen eines Arms mit zwei Gliedern für ein Ziel von zwei auf eine oder null verringern? Wähle alle richtigen aus."
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "A medicine bottle sits in the path of the elbow-up forearm",
+  "t": "Eine Medizinflasche steht im Weg des Unterarms in der Haltung Ellbogen oben"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "The elbow servo's mechanical stop prevents it from bending past 0° into negative angles",
+  "t": "Der mechanische Anschlag des Ellbogen-Servos verhindert, dass er über 0° hinaus in negative Winkel knickt"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "The target sits right on the outer workspace boundary at distance L1 + L2",
+  "t": "Das Ziel liegt genau auf dem äußeren Rand des Arbeitsraums, im Abstand L1 + L2"
+ },
+ "lessons.3.steps.7.options.3.text": {
+  "en": "A rotary encoder measures the shoulder angle after the move finishes",
+  "t": "Ein Drehgeber misst den Schulterwinkel, nachdem die Bewegung beendet ist"
+ },
+ "lessons.3.steps.7.options.4.text": {
+  "en": "The target sits further from the shoulder than both link lengths added together",
+  "t": "Das Ziel ist weiter von der Schulter entfernt als die Summe der beiden Gliedlängen"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "An obstacle (a) or a one-sided servo limit (b) blocks one posture, a boundary target at L1 + L2 (c) has only one stretched solution, and a target beyond L1 + L2 (e) has zero solutions. Reading an encoder (d) checks feedback without removing any geometric posture.",
+  "t": "Ein Hindernis (a) oder eine einseitige Servogrenze (b) blockiert eine Haltung, ein Randziel bei L1 + L2 (c) hat nur eine gerade Lösung, und ein Ziel jenseits von L1 + L2 (e) hat gar keine. Einen Drehgeber auszulesen (d), prüft die Rückmeldung, ohne eine geometrische Haltung zu streichen."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Complete the summary of how a robot arm solves for a target coordinate.",
+  "t": "Vervollständige die Zusammenfassung, wie ein Roboterarm eine Zielkoordinate löst."
+ },
+ "lessons.3.steps.8.sentence": {
+  "en": [
+   "When you start from a target coordinate and solve for the joint angles, you are using ",
+   {
+    "blank": 0
+   },
+   ". Inside the workspace ring, most targets have two postures—elbow up and ",
+   {
+    "blank": 1
+   },
+   "—while a target beyond full stretch has ",
+   {
+    "blank": 2
+   },
+   " valid postures."
+  ],
+  "t": [
+   "Wenn du von einer Zielkoordinate ausgehst und die Gelenkwinkel berechnest, nutzt du die ",
+   {
+    "blank": 0
+   },
+   ". Innerhalb des Arbeitsraum-Rings haben die meisten Ziele zwei Haltungen – Ellbogen oben und ",
+   {
+    "blank": 1
+   },
+   " –, während ein Ziel jenseits des gestreckten Arms ",
+   {
+    "blank": 2
+   },
+   " gültige Haltungen hat."
+  ]
+ },
+ "lessons.3.steps.8.bank": {
+  "en": [
+   "inverse kinematics",
+   "elbow down",
+   "zero",
+   "forward kinematics",
+   "three"
+  ],
+  "t": [
+   "inverse Kinematik",
+   "Ellbogen unten",
+   "null",
+   "Vorwärtskinematik",
+   "drei"
+  ]
+ },
+ "lessons.3.steps.8.answers": {
+  "en": [
+   "inverse kinematics",
+   "elbow down",
+   "zero"
+  ],
+  "t": [
+   "inverse Kinematik",
+   "Ellbogen unten",
+   "null"
+  ]
+ },
+ "lessons.3.steps.8.explain": {
+  "en": "Forward kinematics goes from angles to hand position; inverse kinematics goes backwards from target coordinate to angles, giving elbow up and elbow down inside the ring, and zero solutions outside full stretch.",
+  "t": "Die Vorwärtskinematik geht von den Winkeln zur Handposition; die inverse Kinematik geht rückwärts von der Zielkoordinate zu den Winkeln, mit Ellbogen oben und Ellbogen unten innerhalb des Rings und null Lösungen jenseits des gestreckten Arms."
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "What should Mina do first?",
+  "t": "Was sollte Mina zuerst tun?"
+ },
+ "lessons.3.steps.9.who": {
+  "en": "Mina, 15",
+  "t": "Mina, 15"
+ },
+ "lessons.3.steps.9.initial": {
+  "en": "M",
+  "t": "M"
+ },
+ "lessons.3.steps.9.situation": {
+  "en": "Mina's robotics club built a small battery-powered two-servo arm to drop bottle caps into sorting bowls. When Mina types a bowl coordinate that accidentally sits 4 cm past the arm's maximum reach, the arm twitches hard against its plastic stop, and a clubmate reaches in to hold the link still.",
+  "t": "Minas Robotik-AG hat einen kleinen batteriebetriebenen Arm mit zwei Servos gebaut, der Flaschendeckel in Sortierschalen fallen lässt. Als Mina die Koordinate einer Schale eintippt, die versehentlich 4 cm jenseits der größten Reichweite steht, ruckt der Arm heftig gegen seinen Plastikanschlag, und ein Mitschüler greift hinein, um das Glied festzuhalten."
+ },
+ "lessons.3.steps.9.choices.0.label": {
+  "en": "Let the clubmate hold the link steady while Mina edits the coordinate on the laptop.",
+  "t": "Den Mitschüler das Glied festhalten lassen, während Mina die Koordinate am Laptop korrigiert."
+ },
+ "lessons.3.steps.9.choices.0.consequence": {
+  "en": "Never hold a powered robot link by hand: joints create pinch points, and fighting a powered servo strips its internal gears and heats the motor.",
+  "t": "Halte niemals ein Glied eines eingeschalteten Roboters mit der Hand fest: Gelenke bilden Quetschstellen, und wer gegen ein eingeschaltetes Servo ankämpft, zerstört seine inneren Zahnräder und überhitzt den Motor."
+ },
+ "lessons.3.steps.9.choices.1.label": {
+  "en": "Hit the emergency stop or unplug the battery pack immediately, ask everyone to keep hands clear, and add a code check that refuses unreachable coordinates before commanding servos.",
+  "t": "Sofort den Not-Aus drücken oder die Batterie abklemmen, alle bitten, die Hände wegzunehmen, und im Code eine Prüfung ergänzen, die unerreichbare Koordinaten ablehnt, bevor Befehle an die Servos gehen."
+ },
+ "lessons.3.steps.9.choices.1.consequence": {
+  "en": "Cutting power first protects fingers and servo gears. Checking that target distance d satisfies |L1 - L2| <= d <= L1 + L2 in code prevents invalid numbers from ever reaching the motors.",
+  "t": "Zuerst den Strom abzuschalten, schützt Finger und Servogetriebe. Mit einer Prüfung im Code, ob der Zielabstand d die Bedingung |L1 - L2| <= d <= L1 + L2 erfüllt, gelangen keine ungültigen Zahlen mehr zu den Motoren."
+ },
+ "lessons.3.steps.9.choices.2.label": {
+  "en": "Slide the sorting bowl 5 cm closer while the servos are still powered so the arm can finish.",
+  "t": "Die Schale um 5 cm näher schieben, während die Servos noch eingeschaltet sind, damit der Arm fertig werden kann."
+ },
+ "lessons.3.steps.9.choices.2.consequence": {
+  "en": "Moving the bowl does not change the unreachable coordinate already typed into the program, and reaching into an energized, twitching workspace puts hands at risk.",
+  "t": "Die Schale zu verschieben, ändert nichts an der unerreichbaren Koordinate, die schon im Programm steht, und wer in einen ruckenden Arbeitsraum unter Strom greift, bringt seine Hände in Gefahr."
+ },
+ "lessons.3.steps.10.prompt": {
+  "en": "Sit at a table without moving your shoulder, touch a spot in front of you, and swing your elbow up and out without lifting your fingertips. When have you changed your own arm's posture to reach around a jug or pile of books, and why must a robot calculate that choice mathematically?",
+  "t": "Setz dich an einen Tisch, ohne die Schulter zu bewegen, tippe auf einen Punkt vor dir und heb den Ellbogen nach außen, während die Fingerspitzen auf dem Punkt bleiben. Wann hast du die Haltung deines Arms geändert, um einen Krug oder einen Bücherstapel zu umgehen, und warum muss ein Roboter diese Entscheidung mit Mathematik berechnen?"
+ },
+ "lessons.3.steps.10.placeholder": {
+  "en": "For example: “When reaching across the dinner table for salt behind a water jug, I raise my elbow without thinking. A robot has no instinct, so it must compute both postures and check which one avoids the jug.”",
+  "t": "Zum Beispiel: „Wenn ich am Esstisch nach dem Salz hinter einem Wasserkrug greife, hebe ich den Ellbogen, ohne nachzudenken. Ein Roboter hat keinen Instinkt, also muss er beide Haltungen berechnen und prüfen, welche den Krug umgeht.“"
+ },
+ "lessons.3.steps.11.prompt": {
+  "en": "Project: Cardboard inverse-kinematics map and obstacle test",
+  "t": "Projekt: Karte der inversen Kinematik aus Pappe und Hindernistest"
+ },
+ "lessons.3.steps.11.task": {
+  "en": "Pin the shoulder of your two-link cardboard arm (for example, L1 = 12 cm and L2 = 8 cm) at (0, 0) on a large sheet of paper, draw x and y axes in centimetres, and stand an empty plastic cup inside the workspace as an obstacle. Mark and test four targets: (1) an open reachable target, measuring both elbow-up and elbow-down shoulder and elbow angles with your protractor; (2) a reachable target near the cup where one posture hits the cup and the other clears it; (3) a boundary target right at L1 + L2; and (4) an unreachable target either beyond L1 + L2 or inside the |L1 - L2| inner hole. Ask an adult if you need to punch stiff cardboard, and if you also try an optional low-voltage servo kit, unplug batteries before adjusting links and keep hands outside the workspace.",
+  "t": "Befestige die Schulter deines Papparms mit zwei Gliedern (zum Beispiel L1 = 12 cm und L2 = 8 cm) bei (0, 0) auf einem großen Blatt, zeichne x- und y-Achsen in Zentimetern und stell einen leeren Plastikbecher als Hindernis in den Arbeitsraum. Markiere und teste vier Ziele: (1) ein freies, erreichbares Ziel, bei dem du die Schulter- und Ellbogenwinkel für Ellbogen oben und Ellbogen unten mit dem Winkelmesser misst; (2) ein erreichbares Ziel nahe am Becher, bei dem eine Haltung gegen den Becher stößt und die andere ihn umgeht; (3) ein Randziel genau bei L1 + L2; und (4) ein unerreichbares Ziel jenseits von L1 + L2 oder im inneren Loch mit Radius |L1 - L2|. Bitte einen Erwachsenen um Hilfe, wenn du feste Pappe durchstechen musst, und wenn du zusätzlich ein optionales Kleinspannungs-Servo-Kit testest, klemm die Batterien ab, bevor du die Glieder verstellst, und halte die Hände aus dem Arbeitsraum heraus."
+ },
+ "lessons.3.steps.11.deliverable": {
+  "en": "A photo of your labelled paper workspace with the four targets and obstacle position marked (no faces needed), plus a four-row table recording each target's coordinates, distance from (0, 0), number of valid postures, measured angles and safety choice.",
+  "t": "Ein Foto deines beschrifteten Arbeitsraums auf Papier mit den vier markierten Zielen und der Position des Hindernisses (keine Gesichter nötig) sowie eine Tabelle mit vier Zeilen: Koordinaten jedes Ziels, Abstand von (0, 0), Anzahl der gültigen Haltungen, gemessene Winkel und Sicherheitsentscheidung."
+ },
+ "lessons.3.steps.11.rubric.0.criterion": {
+  "en": "I can: find and measure both the elbow-up and elbow-down joint angles that put my two-link arm on the same reachable target.",
+  "t": "Ich kann: die Winkel für Ellbogen oben und Ellbogen unten finden und messen, die meinen Arm mit zwei Gliedern auf dasselbe erreichbare Ziel bringen."
+ },
+ "lessons.3.steps.11.rubric.1.criterion": {
+  "en": "I can: select the posture that clears a tabletop obstacle and explain why the mirrored posture fails.",
+  "t": "Ich kann: die Haltung wählen, die ein Hindernis auf dem Tisch umgeht, und erklären, warum die gespiegelte Haltung scheitert."
+ },
+ "lessons.3.steps.11.rubric.2.criterion": {
+  "en": "I can: use link lengths L1 and L2 to identify targets that have only one stretched posture or zero valid postures.",
+  "t": "Ich kann: mit den Längen L1 und L2 Ziele erkennen, die nur eine gestreckte Haltung oder gar keine gültige Haltung haben."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Inverse kinematics: reaching a target",
+  "t": "Inverse Kinematik: ein Ziel erreichen"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "Robotics, Level 2, Lesson 4",
+  "t": "Robotik, Niveau 2, Lektion 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "You know where the target sits on the table—how does a robot arm work backwards to find the angles that reach it?",
+  "t": "Du weißt, wo das Ziel auf dem Tisch liegt – wie rechnet ein Roboterarm rückwärts, um die Winkel zu finden, die es erreichen?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Work backwards from a target coordinate on a table to find the shoulder and elbow angles that put the gripper there.",
+   "Explain why most reachable targets have two postures—elbow up and elbow down—and pick the safer one around an obstacle.",
+   "Spot boundary targets with only one stretched answer and unreachable targets with zero answers."
+  ],
+  "t": [
+   "Von einer Zielkoordinate auf einem Tisch rückwärts die Schulter- und Ellbogenwinkel finden, die den Greifer dorthin bringen.",
+   "Erklären, warum die meisten erreichbaren Ziele zwei Haltungen haben – Ellbogen oben und Ellbogen unten – und die sicherere um ein Hindernis herum wählen.",
+   "Randziele mit nur einer gestreckten Antwort und unerreichbare Ziele ohne jede Antwort erkennen."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Two, one or zero postures",
+  "t": "Zwei, eine oder null Haltungen"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Inverse kinematics: target (x, y) to joint angles",
+   "Inside the ring: elbow up and elbow down",
+   "Obstacles and joint limits rule out unsafe angles",
+   "Outer edge: one straight answer; outside or inner hole: zero"
+  ],
+  "t": [
+   "Inverse Kinematik: vom Ziel (x, y) zu den Winkeln",
+   "Im Ring: Ellbogen oben und Ellbogen unten",
+   "Hindernisse und Gelenkgrenzen streichen gefährliche Winkel",
+   "Äußerer Rand: eine gestreckte Antwort; außerhalb oder im inneren Loch: null"
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Cardboard inverse-kinematics test",
+  "t": "Test der inversen Kinematik mit Pappe"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Pin your two-link arm at (0, 0) on centimetre axes",
+   "Measure both elbow-up and elbow-down angles for one target",
+   "Place an empty cup and pick the posture that clears it",
+   "Test a full-stretch point at L1 + L2",
+   "Test points outside L1 + L2 and inside |L1 - L2|"
+  ],
+  "t": [
+   "Befestige deinen Arm mit zwei Gliedern bei (0, 0) auf Achsen in Zentimetern",
+   "Miss die Winkel für Ellbogen oben und Ellbogen unten bei einem Ziel",
+   "Stell einen leeren Becher hin und wähle die Haltung, die ihn umgeht",
+   "Teste einen Punkt mit gestrecktem Arm bei L1 + L2",
+   "Teste Punkte außerhalb von L1 + L2 und innerhalb von |L1 - L2|"
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Draw x and y axes in centimetres on a large sheet of paper, and pin the shoulder of your cardboard arm (say 12 cm and 8 cm links) at (0, 0).",
+   "Mark an open target 14 cm from (0, 0). Place the gripper tip on it in elbow-up posture, measure both joint angles with a protractor, then flip to elbow-down and measure again.",
+   "Set an empty plastic cup near a second reachable target so one forearm posture bumps the cup while the mirrored posture swings cleanly around it.",
+   "Mark a boundary point right at L1 + L2 (20 cm) and verify that only one straight-line posture reaches it.",
+   "Mark one dot beyond L1 + L2 and one dot closer than |L1 - L2| (under 4 cm) to see directly why inverse kinematics returns zero solutions."
+  ],
+  "t": [
+   "Zeichne x- und y-Achsen in Zentimetern auf ein großes Blatt und befestige die Schulter deines Papparms (zum Beispiel Glieder mit 12 cm und 8 cm) bei (0, 0).",
+   "Markiere ein freies Ziel 14 cm von (0, 0) entfernt. Setz die Greiferspitze in der Haltung Ellbogen oben darauf, miss beide Winkel mit einem Winkelmesser, wechsle dann zu Ellbogen unten und miss erneut.",
+   "Stell einen leeren Plastikbecher so nahe an ein zweites erreichbares Ziel, dass eine Haltung des Unterarms gegen den Becher stößt und die gespiegelte Haltung ihn sauber umgeht.",
+   "Markiere einen Randpunkt genau bei L1 + L2 (20 cm) und prüfe, dass nur eine gerade Haltung ihn erreicht.",
+   "Markiere einen Punkt jenseits von L1 + L2 und einen näher als |L1 - L2| (unter 4 cm), um direkt zu sehen, warum die inverse Kinematik null Lösungen liefert."
+  ]
+ },
+ "lessons.3.slides.3.note": {
+  "en": "Ask an adult if punching stiff cardboard. If testing an optional servo kit, use low-voltage batteries only, disconnect power before adjusting links, and keep hands outside the moving workspace.",
+  "t": "Frag einen Erwachsenen, wenn du feste Pappe durchstechen musst. Wenn du ein optionales Servo-Kit testest, nutze nur Kleinspannungsbatterien, trenne den Strom, bevor du die Glieder verstellst, und halte die Hände aus dem Arbeitsraum heraus, solange sich etwas bewegt."
+ },
+ "lessons.3.slides.3.narration": {
+  "en": "Watch how the gripper tip stays on the exact same dot while your cardboard elbow flips from one side to the other.",
+  "t": "Achte darauf, wie die Greiferspitze auf demselben Punkt bleibt, während dein Papp-Ellbogen von einer Seite auf die andere wechselt."
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let's discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Why does averaging the elbow-up and elbow-down angles miss the target instead of going safely down the middle?",
+   "If both elbow up and elbow down are safe and clear of obstacles, how should a robot decide which one to use?",
+   "Why is it safer for a robot program to reject an unreachable coordinate immediately rather than \"trying its best\" with its motors?"
+  ],
+  "t": [
+   "Warum verfehlt das Mitteln der Winkel von Ellbogen oben und Ellbogen unten das Ziel, statt sicher in der Mitte zu fahren?",
+   "Wenn Ellbogen oben und Ellbogen unten beide sicher und frei von Hindernissen sind, wie sollte ein Roboter entscheiden, welche Haltung er nutzt?",
+   "Warum ist es sicherer, wenn ein Roboterprogramm eine unerreichbare Koordinate sofort ablehnt, statt mit seinen Motoren „sein Bestes zu versuchen“?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "A two-link arm has links of 10 cm and 6 cm. How many postures reach targets at 12 cm, 16 cm and 3 cm from the shoulder, and how do you choose when there are two?"
+  ],
+  "t": [
+   "Ein Arm mit zwei Gliedern hat Glieder mit 10 cm und 6 cm. Wie viele Haltungen erreichen Ziele in 12 cm, 16 cm und 3 cm Abstand von der Schulter, und wie wählst du, wenn es zwei gibt?"
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "At 12 cm there are two postures (pick the one inside joint limits that clears obstacles and moves least); at 16 cm there is one straight posture; at 3 cm there are zero because 3 cm is inside the 4 cm inner hole.",
+  "t": "Bei 12 cm gibt es zwei Haltungen (wähle die, die Gelenkgrenzen einhält, Hindernisse umgeht und sich am wenigsten bewegt); bei 16 cm gibt es eine gestreckte Haltung; bei 3 cm gibt es keine, weil 3 cm im inneren Loch von 4 cm liegt."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Inverse kinematics: reaching a target",
+  "t": "Folien zum Wiederholen: Inverse Kinematik: ein Ziel erreichen"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Worksheet and notes: Inverse kinematics: reaching a target",
+  "t": "Arbeitsblatt und Notizen: Inverse Kinematik: ein Ziel erreichen"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.4.title": {
+  "en": "How robot arms move: unit check",
+  "t": "Abschlusstest: Wie sich Roboterarme bewegen"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Pin two strips of cardboard together on a sheet of paper, trace the outer and inner workspace circles with a pencil, and show someone at home a spot your arm can reach in two postures—and one spot near the shoulder it cannot reach at all.",
+  "t": "Verbinde zwei Pappstreifen auf einem Blatt mit einer Musterbeutelklammer, zeichne mit Bleistift den äußeren und den inneren Kreis des Arbeitsraums nach und zeig jemandem zu Hause einen Punkt, den dein Arm in zwei Haltungen erreicht – und einen Punkt nahe der Schulter, den er überhaupt nicht erreichen kann."
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A clinic's medicine-sorting robot has a base that spins left and right, an elbow that bends up and down, and a vertical rod that slides straight down to pick up a bottle. What combination of joints does this arm use?",
+  "t": "Der Roboter einer Klinik, der Medikamente sortiert, hat eine Basis, die sich nach links und rechts dreht, einen Ellbogen, der sich nach oben und unten beugt, und eine senkrechte Stange, die gerade nach unten fährt, um eine Flasche zu greifen. Welche Kombination von Gelenken nutzt dieser Arm?"
+ },
+ "lessons.4.steps.0.options.0.text": {
+  "en": "Two rotating joints and one sliding joint",
+  "t": "Zwei Drehgelenke und ein Schubgelenk"
+ },
+ "lessons.4.steps.0.options.1.text": {
+  "en": "Three rotating joints and no sliding joints",
+  "t": "Drei Drehgelenke und kein Schubgelenk"
+ },
+ "lessons.4.steps.0.options.2.text": {
+  "en": "One rotating joint and two sliding joints",
+  "t": "Ein Drehgelenk und zwei Schubgelenke"
+ },
+ "lessons.4.steps.0.options.3.text": {
+  "en": "Three rigid links with zero joints",
+  "t": "Drei starre Glieder ohne ein einziges Gelenk"
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "Spinning at the base and bending at the elbow turn through angles around an axle, so both are rotating (revolute) joints. Travelling straight down in a line is a sliding (prismatic) joint, giving the arm three independent degrees of freedom.",
+  "t": "Das Drehen an der Basis und das Beugen am Ellbogen drehen sich um einen Winkel um eine Achse, also sind beide Drehgelenke. Die gerade Bewegung nach unten ist ein Schubgelenk, und damit hat der Arm drei unabhängige Freiheitsgrade."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "Match each part of a robot arm to the job it does.",
+  "t": "Ordne jedem Teil eines Roboterarms die Aufgabe zu, die es erledigt."
+ },
+ "lessons.4.steps.1.pairs.0.left": {
+  "en": "Hobby servo",
+  "t": "Modellbau-Servo"
+ },
+ "lessons.4.steps.1.pairs.0.right": {
+  "en": "Actuator that turns a joint to a chosen angle and holds it there",
+  "t": "Aktor, der ein Gelenk auf einen gewählten Winkel dreht und es dort hält"
+ },
+ "lessons.4.steps.1.pairs.1.left": {
+  "en": "Rotary encoder",
+  "t": "Drehgeber"
+ },
+ "lessons.4.steps.1.pairs.1.right": {
+  "en": "Internal sensor that counts shaft ticks to measure how far a joint turned",
+  "t": "Interner Sensor, der Schritte an der Welle zählt, um zu messen, wie weit sich ein Gelenk gedreht hat"
+ },
+ "lessons.4.steps.1.pairs.2.left": {
+  "en": "Touch switch on the gripper",
+  "t": "Tastschalter am Greifer"
+ },
+ "lessons.4.steps.1.pairs.2.right": {
+  "en": "External sensor that reports contact when fingers close on an object",
+  "t": "Externer Sensor, der Kontakt meldet, wenn sich die Finger um ein Objekt schließen"
+ },
+ "lessons.4.steps.1.pairs.3.left": {
+  "en": "Ultrasonic distance sensor",
+  "t": "Ultraschall-Abstandssensor"
+ },
+ "lessons.4.steps.1.pairs.3.right": {
+  "en": "External sensor that measures how far away an obstacle sits without touching it",
+  "t": "Externer Sensor, der misst, wie weit ein Hindernis entfernt ist, ohne es zu berühren"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "Only the servo is an actuator—a muscle that spends electrical energy to move and hold a link. The other three are sensors: the encoder feels the robot's own joint angle from inside, while the touch switch and distance sensor measure the outside world.",
+  "t": "Nur das Servo ist ein Aktor – ein Muskel, der elektrische Energie verbraucht, um ein Glied zu bewegen und zu halten. Die anderen drei sind Sensoren: Der Drehgeber spürt von innen den eigenen Gelenkwinkel des Roboters, während Tastschalter und Abstandssensor die Außenwelt messen."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "Adding a reduction gearbox to a fast DC motor makes the output shaft spin slower so the robot arm can lift a heavier load with greater torque.",
+  "t": "Ein Untersetzungsgetriebe an einem schnellen Gleichstrommotor lässt die Abtriebswelle langsamer drehen, sodass der Roboterarm mit mehr Drehmoment eine schwerere Last heben kann."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "A bare DC motor spins thousands of times a minute with very little twisting force (torque). Reduction gears make a trade-off: they cut rotational speed down to a controllable pace while multiplying torque so the joint can lift real weight.",
+  "t": "Ein Gleichstrommotor ohne Getriebe dreht sich tausende Male pro Minute, aber mit sehr wenig Drehkraft (Drehmoment). Ein Untersetzungsgetriebe ist ein Tausch: Es senkt die Drehzahl auf ein steuerbares Tempo und vervielfacht dabei das Drehmoment, damit das Gelenk echtes Gewicht heben kann."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "Tunde's robot arm tries to lift a full water bottle to 60°, and the weight pulls the arm down at first. Put the closed-loop control steps in order.",
+  "t": "Tundes Roboterarm versucht, eine volle Wasserflasche auf 60° zu heben, und das Gewicht zieht den Arm zuerst nach unten. Bring die Schritte der Regelung im geschlossenen Regelkreis in die richtige Reihenfolge."
+ },
+ "lessons.4.steps.3.steps.0": {
+  "en": "The controller receives the target angle of 60°",
+  "t": "Der Controller erhält den Zielwinkel von 60°"
+ },
+ "lessons.4.steps.3.steps.1": {
+  "en": "The rotary encoder measures that the heavy bottle pulled the joint down to 52°",
+  "t": "Der Drehgeber misst, dass die schwere Flasche das Gelenk auf 52° heruntergezogen hat"
+ },
+ "lessons.4.steps.3.steps.2": {
+  "en": "The controller subtracts 52° from 60° to find an 8° error",
+  "t": "Der Controller zieht 52° von 60° ab und findet einen Fehler von 8°"
+ },
+ "lessons.4.steps.3.steps.3": {
+  "en": "The controller boosts power to the motor until the encoder reads 60°",
+  "t": "Der Controller erhöht die Leistung des Motors, bis der Drehgeber 60° anzeigt"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Closed-loop control never assumes the move succeeded blindly: it compares the target angle (60°) against the encoder's real measurement (52°), calculates the 8° error, and drives the motor until that error shrinks to zero.",
+  "t": "Eine Regelung im geschlossenen Regelkreis geht nie blind davon aus, dass die Bewegung geklappt hat: Sie vergleicht den Zielwinkel (60°) mit der echten Messung des Drehgebers (52°), berechnet den Fehler von 8° und treibt den Motor an, bis dieser Fehler auf null schrumpft."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "Calculate the workspace limits of a two-joint cardboard arm.",
+  "t": "Berechne die Grenzen des Arbeitsraums eines Papparms mit zwei Gelenken."
+ },
+ "lessons.4.steps.4.sentence": {
+  "en": [
+   "A flat arm with a 25 cm upper link and a 15 cm forearm reaches at most ",
+   {
+    "blank": 0
+   },
+   " cm when stretched straight, and leaves an unreachable inner circle of radius ",
+   {
+    "blank": 1
+   },
+   " cm around the shoulder."
+  ],
+  "t": [
+   "Ein flacher Arm mit einem 25 cm langen Oberglied und einem 15 cm langen Unterarm reicht gestreckt höchstens ",
+   {
+    "blank": 0
+   },
+   " cm weit und lässt um die Schulter einen unerreichbaren inneren Kreis mit einem Radius von ",
+   {
+    "blank": 1
+   },
+   " cm frei."
+  ]
+ },
+ "lessons.4.steps.4.bank": {
+  "en": [
+   "40",
+   "10",
+   "25",
+   "20"
+  ],
+  "t": [
+   "40",
+   "10",
+   "25",
+   "20"
+  ]
+ },
+ "lessons.4.steps.4.answers": {
+  "en": [
+   "40",
+   "10"
+  ],
+  "t": [
+   "40",
+   "10"
+  ]
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "Stretched straight out, the two link lengths add together: 25 + 15 = 40 cm. Folded all the way back, the shorter forearm cannot reach all the way to the shoulder, leaving an inner dead zone of radius 25 − 15 = 10 cm.",
+  "t": "Gestreckt addieren sich die beiden Gliedlängen: 25 + 15 = 40 cm. Ganz zurückgefaltet reicht der kürzere Unterarm nicht bis zur Schulter, sodass eine innere tote Zone mit Radius 25 − 15 = 10 cm bleibt."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Mina builds a simple rotary encoder with marks spaced every 10° (at 0°, 10°, 20°, and so on). If the arm moves smoothly from 11° to 14°, what happens to the sensor's digital reading?",
+  "t": "Mina baut einen einfachen Drehgeber mit Markierungen alle 10° (bei 0°, 10°, 20° und so weiter). Wenn sich der Arm gleichmäßig von 11° auf 14° bewegt, was passiert mit dem digitalen Messwert des Sensors?"
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "It stays at 10° because the joint has not yet crossed the 20° mark",
+  "t": "Er bleibt bei 10°, weil das Gelenk die 20°-Markierung noch nicht überquert hat"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "It reports 12.5° by averaging the start and end angles",
+  "t": "Er meldet 12,5°, indem er Start- und Endwinkel mittelt"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "The motor physically locks whenever the arm sits between two marks",
+  "t": "Der Motor blockiert mechanisch, sobald der Arm zwischen zwei Markierungen steht"
+ },
+ "lessons.4.steps.5.options.3.text": {
+  "en": "It resets to 0° until the arm comes to a full stop",
+  "t": "Er springt auf 0° zurück, bis der Arm vollständig stillsteht"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "Digital sensors turn continuous physical motion into finite steps (resolution). With coarse 10° marks, any small move between 10° and 20° looks identical to the controller until the shaft crosses the next mark.",
+  "t": "Digitale Sensoren verwandeln eine fließende Bewegung in endliche Schritte (Auflösung). Bei groben 10°-Markierungen sieht jede kleine Bewegung zwischen 10° und 20° für den Controller gleich aus, bis die Welle die nächste Markierung überquert."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Grace traces the reachable workspace of a two-joint sorting arm on a workshop table. Which of these statements are true? Choose all that apply.",
+  "t": "Grace zeichnet auf einem Werkstatttisch den erreichbaren Arbeitsraum eines Sortierarms mit zwei Gelenken. Welche dieser Aussagen stimmen? Wähle alle richtigen aus."
+ },
+ "lessons.4.steps.6.options.0.text": {
+  "en": "Safety barriers for bystanders must sit outside the outer boundary of the workspace",
+  "t": "Schutzgitter für Umstehende müssen außerhalb der äußeren Grenze des Arbeitsraums stehen"
+ },
+ "lessons.4.steps.6.options.1.text": {
+  "en": "Mechanical stops that limit how far a joint can bend shrink the workspace and carve out gaps",
+  "t": "Mechanische Anschläge, die begrenzen, wie weit sich ein Gelenk beugen kann, verkleinern den Arbeitsraum und reißen Lücken hinein"
+ },
+ "lessons.4.steps.6.options.2.text": {
+  "en": "Trays of beans that the gripper needs to pick up must sit inside the reachable workspace",
+  "t": "Schalen mit Bohnen, die der Greifer aufnehmen soll, müssen im erreichbaren Arbeitsraum stehen"
+ },
+ "lessons.4.steps.6.options.3.text": {
+  "en": "Spinning the motor faster makes the rigid links stretch so the workspace grows wider",
+  "t": "Wenn sich der Motor schneller dreht, dehnen sich die starren Glieder, sodass der Arbeitsraum größer wird"
+ },
+ "lessons.4.steps.6.options.4.text": {
+  "en": "When the elbow bends, only the shoulder angle affects where the gripper lands",
+  "t": "Wenn sich der Ellbogen beugt, bestimmt nur der Schulterwinkel, wo der Greifer landet"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Workspace maps keep people outside every spot the arm could ever swing into (connecting directly to Level 1 safety) and ensure targets sit within reach. Joint limits shrink that region, rigid links do not stretch with speed, and forward kinematics depends on both the shoulder and elbow angles.",
+  "t": "Eine Karte des Arbeitsraums hält Menschen von jeder Stelle fern, in die der Arm jemals schwenken könnte (direkt verbunden mit der Sicherheit aus Niveau 1), und stellt sicher, dass Ziele in Reichweite liegen. Gelenkgrenzen verkleinern diesen Bereich, starre Glieder dehnen sich nicht mit der Geschwindigkeit, und die Vorwärtskinematik hängt vom Schulter- und vom Ellbogenwinkel ab."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "Once you know a target point (x, y) sits well inside a two-joint arm's reachable workspace ring, there is always only one pair of shoulder and elbow angles that can put the gripper there.",
+  "t": "Sobald du weißt, dass ein Zielpunkt (x, y) deutlich im erreichbaren Arbeitsraum-Ring eines Arms mit zwei Gelenken liegt, gibt es immer nur genau ein Paar aus Schulter- und Ellbogenwinkel, das den Greifer dorthin bringen kann."
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Forward kinematics gives one exact gripper position for a chosen pair of angles, but inverse kinematics usually finds two valid postures—elbow up and elbow down—for points inside the workspace ring, dropping to one posture only right on the outer or inner boundary.",
+  "t": "Die Vorwärtskinematik liefert für ein gewähltes Winkelpaar genau eine Greiferposition, aber die inverse Kinematik findet für Punkte im Arbeitsraum-Ring meist zwei gültige Haltungen – Ellbogen oben und Ellbogen unten – und nur genau auf dem äußeren oder inneren Rand eine einzige Haltung."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "Kofi's farm arm needs to tap a damaged mango at a reachable spot on the sorting table. Inverse kinematics finds two valid answers—elbow up and elbow down—but a tall basket sits where the elbow-down posture swings. What should the controller do?",
+  "t": "Kofis Hof-Roboterarm soll an einer erreichbaren Stelle des Sortiertischs auf eine beschädigte Mango tippen. Die inverse Kinematik findet zwei gültige Antworten – Ellbogen oben und Ellbogen unten –, aber ein hoher Korb steht dort, wo die Haltung Ellbogen unten schwenkt. Was sollte der Controller tun?"
+ },
+ "lessons.4.steps.8.options.0.text": {
+  "en": "Use the elbow-up angles so the links reach the exact same target without hitting the basket",
+  "t": "Die Winkel für Ellbogen oben nutzen, damit die Glieder genau dasselbe Ziel erreichen, ohne gegen den Korb zu stoßen"
+ },
+ "lessons.4.steps.8.options.1.text": {
+  "en": "Average the two angle pairs together, because the average always lands on the same target",
+  "t": "Die beiden Winkelpaare mitteln, weil der Mittelwert immer auf demselben Ziel landet"
+ },
+ "lessons.4.steps.8.options.2.text": {
+  "en": "Report that the mango sits outside the workspace and cannot be reached",
+  "t": "Melden, dass die Mango außerhalb des Arbeitsraums liegt und nicht erreichbar ist"
+ },
+ "lessons.4.steps.8.options.3.text": {
+  "en": "Switch off the rotary encoders so the arm can push past the basket in open-loop mode",
+  "t": "Die Drehgeber ausschalten, damit sich der Arm im offenen Regelkreis am Korb vorbeidrücken kann"
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "Having two inverse-kinematics postures is valuable precisely because an obstacle or joint limit may block one while leaving the other safe and clear. Averaging two joint-angle pairs swings the hand to a completely different location—never the target.",
+  "t": "Zwei Haltungen aus der inversen Kinematik sind gerade deshalb wertvoll, weil ein Hindernis oder eine Gelenkgrenze eine davon blockieren kann, während die andere sicher und frei bleibt. Zwei Paare von Gelenkwinkeln zu mitteln, schickt die Hand an eine völlig andere Stelle – nie auf das Ziel."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "A flat two-joint arm is pinned at (0, 0) with a 30 cm upper link, a 10 cm forearm, and joints that rotate a full circle. Which target coordinates can the gripper actually reach? Choose all that apply.",
+  "t": "Ein flacher Arm mit zwei Gelenken ist bei (0, 0) befestigt, mit einem 30 cm langen Oberglied, einem 10 cm langen Unterarm und Gelenken, die sich einmal ganz herumdrehen können. Welche Zielkoordinaten kann der Greifer wirklich erreichen? Wähle alle richtigen aus."
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "(32, 0) cm — 32 cm to the right of the shoulder",
+  "t": "(32, 0) cm – 32 cm rechts von der Schulter"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "(12, 0) cm — 12 cm to the right of the shoulder",
+  "t": "(12, 0) cm – 12 cm rechts von der Schulter"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "(0, 40) cm — 40 cm straight ahead of the shoulder",
+  "t": "(0, 40) cm – 40 cm gerade vor der Schulter"
+ },
+ "lessons.4.steps.9.options.3.text": {
+  "en": "(-25, 0) cm — 25 cm to the left of the shoulder",
+  "t": "(-25, 0) cm – 25 cm links von der Schulter"
+ },
+ "lessons.4.steps.9.options.4.text": {
+  "en": "(45, 0) cm — 45 cm to the right of the shoulder",
+  "t": "(45, 0) cm – 45 cm rechts von der Schulter"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "With links of 30 cm and 10 cm, the workspace ring spans distances from 30 − 10 = 20 cm out to 30 + 10 = 40 cm from (0, 0) in every direction. Distances of 32 cm and 25 cm each have two postures, 40 cm sits on the outer edge with one stretched posture, 12 cm falls inside the 20 cm inner dead zone, and 45 cm is beyond reach.",
+  "t": "Mit Gliedern von 30 cm und 10 cm reicht der Arbeitsraum-Ring in alle Richtungen von 30 − 10 = 20 cm bis 30 + 10 = 40 cm ab (0, 0). Die Abstände 32 cm und 25 cm haben je zwei Haltungen, 40 cm liegt auf dem äußeren Rand mit einer gestreckten Haltung, 12 cm fällt in die innere tote Zone von 20 cm, und 45 cm liegt außer Reichweite."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "How robot arms move: review",
+  "t": "Rückblick: Wie sich Roboterarme bewegen"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "Robotics, Level 2, Unit check",
+  "t": "Robotik · Niveau 2 · Abschlusstest"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Look back across links, motors, sensors and kinematics, and check what you can now work out on your own.",
+  "t": "Schau zurück auf Glieder, Motoren, Sensoren und Kinematik und prüfe, was du jetzt selbst berechnen kannst."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this course",
+  "t": "In diesem Kurs"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "Links, joints and muscles",
+   "Motors versus sensors: feeling the move",
+   "Forward kinematics and the workspace",
+   "Inverse kinematics: reaching a target"
+  ],
+  "t": [
+   "Glieder, Gelenke und Muskeln",
+   "Motoren und Sensoren: Bewegung fühlen",
+   "Vorwärtskinematik und Arbeitsraum",
+   "Inverse Kinematik: ein Ziel erreichen"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Die großen Ideen"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "Rigid links and rotating or sliding joints set how an arm moves, while gears trade speed for torque",
+   "Actuators create motion, and sensors like rotary encoders close the feedback loop with finite digital steps",
+   "Forward kinematics finds the gripper's position from joint angles and traces the ring-shaped workspace",
+   "Inverse kinematics works backwards from a target coordinate to two, one or zero valid angle postures"
+  ],
+  "t": [
+   "Starre Glieder und Dreh- oder Schubgelenke legen fest, wie sich ein Arm bewegt, während Getriebe Geschwindigkeit gegen Drehmoment tauschen",
+   "Aktoren erzeugen Bewegung, und Sensoren wie Drehgeber schließen den Regelkreis mit endlichen digitalen Schritten",
+   "Die Vorwärtskinematik findet aus den Gelenkwinkeln die Position des Greifers und zeichnet den ringförmigen Arbeitsraum",
+   "Die inverse Kinematik rechnet von einer Zielkoordinate rückwärts zu zwei, einer oder null gültigen Winkelhaltungen"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Quiz yourself",
+  "t": "Teste dich"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Work out each question on paper first, sketching the two-link arm whenever distances or angles appear",
+   "Check your answers and read every explanation carefully",
+   "Reopen the arm or adc lab for any question you found tricky",
+   "Test elbow-up and elbow-down postures with your cardboard arm on a table"
+  ],
+  "t": [
+   "Löse jede Frage zuerst auf Papier und skizziere den Arm mit zwei Gliedern, sobald Abstände oder Winkel vorkommen",
+   "Prüf deine Antworten und lies jede Erklärung genau",
+   "Öffne das Arm-Lab oder das Lab zur Analog-Digital-Wandlung erneut für jede Frage, die dir schwerfiel",
+   "Teste die Haltungen Ellbogen oben und Ellbogen unten mit deinem Papparm auf einem Tisch"
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Think and discuss",
+  "t": "Nachdenken und diskutieren"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Why does an open-loop arm drift off target as soon as it lifts a heavier load?",
+   "Where in your town, farm or clinic do you notice rotating joints versus sliding joints?",
+   "When would an engineer choose two links of equal length so there is no inner dead zone?"
+  ],
+  "t": [
+   "Warum weicht ein Arm im offenen Regelkreis vom Ziel ab, sobald er eine schwerere Last hebt?",
+   "Wo in deiner Stadt, auf deinem Hof oder in deiner Klinik bemerkst du Drehgelenke und wo Schubgelenke?",
+   "Wann würde jemand in der Technik zwei gleich lange Glieder wählen, damit es keine innere tote Zone gibt?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One thing I can now calculate about a robot arm, and one mechanism I want to build next"
+  ],
+  "t": [
+   "Eine Sache, die ich jetzt über einen Roboterarm berechnen kann, und ein Mechanismus, den ich als Nächstes bauen will"
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: How robot arms move",
+  "t": "Folien zum Wiederholen: Wie sich Roboterarme bewegen"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Quiz sheet: How robot arms move",
+  "t": "Quizblatt: Wie sich Roboterarme bewegen"
+ }
+}

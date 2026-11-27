@@ -23,8 +23,8 @@ beforeEach(() => { m.settings = null; });
 
 describe("mergeTracks", () => {
   it("keeps every built-in track, with its own colour and icon, and sorts by order", () => {
-    const merged = mergeTracks([{ ...BUILTIN_TRACKS[2], tone: "slate", icon: "book", hidden: true, order: 9 }, geo]);
-    expect(merged.map((t) => t.id)).toEqual(["ai", "iot", "code", "geo", "data", "agents", "opt", "aisec", "data-science", "cyber"]);
+    const merged = mergeTracks([{ ...BUILTIN_TRACKS[2], tone: "slate", icon: "book", hidden: true, order: 10 }, geo]);
+    expect(merged.map((t) => t.id)).toEqual(["ai", "iot", "code", "geo", "data", "agents", "opt", "aisec", "data-science", "robotics", "cyber"]);
     expect(merged.at(-1)).toMatchObject({ tone: "hibiscus", icon: "cyber", hidden: true, builtIn: true });
     expect(levelsByTrack(merged).get("geo")).toBe(6);
   });
@@ -36,7 +36,7 @@ describe("useTracks", () => {
     const { result } = renderHook(() => useTracks(), { wrapper: wrap() });
     expect(result.current.all.map((t) => t.id)).toEqual(builtIn);
     await waitFor(() => expect(result.current.all).toHaveLength(builtIn.length + 1));
-    expect(result.current.visible.map((t) => t.id)).toEqual(["ai", "cyber", "code", "geo", "data", "agents", "opt", "aisec", "data-science"]);
+    expect(result.current.visible.map((t) => t.id)).toEqual(["ai", "cyber", "code", "geo", "data", "agents", "opt", "aisec", "data-science", "robotics"]);
     expect(result.current.name("ai")).toBe("Artificial intelligence");
     expect(result.current.of("ai").levels).toBe(5);
     expect(result.current.levelName("geo", 1)).toBe("Basics");
@@ -46,9 +46,9 @@ describe("useTracks", () => {
 
   it("shows a track nobody set up under its id, in neutral colours", () => {
     const { result } = renderHook(() => useTracks(), { wrapper: wrap() });
-    expect(result.current.name("robotics")).toBe("robotics");
-    expect(result.current.of("robotics")).toMatchObject({ tone: "slate", icon: "learn" });
-    expect(result.current.order("robotics")).toBeGreaterThan(100);
+    expect(result.current.name("rocketry")).toBe("rocketry");
+    expect(result.current.of("rocketry")).toMatchObject({ tone: "slate", icon: "learn" });
+    expect(result.current.order("rocketry")).toBeGreaterThan(100);
   });
 
   it("tells the design system each track's colour and icon", async () => {

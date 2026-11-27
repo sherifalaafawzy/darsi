@@ -372,7 +372,7 @@ describe("UnitEditor", () => {
 
 describe("TracksPage", () => {
   // A track a platform admin added (every id in BUILTIN_TRACKS is built in).
-  const geo: TrackDef = { id: "geo", name: { en: "Geography", ar: "الجغرافيا" }, icon: "globe", tone: "leaf", levels: 6, order: 8 };
+  const geo: TrackDef = { id: "geo", name: { en: "Geography", ar: "الجغرافيا" }, icon: "globe", tone: "leaf", levels: 6, order: 10 };
   beforeEach(() => {
     m.data.getSettings.mockResolvedValue({ rev: 2, tracks: mergeTracks([geo]) });
     m.data.unitsByTrack.mockResolvedValue(new Map([["geo", [{ id: "u1", title: { en: "Charts" }, level: 5 }]]]));
@@ -393,7 +393,7 @@ describe("TracksPage", () => {
     const { rev, tracks } = m.api.saveSettings.mock.calls[0][0];
     expect(rev).toBe(2);
     expect(tracks.map((t: TrackDef) => t.id)).toEqual([...BUILTIN_TRACKS.map((t) => t.id), "geo", "robotics-club"]);
-    expect(tracks.at(-1)).toMatchObject({ name: { en: "Robotics club" }, tone: "lilac", icon: "flask", levels: 5, order: 10 });
+    expect(tracks.at(-1)).toMatchObject({ name: { en: "Robotics club" }, tone: "lilac", icon: "flask", levels: 5, order: 11 });
     expect(tracks.some((t: TrackDef) => "builtIn" in t)).toBe(false);
     expect(await screen.findByText(/Saved\. Phones get the new tracks/)).toBeTruthy();
     expect(screen.getAllByText("Built-in")).toHaveLength(BUILTIN_TRACKS.length); // the saved list comes back without the marks

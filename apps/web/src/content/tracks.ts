@@ -1,5 +1,5 @@
 /**
- * The nine built-in tracks, and how published settings change them. Shared with the Cloud Functions
+ * The ten built-in tracks, and how published settings change them. Shared with the Cloud Functions
  * (functions/scripts/copy-shared.mjs copies it into functions/src/shared/), so the editor, the app and saveSettings
  * agree on the rules.
  *
@@ -27,6 +27,7 @@ export const BUILTIN_TRACKS: TrackDef[] = [
   { id: "opt", name: { en: "Optimization", ar: "الحلول المثلى" }, icon: "peak", tone: "clay", levels: 4, levelNames: LEVEL_NAMES, order: 6, builtIn: true },
   { id: "aisec", name: { en: "AI security", ar: "أمن الذكاء الاصطناعي" }, icon: "aisec", tone: "slate", levels: 4, levelNames: LEVEL_NAMES, order: 7, builtIn: true },
   { id: "data-science", name: { en: "Data science", ar: "علم البيانات" }, icon: "target", tone: "lagoon", levels: 4, levelNames: LEVEL_NAMES, order: 8, builtIn: true },
+  { id: "robotics", name: { en: "Robotics", ar: "الروبوتات" }, icon: "robot", tone: "clay", levels: 4, levelNames: LEVEL_NAMES, order: 9, builtIn: true },
 ];
 const BUILTIN = new Map(BUILTIN_TRACKS.map((t) => [t.id, t]));
 

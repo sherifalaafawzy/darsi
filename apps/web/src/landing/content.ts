@@ -33,7 +33,7 @@ export const landing = {
     ],
   },
   tracks: {
-    title: t("Nine tracks, four levels, for teachers and students", "تسعة مسارات، أربعة مستويات، للمعلمين والطلاب"),
+    title: t("Ten tracks, four levels, for teachers and students", "عشرة مسارات، أربعة مستويات، للمعلمين والطلاب"),
     levels: t("Every track has a course per level, Beginner → Elementary → Intermediate → Advanced, for teachers and for their students, plus one for universities.", "لكل مسار دورة لكل مستوى، مبتدئ ← أساسي ← متوسط ← متقدم، للمعلمين ولطلابهم، ودورة للجامعات."),
     items: [
       { track: "ai" as const, title: t("Artificial intelligence", "الذكاء الاصطناعي"), points: [t("How models learn, and why they fail", "كيف تتعلّم النماذج، ولماذا تخطئ"), t("Prompting for planning, feedback and differentiation", "كتابة الطلبات للتخطيط والتغذية الراجعة ومراعاة الفروق"), t("Bias, privacy, academic honesty", "التحيّز والخصوصية والنزاهة الأكاديمية")] },
@@ -42,6 +42,7 @@ export const landing = {
       { track: "code" as const, title: t("Programming", "البرمجة"), points: [t("From blocks to Python, run right on the phone", "من الكتل إلى بايثون، تعمل على الهاتف نفسه"), t("Reading, testing and fixing code", "قراءة الشيفرة واختبارها وإصلاحها"), t("Teaching programming without a computer lab", "تدريس البرمجة دون معمل حاسوب")] },
       { track: "data" as const, title: t("Data engineering", "هندسة البيانات"), points: [t("Collecting and cleaning school data", "جمع بيانات المدرسة وتنظيفها"), t("Tables, SQL and pipelines", "الجداول وSQL وخطوط المعالجة"), t("Data quality and privacy", "جودة البيانات وخصوصيتها")] },
       { track: "data-science" as const, title: t("Data science", "علم البيانات"), points: [t("Charts that tell the truth", "رسوم بيانية تقول الحقيقة"), t("Statistics and simple models", "الإحصاء والنماذج البسيطة"), t("Asking good questions of data", "طرح أسئلة جيدة على البيانات")] },
+      { track: "robotics" as const, title: t("Robotics", "الروبوتات"), points: [t("Sense–decide–act, robot arms and kinematics", "حلقة الاستشعار والقرار وحركة الأذرع"), t("Scene reasoning, points, boxes and path planning", "فهم المشهد والنقاط وتخطيط المسارات"), t("Foundation models, safe control and school design", "النماذج التأسيسية والتحكم الآمن والتصميم")] },
       { track: "agents" as const, title: t("AI agents", "وكلاء الذكاء الاصطناعي"), points: [t("How agents plan, use tools and remember", "كيف يخطّط الوكلاء ويستخدمون الأدوات ويتذكّرون"), t("Keeping a person in charge", "إبقاء القرار في يد الإنسان"), t("Testing an agent before trusting it", "اختبار الوكيل قبل الوثوق به")] },
       { track: "aisec" as const, title: t("AI security", "أمن الذكاء الاصطناعي"), points: [t("Prompt injection and data leaks", "حقن التعليمات وتسرّب البيانات"), t("Poisoned data and fooled models", "البيانات المسمومة والنماذج المخدوعة"), t("Safe AI rules for a school", "قواعد آمنة للذكاء الاصطناعي في المدرسة")] },
       { track: "opt" as const, title: t("Optimization", "الحلول المثلى"), points: [t("Timetables, routes and fair duties", "الجداول والمسارات وتوزيع المهام بعدل"), t("From trial and error to solvers", "من التجربة والخطأ إلى أدوات الحل"), t("Choosing what to optimise, and for whom", "اختيار ما نحسّنه، ولمن")] },

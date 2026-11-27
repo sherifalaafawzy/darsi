@@ -1,0 +1,2524 @@
+{
+ "title": {
+  "en": "Autonomous robots in our world",
+  "t": "Autonome Roboter in unserer Welt"
+ },
+ "summary": {
+  "en": "Explore perception pipelines, task planning, robot foundation models and safe hardware drivers, multi-robot coordination, sim-to-real transfer, ethics, careers and designing a helpful school robot.",
+  "t": "Erkunde Wahrnehmungsketten, Aufgabenplanung, Basismodelle für Roboter und sichere Hardwaretreiber, die Zusammenarbeit mehrerer Roboter, den Schritt von der Simulation zur Realität, Ethik, Berufe und die Gestaltung eines hilfreichen Schulroboters."
+ },
+ "lessons.0.title": {
+  "en": "Perception pipelines and tracking progress",
+  "t": "Wahrnehmungsketten und Fortschritt"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Ask a friend or family member to move a cup into a bowl in four slow steps while you sketch or snap four frames from one fixed angle. On paper, label each frame as not started, in progress or done, and write one place where glare, blur or a blocking hand could trick a robot.",
+  "t": "Bitte einen Freund, eine Freundin oder jemanden aus deiner Familie, eine Tasse in vier langsamen Schritten in eine Schüssel zu stellen, während du aus einem festen Blickwinkel vier Bilder zeichnest oder fotografierst. Beschrifte auf Papier jedes Bild mit „nicht begonnen“, „läuft“ oder „fertig“ und notiere eine Stelle, an der Blendung, Unschärfe oder eine Hand im Bild einen Roboter täuschen könnte."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "Squared or plain paper and a pencil for sketching frame grids",
+   "Three or four everyday items (a cup, a bowl, a piece of fruit and a spoon)",
+   "Optional: a phone camera to test glare and motion blur in real photos"
+  ],
+  "t": [
+   "Kariertes oder unliniertes Papier und ein Bleistift, um Bildraster zu skizzieren",
+   "Drei oder vier Alltagsgegenstände (eine Tasse, eine Schüssel, ein Stück Obst und ein Löffel)",
+   "Optional: eine Handykamera, um Blendung und Bewegungsunschärfe an echten Fotos zu testen"
+  ]
+ },
+ "lessons.0.steps.0.title": {
+  "en": "Perception pipelines and tracking progress",
+  "t": "Wahrnehmungsketten und Fortschritt"
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Why one snapshot isn't enough",
+  "t": "Warum ein einzelnes Bild nicht reicht"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "The four-stage perception pipeline",
+  "t": "Die vierstufige Wahrnehmungskette"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "When errors creep in and snowball",
+  "t": "Wenn sich Fehler einschleichen und aufschaukeln"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Judging progress frame by frame",
+  "t": "Den Fortschritt Bild für Bild beurteilen"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Safety checks and try it",
+  "t": "Sicherheitschecks und ausprobieren"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Joseph waves a hand in front of the camera just as the robot looks for the banana. Which error happened first in the pipeline?",
+  "t": "Herr Joseph winkt genau in dem Moment vor der Kamera, in dem der Roboter die Banane sucht. Welcher Fehler ist in der Kette zuerst passiert?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "Bad depth calibration, because the room light changed",
+  "t": "Eine schlechte Tiefenkalibrierung, weil sich das Licht im Raum geändert hat"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "Occlusion, because the hand blocked the camera's view of the banana",
+  "t": "Eine Verdeckung, weil die Hand der Kamera die Sicht auf die Banane versperrt hat"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "Forward kinematics, because the arm's joint angles changed",
+  "t": "Die Vorwärtskinematik, weil sich die Gelenkwinkel des Arms geändert haben"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "When a hand or object moves between the lens and the target, that is occlusion: the camera loses sight of the banana, so 2D detection cannot see it and tracking may drop its ID. Lighting changes cause glare rather than occlusion, and forward kinematics computes hand position from joint angles, not camera frames.",
+  "t": "Wenn sich eine Hand oder ein Gegenstand zwischen Objektiv und Ziel schiebt, ist das eine Verdeckung: Die Kamera verliert die Banane aus dem Blick, die 2D-Erkennung kann sie nicht sehen, und das Tracking verliert vielleicht ihre ID. Lichtänderungen verursachen eher Blendung als Verdeckung, und die Vorwärtskinematik berechnet die Handposition aus Gelenkwinkeln, nicht aus Kamerabildern."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Inside a robot's perception pipeline",
+  "t": "Im Inneren der Wahrnehmungskette eines Roboters"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "In Level 3, you saw how a camera flattens a 3D desk into pixels and how an embodied-reasoning model describes one picture using normalised [y, x] points and [ymin, xmin, ymax, xmax] boxes. One annotated snapshot is a great start, yet a working robot lives in a moving room rather than a frozen slide. It runs a perception pipeline: a chain of stages that turns live video into steady 3D locations and progress checks over time.\n\nMost tabletop pipelines run four stages dozens of times a second. First, image capture records colour pixels (RGB) and often a depth map from twin stereo lenses or an infrared depth sensor. Second, 2D detection finds each object in the picture with a label, a point or a bounding box. Third, 3D position estimation combines those 2D coordinates with depth readings and camera calibration (the lens geometry plus how high and tilted the camera sits) to estimate a real 3D coordinate (X, Y, Z) in metres—just what Level 2's inverse-kinematics controller needs to move joints to the right spot. Fourth, multi-frame tracking links detections across consecutive frames so Cup 1 keeps a steady ID and the robot notices if something slides.\n\nBecause each stage relies on the answer before it, a tiny flaw early in the pipeline can snowball into a large physical error downstream. Glare from a sunny window or shiny spoon washes out pixel colours, causing 2D detection to miss an edge or mistake a reflection for an object. Motion blur happens when the robot arm or camera moves quickly during an exposure, smearing edges so a 2D box stretches and shifts the planned grasp point. Occlusion occurs when a hand, arm or taller item blocks the camera's line of sight, breaking detections or making tracking swap two IDs. And bad depth calibration—for example, a bumped camera bracket or clear glass that confuses an infrared depth sensor—turns an accurate 2D box into the wrong 3D distance, making the gripper grab empty air or strike the table. Whenever you test real perception hardware, keep hands out of its workspace and keep the emergency stop within reach.\n\nPerception does more than locate objects before a move; it also checks whether an action actually succeeded. Instead of relying on blind open-loop timers from Level 2, the robot inspects an ordered sequence of video frames and judges each manipulation step as not started, in progress or done. In not started, the object still rests untouched at its start spot and the gripper is away. In in progress, the gripper is approaching, lifting or carrying the item along the path—or the item sits mid-way between start and goal. In done, the target object rests securely in its goal container and the gripper has opened and pulled clear.\n\nInspecting frames in time order prevents costly mistakes. A single frozen frame showing a banana right above a bowl could mean a smooth placement that is in progress, or the split second before it bounces onto the floor. Checking several ordered frames in sequence—and spotting if motion blur or occlusion hid the hand-off—lets the robot pause, take a fresh look or ask a person for help before moving on.",
+  "t": "Auf Niveau 3 hast du gesehen, wie eine Kamera einen 3D-Schreibtisch zu Pixeln flach drückt und wie ein Modell für verkörpertes Denken ein Bild mit normierten [y, x]-Punkten und [ymin, xmin, ymax, xmax]-Boxen beschreibt. Ein einzelnes beschriftetes Bild ist ein toller Anfang, aber ein arbeitender Roboter lebt in einem Raum voller Bewegung, nicht auf einer eingefrorenen Folie. Er betreibt eine Wahrnehmungskette: eine Folge von Stufen, die Live-Video in stabile 3D-Positionen und Fortschrittsprüfungen über die Zeit verwandelt.\n\nDie meisten Ketten für Tischroboter durchlaufen vier Stufen Dutzende Male pro Sekunde. Erstens nimmt die Bildaufnahme Farbpixel (RGB) auf und oft auch eine Tiefenkarte, entweder über zwei Stereoobjektive oder über einen Infrarot-Tiefensensor. Zweitens findet die 2D-Erkennung jedes Objekt im Bild mit einem Label, einem Punkt oder einer Bounding-Box. Drittens verbindet die 3D-Positionsschätzung diese 2D-Koordinaten mit Tiefenwerten und der Kamerakalibrierung (der Geometrie des Objektivs und dazu, wie hoch und wie schräg die Kamera sitzt), um eine echte 3D-Koordinate (X, Y, Z) in Metern zu schätzen – genau das, was die Steuerung mit inverser Kinematik aus Niveau 2 braucht, um die Gelenke an die richtige Stelle zu bringen. Viertens verknüpft das Tracking über mehrere Bilder die Erkennungen in aufeinanderfolgenden Bildern, damit Tasse 1 eine stabile ID behält und der Roboter merkt, wenn etwas verrutscht.\n\nWeil jede Stufe auf das Ergebnis der vorherigen angewiesen ist, kann sich ein kleiner Fehler am Anfang der Kette zu einem großen körperlichen Fehler weiter hinten aufschaukeln. Blendung durch ein sonniges Fenster oder einen glänzenden Löffel wäscht die Pixelfarben aus, sodass die 2D-Erkennung eine Kante übersieht oder eine Spiegelung für ein Objekt hält. Bewegungsunschärfe entsteht, wenn sich der Roboterarm oder die Kamera während einer Aufnahme schnell bewegt: Die Kanten verschmieren, eine 2D-Box wird gedehnt und der geplante Greifpunkt verschiebt sich. Verdeckung passiert, wenn eine Hand, ein Arm oder ein höherer Gegenstand die Sichtlinie der Kamera blockiert, sodass Erkennungen abbrechen oder das Tracking zwei IDs vertauscht. Und eine schlechte Tiefenkalibrierung – etwa durch eine angestoßene Kamerahalterung oder durch klares Glas, das einen Infrarot-Tiefensensor verwirrt – macht aus einer genauen 2D-Box eine falsche 3D-Entfernung, und der Greifer greift ins Leere oder stößt auf den Tisch. Wann immer du echte Wahrnehmungshardware testest, halte deine Hände aus ihrem Arbeitsraum heraus und den Not-Aus in Reichweite.\n\nWahrnehmung findet nicht nur Objekte vor einer Bewegung, sondern prüft auch, ob eine Aktion wirklich geklappt hat. Statt sich wie auf Niveau 2 auf blinde Zeitgeber im offenen Regelkreis zu verlassen, untersucht der Roboter eine geordnete Folge von Videobildern und beurteilt jeden Handhabungsschritt als nicht begonnen, läuft oder fertig. Bei „nicht begonnen“ liegt das Objekt noch unberührt an seinem Startplatz, und der Greifer ist weit weg. Bei „läuft“ nähert sich der Greifer, hebt das Objekt an oder trägt es den Weg entlang – oder das Objekt befindet sich auf halbem Weg zwischen Start und Ziel. Bei „fertig“ liegt das Zielobjekt sicher in seinem Zielbehälter, und der Greifer hat sich geöffnet und zurückgezogen.\n\nBilder in zeitlicher Reihenfolge zu prüfen verhindert teure Fehler. Ein einzelnes eingefrorenes Bild mit einer Banane direkt über einer Schüssel kann ein sauberes Ablegen zeigen, das gerade läuft, oder den Bruchteil einer Sekunde, bevor sie auf den Boden springt. Wer mehrere geordnete Bilder nacheinander prüft – und bemerkt, ob Bewegungsunschärfe oder Verdeckung die Übergabe versteckt haben –, kann den Roboter anhalten, neu hinschauen oder einen Menschen um Hilfe bitten lassen, bevor es weitergeht."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Perception pipeline",
+  "t": "Wahrnehmungskette"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "A chain of stages—image capture, 2D detection, 3D estimation and tracking—that turns raw video into usable scene state.",
+  "t": "Eine Folge von Stufen – Bildaufnahme, 2D-Erkennung, 3D-Schätzung und Tracking –, die rohes Video in einen brauchbaren Szenenzustand verwandelt."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "3D position estimation",
+  "t": "3D-Positionsschätzung"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "Converting flat 2D image coordinates into real-world (X, Y, Z) distances using depth readings and camera calibration.",
+  "t": "Flache 2D-Bildkoordinaten mithilfe von Tiefenwerten und Kamerakalibrierung in echte Entfernungen (X, Y, Z) umrechnen."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Multi-frame tracking",
+  "t": "Tracking über mehrere Bilder"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "Linking detected objects across consecutive video frames so each item keeps a steady identity and motion history.",
+  "t": "Erkannte Objekte über aufeinanderfolgende Videobilder hinweg verknüpfen, damit jeder Gegenstand eine stabile Identität und einen Bewegungsverlauf behält."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "Occlusion",
+  "t": "Verdeckung"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "When an arm, hand or nearer object blocks the camera's view of a target behind it.",
+  "t": "Wenn ein Arm, eine Hand oder ein näherer Gegenstand der Kamera die Sicht auf ein Ziel dahinter versperrt."
+ },
+ "lessons.0.steps.1.keyTerms.4.term": {
+  "en": "Depth calibration",
+  "t": "Tiefenkalibrierung"
+ },
+ "lessons.0.steps.1.keyTerms.4.def": {
+  "en": "Measuring the camera's exact angle, height and lens settings so pixel measurements match true 3D distances.",
+  "t": "Den genauen Winkel, die Höhe und die Objektiveinstellungen der Kamera messen, damit Pixelmaße zu echten 3D-Entfernungen passen."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "In Mr Joseph and Mr Okafor's tabletop test, the 2D detector draws a tight, accurate box around a clear glass bowl, yet the robot arm stops 10 cm too high and grasps empty air. Which upstream stage most likely caused the error to snowball?",
+  "t": "Beim Tischtest von Herrn Joseph und Herrn Okafor zeichnet der 2D-Detektor eine enge, genaue Box um eine klare Glasschüssel, aber der Roboterarm hält 10 cm zu hoch an und greift ins Leere. Welche frühere Stufe hat den Fehler am wahrscheinlichsten ins Rollen gebracht?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "2D detection, because clear glass can never have a bounding box",
+  "t": "Die 2D-Erkennung, weil klares Glas nie eine Bounding-Box haben kann"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "3D position estimation, because depth readings or calibration misjudged the distance to the glass",
+  "t": "Die 3D-Positionsschätzung, weil Tiefenwerte oder Kalibrierung die Entfernung zum Glas falsch eingeschätzt haben"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "Multi-frame tracking, because a still bowl moves faster than 30 frames per second",
+  "t": "Das Tracking über mehrere Bilder, weil sich eine stillstehende Schüssel schneller als 30 Bilder pro Sekunde bewegt"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "The 2D detector already got the bounding box right in the flat image, so the error entered after 2D detection. Clear glass often tricks infrared or stereo depth sensors, or a bumped camera skews calibration, turning a good 2D box into the wrong 3D (X, Y, Z) height for the arm controller.",
+  "t": "Der 2D-Detektor hatte die Bounding-Box im flachen Bild schon richtig, also kam der Fehler erst nach der 2D-Erkennung dazu. Klares Glas täuscht oft Infrarot- oder Stereo-Tiefensensoren, oder eine angestoßene Kamera verstellt die Kalibrierung, sodass aus einer guten 2D-Box eine falsche 3D-Höhe (X, Y, Z) für die Armsteuerung wird."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "Put the four stages of a perception pipeline in order, from light hitting the camera to keeping steady IDs across time.",
+  "t": "Bring die vier Stufen einer Wahrnehmungskette in die richtige Reihenfolge, vom Licht, das auf die Kamera fällt, bis zu stabilen IDs über die Zeit."
+ },
+ "lessons.0.steps.3.steps.0": {
+  "en": "Capture a raw RGB image frame (and depth map if equipped)",
+  "t": "Ein rohes RGB-Bild aufnehmen (und eine Tiefenkarte, falls vorhanden)"
+ },
+ "lessons.0.steps.3.steps.1": {
+  "en": "Run 2D detection to label objects with points and bounding boxes on the image",
+  "t": "Die 2D-Erkennung laufen lassen, um Objekte im Bild mit Punkten und Bounding-Boxen zu beschriften"
+ },
+ "lessons.0.steps.3.steps.2": {
+  "en": "Estimate 3D (X, Y, Z) positions using depth readings and camera calibration",
+  "t": "3D-Positionen (X, Y, Z) mithilfe von Tiefenwerten und Kamerakalibrierung schätzen"
+ },
+ "lessons.0.steps.3.steps.3": {
+  "en": "Link detections across consecutive frames to maintain steady object tracking IDs",
+  "t": "Erkennungen über aufeinanderfolgende Bilder verknüpfen, um stabile Tracking-IDs zu behalten"
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "Each stage builds on the one before it: first the camera records pixels, then 2D detection finds items in the flat frame, next 3D estimation maps them into real-world coordinates, and finally multi-frame tracking connects those items from frame to frame.",
+  "t": "Jede Stufe baut auf der vorherigen auf: Zuerst nimmt die Kamera Pixel auf, dann findet die 2D-Erkennung Gegenstände im flachen Bild, danach überträgt die 3D-Schätzung sie in echte Koordinaten, und zum Schluss verbindet das Tracking diese Gegenstände von Bild zu Bild."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "Match each perception problem to how it causes errors to snowball downstream.",
+  "t": "Ordne jedes Wahrnehmungsproblem dem zu, wie es Fehler weiter hinten in der Kette aufschaukelt."
+ },
+ "lessons.0.steps.4.pairs.0.left": {
+  "en": "Sunlight reflects strongly off a shiny metal spoon (glare)",
+  "t": "Sonnenlicht spiegelt sich stark auf einem glänzenden Metalllöffel (Blendung)"
+ },
+ "lessons.0.steps.4.pairs.0.right": {
+  "en": "Pixel colours wash out, so 2D detection misses edges or invents a bright false object",
+  "t": "Die Pixelfarben werden ausgewaschen, sodass die 2D-Erkennung Kanten übersieht oder ein helles Scheinobjekt erfindet"
+ },
+ "lessons.0.steps.4.pairs.1.left": {
+  "en": "The robot arm moves fast while capturing a frame (motion blur)",
+  "t": "Der Roboterarm bewegt sich schnell, während ein Bild aufgenommen wird (Bewegungsunschärfe)"
+ },
+ "lessons.0.steps.4.pairs.1.right": {
+  "en": "Edges smear across pixels, stretching the 2D box and shifting the grasp point",
+  "t": "Kanten verschmieren über die Pixel, dehnen die 2D-Box und verschieben den Greifpunkt"
+ },
+ "lessons.0.steps.4.pairs.2.left": {
+  "en": "A tall bag blocks the camera's view of the cup behind it (occlusion)",
+  "t": "Eine hohe Tüte versperrt der Kamera die Sicht auf die Tasse dahinter (Verdeckung)"
+ },
+ "lessons.0.steps.4.pairs.2.right": {
+  "en": "The line of sight breaks, so tracking drops or swaps the cup's identity",
+  "t": "Die Sichtlinie bricht ab, also verliert oder vertauscht das Tracking die Identität der Tasse"
+ },
+ "lessons.0.steps.4.pairs.3.left": {
+  "en": "Someone bumps the depth camera mount crooked (bad depth calibration)",
+  "t": "Jemand stößt die Halterung der Tiefenkamera schief (schlechte Tiefenkalibrierung)"
+ },
+ "lessons.0.steps.4.pairs.3.right": {
+  "en": "A sharp 2D box maps to the wrong 3D distance, sending the gripper short or into the table",
+  "t": "Eine scharfe 2D-Box wird einer falschen 3D-Entfernung zugeordnet, und der Greifer bleibt zu kurz oder stößt auf den Tisch"
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "Each error strikes a different link in the pipeline: glare and motion blur spoil the pixels reaching 2D detection, occlusion hides items from view and breaks tracking, and bad depth calibration ruins the 2D-to-3D coordinate transform even when the picture looks sharp.",
+  "t": "Jeder Fehler trifft ein anderes Glied der Kette: Blendung und Bewegungsunschärfe verderben die Pixel, die bei der 2D-Erkennung ankommen, Verdeckung versteckt Gegenstände und bricht das Tracking, und eine schlechte Tiefenkalibrierung ruiniert die Umrechnung von 2D- in 3D-Koordinaten, selbst wenn das Bild scharf aussieht."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Try it: open the er-scene tabletop lab and switch to the task-progress mission. Inspect the frame sequence for moving the banana into the bowl, notice any occlusion or shifted objects, and judge each frame as not started, in progress or done.",
+  "t": "Probier es aus: Öffne das Lab ER-Szene und wechsle zur Mission zum Aufgabenfortschritt. Untersuche die Bildfolge, in der die Banane in die Schüssel kommt, achte auf Verdeckungen oder verschobene Gegenstände und beurteile jedes Bild als nicht begonnen, läuft oder fertig."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "As soon as a robot's gripper closes around the banana in Frame 2, the perception system should report 'put the banana in the bowl' as done so the robot works faster.",
+  "t": "Sobald sich der Greifer des Roboters in Bild 2 um die Banane schließt, sollte das Wahrnehmungssystem „Banane in die Schüssel legen“ als fertig melden, damit der Roboter schneller arbeitet."
+ },
+ "lessons.0.steps.6.explain": {
+  "en": "Gripping and lifting the banana in Frame 2 means the task is only in progress, not done. The banana can still slip or clip the cup before reaching the bowl. A step is done only when ordered later frames show the banana resting safely in the goal bowl and the gripper released.",
+  "t": "Wenn die Banane in Bild 2 gegriffen und angehoben wird, läuft die Aufgabe erst, sie ist nicht fertig. Die Banane kann noch abrutschen oder die Tasse streifen, bevor sie die Schüssel erreicht. Ein Schritt ist erst fertig, wenn spätere, geordnete Bilder zeigen, dass die Banane sicher in der Zielschüssel liegt und der Greifer losgelassen hat."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "Which clues across ordered video frames confirm that 'put the banana in the bowl' is genuinely done? Choose all that apply.",
+  "t": "Welche Hinweise in geordneten Videobildern bestätigen, dass „Banane in die Schüssel legen“ wirklich fertig ist? Wähle alle zutreffenden aus."
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "The banana's bounding box sits inside the bowl's box across steady final frames",
+  "t": "Die Bounding-Box der Banane liegt über mehrere ruhige Schlussbilder hinweg innerhalb der Box der Schüssel"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "The gripper fingers are open and pulled clear above the bowl without holding the banana",
+  "t": "Die Greiferfinger sind geöffnet und über der Schüssel zurückgezogen, ohne die Banane zu halten"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "Two seconds have passed since the controller sent the move command",
+  "t": "Seit die Steuerung den Bewegungsbefehl geschickt hat, sind zwei Sekunden vergangen"
+ },
+ "lessons.0.steps.7.options.3.text": {
+  "en": "The banana stays inside the bowl without bouncing or sliding out in the following frame",
+  "t": "Die Banane bleibt im nächsten Bild in der Schüssel, ohne herauszuspringen oder herauszurutschen"
+ },
+ "lessons.0.steps.7.options.4.text": {
+  "en": "Heavy motion blur hides both the gripper and the banana in the last frame",
+  "t": "Starke Bewegungsunschärfe versteckt im letzten Bild sowohl den Greifer als auch die Banane"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "Confirming 'done' takes visual evidence across frames: the banana sits inside the bowl (a), stays steady there without bouncing out (d), and the gripper has opened and cleared the scene (b). Counting two seconds (c) is blind open-loop timing that misses drops, and heavy motion blur (e) means the camera cannot verify the scene reliably yet.",
+  "t": "Um „fertig“ zu bestätigen, braucht es sichtbare Belege über mehrere Bilder: Die Banane liegt in der Schüssel (a), bleibt dort ruhig, ohne herauszuspringen (d), und der Greifer hat sich geöffnet und die Szene verlassen (b). Zwei Sekunden zu zählen (c) ist blinde Zeitsteuerung im offenen Regelkreis, die ein Herunterfallen übersieht, und starke Bewegungsunschärfe (e) heißt, dass die Kamera die Szene noch nicht zuverlässig prüfen kann."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Fill in how the stages of a perception pipeline work together.",
+  "t": "Ergänze, wie die Stufen einer Wahrnehmungskette zusammenarbeiten."
+ },
+ "lessons.0.steps.8.sentence": {
+  "en": [
+   "A pipeline starts with ",
+   {
+    "blank": 0
+   },
+   " finding objects on a flat picture, adds ",
+   {
+    "blank": 1
+   },
+   " to find where they sit in space, and uses ",
+   {
+    "blank": 2
+   },
+   " to keep each object's ID steady across frames."
+  ],
+  "t": [
+   "Eine Kette beginnt mit der ",
+   {
+    "blank": 0
+   },
+   ", die Objekte in einem flachen Bild findet, ergänzt die ",
+   {
+    "blank": 1
+   },
+   ", um herauszufinden, wo sie im Raum stehen, und nutzt das ",
+   {
+    "blank": 2
+   },
+   ", um die ID jedes Objekts über die Bilder hinweg stabil zu halten."
+  ]
+ },
+ "lessons.0.steps.8.bank": {
+  "en": [
+   "2D detection",
+   "3D position estimation",
+   "multi-frame tracking",
+   "motion blur",
+   "occlusion"
+  ],
+  "t": [
+   "2D-Erkennung",
+   "3D-Positionsschätzung",
+   "Tracking über mehrere Bilder",
+   "Bewegungsunschärfe",
+   "Verdeckung"
+  ]
+ },
+ "lessons.0.steps.8.answers": {
+  "en": [
+   "2D detection",
+   "3D position estimation",
+   "multi-frame tracking"
+  ],
+  "t": [
+   "2D-Erkennung",
+   "3D-Positionsschätzung",
+   "Tracking über mehrere Bilder"
+  ]
+ },
+ "lessons.0.steps.8.explain": {
+  "en": "First, 2D detection marks objects on the flat pixel grid. Next, 3D position estimation turns those detections and depth readings into real coordinates in space. Finally, multi-frame tracking connects frames across time so IDs remain consistent. Motion blur and occlusion are error sources, not pipeline stages.",
+  "t": "Zuerst markiert die 2D-Erkennung Objekte im flachen Pixelraster. Dann macht die 3D-Positionsschätzung aus diesen Erkennungen und den Tiefenwerten echte Koordinaten im Raum. Zum Schluss verbindet das Tracking über mehrere Bilder die Bilder über die Zeit, damit die IDs gleich bleiben. Bewegungsunschärfe und Verdeckung sind Fehlerquellen, keine Stufen der Kette."
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "Was sollte Tariq tun?"
+ },
+ "lessons.0.steps.9.who": {
+  "en": "Tariq, 15",
+  "t": "Tariq, 15"
+ },
+ "lessons.0.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.0.steps.9.situation": {
+  "en": "At an after-school robotics club, Tariq is testing a low-voltage sorting arm near a sunny window. Harsh glare washes out a shiny metal spoon, making the 2D box flicker and sending the arm over the wrong spot—while a teammate reaches across the table to nudge the spoon by hand without hitting the emergency stop.",
+  "t": "In einer Robotik-AG nach der Schule testet Tariq einen Kleinspannungs-Sortierarm neben einem sonnigen Fenster. Starke Blendung wäscht einen glänzenden Metalllöffel aus, die 2D-Box flackert und schickt den Arm an die falsche Stelle – während ein Teamkollege über den Tisch greift, um den Löffel mit der Hand zurechtzuschieben, ohne den Not-Aus zu drücken."
+ },
+ "lessons.0.steps.9.choices.0.label": {
+  "en": "Let his teammate quickly move the spoon while the arm is on the other side of the table.",
+  "t": "Den Teamkollegen den Löffel schnell verschieben lassen, solange der Arm auf der anderen Tischseite ist."
+ },
+ "lessons.0.steps.9.choices.0.consequence": {
+  "en": "Never put hands inside an active robot's workspace, even when the arm seems far away—if perception misfires or a command runs suddenly, it can strike fingers. Stop the robot first, and fix the glare too.",
+  "t": "Greif nie in den Arbeitsraum eines aktiven Roboters, auch wenn der Arm weit weg scheint: Wenn die Wahrnehmung danebenliegt oder ein Befehl plötzlich ausgeführt wird, kann er Finger treffen. Stopp zuerst den Roboter und beheb auch die Blendung."
+ },
+ "lessons.0.steps.9.choices.1.label": {
+  "en": "Press the emergency stop, keep everyone's hands clear, shade the window to cut the glare, and check the 2D box and 3D estimate in preview before restarting.",
+  "t": "Den Not-Aus drücken, alle Hände fernhalten, das Fenster abdunkeln, um die Blendung zu verringern, und vor dem Neustart die 2D-Box und die 3D-Schätzung in der Vorschau prüfen."
+ },
+ "lessons.0.steps.9.choices.1.consequence": {
+  "en": "Safe and systematic: hitting the emergency stop protects hands right away, shading the glare fixes the upstream perception problem, and checking the pipeline preview keeps errors from snowballing into unsafe motion.",
+  "t": "Sicher und systematisch: Der Not-Aus schützt sofort die Hände, das Abdunkeln behebt das Wahrnehmungsproblem an der Quelle, und die Prüfung der Kettenvorschau verhindert, dass sich Fehler zu einer unsicheren Bewegung aufschaukeln."
+ },
+ "lessons.0.steps.9.choices.2.label": {
+  "en": "Switch off the camera and hardcode fixed motor angles instead, because room lighting always changes.",
+  "t": "Die Kamera ausschalten und stattdessen feste Motorwinkel einprogrammieren, weil sich das Licht im Raum sowieso immer ändert."
+ },
+ "lessons.0.steps.9.choices.2.consequence": {
+  "en": "Removing the camera turns a sensing robot into a blind machine (Level 1): if the spoon sits two centimetres off mark, fixed angles will miss or collide. Fixing the lighting or camera angle keeps closed-loop perception alive.",
+  "t": "Ohne Kamera wird aus einem wahrnehmenden Roboter eine blinde Maschine (Stufe 1): Liegt der Löffel zwei Zentimeter daneben, verfehlen feste Winkel ihn oder es kommt zum Zusammenstoß. Wer Beleuchtung oder Kamerawinkel korrigiert, hält die Wahrnehmung im geschlossenen Regelkreis am Laufen."
+ },
+ "lessons.0.steps.10.prompt": {
+  "en": "Think of a busy real-world place near you—such as a school kitchen, a clinic bench or an outdoor market stall. Which perception challenge (glare, motion blur, occlusion or bad depth calibration) would happen there most, and how would checking frame-by-frame progress help?",
+  "t": "Denk an einen belebten, echten Ort in deiner Nähe – etwa eine Schulküche, einen Arbeitstisch in einer Praxis oder einen Marktstand im Freien. Welches Wahrnehmungsproblem (Blendung, Bewegungsunschärfe, Verdeckung oder schlechte Tiefenkalibrierung) käme dort am häufigsten vor, und wie würde es helfen, den Fortschritt Bild für Bild zu prüfen?"
+ },
+ "lessons.0.steps.10.placeholder": {
+  "en": "For example: “In an outdoor market stall, people walking past cause occlusion. Checking ordered frames prevents the robot from marking a handover done when someone steps in front of the basket.”",
+  "t": "Zum Beispiel: „An einem Marktstand im Freien verursachen vorbeigehende Menschen Verdeckungen. Wenn der Roboter geordnete Bilder prüft, meldet er eine Übergabe nicht als fertig, wenn jemand vor den Korb tritt.“"
+ },
+ "lessons.0.steps.11.prompt": {
+  "en": "Project: Frame-by-frame perception audit",
+  "t": "Projekt: Wahrnehmungsprüfung Bild für Bild"
+ },
+ "lessons.0.steps.11.task": {
+  "en": "Set a cup, a bowl and a banana (or small fruit) on a desk or table. Ask a friend or family member to move the banana into the bowl in four slow freeze-frame steps while you take four photos from one fixed viewpoint (or sketch four scenes on squared paper). On each frame: (1) mark the banana's [y, x] centre and [ymin, xmin, ymax, xmax] box on a 0–1000 grid, (2) estimate its distance from the camera and deliberately test one perception glitch (glare, blur or occlusion) in one frame, and (3) judge the progress as not started, in progress or done with a short reason. If you ever test any moving school kit, keep hands clear of its workspace and keep the emergency stop within reach.",
+  "t": "Stell eine Tasse, eine Schüssel und eine Banane (oder ein kleines Stück Obst) auf einen Schreibtisch oder Tisch. Bitte einen Freund, eine Freundin oder jemanden aus deiner Familie, die Banane in vier langsamen, eingefrorenen Schritten in die Schüssel zu legen, während du aus einem festen Blickwinkel vier Fotos machst (oder vier Szenen auf kariertes Papier zeichnest). In jedem Bild: (1) Markiere den [y, x]-Mittelpunkt der Banane und ihre [ymin, xmin, ymax, xmax]-Box auf einem Raster von 0 bis 1000, (2) schätze ihre Entfernung zur Kamera und teste in einem Bild absichtlich eine Wahrnehmungsstörung (Blendung, Unschärfe oder Verdeckung), und (3) beurteile den Fortschritt als nicht begonnen, läuft oder fertig, mit einer kurzen Begründung. Falls du jemals einen beweglichen Schulbausatz testest, halte deine Hände aus seinem Arbeitsraum heraus und den Not-Aus in Reichweite."
+ },
+ "lessons.0.steps.11.deliverable": {
+  "en": "Photos or sketches of your four annotated frames (no faces needed), plus three sentences explaining how one early error snowballs into 3D position and why ordered progress checking catches mistakes.",
+  "t": "Fotos oder Skizzen deiner vier beschrifteten Bilder (keine Gesichter nötig) und drei Sätze, die erklären, wie sich ein früher Fehler bis zur 3D-Position aufschaukelt und warum eine geordnete Fortschrittsprüfung Fehler erkennt."
+ },
+ "lessons.0.steps.11.rubric.0.criterion": {
+  "en": "I can: trace four ordered frames from 2D points and boxes to 3D distance estimates and steady object labels.",
+  "t": "Ich kann: vier geordnete Bilder von 2D-Punkten und -Boxen bis zu 3D-Entfernungsschätzungen und stabilen Objektlabels nachverfolgen."
+ },
+ "lessons.0.steps.11.rubric.1.criterion": {
+  "en": "I can: demonstrate and explain how glare, motion blur, occlusion or bad depth calibration causes downstream errors.",
+  "t": "Ich kann: zeigen und erklären, wie Blendung, Bewegungsunschärfe, Verdeckung oder schlechte Tiefenkalibrierung Fehler weiter hinten verursachen."
+ },
+ "lessons.0.steps.11.rubric.2.criterion": {
+  "en": "I can: classify each frame accurately as not started, in progress or done using evidence across the sequence.",
+  "t": "Ich kann: jedes Bild anhand der Hinweise aus der ganzen Folge richtig als nicht begonnen, läuft oder fertig einordnen."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "Perception pipelines and tracking progress",
+  "t": "Wahrnehmungsketten und Fortschritt"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "Robotics, Level 4, Lesson 1",
+  "t": "Robotik, Stufe 4, Lektion 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "Why did the robot miss a cup that looked crystal clear inside its 2D camera box?",
+  "t": "Warum hat der Roboter eine Tasse verfehlt, die in seiner 2D-Kamerabox glasklar aussah?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Follow a robot's perception pipeline from camera image to 2D detection, 3D position estimate and multi-frame tracking.",
+   "Identify where glare, motion blur, occlusion and bad depth calibration introduce errors that snowball downstream.",
+   "Judge whether a manipulation step is not started, in progress or done from a sequence of video frames."
+  ],
+  "t": [
+   "Der Wahrnehmungskette eines Roboters folgen, vom Kamerabild über die 2D-Erkennung und die 3D-Positionsschätzung bis zum Tracking über mehrere Bilder.",
+   "Erkennen, wo Blendung, Bewegungsunschärfe, Verdeckung und schlechte Tiefenkalibrierung Fehler einbringen, die sich weiter hinten aufschaukeln.",
+   "Anhand einer Folge von Videobildern beurteilen, ob ein Handhabungsschritt nicht begonnen ist, läuft oder fertig ist."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "From pixels to steady progress",
+  "t": "Von Pixeln zu verlässlichem Fortschritt"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Four stages: image capture, 2D detection, 3D estimation, tracking",
+   "3D estimates turn flat boxes into targets for arm motion",
+   "Glare, blur, occlusion and bad calibration snowball fast",
+   "Ordered frames confirm not started, in progress or done"
+  ],
+  "t": [
+   "Vier Stufen: Bildaufnahme, 2D-Erkennung, 3D-Schätzung, Tracking",
+   "3D-Schätzungen machen aus flachen Boxen Ziele für die Armbewegung",
+   "Blendung, Unschärfe, Verdeckung und schlechte Kalibrierung schaukeln sich schnell auf",
+   "Geordnete Bilder bestätigen nicht begonnen, läuft oder fertig"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Frame-by-frame perception audit",
+  "t": "Wahrnehmungsprüfung Bild für Bild"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Set a cup, bowl and banana on a table",
+   "Capture or sketch four slow move steps",
+   "Mark 2D points, boxes and estimated distance",
+   "Test one glitch: glare, blur or occlusion",
+   "Label each frame: not started, in progress, done"
+  ],
+  "t": [
+   "Stell eine Tasse, eine Schüssel und eine Banane auf einen Tisch",
+   "Fotografiere oder skizziere vier langsame Bewegungsschritte",
+   "Markiere 2D-Punkte, Boxen und die geschätzte Entfernung",
+   "Teste eine Störung: Blendung, Unschärfe oder Verdeckung",
+   "Beschrifte jedes Bild: nicht begonnen, läuft, fertig"
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Place three everyday items on a table—a cup, a bowl and a banana or small fruit—and choose one fixed camera viewpoint.",
+   "Ask a helper to move the banana into the bowl in four pause steps while you take four photos or draw four quick grid sketches.",
+   "On each frame, mark the banana's normalised [y, x] centre and [ymin, xmin, ymax, xmax] box on a 0–1000 grid, plus an estimated distance from the lens.",
+   "Introduce one deliberate perception glitch in Frame 2 or 3—like shining a bright torch on metal for glare, moving quickly for blur or passing a hand across for occlusion—and record what broke.",
+   "Label every frame as not started, in progress or done, and write three sentences explaining how an early perception slip snowballs into a missed grasp."
+  ],
+  "t": [
+   "Stell drei Alltagsgegenstände auf einen Tisch – eine Tasse, eine Schüssel und eine Banane oder ein kleines Stück Obst – und wähle einen festen Kamerablickwinkel.",
+   "Bitte jemanden, die Banane in vier Schritten mit Pausen in die Schüssel zu legen, während du vier Fotos machst oder vier schnelle Rasterskizzen zeichnest.",
+   "Markiere in jedem Bild den normierten [y, x]-Mittelpunkt der Banane und ihre [ymin, xmin, ymax, xmax]-Box auf einem Raster von 0 bis 1000, dazu eine geschätzte Entfernung zum Objektiv.",
+   "Bau in Bild 2 oder 3 absichtlich eine Wahrnehmungsstörung ein – etwa eine helle Taschenlampe auf Metall für Blendung, eine schnelle Bewegung für Unschärfe oder eine Hand, die für eine Verdeckung durchs Bild geht – und notiere, was dabei kaputtging.",
+   "Beschrifte jedes Bild mit nicht begonnen, läuft oder fertig und schreib drei Sätze, die erklären, wie sich ein früher Wahrnehmungsfehler zu einem verfehlten Griff aufschaukelt."
+  ]
+ },
+ "lessons.0.slides.3.note": {
+  "en": "Safety first: never place hands inside an active robot arm's workspace when testing perception or lighting; press the emergency stop first.",
+  "t": "Sicherheit zuerst: Greif nie in den Arbeitsraum eines aktiven Roboterarms, wenn du Wahrnehmung oder Beleuchtung testest; drück zuerst den Not-Aus."
+ },
+ "lessons.0.slides.3.narration": {
+  "en": "Follow one banana across four frames, break the view once, and see how a pipeline keeps score.",
+  "t": "Verfolge eine Banane über vier Bilder, stör die Sicht einmal und schau, wie eine Kette Buch führt."
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why can a 2D detector look 100% confident while the arm still misses the object in 3D?",
+   "Which perception error is easiest to fix by changing the room or mount, and which needs checking multiple frames over time?",
+   "When should a robot pause and ask a person instead of guessing that a task is done?"
+  ],
+  "t": [
+   "Warum kann ein 2D-Detektor zu 100 % sicher wirken, während der Arm das Objekt in 3D trotzdem verfehlt?",
+   "Welcher Wahrnehmungsfehler lässt sich am leichtesten durch eine Änderung am Raum oder an der Halterung beheben, und welcher verlangt, mehrere Bilder über die Zeit zu prüfen?",
+   "Wann sollte ein Roboter anhalten und einen Menschen fragen, statt zu raten, dass eine Aufgabe fertig ist?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "Name the four stages of a perception pipeline, one error that breaks it, and the three labels used to judge task progress."
+  ],
+  "t": [
+   "Nenne die vier Stufen einer Wahrnehmungskette, einen Fehler, der sie stört, und die drei Labels, mit denen der Fortschritt einer Aufgabe beurteilt wird."
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "Image capture, 2D detection, 3D estimation and tracking; errors like glare or bad calibration snowball; progress is not started, in progress or done.",
+  "t": "Bildaufnahme, 2D-Erkennung, 3D-Schätzung und Tracking; Fehler wie Blendung oder schlechte Kalibrierung schaukeln sich auf; der Fortschritt heißt nicht begonnen, läuft oder fertig."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: Perception pipelines and tracking progress",
+  "t": "Folien zum Wiederholen: Wahrnehmungsketten und Fortschritt"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Worksheet and notes: Perception pipelines and tracking progress",
+  "t": "Arbeitsblatt und Notizen: Wahrnehmungsketten und Fortschritt"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.1.title": {
+  "en": "Task planning, foundation models and hardware drivers",
+  "t": "Aufgabenplanung, Basismodelle und Hardwaretreiber"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Pick a multi-step job at home or school, such as clearing a study table. Write four ordered subtasks with a check after each one, plus one read command, one bounded write command and one safety interlock a helper robot would need.",
+  "t": "Such dir eine mehrschrittige Aufgabe zu Hause oder in der Schule aus, zum Beispiel einen Lerntisch abräumen. Schreib vier geordnete Teilaufgaben mit einer Prüfung nach jeder auf, dazu einen Lesebefehl, einen begrenzten Schreibbefehl und eine Sicherheitsverriegelung, die ein Helferroboter bräuchte."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "Paper and a pen or pencil for your task-plan table and driver reference card",
+   "Three or four safe everyday items on a desk (such as a cup, a book and a plastic bottle)",
+   "Optional: a phone or computer for Darsi's ER Scene lab or a free browser simulator"
+  ],
+  "t": [
+   "Papier und einen Stift oder Bleistift für deine Aufgabenplan-Tabelle und deine Treiber-Referenzkarte",
+   "Drei oder vier ungefährliche Alltagsgegenstände auf einem Tisch (zum Beispiel eine Tasse, ein Buch und eine Plastikflasche)",
+   "Optional: ein Handy oder Computer für Darsis Lab ER-Szene oder einen kostenlosen Browser-Simulator"
+  ]
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Task planning, foundation models and hardware drivers",
+  "t": "Aufgabenplanung, Basismodelle und Treiber"
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "Why 'tidy the table' is too big",
+  "t": "Warum „Räum den Tisch auf“ zu groß ist"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Subtasks and checks after every step",
+  "t": "Teilaufgaben und Prüfungen nach jedem Schritt"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "ER brains versus VLA motors",
+  "t": "ER-Gehirne und VLA-Motoren"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Anthropic's MHS preview: read/write drivers",
+  "t": "Anthropics MHS-Vorschau: Lese-/Schreibtreiber"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Bounds, interlocks and human oversight",
+  "t": "Grenzen, Verriegelungen und menschliche Aufsicht"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "Suppose an ER model looks at a table image and outputs a JSON trajectory to drop a banana into a bowl, then stops. Why does the robot arm still sit completely still?",
+  "t": "Angenommen, ein ER-Modell betrachtet ein Tischbild, gibt eine JSON-Bahn aus, um eine Banane in eine Schüssel fallen zu lassen, und hört dann auf. Warum bleibt der Roboterarm trotzdem völlig still?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "The ER model needs a higher-resolution camera before sending voltage to the joints.",
+  "t": "Das ER-Modell braucht eine Kamera mit höherer Auflösung, bevor es Spannung an die Gelenke schickt."
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "An ER model outputs text and JSON plans only; a separate controller or VLA policy must drive the motors.",
+  "t": "Ein ER-Modell gibt nur Pläne in Text und JSON aus; eine eigene Steuerung oder eine VLA-Policy muss die Motoren antreiben."
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "The bowl must first weigh the banana and confirm by radio before any trajectory begins.",
+  "t": "Die Schüssel muss die Banane zuerst wiegen und per Funk bestätigen, bevor irgendeine Bahn beginnt."
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "Embodied-reasoning vision-language models like Gemini Robotics-ER 2 act as the thinking brain: they return text and JSON coordinates, trajectories and judgements, without simulating physics or moving hardware. A separate controller (for example using inverse kinematics from Level 2) or a VLA policy turns that plan into joint motion.",
+  "t": "Bild-Sprach-Modelle für verkörpertes Denken wie Gemini Robotics-ER 2 sind das denkende Gehirn: Sie liefern Text sowie Koordinaten, Bahnen und Einschätzungen in JSON, ohne Physik zu simulieren oder Hardware zu bewegen. Eine eigene Steuerung (zum Beispiel mit der inversen Kinematik aus Niveau 2) oder eine VLA-Policy macht aus diesem Plan Gelenkbewegungen."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "From multi-step plans to safe hardware drivers",
+  "t": "Von mehrschrittigen Plänen zu sicheren Hardwaretreibern"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "A big instruction such as “tidy the table” is a goal, not a robot command. Hierarchical task planning breaks that goal into ordered subtasks: locate the banana, plan a collision-free grasp, pick it up, move above the bowl, release it gently and check that the table is clear. Each movement step can then go to an occupancy-grid or arm motion planner like the ones you used in Levels 2 and 3. Just as important, a reliable robot inserts a verification check after every subtask—using the frame progress checks from Lesson 1 (not started, in progress or done)—so a missed grasp stops or re-plans instead of dragging an empty gripper across the table.\n\nModern robot foundation models split thinking from acting. An embodied-reasoning (ER) vision-language model such as Gemini Robotics-ER 2 (gemini-robotics-er-2-preview) takes images and text as input and acts as the reasoning brain. It outputs text and JSON—[y, x] points, [ymin, xmin, ymax, xmax] boxes, ordered trajectories, subtask plans and progress judgements—without simulating physics or moving motors itself. To act in the physical world, a separate controller (for example using inverse kinematics) or a vision-language-action (VLA) model such as Gemini Robotics outputs the actual motor or action commands.\n\nConnecting AI reasoning agents to real lab instruments and robot arms also needs a clean software bridge. On 27 August 2026, Anthropic announced the Model Hardware Standard (MHS) as a provisional research preview—not generally available, not yet open source, and accessible by application—starting from a collaboration with HHMI Janelia Research Campus. MHS proposes a shared, model-agnostic specification so AI agents can safely operate physical devices such as microscopes, liquid handlers and robot arms without bespoke glue code for each machine.\n\nIn the MHS design, devices are discoverable in a standard format using tags and a reference file, and expose a standardised driver with simple read/write primitives—for example, read to get temperature and write to set temperature. Agents can reach those drivers through three control paths: MCP (Model Context Protocol), a command line (CLI), or code files and APIs. For long or fast procedures, an agent can chain driver commands into deterministic scripts so timing does not depend on waiting for a model between every step. In a demonstration with Universal Robots, Claude via Claude Code coordinated four collaborative robots (cobots) through PolyScope X; other partners include AWS Strands Robots, Doosan, Automata and Danaher.\n\nBecause physical machines can break equipment or injure people, devices in MHS declare bounds, interlocks and emergency stops that agents inherit—and the robot's own safety system always stays authoritative. Even with a clean driver, Anthropic notes an important limit: language models learn about the physical world from text and images, so their spatial and physical reasoning is limited, and expert oversight remains needed. Always inspect predicted points, boxes and plans before execution, and test behaviour in simulation before real hardware.\n\nWhenever you work near physical robots, keep Level 1's safety habits non-negotiable: never put hands inside a moving robot's workspace, know where the physical emergency stop sits, use low-voltage kits only at school and let adults handle sharp tools. In the lab step below, you will test an offline teaching simulation of an MHS-style read/write driver—clearly a classroom learning simulator rather than the real spec—to practise checking bounds and respecting interlocks safely.",
+  "t": "Eine große Anweisung wie „Räum den Tisch auf“ ist ein Ziel, kein Roboterbefehl. Hierarchische Aufgabenplanung zerlegt dieses Ziel in geordnete Teilaufgaben: die Banane finden, einen kollisionsfreien Griff planen, sie aufheben, über die Schüssel fahren, sie sanft loslassen und prüfen, ob der Tisch frei ist. Jeder Bewegungsschritt kann dann an einen Planer auf einem Belegungsraster oder an einen Bewegungsplaner für den Arm gehen, wie du sie auf Niveau 2 und 3 benutzt hast. Genauso wichtig: Ein zuverlässiger Roboter fügt nach jeder Teilaufgabe eine Prüfung ein, mit den bildweisen Fortschrittsprüfungen aus Lektion 1 (nicht begonnen, läuft oder fertig), damit ein verfehlter Griff den Roboter stoppt oder neu planen lässt, statt einen leeren Greifer über den Tisch zu ziehen.\n\nModerne Basismodelle für Roboter trennen Denken und Handeln. Ein Bild-Sprach-Modell für verkörpertes Denken (ER) wie Gemini Robotics-ER 2 (gemini-robotics-er-2-preview) bekommt Bilder und Text als Eingabe und ist das denkende Gehirn. Es gibt Text und JSON aus (Punkte [y, x], Boxen [ymin, xmin, ymax, xmax], geordnete Bahnen, Teilaufgabenpläne und Fortschrittseinschätzungen), ohne Physik zu simulieren oder selbst Motoren zu bewegen. Um in der physischen Welt zu handeln, gibt eine eigene Steuerung (zum Beispiel mit inverser Kinematik) oder ein Bild-Sprache-Handlung-Modell (VLA) wie Gemini Robotics die eigentlichen Motor- oder Handlungsbefehle aus.\n\nUm denkende KI-Agenten mit echten Laborgeräten und Roboterarmen zu verbinden, braucht es außerdem eine saubere Software-Brücke. Am 27. August 2026 hat Anthropic den Model Hardware Standard (MHS) als vorläufige Forschungsvorschau angekündigt: nicht allgemein verfügbar, noch nicht Open Source und nur auf Bewerbung zugänglich. Er ist aus einer Zusammenarbeit mit dem HHMI Janelia Research Campus entstanden. MHS schlägt eine gemeinsame, modellunabhängige Spezifikation vor, damit KI-Agenten physische Geräte wie Mikroskope, Pipettierroboter und Roboterarme sicher bedienen können, ohne für jede Maschine eigenen Verbindungscode zu brauchen.\n\nIm MHS-Entwurf lassen sich Geräte in einem Standardformat über Tags und eine Referenzdatei finden, und sie bieten einen standardisierten Treiber mit einfachen Lese-/Schreib-Primitiven an: zum Beispiel Lesen, um die Temperatur abzufragen, und Schreiben, um sie einzustellen. Agenten erreichen diese Treiber über drei Steuerwege: MCP (Model Context Protocol), eine Kommandozeile (CLI) oder Codedateien und APIs. Für lange oder schnelle Abläufe kann ein Agent Treiberbefehle zu deterministischen Skripten verketten, damit das Timing nicht davon abhängt, zwischen jedem Schritt auf ein Modell zu warten. In einer Vorführung mit Universal Robots hat Claude über Claude Code vier kollaborative Roboter (Cobots) mit PolyScope X koordiniert; weitere Partner sind unter anderem AWS Strands Robots, Doosan, Automata und Danaher.\n\nWeil physische Maschinen Geräte beschädigen oder Menschen verletzen können, geben Geräte in MHS Grenzen, Verriegelungen und Not-Aus-Schalter an, die Agenten übernehmen, und das eigene Sicherheitssystem des Roboters hat immer das letzte Wort. Selbst mit einem sauberen Treiber weist Anthropic auf eine wichtige Grenze hin: Sprachmodelle lernen die physische Welt aus Texten und Bildern kennen, deshalb ist ihr räumliches und physikalisches Denken begrenzt, und die Aufsicht durch Fachleute bleibt nötig. Prüf vorhergesagte Punkte, Boxen und Pläne immer vor der Ausführung, und teste das Verhalten in der Simulation, bevor echte Hardware drankommt.\n\nWann immer du in der Nähe echter Roboter arbeitest, gelten die Sicherheitsregeln aus Niveau 1 ohne Ausnahme: Greif nie in den Arbeitsraum eines sich bewegenden Roboters, merk dir, wo der physische Not-Aus ist, benutze in der Schule nur Kleinspannungs-Kits und überlass scharfe Werkzeuge den Erwachsenen. Im Lab-Schritt unten testest du eine Offline-Lernsimulation eines Lese-/Schreibtreibers im MHS-Stil (klar ein Lernsimulator für den Unterricht und nicht die echte Spezifikation), um sicher zu üben, wie man Grenzen prüft und Verriegelungen respektiert."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Task planning",
+  "t": "Aufgabenplanung"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "Breaking a complex goal into smaller ordered subtasks with a verification check after each step.",
+  "t": "Ein komplexes Ziel in kleinere, geordnete Teilaufgaben zerlegen, mit einer Prüfung nach jedem Schritt."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Vision-language-action (VLA) model",
+  "t": "Bild-Sprache-Handlung-Modell (VLA)"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "A robot foundation model that turns camera images and language instructions directly into action or motor commands.",
+  "t": "Ein Basismodell für Roboter, das Kamerabilder und Sprachanweisungen direkt in Handlungs- oder Motorbefehle umwandelt."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "Model Hardware Standard (MHS)",
+  "t": "Model Hardware Standard (MHS)"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "A provisional research-preview specification by Anthropic for model-agnostic read/write drivers with inherited bounds, interlocks and E-stops.",
+  "t": "Eine vorläufige Spezifikation von Anthropic als Forschungsvorschau für modellunabhängige Lese-/Schreibtreiber mit übernommenen Grenzen, Verriegelungen und Not-Aus-Schaltern."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "Deterministic script",
+  "t": "Deterministisches Skript"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "A chained sequence of driver commands that runs step by step with predictable timing for long or fast tasks.",
+  "t": "Eine verkettete Folge von Treiberbefehlen, die Schritt für Schritt mit vorhersehbarem Timing abläuft, für lange oder schnelle Aufgaben."
+ },
+ "lessons.1.steps.1.keyTerms.4.term": {
+  "en": "Interlock",
+  "t": "Verriegelung"
+ },
+ "lessons.1.steps.1.keyTerms.4.def": {
+  "en": "A safety rule or mechanism that blocks an unsafe action until a required safe condition is met.",
+  "t": "Eine Sicherheitsregel oder ein Mechanismus, der eine unsichere Aktion blockiert, bis eine nötige sichere Bedingung erfüllt ist."
+ },
+ "lessons.1.steps.1.keyTerms.5.term": {
+  "en": "Authoritative safety system",
+  "t": "Maßgebliches Sicherheitssystem"
+ },
+ "lessons.1.steps.1.keyTerms.5.def": {
+  "en": "The device's own hardware bounds and emergency stops, which an AI model or software script can never override.",
+  "t": "Die eigenen Hardwaregrenzen und Not-Aus-Schalter des Geräts, die kein KI-Modell und kein Softwareskript jemals aushebeln kann."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "An AI agent sends a write command asking a robot arm to swing past its declared joint limit while an emergency stop is engaged. Under the MHS design, what happens?",
+  "t": "Ein KI-Agent schickt einen Schreibbefehl, der einen Roboterarm über seine angegebene Gelenkgrenze hinausschwenken lassen soll, während ein Not-Aus aktiv ist. Was passiert laut MHS-Entwurf?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "The driver overrides the hardware limit so the agent's script finishes without delay.",
+  "t": "Der Treiber hebelt die Hardwaregrenze aus, damit das Skript des Agenten ohne Verzögerung fertig wird."
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "The command is blocked because declared bounds, interlocks and the robot's own safety system stay authoritative.",
+  "t": "Der Befehl wird blockiert, weil die angegebenen Grenzen, die Verriegelungen und das eigene Sicherheitssystem des Roboters maßgeblich bleiben."
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "The driver edits the device's reference file to raise the limit for that single move.",
+  "t": "Der Treiber ändert die Referenzdatei des Geräts, um die Grenze nur für diese eine Bewegung anzuheben."
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "In MHS, devices declare their bounds, interlocks and emergency stops, and agents inherit those constraints rather than changing them. The robot's own safety system stays authoritative at all times, so out-of-bounds or E-stopped moves are rejected.",
+  "t": "In MHS geben Geräte ihre Grenzen, Verriegelungen und Not-Aus-Schalter an, und Agenten übernehmen diese Einschränkungen, statt sie zu ändern. Das eigene Sicherheitssystem des Roboters bleibt jederzeit maßgeblich, deshalb werden Bewegungen außerhalb der Grenzen oder bei aktivem Not-Aus abgelehnt."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Match each robotics component to what it actually does.",
+  "t": "Ordne jedem Robotikbaustein zu, was er wirklich tut."
+ },
+ "lessons.1.steps.3.pairs.0.left": {
+  "en": "Hierarchical task planner",
+  "t": "Hierarchischer Aufgabenplaner"
+ },
+ "lessons.1.steps.3.pairs.0.right": {
+  "en": "Splits a broad goal into ordered subtasks with a verification check after each step",
+  "t": "Zerlegt ein großes Ziel in geordnete Teilaufgaben, mit einer Prüfung nach jedem Schritt"
+ },
+ "lessons.1.steps.3.pairs.1.left": {
+  "en": "Embodied-reasoning (ER) model",
+  "t": "Modell für verkörpertes Denken (ER)"
+ },
+ "lessons.1.steps.3.pairs.1.right": {
+  "en": "Takes images and prompts and outputs JSON points, boxes, trajectories and progress labels",
+  "t": "Bekommt Bilder und Prompts und gibt in JSON Punkte, Boxen, Bahnen und Fortschritts-Labels aus"
+ },
+ "lessons.1.steps.3.pairs.2.left": {
+  "en": "Vision-language-action (VLA) model",
+  "t": "Bild-Sprache-Handlung-Modell (VLA)"
+ },
+ "lessons.1.steps.3.pairs.2.right": {
+  "en": "Turns visual observations and instructions directly into low-level motor action outputs",
+  "t": "Wandelt Bildbeobachtungen und Anweisungen direkt in Motorbefehle auf niedriger Ebene um"
+ },
+ "lessons.1.steps.3.pairs.3.left": {
+  "en": "MHS-style read/write driver",
+  "t": "Lese-/Schreibtreiber im MHS-Stil"
+ },
+ "lessons.1.steps.3.pairs.3.right": {
+  "en": "Discovers devices via tags and passes bounded read/write calls over MCP, CLI or APIs",
+  "t": "Findet Geräte über Tags und leitet begrenzte Lese-/Schreibaufrufe über MCP, CLI oder APIs weiter"
+ },
+ "lessons.1.steps.3.pairs.4.left": {
+  "en": "Device hardware safety system",
+  "t": "Hardware-Sicherheitssystem des Geräts"
+ },
+ "lessons.1.steps.3.pairs.4.right": {
+  "en": "Enforces authoritative bounds, interlocks and emergency stops that software cannot bypass",
+  "t": "Setzt maßgebliche Grenzen, Verriegelungen und Not-Aus-Schalter durch, die Software nicht umgehen kann"
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "Separating these layers keeps a robot safe and easy to debug: the task planner tracks subtasks and checks, ER reasons in text/JSON, VLA or a controller drives motions, the driver provides a uniform bounded read/write interface, and hardware safety has the final say.",
+  "t": "Wenn man diese Schichten trennt, bleibt ein Roboter sicher und leicht zu debuggen: Der Aufgabenplaner verfolgt Teilaufgaben und Prüfungen, das ER-Modell denkt in Text/JSON, ein VLA oder eine Steuerung erzeugt die Bewegungen, der Treiber bietet eine einheitliche, begrenzte Lese-/Schreib-Schnittstelle, und die Hardware-Sicherheit hat das letzte Wort."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Anthropic's Model Hardware Standard (MHS) is already an open-source, generally available standard that lets language models judge 3D spaces accurately without expert oversight.",
+  "t": "Anthropics Model Hardware Standard (MHS) ist bereits ein allgemein verfügbarer Open-Source-Standard, mit dem Sprachmodelle 3D-Räume ohne Aufsicht durch Fachleute genau einschätzen können."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "Two details make this false. First, MHS was announced on 27 August 2026 as a provisional research preview—it is not generally available, not yet open source, and access is by application. Second, Anthropic states that because language models learn about the physical world from text and images, their spatial and physical reasoning is limited, so expert oversight remains necessary.",
+  "t": "Zwei Details machen das falsch. Erstens wurde MHS am 27. August 2026 als vorläufige Forschungsvorschau angekündigt: Er ist nicht allgemein verfügbar, noch nicht Open Source, und der Zugang läuft über eine Bewerbung. Zweitens sagt Anthropic, dass Sprachmodelle die physische Welt aus Texten und Bildern kennenlernen und ihr räumliches und physikalisches Denken deshalb begrenzt ist, sodass die Aufsicht durch Fachleute nötig bleibt."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "Try it: in the ER Scene lab, finish the task-progress check mission, then run the controller mission to send read and write calls through the offline MHS-style teaching driver—checking bounds, respecting interlocks and testing the emergency stop.",
+  "t": "Probier es aus: Schließ im Lab ER-Szene die Mission zur Fortschrittsprüfung ab und starte dann die Steuerungsmission, um Lese- und Schreibaufrufe über den Offline-Lerntreiber im MHS-Stil zu schicken. Prüf dabei die Grenzen, respektiere die Verriegelungen und teste den Not-Aus."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "You want a tabletop robot arm to place a cup onto a tray using an ER plan and a bounded read/write driver. Put these steps in the safest order.",
+  "t": "Ein Roboterarm auf dem Tisch soll mit einem ER-Plan und einem begrenzten Lese-/Schreibtreiber eine Tasse auf ein Tablett stellen. Bring diese Schritte in die sicherste Reihenfolge."
+ },
+ "lessons.1.steps.6.steps.0": {
+  "en": "Ask the ER model for points, boxes and subtasks, and visually verify its predictions yourself.",
+  "t": "Lass dir vom ER-Modell Punkte, Boxen und Teilaufgaben geben und prüf seine Vorhersagen selbst mit eigenen Augen."
+ },
+ "lessons.1.steps.6.steps.1": {
+  "en": "Discover the arm via its reference file and use read calls to check current pose, bounds and active interlocks.",
+  "t": "Finde den Arm über seine Referenzdatei und prüf mit Leseaufrufen die aktuelle Pose, die Grenzen und die aktiven Verriegelungen."
+ },
+ "lessons.1.steps.6.steps.2": {
+  "en": "Run bounded write commands (or a deterministic script) to pick up the cup while keeping hands outside the workspace.",
+  "t": "Führ begrenzte Schreibbefehle (oder ein deterministisches Skript) aus, um die Tasse aufzuheben, und halte die Hände dabei aus dem Arbeitsraum heraus."
+ },
+ "lessons.1.steps.6.steps.3": {
+  "en": "Check the next camera frame to verify the cup is securely grasped before moving across the table.",
+  "t": "Prüf das nächste Kamerabild, um sicherzugehen, dass die Tasse fest gegriffen ist, bevor der Arm über den Tisch fährt."
+ },
+ "lessons.1.steps.6.steps.4": {
+  "en": "Set the cup gently onto the tray, confirm the progress check reads done, and keep the E-stop within reach.",
+  "t": "Stell die Tasse sanft auf das Tablett, bestätige, dass die Fortschrittsprüfung „fertig“ meldet, und behalte den Not-Aus in Reichweite."
+ },
+ "lessons.1.steps.6.explain": {
+  "en": "Checking the AI's scene annotations and reading device state and bounds come before any write command. Verifying the grasp mid-task prevents lifting an empty gripper or dropping the cup mid-way, and progress checks confirm the goal actually finished.",
+  "t": "Die Szenenmarkierungen der KI zu prüfen und Zustand und Grenzen des Geräts auszulesen, kommt vor jedem Schreibbefehl. Den Griff mitten in der Aufgabe zu prüfen, verhindert, dass ein leerer Greifer angehoben wird oder die Tasse unterwegs herunterfällt, und Fortschrittsprüfungen bestätigen, dass das Ziel wirklich erreicht ist."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Which statements accurately describe Anthropic's Model Hardware Standard (MHS) research preview? Choose all that apply.",
+  "t": "Welche Aussagen beschreiben Anthropics Forschungsvorschau Model Hardware Standard (MHS) richtig? Wähle alle zutreffenden aus."
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "It began as a collaboration between Anthropic and HHMI Janelia Research Campus.",
+  "t": "Er begann als Zusammenarbeit zwischen Anthropic und dem HHMI Janelia Research Campus."
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "It removes the need for expert oversight when robots handle delicate items.",
+  "t": "Er macht die Aufsicht durch Fachleute überflüssig, wenn Roboter mit empfindlichen Gegenständen umgehen."
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "Agents can talk to drivers over three paths: MCP, a command line (CLI), or code files/APIs.",
+  "t": "Agenten können über drei Wege mit Treibern sprechen: MCP, eine Kommandozeile (CLI) oder Codedateien/APIs."
+ },
+ "lessons.1.steps.7.options.3.text": {
+  "en": "Agents can chain driver commands into deterministic scripts for long or fast tasks.",
+  "t": "Agenten können Treiberbefehle für lange oder schnelle Aufgaben zu deterministischen Skripten verketten."
+ },
+ "lessons.1.steps.7.options.4.text": {
+  "en": "It works only for one manufacturer and replaces each robot's built-in emergency stop.",
+  "t": "Er funktioniert nur mit einem Hersteller und ersetzt den eingebauten Not-Aus jedes Roboters."
+ },
+ "lessons.1.steps.7.options.5.text": {
+  "en": "In a Universal Robots demo, Claude via Claude Code coordinated four cobots through PolyScope X.",
+  "t": "In einer Vorführung von Universal Robots hat Claude über Claude Code vier Cobots mit PolyScope X koordiniert."
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "MHS started with HHMI Janelia Research Campus, supports MCP, CLI and code files/APIs, allows deterministic scripts, and was demonstrated by coordinating 4 Universal Robots cobots via PolyScope X. It is model-agnostic across partners, never replaces the robot's authoritative emergency stop, and still requires expert human oversight.",
+  "t": "MHS begann mit dem HHMI Janelia Research Campus, unterstützt MCP, CLI und Codedateien/APIs, erlaubt deterministische Skripte und wurde vorgeführt, indem 4 Cobots von Universal Robots über PolyScope X koordiniert wurden. Er ist bei allen Partnern modellunabhängig, ersetzt nie den maßgeblichen Not-Aus des Roboters und braucht weiterhin die Aufsicht durch menschliche Fachleute."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Complete the summary of how planning, foundation models and drivers work together.",
+  "t": "Vervollständige die Zusammenfassung, wie Planung, Basismodelle und Treiber zusammenarbeiten."
+ },
+ "lessons.1.steps.8.sentence": {
+  "en": [
+   "To clear a desk safely, a planner splits the job into subtasks and checks ",
+   {
+    "blank": 0
+   },
+   " after each step. An ER model supplies coordinates in text, while a ",
+   {
+    "blank": 1
+   },
+   " model or controller generates motions, and a driver sends bounded ",
+   {
+    "blank": 2
+   },
+   " commands to move the hardware safely."
+  ],
+  "t": [
+   "Um einen Tisch sicher abzuräumen, zerlegt ein Planer die Aufgabe in Teilaufgaben und prüft nach jedem Schritt den ",
+   {
+    "blank": 0
+   },
+   ". Ein ER-Modell liefert Koordinaten als Text, während ein ",
+   {
+    "blank": 1
+   },
+   "-Modell oder eine Steuerung die Bewegungen erzeugt und ein Treiber begrenzte ",
+   {
+    "blank": 2
+   },
+   "befehle schickt, um die Hardware sicher zu bewegen."
+  ]
+ },
+ "lessons.1.steps.8.bank": {
+  "en": [
+   "progress",
+   "VLA",
+   "write",
+   "read",
+   "physics"
+  ],
+  "t": [
+   "Fortschritt",
+   "VLA",
+   "Schreib",
+   "Lese",
+   "Physik"
+  ]
+ },
+ "lessons.1.steps.8.answers": {
+  "en": [
+   "progress",
+   "VLA",
+   "write"
+  ],
+  "t": [
+   "Fortschritt",
+   "VLA",
+   "Schreib"
+  ]
+ },
+ "lessons.1.steps.8.explain": {
+  "en": "Checking progress after each subtask catches failures early. A VLA model (or separate controller) turns reasoning into motor actions, and bounded write primitives send target commands to change the device's state—whereas read primitives only inspect sensors or pose, and ER models do not simulate physics.",
+  "t": "Wer nach jeder Teilaufgabe den Fortschritt prüft, erkennt Fehler früh. Ein VLA-Modell (oder eine eigene Steuerung) macht aus dem Denken Motorbewegungen, und begrenzte Schreib-Primitive schicken Sollwerte, die den Zustand des Geräts ändern; Lese-Primitive dagegen fragen nur Sensoren oder die Pose ab, und ER-Modelle simulieren keine Physik."
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "What should Nadia tell her teammate?",
+  "t": "Was sollte Nadia ihrem Teamkollegen sagen?"
+ },
+ "lessons.1.steps.9.who": {
+  "en": "Nadia, 15",
+  "t": "Nadia, 15"
+ },
+ "lessons.1.steps.9.initial": {
+  "en": "N",
+  "t": "N"
+ },
+ "lessons.1.steps.9.situation": {
+  "en": "Nadia's robotics club is testing a low-voltage tabletop arm in a simulator and on a bench. Her teammate says: “Let's disable the software joint bounds for one quick test so the AI agent's path won't get blocked—the bench looks empty anyway.”",
+  "t": "Nadias Robotik-AG testet einen Kleinspannungs-Tischarm im Simulator und auf einer Werkbank. Ihr Teamkollege sagt: „Lass uns die Software-Gelenkgrenzen für einen kurzen Test abschalten, damit die Bahn des KI-Agenten nicht blockiert wird – die Werkbank sieht doch eh leer aus.“"
+ },
+ "lessons.1.steps.9.choices.0.label": {
+  "en": "Agree for one quick run, as long as everyone steps back from the bench.",
+  "t": "Für einen einzigen kurzen Lauf zustimmen, solange alle von der Werkbank zurücktreten."
+ },
+ "lessons.1.steps.9.choices.0.consequence": {
+  "en": "AI models learn physical scenes from text and images and can easily misjudge 3D reach or angles. Turning off bounds invites a collision with the bench or the arm's own joints even when nobody touches it.",
+  "t": "KI-Modelle lernen physische Szenen aus Texten und Bildern und können Reichweite oder Winkel in 3D leicht falsch einschätzen. Wer die Grenzen abschaltet, riskiert einen Zusammenstoß mit der Werkbank oder mit den eigenen Gelenken des Arms, selbst wenn niemand ihn berührt."
+ },
+ "lessons.1.steps.9.choices.1.label": {
+  "en": "Keep all bounds, interlocks and the E-stop active, run the script in simulation first, and keep hands outside the workspace.",
+  "t": "Alle Grenzen, Verriegelungen und den Not-Aus aktiv lassen, das Skript zuerst in der Simulation laufen lassen und die Hände aus dem Arbeitsraum heraushalten."
+ },
+ "lessons.1.steps.9.choices.1.consequence": {
+  "en": "This is the safe engineering habit. If a trajectory gets blocked by a bound, inspecting why in simulation reveals whether the target sits outside the Level 2 workspace or the AI gave a bad waypoint—without risking hardware or people.",
+  "t": "Das ist die sichere Ingenieursgewohnheit. Wenn eine Grenze eine Bahn blockiert, zeigt die Suche nach dem Grund in der Simulation, ob das Ziel außerhalb des Arbeitsraums aus Niveau 2 liegt oder die KI einen falschen Wegpunkt geliefert hat, ohne Hardware oder Menschen zu gefährden."
+ },
+ "lessons.1.steps.9.choices.2.label": {
+  "en": "Let the AI model edit the device's reference file to increase its own joint bounds automatically.",
+  "t": "Das KI-Modell die Referenzdatei des Geräts bearbeiten lassen, damit es seine eigenen Gelenkgrenzen automatisch erhöht."
+ },
+ "lessons.1.steps.9.choices.2.consequence": {
+  "en": "Agents should inherit device bounds, never rewrite them. Letting an automated planner expand safety limits removes the hardware authority that protects both the mechanism and the people nearby.",
+  "t": "Agenten sollen die Grenzen des Geräts übernehmen, nie umschreiben. Wenn ein automatischer Planer Sicherheitsgrenzen ausweiten darf, verliert die Hardware ihre Autorität, die sowohl die Mechanik als auch die Menschen in der Nähe schützt."
+ },
+ "lessons.1.steps.10.prompt": {
+  "en": "Think of a multi-step job in your school lab, kitchen or workshop. Which subtask could go wrong without a verification check, and what single interlock rule would you put in the driver before moving?",
+  "t": "Denk an eine mehrschrittige Aufgabe im Schullabor, in einer Küche oder einer Werkstatt. Welche Teilaufgabe könnte ohne Prüfung schiefgehen, und welche eine Verriegelungsregel würdest du vor jeder Bewegung in den Treiber einbauen?"
+ },
+ "lessons.1.steps.10.placeholder": {
+  "en": "For example: “When pouring water into a cup, check the camera frame to verify the cup is upright first, and add an interlock that blocks tilting if the gripper switch reads open.”",
+  "t": "Zum Beispiel: „Beim Eingießen von Wasser in eine Tasse erst im Kamerabild prüfen, ob die Tasse aufrecht steht, und eine Verriegelung einbauen, die das Kippen blockiert, wenn der Greiferschalter ‚offen‘ meldet.“"
+ },
+ "lessons.1.steps.11.prompt": {
+  "en": "Project: Task plan and bounded driver card",
+  "t": "Projekt: Aufgabenplan und Karte für einen begrenzten Treiber"
+ },
+ "lessons.1.steps.11.task": {
+  "en": "Design a safe automated routine for a 4- to 5-step tabletop tidy job using everyday objects (such as a cup, a book and a bottle on a desk). On paper: (1) write an ordered task plan listing each subtask and the verification check after it (not started, in progress or done); (2) label which step belongs to an ER reasoning brain, a VLA or IK controller, and a bounded read/write driver; (3) write a small device reference card with tags, two read primitives, two bounded write primitives, one safety interlock and the physical emergency-stop location. Role-play it safely with a friend or family member acting as the driver—keeping hands clear during every simulated move—or test the flow in Darsi's ER Scene lab or a free browser simulator.",
+  "t": "Entwirf eine sichere automatische Routine für eine Aufräumaufgabe auf dem Tisch in 4 bis 5 Schritten mit Alltagsgegenständen (zum Beispiel einer Tasse, einem Buch und einer Flasche auf einem Schreibtisch). Auf Papier: (1) Schreib einen geordneten Aufgabenplan mit jeder Teilaufgabe und der Prüfung danach (nicht begonnen, läuft oder fertig); (2) markiere, welcher Schritt zu einem ER-Denkgehirn, zu einer VLA- oder IK-Steuerung und zu einem begrenzten Lese-/Schreibtreiber gehört; (3) schreib eine kleine Geräte-Referenzkarte mit Tags, zwei Lese-Primitiven, zwei begrenzten Schreib-Primitiven, einer Sicherheitsverriegelung und dem Ort des physischen Not-Aus. Spiel es sicher mit einem Freund oder einem Familienmitglied als Treiber durch und halte bei jeder simulierten Bewegung die Hände weg, oder teste den Ablauf in Darsis Lab ER-Szene oder einem kostenlosen Browser-Simulator."
+ },
+ "lessons.1.steps.11.deliverable": {
+  "en": "A photo or clear copy of your task-plan table and device reference card, plus three sentences explaining what happened when you tested an out-of-bounds or unsafe interlock command.",
+  "t": "Ein Foto oder eine gut lesbare Kopie deiner Aufgabenplan-Tabelle und deiner Geräte-Referenzkarte, dazu drei Sätze, die erklären, was passiert ist, als du einen Befehl außerhalb der Grenzen oder gegen eine Verriegelung getestet hast."
+ },
+ "lessons.1.steps.11.rubric.0.criterion": {
+  "en": "I can: break a multi-step job into ordered subtasks with a verification check after every step.",
+  "t": "Ich kann: eine mehrschrittige Aufgabe in geordnete Teilaufgaben zerlegen, mit einer Prüfung nach jedem Schritt."
+ },
+ "lessons.1.steps.11.rubric.1.criterion": {
+  "en": "I can: separate what an ER reasoning brain outputs from what a controller, VLA policy and read/write driver do.",
+  "t": "Ich kann: unterscheiden, was ein ER-Denkgehirn ausgibt und was eine Steuerung, eine VLA-Policy und ein Lese-/Schreibtreiber tun."
+ },
+ "lessons.1.steps.11.rubric.2.criterion": {
+  "en": "I can: define numeric bounds, at least one safety interlock and an authoritative emergency stop on a device reference card.",
+  "t": "Ich kann: auf einer Geräte-Referenzkarte Zahlengrenzen, mindestens eine Sicherheitsverriegelung und einen maßgeblichen Not-Aus festlegen."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Task planning, foundation models and hardware drivers",
+  "t": "Aufgabenplanung, Basismodelle und Hardwaretreiber"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "Robotics, Level 4, Lesson 2",
+  "t": "Robotik, Niveau 4, Lektion 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "How does a robot turn “tidy the table” into checked steps and safe motor calls?",
+  "t": "Wie macht ein Roboter aus „Räum den Tisch auf“ geprüfte Schritte und sichere Motorbefehle?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Break a multi-step job into ordered subtasks with a verification check after each step.",
+   "Compare embodied-reasoning (ER) brains with VLA action models and separate controllers.",
+   "Describe Anthropic's provisional MHS research preview and command a simulated bounded read/write driver safely."
+  ],
+  "t": [
+   "Eine mehrschrittige Aufgabe in geordnete Teilaufgaben zerlegen, mit einer Prüfung nach jedem Schritt.",
+   "Gehirne für verkörpertes Denken (ER) mit VLA-Handlungsmodellen und eigenen Steuerungen vergleichen.",
+   "Anthropics vorläufige MHS-Forschungsvorschau beschreiben und einen simulierten, begrenzten Lese-/Schreibtreiber sicher steuern."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "From thinking to safe motion",
+  "t": "Vom Denken zur sicheren Bewegung"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Task planning: small subtasks plus frame progress checks",
+   "ER models output text and JSON; VLA or controllers drive motors",
+   "MHS preview: discoverable read/write drivers over MCP, CLI or APIs",
+   "Device bounds, interlocks and E-stops stay authoritative"
+  ],
+  "t": [
+   "Aufgabenplanung: kleine Teilaufgaben plus bildweise Fortschrittsprüfungen",
+   "ER-Modelle geben Text und JSON aus; VLA oder Steuerungen treiben die Motoren an",
+   "MHS-Vorschau: auffindbare Lese-/Schreibtreiber über MCP, CLI oder APIs",
+   "Grenzen, Verriegelungen und Not-Aus des Geräts bleiben maßgeblich"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Task plan and driver card",
+  "t": "Aufgabenplan und Treiberkarte"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Place three safe desk items and write the tidy goal",
+   "Split the goal into 4–5 subtasks with checks",
+   "Assign ER brain, VLA/IK controller and driver roles",
+   "Write a device card with read/write bounds and an interlock",
+   "Test an out-of-bounds call with a partner or the lab"
+  ],
+  "t": [
+   "Leg drei ungefährliche Gegenstände auf den Tisch und schreib das Aufräumziel auf",
+   "Zerleg das Ziel in 4–5 Teilaufgaben mit Prüfungen",
+   "Verteil die Rollen: ER-Gehirn, VLA-/IK-Steuerung und Treiber",
+   "Schreib eine Gerätekarte mit Lese-/Schreibgrenzen und einer Verriegelung",
+   "Teste einen Aufruf außerhalb der Grenzen mit einem Partner oder im Lab"
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Place three safe everyday items (such as a cup, a book and a bottle) on a desk and define the clear target state.",
+   "Write 4 to 5 ordered subtasks on paper, adding a frame progress check (not started, in progress, done) after every single step.",
+   "Label each step: what an ER model predicts in JSON, what a VLA policy or IK controller calculates, and which driver primitive executes it.",
+   "Create a small MHS-style reference card listing device tags, two read primitives, two write primitives with numeric limits, one interlock and the E-stop position.",
+   "Act out the commands with a partner playing the authoritative hardware safety layer—or test the controller mission in Darsi's offline ER Scene lab—blocking any unsafe move."
+  ],
+  "t": [
+   "Leg drei ungefährliche Alltagsgegenstände (zum Beispiel eine Tasse, ein Buch und eine Flasche) auf einen Tisch und leg den klaren Zielzustand fest.",
+   "Schreib 4 bis 5 geordnete Teilaufgaben auf Papier und füge nach jedem einzelnen Schritt eine bildweise Fortschrittsprüfung (nicht begonnen, läuft, fertig) hinzu.",
+   "Beschrifte jeden Schritt: was ein ER-Modell in JSON vorhersagt, was eine VLA-Policy oder eine IK-Steuerung berechnet und welches Treiber-Primitiv ihn ausführt.",
+   "Erstell eine kleine Referenzkarte im MHS-Stil mit den Tags des Geräts, zwei Lese-Primitiven, zwei Schreib-Primitiven mit Zahlengrenzen, einer Verriegelung und der Position des Not-Aus.",
+   "Spiel die Befehle mit einem Partner durch, der die maßgebliche Hardware-Sicherheitsschicht übernimmt, oder teste die Steuerungsmission in Darsis Offline-Lab ER-Szene, und blockiere dabei jede unsichere Bewegung."
+  ]
+ },
+ "lessons.1.slides.3.note": {
+  "en": "Safety first: never reach into a moving robot's workspace, know the E-stop, use low-voltage kits only at school, and keep in mind that the lab is an offline teaching simulation—never the real MHS spec.",
+  "t": "Sicherheit zuerst: Greif nie in den Arbeitsraum eines sich bewegenden Roboters, merk dir, wo der Not-Aus ist, benutze in der Schule nur Kleinspannungs-Kits und denk daran, dass das Lab eine Offline-Lernsimulation ist, niemals die echte MHS-Spezifikation."
+ },
+ "lessons.1.slides.3.narration": {
+  "en": "Plan every check before a single virtual motor moves, and make sure bounds block mistakes.",
+  "t": "Plane jede Prüfung, bevor sich auch nur ein virtueller Motor bewegt, und sorg dafür, dass Grenzen Fehler blockieren."
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why is it risky to run a five-step pick-and-place script without checking progress after each step?",
+   "Why might a team pair an ER reasoning model with a deterministic script for fast moves?",
+   "Why must an AI agent never be allowed to raise a robot's joint or temperature bounds on its own?"
+  ],
+  "t": [
+   "Warum ist es riskant, ein Greif-und-Ablege-Skript mit fünf Schritten laufen zu lassen, ohne nach jedem Schritt den Fortschritt zu prüfen?",
+   "Warum könnte ein Team ein ER-Denkmodell mit einem deterministischen Skript für schnelle Bewegungen kombinieren?",
+   "Warum darf ein KI-Agent niemals selbst die Gelenk- oder Temperaturgrenzen eines Roboters anheben?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "Explain one difference between an ER model and a VLA model, and name one safety rule a hardware driver must enforce."
+  ],
+  "t": [
+   "Erklär einen Unterschied zwischen einem ER-Modell und einem VLA-Modell und nenn eine Sicherheitsregel, die ein Hardwaretreiber durchsetzen muss."
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "ER models reason in text and JSON, VLA models or controllers output motions, and hardware bounds plus the E-stop always have the final word.",
+  "t": "ER-Modelle denken in Text und JSON, VLA-Modelle oder Steuerungen erzeugen die Bewegungen, und Hardwaregrenzen samt Not-Aus haben immer das letzte Wort."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Task planning, foundation models and hardware drivers",
+  "t": "Folien zum Wiederholen: Aufgabenplanung, Basismodelle und Hardwaretreiber"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Worksheet and notes: Task planning, foundation models and hardware drivers",
+  "t": "Arbeitsblatt und Notizen: Aufgabenplanung, Basismodelle und Hardwaretreiber"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.2.title": {
+  "en": "Multi-robot teams and sim-to-real",
+  "t": "Roboterteams und Simulation zur Realität"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Walk through one narrow doorway or busy hallway at school or home and sketch it as a grid: mark where two delivery carts would deadlock, note one real-world surprise such as wet tiles or bright glare, and write the waiting rule that would keep both safe.",
+  "t": "Geh in der Schule oder zu Hause durch eine schmale Tür oder einen belebten Flur und zeichne ihn als Raster: Markiere, wo sich zwei Lieferwagen verklemmen würden, notier eine Überraschung aus der echten Welt wie nasse Fliesen oder grelle Blendung, und schreib die Warteregel auf, die beide sicher hält."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "Squared or grid paper, a pencil and a ruler",
+   "Two coins, bottle caps or paper counters to act as two robots",
+   "A stopwatch or phone timer (optional, to test reaction and travel delays)",
+   "A computer or tablet with the planpath lab (optional, or a free simulator such as Webots or PyBullet)"
+  ],
+  "t": [
+   "Kariertes Papier, einen Bleistift und ein Lineal",
+   "Zwei Münzen, Flaschendeckel oder Papierchips, die zwei Roboter darstellen",
+   "Eine Stoppuhr oder den Timer im Handy (optional, um Reaktions- und Fahrverzögerungen zu testen)",
+   "Einen Computer oder ein Tablet mit dem Wegplanungs-Lab (optional, oder einen kostenlosen Simulator wie Webots oder PyBullet)"
+  ]
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Multi-robot teams and sim-to-real",
+  "t": "Roboterteams und Simulation zur Realität"
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "Two carts stuck in one doorway",
+  "t": "Zwei Wagen stecken in einer Tür fest"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Dividing tasks and booking corridors",
+  "t": "Aufgaben verteilen und Korridore buchen"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "Why test in a simulator first?",
+  "t": "Warum zuerst im Simulator testen?"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "The reality gap: four surprises",
+  "t": "Die Realitätslücke: vier Überraschungen"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Domain randomisation and wider margins",
+  "t": "Domänen-Randomisierung und breitere Abstände"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "Mr Okafor's warehouse cart turns smoothly in the simulator, but on the real dusty floor with a heavy box it skids past the corner. Which two reality-gap factors explain this?",
+  "t": "Der Lagerwagen von Herrn Okafor fährt im Simulator sauber um die Kurve, aber auf dem echten staubigen Boden mit einer schweren Kiste rutscht er über die Ecke hinaus. Welche zwei Faktoren der Realitätslücke erklären das?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "Lower floor friction and heavier payload",
+  "t": "Weniger Reibung am Boden und eine schwerere Last"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "Brighter room lighting and a smaller occupancy grid",
+  "t": "Hellere Raumbeleuchtung und ein kleineres Belegungsraster"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "Longer camera cables and a higher turn penalty",
+  "t": "Längere Kamerakabel und höhere Kurvenkosten"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "Dust reduces tyre friction so wheels lose grip, and a heavier payload increases momentum so the cart needs a longer distance to slow down and turn. Lighting affects cameras rather than tyre grip, and a grid setting does not change physical inertia.",
+  "t": "Staub verringert die Reibung der Reifen, sodass die Räder den Halt verlieren, und eine schwerere Last erhöht den Schwung, sodass der Wagen eine längere Strecke zum Abbremsen und Abbiegen braucht. Licht wirkt auf Kameras, nicht auf den Reifengrip, und eine Rastereinstellung ändert nichts an der physikalischen Trägheit."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "From one robot to a reliable team in the real world",
+  "t": "Von einem Roboter zu einem zuverlässigen Team in der echten Welt"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "In Level 3, you planned a path for one robot across an occupancy grid using A* search, turn costs and a safety margin around walls and furniture. Real clinics, warehouses, solar farms and packing sheds rarely stop at one robot. When three or four delivery carts share the same hallways, planning each robot alone breaks down quickly: two carts can aim for the same single-lane doorway from opposite ends and meet nose-to-nose in a deadlock, where both wait forever because each blocks the other's path.\n\nCoordinating a robot team solves two problems together: who does which job, and who uses each corridor when. First comes task allocation—assigning pickups and drop-offs to the best-placed robots so workloads stay balanced and routes cross as little as possible. Second comes corridor scheduling: instead of treating the occupancy grid as static, a coordinator reserves narrow doorways and single-lane aisles by time slot, or gives one robot priority while the other waits in a wider passing bay until the lane is clear.\n\nBefore letting real robots roll down a busy school or clinic corridor, engineers build and test the whole team inside a physics simulator such as Webots, CoppeliaSim or PyBullet. Simulation is fast, repeatable and safe: you can run thousands of delivery schedules overnight, measure delays and spot tricky deadlocks without draining batteries, snapping gears or risking injuries around moving carts.\n\nEven when a team scores 100% in simulation, real hardware often stumbles across the reality gap—the mismatch between a clean digital model and a messy physical room. Four everyday changes cause most failures. First, friction: dusty concrete, damp tiles or carpet change how wheels grip and how far a cart slides when braking. Second, lighting: afternoon sun glare through a window or a flickering bulb can blind cameras and throw off the perception pipeline from earlier in this level. Third, payload: carrying a heavy crate shifts a robot's balance and momentum compared with an empty frame. Fourth, delays: camera processing, wireless packets and motor response all take real milliseconds, so a robot can travel further than expected before a stop command arrives.\n\nTo cross the reality gap, engineers refuse to rely on one tidy default simulator. Instead, they use domain randomisation—randomly varying floor friction, room brightness, payload weight and signal delays across hundreds of simulated runs so fragile timing breaks early in software. They also build wider safety margins into the real plan: inflating obstacle borders on the occupancy grid, adding extra time buffers between corridor bookings and lowering top speeds near corners.\n\nNo matter how well a simulation runs, physical safety stays in human hands. Always keep people clear of a moving robot's workspace, check paths slowly under supervision on the first live run and keep an emergency stop within reach.",
+  "t": "Auf Niveau 3 hast du mit A*-Suche, Kurvenkosten und einem Sicherheitsabstand zu Wänden und Möbeln einen Weg für einen Roboter über ein Belegungsraster geplant. Echte Kliniken, Lagerhallen, Solarparks und Packhallen bleiben selten bei einem Roboter. Wenn sich drei oder vier Lieferwagen dieselben Flure teilen, funktioniert es schnell nicht mehr, jeden Roboter allein zu planen: Zwei Wagen können von entgegengesetzten Enden dieselbe einspurige Tür ansteuern und sich Nase an Nase verklemmen, sodass beide ewig warten, weil jeder dem anderen den Weg versperrt.\n\nEin Roboterteam zu koordinieren, löst zwei Probleme zusammen: wer welche Aufgabe übernimmt und wer welchen Korridor wann benutzt. Zuerst kommt die Aufgabenverteilung: Abholungen und Lieferungen werden den am besten platzierten Robotern zugeteilt, damit die Arbeit gleichmäßig verteilt bleibt und sich die Wege so wenig wie möglich kreuzen. Danach kommt die Korridorplanung: Statt das Belegungsraster als unveränderlich zu behandeln, reserviert ein Koordinator schmale Türen und einspurige Gänge nach Zeitfenstern oder gibt einem Roboter Vorrang, während der andere in einer breiteren Ausweichbucht wartet, bis die Spur frei ist.\n\nBevor echte Roboter durch einen belebten Schul- oder Klinikflur rollen dürfen, bauen und testen Ingenieurinnen und Ingenieure das ganze Team in einem Physiksimulator wie Webots, CoppeliaSim oder PyBullet. Simulation ist schnell, wiederholbar und sicher: Du kannst über Nacht Tausende Lieferpläne durchspielen, Verzögerungen messen und knifflige Verklemmungen finden, ohne Akkus leerzufahren, Zahnräder zu zerbrechen oder Verletzungen an fahrenden Wagen zu riskieren.\n\nSelbst wenn ein Team in der Simulation 100 % schafft, stolpert echte Hardware oft über die Realitätslücke: den Unterschied zwischen einem sauberen digitalen Modell und einem unordentlichen echten Raum. Vier alltägliche Veränderungen verursachen die meisten Fehler. Erstens Reibung: staubiger Beton, feuchte Fliesen oder Teppich verändern, wie die Räder greifen und wie weit ein Wagen beim Bremsen rutscht. Zweitens Licht: Blendung durch die Nachmittagssonne am Fenster oder eine flackernde Lampe kann Kameras blenden und die Wahrnehmungskette aus dem Anfang dieser Stufe durcheinanderbringen. Drittens die Last: Eine schwere Kiste verändert Gleichgewicht und Schwung eines Roboters im Vergleich zu einem leeren Gestell. Viertens Verzögerungen: Kameraverarbeitung, Funkpakete und die Reaktion der Motoren brauchen echte Millisekunden, deshalb kann ein Roboter weiter fahren als erwartet, bevor ein Stoppbefehl ankommt.\n\nUm die Realitätslücke zu überbrücken, verlassen sich Ingenieurinnen und Ingenieure nicht auf einen einzigen aufgeräumten Simulator mit Standardeinstellungen. Stattdessen nutzen sie Domänen-Randomisierung: Sie verändern Bodenreibung, Raumhelligkeit, Lastgewicht und Signalverzögerungen zufällig über Hunderte simulierte Durchläufe, damit empfindliches Timing früh in der Software scheitert. Außerdem bauen sie breitere Sicherheitsabstände in den echten Plan ein: Sie vergrößern die Ränder der Hindernisse im Belegungsraster, planen zusätzliche Pufferzeit zwischen Korridorbuchungen ein und senken die Höchstgeschwindigkeit in der Nähe von Ecken.\n\nEgal, wie gut eine Simulation läuft: Die physische Sicherheit bleibt in menschlicher Hand. Halte Menschen immer aus dem Arbeitsraum eines fahrenden Roboters heraus, prüf die Wege beim ersten echten Lauf langsam und unter Aufsicht, und behalte einen Not-Aus in Reichweite."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Task allocation",
+  "t": "Aufgabenverteilung"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "Deciding which robot takes each job so workloads stay balanced and paths cross as little as possible.",
+  "t": "Festlegen, welcher Roboter welche Aufgabe übernimmt, damit die Arbeit gleichmäßig verteilt bleibt und sich die Wege so wenig wie möglich kreuzen."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Deadlock",
+  "t": "Verklemmung"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "A traffic trap where two or more robots block each other's routes and none can move forward.",
+  "t": "Eine Verkehrsfalle, in der zwei oder mehr Roboter sich gegenseitig den Weg versperren und keiner weiterfahren kann."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Corridor scheduling",
+  "t": "Korridorplanung"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "Reserving shared narrow spaces by time slot, priority or passing bay so robots never meet head-on.",
+  "t": "Gemeinsame schmale Bereiche nach Zeitfenster, Vorrang oder Ausweichbucht reservieren, damit sich Roboter nie frontal begegnen."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Reality gap",
+  "t": "Realitätslücke"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "Differences between a tidy simulator and a real room—especially friction, lighting, payload and delays—that cause plans to fail.",
+  "t": "Unterschiede zwischen einem aufgeräumten Simulator und einem echten Raum (vor allem Reibung, Licht, Last und Verzögerungen), die Pläne scheitern lassen."
+ },
+ "lessons.2.steps.1.keyTerms.4.term": {
+  "en": "Domain randomisation",
+  "t": "Domänen-Randomisierung"
+ },
+ "lessons.2.steps.1.keyTerms.4.def": {
+  "en": "Randomly changing simulated physics, lighting, load and lag across test runs so plans hold up in messy real environments.",
+  "t": "Simulierte Physik, Beleuchtung, Last und Verzögerung von Testlauf zu Testlauf zufällig ändern, damit Pläne in unordentlichen echten Umgebungen halten."
+ },
+ "lessons.2.steps.1.keyTerms.5.term": {
+  "en": "Safety margin",
+  "t": "Sicherheitsabstand"
+ },
+ "lessons.2.steps.1.keyTerms.5.def": {
+  "en": "Extra clearance around obstacles or buffer time between robots to absorb wheel slip and command delays.",
+  "t": "Zusätzlicher Freiraum um Hindernisse oder Pufferzeit zwischen Robotern, um durchrutschende Räder und Befehlsverzögerungen aufzufangen."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "In Ms Salma's clinic map, two supply carts each run A* on the same occupancy grid without sharing their timing. Both enter a single-lane doorway from opposite sides and stop nose-to-nose. What happened, and how do engineers prevent it?",
+  "t": "Auf Frau Salmas Klinikplan berechnen zwei Versorgungswagen jeweils A* auf demselben Belegungsraster, ohne ihr Timing zu teilen. Beide fahren von entgegengesetzten Seiten in eine einspurige Tür und bleiben Nase an Nase stehen. Was ist passiert, und wie verhindern Fachleute das?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "A deadlock from uncoordinated paths; prevent it with corridor scheduling such as time slots or waiting in a passing bay",
+  "t": "Eine Verklemmung durch unkoordinierte Wege; verhindern lässt sie sich mit Korridorplanung, zum Beispiel Zeitfenstern oder Warten in einer Ausweichbucht"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "A domain randomisation error; prevent it by removing every passing bay from the map",
+  "t": "Ein Fehler der Domänen-Randomisierung; verhindern lässt er sich, indem man alle Ausweichbuchten von der Karte entfernt"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "An inverse-kinematics limit; prevent it by shortening each cart's wheels",
+  "t": "Eine Grenze der inversen Kinematik; verhindern lässt sie sich, indem man die Räder jedes Wagens kürzer macht"
+ },
+ "lessons.2.steps.2.options.3.text": {
+  "en": "Too high a turn cost in A*; prevent it by ignoring obstacles near the doorway",
+  "t": "Zu hohe Kurvenkosten in A*; verhindern lässt es sich, indem man Hindernisse in der Nähe der Tür ignoriert"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "Each robot's static A* search only avoided walls, not the other moving cart. When both claim the same one-lane doorway at the same time, they reach a deadlock; corridor scheduling gives one cart a time slot while the other waits safely in a passing bay.",
+  "t": "Die starre A*-Suche jedes Roboters wich nur Wänden aus, nicht dem anderen fahrenden Wagen. Wenn beide dieselbe einspurige Tür zur selben Zeit beanspruchen, verklemmen sie sich; Korridorplanung gibt einem Wagen ein Zeitfenster, während der andere sicher in einer Ausweichbucht wartet."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Match each reality-gap factor or testing method to the real-world effect it causes or prepares for.",
+  "t": "Ordne jedem Faktor der Realitätslücke oder jeder Testmethode die Wirkung in der echten Welt zu, die er verursacht oder auf die er vorbereitet."
+ },
+ "lessons.2.steps.3.pairs.0.left": {
+  "en": "Floor friction",
+  "t": "Bodenreibung"
+ },
+ "lessons.2.steps.3.pairs.0.right": {
+  "en": "Wheels spin or skid on dusty tiles instead of gripping cleanly",
+  "t": "Räder drehen durch oder rutschen auf staubigen Fliesen, statt sauber zu greifen"
+ },
+ "lessons.2.steps.3.pairs.1.left": {
+  "en": "Changing lighting",
+  "t": "Wechselndes Licht"
+ },
+ "lessons.2.steps.3.pairs.1.right": {
+  "en": "Afternoon window glare hides lane markers from the camera",
+  "t": "Blendung durch die Nachmittagssonne am Fenster versteckt die Spurmarkierungen vor der Kamera"
+ },
+ "lessons.2.steps.3.pairs.2.left": {
+  "en": "Heavier payload",
+  "t": "Schwerere Last"
+ },
+ "lessons.2.steps.3.pairs.2.right": {
+  "en": "A full crate forces the cart to take longer to slow down and turn",
+  "t": "Eine volle Kiste zwingt den Wagen, länger zum Abbremsen und Abbiegen zu brauchen"
+ },
+ "lessons.2.steps.3.pairs.3.left": {
+  "en": "Signal and motor delays",
+  "t": "Signal- und Motorverzögerungen"
+ },
+ "lessons.2.steps.3.pairs.3.right": {
+  "en": "The robot rolls past its target stop while waiting for a command",
+  "t": "Der Roboter rollt über seinen Haltepunkt hinaus, während er auf einen Befehl wartet"
+ },
+ "lessons.2.steps.3.pairs.4.left": {
+  "en": "Domain randomisation",
+  "t": "Domänen-Randomisierung"
+ },
+ "lessons.2.steps.3.pairs.4.right": {
+  "en": "Varying grip, brightness, weight and lag across software trials",
+  "t": "Grip, Helligkeit, Gewicht und Verzögerung von Softwaretest zu Softwaretest verändern"
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "Real rooms vary in tyre grip (friction), sun and shadow (lighting), carried weight (payload) and communication or actuator response time (delays). Domain randomisation varies all four in simulation before any real hardware moves.",
+  "t": "Echte Räume unterscheiden sich im Reifengrip (Reibung), in Sonne und Schatten (Licht), im getragenen Gewicht (Last) und in der Reaktionszeit von Kommunikation oder Aktoren (Verzögerungen). Domänen-Randomisierung verändert alle vier in der Simulation, bevor sich echte Hardware bewegt."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "If a robot team passes 100 consecutive trials in a physics simulator with default settings, you can safely skip widening obstacle safety margins when testing in a real school hallway.",
+  "t": "Wenn ein Roboterteam in einem Physiksimulator mit Standardeinstellungen 100 Durchläufe hintereinander besteht, kannst du beim Test in einem echten Schulflur ohne Risiko darauf verzichten, die Sicherheitsabstände zu Hindernissen zu vergrößern."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "This statement is false. Succeeding in one clean default simulator only proves the plan fits that ideal model; real hallways introduce wheel slip, glare, payload shifts and command delays across the reality gap, so wider safety margins remain essential.",
+  "t": "Diese Aussage ist falsch. Erfolg in einem einzigen sauberen Simulator mit Standardeinstellungen beweist nur, dass der Plan zu diesem idealen Modell passt; echte Flure bringen über die Realitätslücke durchrutschende Räder, Blendung, verrutschende Lasten und Befehlsverzögerungen mit, deshalb bleiben breitere Sicherheitsabstände unverzichtbar."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "Try it: place obstacles to create a narrow corridor between start and goal. Run A* with a tight safety margin first, then widen the safety margin around obstacles to prepare for real-world wheel slip and lag—and note how path length, turns and corridor space change.",
+  "t": "Probier es aus: Platziere Hindernisse so, dass zwischen Start und Ziel ein schmaler Korridor entsteht. Lass A* zuerst mit einem knappen Sicherheitsabstand laufen, vergrößere dann den Sicherheitsabstand um die Hindernisse, um dich auf durchrutschende Räder und Verzögerungen in der echten Welt vorzubereiten, und notier, wie sich Weglänge, Kurven und Platz im Korridor verändern."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Put the steps in order to take a two-robot delivery team from a list of jobs to a safe real-room test.",
+  "t": "Bring die Schritte in die richtige Reihenfolge, um ein Lieferteam aus zwei Robotern von einer Aufgabenliste zu einem sicheren Test im echten Raum zu bringen."
+ },
+ "lessons.2.steps.6.steps.0": {
+  "en": "Divide the pickup jobs between the two robots (task allocation) so their routes cross as little as possible",
+  "t": "Die Abholaufträge auf die beiden Roboter verteilen (Aufgabenverteilung), damit sich ihre Wege so wenig wie möglich kreuzen"
+ },
+ "lessons.2.steps.6.steps.1": {
+  "en": "Plan each robot's route with A* on an occupancy grid using widened obstacle safety margins",
+  "t": "Den Weg jedes Roboters mit A* auf einem Belegungsraster planen, mit vergrößerten Sicherheitsabständen zu Hindernissen"
+ },
+ "lessons.2.steps.6.steps.2": {
+  "en": "Schedule shared narrow corridors with time slots or passing-bay waits so neither robot deadlocks",
+  "t": "Gemeinsame schmale Korridore mit Zeitfenstern oder Warten in Ausweichbuchten planen, damit sich kein Roboter verklemmt"
+ },
+ "lessons.2.steps.6.steps.3": {
+  "en": "Stress-test the team plan in simulation with randomised friction, lighting, payload and delays",
+  "t": "Den Teamplan in der Simulation mit zufälliger Reibung, Beleuchtung, Last und Verzögerung auf die Probe stellen"
+ },
+ "lessons.2.steps.6.steps.4": {
+  "en": "Run a slow supervised trial in the real room with people clear of the workspace and an emergency stop ready",
+  "t": "Einen langsamen, beaufsichtigten Lauf im echten Raum machen, mit Menschen außerhalb des Arbeitsraums und einem bereiten Not-Aus"
+ },
+ "lessons.2.steps.6.explain": {
+  "en": "First assign who handles each task, then plan buffered A* routes, next coordinate timing in shared corridors to rule out deadlocks, then stress-test across randomised simulator conditions, and finally verify slowly in the real room with human safety controls active.",
+  "t": "Zuerst legst du fest, wer welche Aufgabe übernimmt, dann planst du A*-Wege mit Puffer, danach stimmst du das Timing in gemeinsamen Korridoren ab, um Verklemmungen auszuschließen, dann stellst du den Plan unter zufälligen Simulatorbedingungen auf die Probe, und zum Schluss prüfst du langsam im echten Raum mit aktiven menschlichen Sicherheitskontrollen."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "A fruit-packing shed trains two warehouse carts in simulation before moving them onto a damp concrete floor. Which practices help bridge the reality gap or prevent deadlocks? Choose all that apply.",
+  "t": "Eine Obstpackhalle trainiert zwei Lagerwagen in der Simulation, bevor sie auf einen feuchten Betonboden kommen. Welche Vorgehensweisen helfen, die Realitätslücke zu überbrücken oder Verklemmungen zu verhindern? Wähle alle zutreffenden aus."
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Randomising floor grip, fruit-crate weight and sunlight glare across simulation runs",
+  "t": "Bodengrip, Gewicht der Obstkisten und Sonnenblendung über die Simulationsläufe hinweg zufällig verändern"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Inflating obstacle safety margins and adding extra delay buffers before corners",
+  "t": "Die Sicherheitsabstände um Hindernisse vergrößern und vor Kurven zusätzliche Pufferzeit einplanen"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Reserving single-lane aisles by time slot so only one cart enters at a time",
+  "t": "Einspurige Gänge nach Zeitfenstern reservieren, damit immer nur ein Wagen hineinfährt"
+ },
+ "lessons.2.steps.7.options.3.text": {
+  "en": "Locking simulator friction to one textbook number so every test run stays identical",
+  "t": "Die Reibung im Simulator auf einen einzigen Lehrbuchwert festlegen, damit jeder Testlauf gleich bleibt"
+ },
+ "lessons.2.steps.7.options.4.text": {
+  "en": "Letting each cart plan only for itself and relying on bumpers if two meet head-on",
+  "t": "Jeden Wagen nur für sich selbst planen lassen und sich auf die Stoßstangen verlassen, wenn zwei frontal aufeinandertreffen"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "Randomising conditions in simulation, widening obstacle margins with extra time buffers, and booking narrow aisles by time slot directly tackle the reality gap and multi-robot deadlocks. Freezing simulator physics to one tidy number hides real-world variation, and trusting bumpers risks damaged fruit and unsafe collisions.",
+  "t": "Bedingungen in der Simulation zufällig zu verändern, die Abstände zu Hindernissen mit zusätzlicher Pufferzeit zu vergrößern und schmale Gänge nach Zeitfenstern zu buchen, geht die Realitätslücke und Verklemmungen zwischen Robotern direkt an. Die Physik des Simulators auf einen einzigen sauberen Wert einzufrieren, versteckt die Schwankungen der echten Welt, und wer sich auf Stoßstangen verlässt, riskiert beschädigtes Obst und gefährliche Zusammenstöße."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Complete the summary on crossing the reality gap.",
+  "t": "Vervollständige die Zusammenfassung zum Überbrücken der Realitätslücke."
+ },
+ "lessons.2.steps.8.sentence": {
+  "en": [
+   "When engineers vary floor friction, lighting, ",
+   {
+    "blank": 0
+   },
+   " and signal delays across simulator trials, they apply ",
+   {
+    "blank": 1
+   },
+   "; inflating obstacle borders on the occupancy grid provides a wider ",
+   {
+    "blank": 2
+   },
+   "."
+  ],
+  "t": [
+   "Wenn Fachleute Bodenreibung, Beleuchtung, ",
+   {
+    "blank": 0
+   },
+   " und Signalverzögerungen über Simulatorläufe hinweg verändern, wenden sie ",
+   {
+    "blank": 1
+   },
+   " an; größere Hindernisränder im Belegungsraster sorgen für einen breiteren ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.2.steps.8.bank": {
+  "en": [
+   "payload",
+   "domain randomisation",
+   "safety margin",
+   "deadlock",
+   "task allocation"
+  ],
+  "t": [
+   "Last",
+   "Domänen-Randomisierung",
+   "Sicherheitsabstand",
+   "Verklemmung",
+   "Aufgabenverteilung"
+  ]
+ },
+ "lessons.2.steps.8.answers": {
+  "en": [
+   "payload",
+   "domain randomisation",
+   "safety margin"
+  ],
+  "t": [
+   "Last",
+   "Domänen-Randomisierung",
+   "Sicherheitsabstand"
+  ]
+ },
+ "lessons.2.steps.8.explain": {
+  "en": "Varying payload together with friction, lighting and delays is domain randomisation—it prevents a robot plan from breaking when a real room differs from the simulator. Extra obstacle clearance creates a wider safety margin, while deadlock and task allocation deal with multi-robot traffic and job assignment.",
+  "t": "Die Last zusammen mit Reibung, Licht und Verzögerungen zu verändern, ist Domänen-Randomisierung: Sie verhindert, dass ein Roboterplan scheitert, wenn ein echter Raum anders ist als der Simulator. Zusätzlicher Freiraum um Hindernisse ergibt einen breiteren Sicherheitsabstand, während es bei Verklemmung und Aufgabenverteilung um den Verkehr mehrerer Roboter und die Zuteilung von Aufträgen geht."
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "What should Tariq do?",
+  "t": "Was sollte Tariq tun?"
+ },
+ "lessons.2.steps.9.who": {
+  "en": "Tariq, 15",
+  "t": "Tariq, 15"
+ },
+ "lessons.2.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.2.steps.9.situation": {
+  "en": "Tariq's school robotics club tested two simulated carts to carry sports gear through a school hallway. Every test used empty carts and bright, even lighting, and both passed. Tomorrow's morning demo runs in bright window sunlight when the floor near the drinking fountain gets wet and the carts must carry heavy bags of footballs.",
+  "t": "Die Robotik-AG an Tariqs Schule hat zwei simulierte Wagen getestet, die Sportsachen durch einen Schulflur tragen sollen. Jeder Test lief mit leeren Wagen und hellem, gleichmäßigem Licht, und beide haben bestanden. Die Vorführung morgen früh findet bei starker Sonne durch die Fenster statt, wenn der Boden am Trinkbrunnen nass wird, und die Wagen müssen schwere Taschen mit Fußbällen tragen."
+ },
+ "lessons.2.steps.9.choices.0.label": {
+  "en": "Keep the exact simulator routes—passing every simulated trial proves the carts are ready.",
+  "t": "Die Simulatorwege genau beibehalten, denn wer jeden simulierten Lauf besteht, beweist, dass die Wagen bereit sind."
+ },
+ "lessons.2.steps.9.choices.0.consequence": {
+  "en": "That overlooks the reality gap. Heavy football bags lengthen stopping distance, wet tiles drop wheel friction, and strong window glare can confuse cameras, leading to skids or doorway collisions.",
+  "t": "Damit übersiehst du die Realitätslücke. Schwere Fußballtaschen verlängern den Bremsweg, nasse Fliesen senken die Reibung der Räder, und starke Blendung durch die Fenster kann die Kameras verwirren, was zu Rutschern oder Zusammenstößen in der Tür führt."
+ },
+ "lessons.2.steps.9.choices.1.label": {
+  "en": "Re-test in simulation with randomised wet-floor grip, heavier payload, sun glare and command delays, widen obstacle margins, schedule narrow spots one cart at a time, and mark a clear human safety zone before a slow live trial.",
+  "t": "In der Simulation mit zufälligem Grip auf nassem Boden, schwererer Last, Sonnenblendung und Befehlsverzögerungen neu testen, die Abstände zu Hindernissen vergrößern, Engstellen immer nur für einen Wagen freigeben und vor einem langsamen echten Lauf eine klare Sicherheitszone für Menschen markieren."
+ },
+ "lessons.2.steps.9.choices.1.consequence": {
+  "en": "Good call. You tackled multi-robot corridor scheduling and every part of the reality gap—friction, payload, lighting and delays—while keeping onlookers safely outside the moving workspace.",
+  "t": "Gute Entscheidung. Du hast die Korridorplanung für mehrere Roboter und jeden Teil der Realitätslücke angepackt (Reibung, Last, Licht und Verzögerungen) und die Zuschauer dabei sicher außerhalb des Arbeitsraums gehalten."
+ },
+ "lessons.2.steps.9.choices.2.label": {
+  "en": "Double the motors' top speed so both carts clear the wet patch before anyone sees a wobble.",
+  "t": "Die Höchstgeschwindigkeit der Motoren verdoppeln, damit beide Wagen über die nasse Stelle sind, bevor jemand ein Wackeln sieht."
+ },
+ "lessons.2.steps.9.choices.2.consequence": {
+  "en": "Higher speed worsens wheel slip on wet tiles and stretches braking distance under heavy loads, leaving far less reaction time for an emergency stop.",
+  "t": "Mehr Tempo verstärkt das Durchrutschen der Räder auf nassen Fliesen und verlängert den Bremsweg mit schwerer Last, sodass viel weniger Reaktionszeit für einen Not-Aus bleibt."
+ },
+ "lessons.2.steps.10.prompt": {
+  "en": "Think of a busy space near you—a school corridor, market lane, clinic or farm packing shed. Which reality-gap surprise or deadlock risk would trip up a simulated robot team there first, and how would you protect against it?",
+  "t": "Denk an einen belebten Ort in deiner Nähe: einen Schulflur, eine Marktgasse, eine Klinik oder eine Packhalle auf einem Bauernhof. Welche Überraschung der Realitätslücke oder welches Verklemmungsrisiko würde ein simuliertes Roboterteam dort zuerst stolpern lassen, und wie würdest du dich davor schützen?"
+ },
+ "lessons.2.steps.10.placeholder": {
+  "en": "For example: “In our school corridor after rain, muddy footprints lower friction and two carts could block the doorway. I would randomise low grip in simulation, widen obstacle margins, and schedule one cart at a time through the doorway.”",
+  "t": "Zum Beispiel: „In unserem Schulflur senken nach Regen schlammige Fußspuren die Reibung, und zwei Wagen könnten die Tür blockieren. Ich würde in der Simulation zufällig wenig Grip einstellen, die Abstände zu Hindernissen vergrößern und immer nur einen Wagen durch die Tür fahren lassen.“"
+ },
+ "lessons.2.steps.11.prompt": {
+  "en": "Project: Two-robot corridor schedule and reality-gap stress test",
+  "t": "Projekt: Korridorplan für zwei Roboter und Belastungstest der Realitätslücke"
+ },
+ "lessons.2.steps.11.task": {
+  "en": "Draw a 10 by 8 grid map on squared paper for a clinic hallway or supply room with at least two obstacles and one single-lane doorway connecting two rooms. Place two robots (coins or paper counters called R1 and R2) at opposite ends with pickup and drop-off tasks. First, allocate tasks so routes cross as little as possible, plan A* paths with a one-square safety margin around obstacles, and write a time-step table (t = 1, 2, 3...) showing where R2 waits in a passing bay so the pair never deadlocks in the doorway. Second, write a four-factor reality-gap card (low friction, bright window glare, heavy payload, 1-step command delay) and test what happens if R1 arrives one step late—widening your safety margin or waiting buffer until there are zero collisions. Optionally, rebuild the layout in the planpath lab or a free browser simulator; if you ever test a wheeled kit, use low-voltage batteries only, keep hands out of moving paths and keep a power switch in reach.",
+  "t": "Zeichne auf kariertem Papier eine Rasterkarte von 10 mal 8 Feldern für einen Klinikflur oder einen Vorratsraum, mit mindestens zwei Hindernissen und einer einspurigen Tür zwischen zwei Räumen. Stell zwei Roboter (Münzen oder Papierchips namens R1 und R2) an entgegengesetzte Enden und gib ihnen Abhol- und Lieferaufgaben. Verteil zuerst die Aufgaben so, dass sich die Wege so wenig wie möglich kreuzen, plane A*-Wege mit einem Sicherheitsabstand von einem Feld zu Hindernissen und schreib eine Zeitschritt-Tabelle (t = 1, 2, 3 ...), die zeigt, wo R2 in einer Ausweichbucht wartet, damit sich die beiden nie in der Tür verklemmen. Schreib danach eine Karte zur Realitätslücke mit vier Faktoren (wenig Reibung, starke Blendung durchs Fenster, schwere Last, Befehlsverzögerung um einen Schritt) und teste, was passiert, wenn R1 einen Schritt zu spät ankommt; vergrößere deinen Sicherheitsabstand oder deine Wartezeit, bis es keine Zusammenstöße mehr gibt. Optional kannst du den Grundriss im Wegplanungs-Lab oder in einem kostenlosen Browser-Simulator nachbauen; falls du jemals ein Kit mit Rädern testest, benutze nur Kleinspannungsbatterien, halte die Hände aus den Fahrwegen heraus und behalte einen Ausschalter in Reichweite."
+ },
+ "lessons.2.steps.11.deliverable": {
+  "en": "A photo of your gridded map showing both robot routes, your step-by-step time schedule, and your four-factor reality-gap card explaining how you adjusted margins or buffers.",
+  "t": "Ein Foto deiner Rasterkarte mit den Wegen beider Roboter, deinem Zeitplan Schritt für Schritt und deiner Karte zur Realitätslücke mit vier Faktoren, die erklärt, wie du Abstände oder Puffer angepasst hast."
+ },
+ "lessons.2.steps.11.rubric.0.criterion": {
+  "en": "I can: divide tasks between two robots and schedule a shared corridor so their paths avoid collisions and deadlocks.",
+  "t": "Ich kann: Aufgaben auf zwei Roboter verteilen und einen gemeinsamen Korridor so planen, dass ihre Wege Zusammenstöße und Verklemmungen vermeiden."
+ },
+ "lessons.2.steps.11.rubric.1.criterion": {
+  "en": "I can: explain how friction, lighting, payload and delays create a reality gap between a simulator and a real room.",
+  "t": "Ich kann: erklären, wie Reibung, Licht, Last und Verzögerungen eine Realitätslücke zwischen einem Simulator und einem echten Raum erzeugen."
+ },
+ "lessons.2.steps.11.rubric.2.criterion": {
+  "en": "I can: apply domain randomisation ideas and wider safety margins or time buffers so a plan survives delays.",
+  "t": "Ich kann: Ideen der Domänen-Randomisierung und breitere Sicherheitsabstände oder Zeitpuffer anwenden, damit ein Plan Verzögerungen übersteht."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Multi-robot teams and sim-to-real",
+  "t": "Roboterteams und Simulation zur Realität"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "Robotics, Level 4, Lesson 3",
+  "t": "Robotik, Niveau 4, Lektion 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "What happens when two simulated robots share one narrow real hallway?",
+  "t": "Was passiert, wenn sich zwei simulierte Roboter einen schmalen echten Flur teilen?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Build on Level 3 motion planning to allocate tasks and schedule shared corridors without collisions or deadlocks.",
+   "Explain why engineers simulate first and why friction, lighting, payload and delays create a reality gap.",
+   "Use domain randomisation and wider safety margins so robot plans survive messy real rooms."
+  ],
+  "t": [
+   "Auf der Bewegungsplanung aus Niveau 3 aufbauen, um Aufgaben zu verteilen und gemeinsame Korridore ohne Zusammenstöße oder Verklemmungen zu planen.",
+   "Erklären, warum Fachleute zuerst simulieren und warum Reibung, Licht, Last und Verzögerungen eine Realitätslücke erzeugen.",
+   "Domänen-Randomisierung und breitere Sicherheitsabstände nutzen, damit Roboterpläne in unordentlichen echten Räumen bestehen."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Teams, simulators and reality",
+  "t": "Teams, Simulatoren und Realität"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "Allocate jobs and book shared corridors to stop deadlocks",
+   "Test fast and safely in simulation before moving hardware",
+   "Reality gap: friction, lighting, payload and command delays",
+   "Bridge the gap with domain randomisation and wider margins"
+  ],
+  "t": [
+   "Aufgaben verteilen und gemeinsame Korridore buchen, um Verklemmungen zu stoppen",
+   "Schnell und sicher in der Simulation testen, bevor sich Hardware bewegt",
+   "Realitätslücke: Reibung, Licht, Last und Befehlsverzögerungen",
+   "Die Lücke mit Domänen-Randomisierung und breiteren Abständen überbrücken"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Two-robot corridor and delay stress test",
+  "t": "Korridor für zwei Roboter und Verzögerungstest"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Sketch a 10 by 8 grid with one narrow doorway and a passing bay",
+   "Allocate jobs to R1 and R2 and trace buffered A* paths",
+   "Build a step-by-step time schedule to avoid a doorway deadlock",
+   "Stress-test against low grip, glare, heavy cargo and a 1-step delay",
+   "Widen margins or waiting buffers until zero collisions remain"
+  ],
+  "t": [
+   "Zeichne ein 10-mal-8-Raster mit einer schmalen Tür und einer Ausweichbucht",
+   "Verteil Aufgaben auf R1 und R2 und zeichne A*-Wege mit Puffer",
+   "Erstell einen Zeitplan Schritt für Schritt, damit sich niemand in der Tür verklemmt",
+   "Teste gegen wenig Grip, Blendung, schwere Ladung und einen Schritt Verzögerung",
+   "Vergrößere Abstände oder Wartezeiten, bis es keine Zusammenstöße mehr gibt"
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Draw a 10 by 8 grid on squared paper with at least two obstacles, a one-square-wide doorway between two zones and a passing bay off to one side.",
+   "Assign pickup and drop-off jobs to R1 and R2, then sketch each robot's shortest A* path keeping at least one spare square from obstacles.",
+   "Write a time table (t = 1, 2, 3...) showing each robot's square per step and mark where R2 waits in the passing bay while R1 clears the doorway.",
+   "Simulate a reality-gap surprise: imagine wet tiles, glare, heavy cargo and a 1-step signal lag delay R1 by one turn, and check whether the two counters collide.",
+   "Adjust your corridor buffer time or widen your obstacle margin by one square so the team still completes every delivery safely."
+  ],
+  "t": [
+   "Zeichne auf kariertem Papier ein Raster von 10 mal 8 Feldern mit mindestens zwei Hindernissen, einer ein Feld breiten Tür zwischen zwei Bereichen und einer Ausweichbucht an der Seite.",
+   "Teil R1 und R2 Abhol- und Lieferaufträge zu und zeichne dann für jeden Roboter den kürzesten A*-Weg, der mindestens ein freies Feld Abstand zu Hindernissen hält.",
+   "Schreib eine Zeittabelle (t = 1, 2, 3 ...), die für jeden Schritt das Feld jedes Roboters zeigt, und markiere, wo R2 in der Ausweichbucht wartet, während R1 die Tür freimacht.",
+   "Simuliere eine Überraschung der Realitätslücke: Stell dir vor, nasse Fliesen, Blendung, schwere Ladung und eine Signalverzögerung von einem Schritt halten R1 eine Runde auf, und prüf, ob die beiden Chips zusammenstoßen.",
+   "Pass die Pufferzeit im Korridor an oder vergrößere den Abstand zu Hindernissen um ein Feld, damit das Team trotzdem jede Lieferung sicher schafft."
+  ]
+ },
+ "lessons.2.slides.3.note": {
+  "en": "Test on paper or in software first. If you ever run a wheeled kit, use low-voltage batteries only, keep hands outside moving paths and keep an off-switch in reach.",
+  "t": "Teste zuerst auf Papier oder in Software. Falls du jemals ein Kit mit Rädern fahren lässt, benutze nur Kleinspannungsbatterien, halte die Hände aus den Fahrwegen heraus und behalte einen Ausschalter in Reichweite."
+ },
+ "lessons.2.slides.3.narration": {
+  "en": "Schedule the doorway first, then try breaking your plan with a one-step delay.",
+  "t": "Plane zuerst die Tür und versuch dann, deinen Plan mit einem Schritt Verzögerung zu knacken."
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why might a robot that greedily grabs the nearest job create worse bottlenecks for its teammate?",
+   "Which reality-gap factor—friction, lighting, payload or delay—changes most between morning and evening in your community?",
+   "When is adding a wider safety margin better than trying to drive a robot faster?"
+  ],
+  "t": [
+   "Warum könnte ein Roboter, der gierig den nächstgelegenen Auftrag schnappt, für seinen Teamkollegen schlimmere Engpässe schaffen?",
+   "Welcher Faktor der Realitätslücke (Reibung, Licht, Last oder Verzögerung) ändert sich in eurer Umgebung zwischen Morgen und Abend am stärksten?",
+   "Wann ist ein breiterer Sicherheitsabstand besser, als zu versuchen, einen Roboter schneller fahren zu lassen?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "Name one way to stop two robots deadlocking in a narrow corridor, and two reality-gap surprises that domain randomisation prepares a robot for."
+  ],
+  "t": [
+   "Nenn eine Möglichkeit, zu verhindern, dass sich zwei Roboter in einem schmalen Korridor verklemmen, und zwei Überraschungen der Realitätslücke, auf die Domänen-Randomisierung einen Roboter vorbereitet."
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Book shared corridors by time or passing bay, and randomise friction, lighting, payload and delays before hardware moves.",
+  "t": "Buch gemeinsame Korridore nach Zeit oder Ausweichbucht, und verändere Reibung, Licht, Last und Verzögerungen zufällig, bevor sich Hardware bewegt."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Multi-robot teams and sim-to-real",
+  "t": "Folien zum Wiederholen: Roboterteams und Simulation zur Realität"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Worksheet and notes: Multi-robot teams and sim-to-real",
+  "t": "Arbeitsblatt und Notizen: Roboterteams und Simulation zur Realität"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.3.title": {
+  "en": "Ethics, careers and your school robot design",
+  "t": "Ethik, Berufe und dein Entwurf für einen Schulroboter"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Walk one corridor or room at school or home with a notebook: spot one task where a robot could genuinely help, check two physical or privacy hazards there, and note one simpler non-robot fix.",
+  "t": "Geh mit einem Notizbuch durch einen Flur oder Raum in der Schule oder zu Hause: Such eine Aufgabe, bei der ein Roboter wirklich helfen könnte, prüf dort zwei körperliche Gefahren oder Risiken für die Privatsphäre, und notier eine einfachere Lösung ohne Roboter."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "A sheet of paper or notebook and a pen or pencil",
+   "A ruler for sketching a simple floor layout and safety margins",
+   "Optional: scrap cardboard and paper fasteners if you want to mock up an arm or cart"
+  ],
+  "t": [
+   "Ein Blatt Papier oder ein Notizbuch und einen Stift oder Bleistift",
+   "Ein Lineal, um einen einfachen Grundriss und Sicherheitsabstände zu zeichnen",
+   "Optional: Pappreste und Musterbeutelklammern, falls du ein Modell eines Arms oder Wagens bauen willst"
+  ]
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Ethics, careers and your school robot design",
+  "t": "Ethik, Berufe und euer Schulroboter"
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Amina's corridor delivery idea",
+  "t": "Aminas Idee: Lieferungen im Flur"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Five ethical questions",
+  "t": "Fünf ethische Fragen"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Five careers behind every robot",
+  "t": "Fünf Berufe hinter jedem Roboter"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "Design brief, risk check and test plan",
+  "t": "Design-Steckbrief, Risikoprüfung und Testplan"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Remember and design safely",
+  "t": "Merken und sicher entwerfen"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "Amina wants her book-delivery robot to steer around students in the school corridor. A friend suggests uploading continuous corridor camera footage to the cloud for a month. What should Amina do instead?",
+  "t": "Amina möchte, dass ihr Bücher-Lieferroboter im Schulflur um die Schüler:innen herumfährt. Ein Freund schlägt vor, einen Monat lang die Aufnahmen der Flurkamera ununterbrochen in die Cloud hochzuladen. Was sollte Amina stattdessen tun?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "Keep the cloud recording so the school has video of every break time",
+  "t": "Die Cloud-Aufnahme behalten, damit die Schule ein Video von jeder Pause hat"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "Process images locally for obstacle distances only, save no corridor video, and add a camera-active light",
+  "t": "Die Bilder direkt im Roboter nur für Abstände zu Hindernissen verarbeiten, kein Flurvideo speichern und eine Leuchte „Kamera aktiv“ einbauen"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "Remove all distance sensors and let the robot move at full speed on a timer",
+  "t": "Alle Abstandssensoren entfernen und den Roboter nach Zeitschaltung mit voller Geschwindigkeit fahren lassen"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "The navigation planner only needs where obstacles sit on the occupancy grid, not recorded faces or conversations. Local obstacle-only processing and a clear indicator light protect student privacy while keeping navigation safe.",
+  "t": "Der Navigationsplaner muss nur wissen, wo Hindernisse im Belegungsraster liegen, keine aufgezeichneten Gesichter oder Gespräche. Lokale Verarbeitung nur für Hindernisse und eine deutliche Anzeigeleuchte schützen die Privatsphäre der Schüler:innen und halten die Navigation trotzdem sicher."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Designing robots that belong in your school",
+  "t": "Roboter entwerfen, die in deine Schule passen"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "Across these four levels, you have travelled from sense–decide–act loops and basic workshop safety (Level 1), through links, actuators, encoders and arm kinematics (Level 2), to scene coordinates, embodied-reasoning models and occupancy-grid path planning (Level 3), and into perception pipelines, task plans with bounded drivers, multi-robot teams and the sim-to-real gap (Level 4). Before any robot rolls into a school, clinic or farm, engineers ask a harder question: should we deploy it, and how do we protect the people who share space with it?\n\nFirst come physical safety and human accountability. As you saw with hardware drivers such as Anthropic's provisional Model Hardware Standard research preview, language and vision models can misjudge space, so the hardware's own bounds, interlocks and reachable emergency stop must remain authoritative. Keep school builds strictly low voltage, let adults handle cutting or soldering tools, and never place hands in a moving arm's workspace. When a robot spills chemicals or collides with a student, neither an AI planner nor a motor driver can take responsibility: the people and organisations who designed, tested, approved and operate the system stay accountable.\n\nSecond come camera privacy and perception bias. A corridor robot's perception pipeline sees faces, medical doors, school ID badges and open exercise books. Responsible designs practise data minimisation: process frames locally only for obstacle positions on an occupancy grid, never save or upload corridor video, and switch on a visible light whenever a camera runs. You must also check for perception bias across the sim-to-real gap: a detector trained only in bright, uncluttered laboratories may fail in dusty courtyards, power-cut dimness or window glare, or miss people using wheelchairs, crutches or loose traditional clothing.\n\nThird is how robots affect jobs and whether a robot is truly useful. Robots can relieve workers from heavy lifting, toxic spraying or checking tall solar panels, freeing staff for care, problem solving and maintenance. Yet introducing automation without consulting staff or training technicians can threaten livelihoods, and sometimes a two-wheeled hand cart or clearer shelf labels solve the problem more reliably than a robot whose spare parts take months to arrive.\n\nBuilding and sustaining helpful robots brings together five career paths. Mechanical engineers design strong, repairable links, grippers and frames. Electronics engineers wire low-voltage power, sensor boards and hardware safety interlocks. Software engineers write controllers, path planners and bounded driver code. AI perception engineers train and audit vision and progress-tracking models across real lighting and diverse users. Field operations and safety specialists install robots on farms, warehouses and hospitals, train staff, calibrate sensors and run regular safety checks.\n\nBefore touching hardware, put all of this into three clear pages. A design brief explains who the robot helps, its sense–decide–act loop, its boundaries and why it beats a simpler tool. A risk check pairs every physical, privacy, bias and failure hazard with a concrete safeguard such as lower speed or a wider safety margin. A test plan sets ordered pass-or-fail stages—from paper and cardboard mockups, through domain-randomised simulation, to empty-room low-voltage runs and supervised trials—so problems appear safely before anyone gets hurt.",
+  "t": "Über diese vier Stufen bist du von Schleifen aus Wahrnehmen, Entscheiden und Handeln und den Grundregeln der Werkstattsicherheit (Niveau 1) über Glieder, Aktoren, Encoder und die Kinematik des Arms (Niveau 2) zu Szenenkoordinaten, Modellen für verkörpertes Denken und Wegplanung auf dem Belegungsraster (Niveau 3) gekommen, und schließlich zu Wahrnehmungsketten, Aufgabenplänen mit begrenzten Treibern, Roboterteams und der Lücke zwischen Simulation und Realität (Niveau 4). Bevor ein Roboter in eine Schule, Klinik oder auf einen Bauernhof rollt, stellen Fachleute eine schwierigere Frage: Sollten wir ihn einsetzen, und wie schützen wir die Menschen, die sich den Raum mit ihm teilen?\n\nZuerst kommen körperliche Sicherheit und menschliche Verantwortung. Wie du bei Hardwaretreibern wie Anthropics vorläufiger Forschungsvorschau Model Hardware Standard gesehen hast, können Sprach- und Bildmodelle Räume falsch einschätzen, deshalb müssen die eigenen Grenzen der Hardware, Verriegelungen und ein erreichbarer Not-Aus maßgeblich bleiben. Halte Schulprojekte strikt bei Kleinspannung, überlass Schneid- und Lötwerkzeuge den Erwachsenen und greif nie in den Arbeitsraum eines sich bewegenden Arms. Wenn ein Roboter Chemikalien verschüttet oder mit jemandem aus der Schule zusammenstößt, kann weder ein KI-Planer noch ein Motortreiber die Verantwortung übernehmen: Verantwortlich bleiben die Menschen und Organisationen, die das System entworfen, getestet, freigegeben haben und betreiben.\n\nAls Zweites kommen Privatsphäre bei Kameras und Wahrnehmungsfehler. Die Wahrnehmungskette eines Flurroboters sieht Gesichter, Türen von Behandlungsräumen, Schulausweise und offene Hefte. Verantwortliches Design setzt auf Datensparsamkeit: Bilder nur direkt im Roboter für die Position von Hindernissen im Belegungsraster verarbeiten, nie Flurvideos speichern oder hochladen, und eine sichtbare Leuchte einschalten, wann immer eine Kamera läuft. Du musst auch Wahrnehmungsfehler über die Lücke zwischen Simulation und Realität hinweg prüfen: Ein Detektor, der nur in hellen, aufgeräumten Laboren trainiert wurde, kann in staubigen Schulhöfen, im Dämmerlicht bei einem Stromausfall oder bei Blendung durchs Fenster versagen, oder Menschen im Rollstuhl, mit Krücken oder in weiter traditioneller Kleidung übersehen.\n\nDrittens geht es darum, wie Roboter Arbeitsplätze verändern und ob ein Roboter wirklich nützlich ist. Roboter können Beschäftigte von schwerem Heben, dem Sprühen giftiger Stoffe oder dem Prüfen hoher Solarmodule entlasten und so Zeit für Pflege, Problemlösen und Wartung freimachen. Doch wer Automatisierung einführt, ohne das Personal zu fragen oder Technikerinnen und Techniker auszubilden, kann Existenzen gefährden, und manchmal lösen eine zweirädrige Sackkarre oder deutlichere Regalschilder das Problem zuverlässiger als ein Roboter, dessen Ersatzteile Monate brauchen.\n\nHilfreiche Roboter zu bauen und am Laufen zu halten, bringt fünf Berufswege zusammen. Maschinenbauingenieurinnen und -ingenieure entwerfen stabile, reparierbare Glieder, Greifer und Gestelle. Elektronikingenieure verkabeln die Kleinspannungsversorgung, Sensorplatinen und Hardware-Sicherheitsverriegelungen. Softwareentwickler schreiben Steuerungen, Wegplaner und begrenzten Treibercode. KI-Wahrnehmungsingenieure trainieren und prüfen Bildmodelle und Modelle zur Fortschrittsverfolgung bei echtem Licht und mit vielfältigen Nutzern. Fachleute für Außeneinsatz und Sicherheit installieren Roboter auf Bauernhöfen, in Lagerhallen und Krankenhäusern, schulen das Personal, kalibrieren Sensoren und führen regelmäßige Sicherheitsprüfungen durch.\n\nBevor du Hardware anfasst, bring all das auf drei klare Seiten. Ein Design-Steckbrief erklärt, wem der Roboter hilft, wie seine Schleife aus Wahrnehmen, Entscheiden und Handeln aussieht, wo seine Grenzen liegen und warum er besser ist als ein einfacheres Werkzeug. Eine Risikoprüfung ordnet jeder körperlichen Gefahr, jedem Risiko für Privatsphäre, Verzerrung oder Ausfall eine konkrete Schutzmaßnahme zu, etwa eine geringere Geschwindigkeit oder einen breiteren Sicherheitsabstand. Ein Testplan legt geordnete Stufen mit „bestanden“ oder „nicht bestanden“ fest (von Papier- und Pappmodellen über Simulation mit Domänen-Randomisierung bis zu Kleinspannungsläufen im leeren Raum und beaufsichtigten Tests), damit Probleme sicher auftauchen, bevor jemand verletzt wird."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Accountability",
+  "t": "Verantwortung"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "The duty of specific people—designers, operators and institutions—to answer for a robot's actions and harm, because machines cannot bear responsibility.",
+  "t": "Die Pflicht bestimmter Menschen (Entwickler, Betreiber und Einrichtungen), für die Handlungen und Schäden eines Roboters einzustehen, weil Maschinen keine Verantwortung tragen können."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Data minimisation",
+  "t": "Datensparsamkeit"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "Capturing and keeping only the sensor information strictly needed for the job, such as obstacle distances without storing faces.",
+  "t": "Nur die Sensordaten erfassen und behalten, die für die Aufgabe unbedingt nötig sind, zum Beispiel Abstände zu Hindernissen, ohne Gesichter zu speichern."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Perception bias",
+  "t": "Wahrnehmungsfehler"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "When a robot's vision system works well only in certain lighting, spaces or for certain people because its training and test sets left others out.",
+  "t": "Wenn das Sehsystem eines Roboters nur bei bestimmtem Licht, in bestimmten Räumen oder für bestimmte Menschen gut funktioniert, weil seine Trainings- und Testdaten andere ausgelassen haben."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Design brief",
+  "t": "Design-Steckbrief"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "A short plan stating who a robot helps, its exact task and boundaries, and why a robot fits better than a simpler tool.",
+  "t": "Ein kurzer Plan, der sagt, wem ein Roboter hilft, was genau seine Aufgabe und seine Grenzen sind und warum ein Roboter besser passt als ein einfacheres Werkzeug."
+ },
+ "lessons.3.steps.1.keyTerms.4.term": {
+  "en": "Risk check",
+  "t": "Risikoprüfung"
+ },
+ "lessons.3.steps.1.keyTerms.4.def": {
+  "en": "A structured list of physical, privacy, bias and failure hazards paired with concrete safeguards before testing begins.",
+  "t": "Eine geordnete Liste von Gefahren für Körper, Privatsphäre, Verzerrung und Ausfall, jeweils mit einer konkreten Schutzmaßnahme, bevor die Tests beginnen."
+ },
+ "lessons.3.steps.1.keyTerms.5.term": {
+  "en": "Test plan",
+  "t": "Testplan"
+ },
+ "lessons.3.steps.1.keyTerms.5.def": {
+  "en": "Ordered verification stages—from paper mockups and simulation to supervised low-voltage runs—with clear pass checks at each stage.",
+  "t": "Geordnete Prüfstufen (von Papiermodellen und Simulation bis zu beaufsichtigten Kleinspannungsläufen) mit klaren Bestehenskriterien für jede Stufe."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "A school science-prep robot uses an embodied-reasoning model to plan pickups, drives its arm through a bounded driver, and accidentally knocks a water flask onto an extension socket. Who stays accountable?",
+  "t": "Ein Roboter, der den Naturwissenschaftsunterricht einer Schule vorbereitet, plant seine Griffe mit einem Modell für verkörpertes Denken, bewegt seinen Arm über einen begrenzten Treiber und stößt aus Versehen eine Wasserflasche auf eine Mehrfachsteckdose. Wer bleibt verantwortlich?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "The people and team who designed, configured, tested and approved the robot setup",
+  "t": "Die Menschen und das Team, die den Roboteraufbau entworfen, eingerichtet, getestet und freigegeben haben"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "Only the vision-language model, because it wrote the waypoint list",
+  "t": "Nur das Bild-Sprach-Modell, weil es die Liste der Wegpunkte geschrieben hat"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "Nobody, because autonomous robots act on their own decisions",
+  "t": "Niemand, weil autonome Roboter nach eigenen Entscheidungen handeln"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Software models and robot arms cannot answer for harm or pay to repair damaged equipment. The humans who chose the task, set physical limits, kept open liquids away from power sockets and signed off on testing stay accountable.",
+  "t": "Softwaremodelle und Roboterarme können nicht für Schäden einstehen oder die Reparatur beschädigter Geräte bezahlen. Verantwortlich bleiben die Menschen, die die Aufgabe gewählt, die physischen Grenzen festgelegt, offene Flüssigkeiten von Steckdosen ferngehalten und die Tests abgezeichnet haben."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "Match each robotics career specialty to the job it handles on a clinic or school delivery robot.",
+  "t": "Ordne jedem Robotik-Berufsfeld die Aufgabe zu, die es bei einem Lieferroboter in einer Klinik oder Schule übernimmt."
+ },
+ "lessons.3.steps.3.pairs.0.left": {
+  "en": "Mechanical engineer",
+  "t": "Maschinenbauingenieur"
+ },
+ "lessons.3.steps.3.pairs.0.right": {
+  "en": "Designs the chassis, gripper fingers and joints so broken parts can be replaced locally",
+  "t": "Entwirft Fahrgestell, Greiferfinger und Gelenke so, dass kaputte Teile vor Ort ersetzt werden können"
+ },
+ "lessons.3.steps.3.pairs.1.left": {
+  "en": "Electronics engineer",
+  "t": "Elektronikingenieur"
+ },
+ "lessons.3.steps.3.pairs.1.right": {
+  "en": "Wires low-voltage batteries, current limits, sensor boards and the hardware emergency stop",
+  "t": "Verkabelt Kleinspannungsakkus, Strombegrenzungen, Sensorplatinen und den Hardware-Not-Aus"
+ },
+ "lessons.3.steps.3.pairs.2.left": {
+  "en": "Software engineer",
+  "t": "Softwareentwickler"
+ },
+ "lessons.3.steps.3.pairs.2.right": {
+  "en": "Writes the occupancy-grid path planner, joint controller and bounded driver code",
+  "t": "Schreibt den Wegplaner fürs Belegungsraster, die Gelenksteuerung und den begrenzten Treibercode"
+ },
+ "lessons.3.steps.3.pairs.3.left": {
+  "en": "AI perception engineer",
+  "t": "KI-Wahrnehmungsingenieur"
+ },
+ "lessons.3.steps.3.pairs.3.right": {
+  "en": "Tests detection and progress checks across dim corridors, window glare and mobility aids",
+  "t": "Testet Erkennung und Fortschrittsprüfungen in dunklen Fluren, bei Blendung durchs Fenster und mit Mobilitätshilfen"
+ },
+ "lessons.3.steps.3.pairs.4.left": {
+  "en": "Field operations specialist",
+  "t": "Fachkraft für Außeneinsatz"
+ },
+ "lessons.3.steps.3.pairs.4.right": {
+  "en": "Installs the robot on site, trains staff, calibrates sensors and inspects wear every week",
+  "t": "Installiert den Roboter vor Ort, schult das Personal, kalibriert Sensoren und prüft jede Woche den Verschleiß"
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "Every real robot relies on all five teams: sturdy mechanics, safe low-voltage electronics, reliable control software, fair and well-audited perception, and regular field maintenance.",
+  "t": "Jeder echte Roboter braucht alle fünf Teams: robuste Mechanik, sichere Kleinspannungselektronik, zuverlässige Steuerungssoftware, faire und gut geprüfte Wahrnehmung und regelmäßige Wartung vor Ort."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "If a robot's vision detector reaches 98% accuracy in a brightly lit robotics lab, it is ready to navigate a dusty, shaded school courtyard safely without extra testing.",
+  "t": "Wenn der Bilddetektor eines Roboters in einem hell beleuchteten Robotiklabor 98 % Genauigkeit erreicht, ist er bereit, ohne weitere Tests sicher über einen staubigen, schattigen Schulhof zu navigieren."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "A bright lab hides perception bias and the sim-to-real gap. Shadows, afternoon glare, uneven dust, rain puddles and varied clothing or mobility aids can make lab-tested accuracy collapse unless you test and diversify data in the real environment.",
+  "t": "Ein helles Labor verdeckt Wahrnehmungsfehler und die Lücke zwischen Simulation und Realität. Schatten, Nachmittagsblendung, ungleichmäßiger Staub, Regenpfützen und unterschiedliche Kleidung oder Mobilitätshilfen können die im Labor gemessene Genauigkeit einbrechen lassen, wenn du nicht in der echten Umgebung testest und die Daten vielfältiger machst."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "Try it: use numbers to weigh safety, privacy, bias risk, cost and usefulness when choosing between school robot designs and simpler tools",
+  "t": "Probier es aus: Wäge mit Zahlen Sicherheit, Privatsphäre, Verzerrungsrisiko, Kosten und Nutzen ab, wenn du zwischen Schulroboter-Entwürfen und einfacheren Werkzeugen wählst"
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "A student team designs a low-voltage robot to carry chalk boxes and attendance folders between classrooms. Put their test plan stages in the safest order.",
+  "t": "Ein Schülerteam entwirft einen Kleinspannungsroboter, der Kreideschachteln und Anwesenheitsmappen zwischen Klassenzimmern transportiert. Bring die Stufen ihres Testplans in die sicherste Reihenfolge."
+ },
+ "lessons.3.steps.6.steps.0": {
+  "en": "Walk the corridor with paper grid maps and a cardboard mockup to check doorways, thresholds and safety margins",
+  "t": "Mit Rasterkarten auf Papier und einem Pappmodell durch den Flur gehen, um Türen, Schwellen und Sicherheitsabstände zu prüfen"
+ },
+ "lessons.3.steps.6.steps.1": {
+  "en": "Run the path planner and bounded driver in a simulator with varied lighting, obstacles and noisy sensors",
+  "t": "Wegplaner und begrenzten Treiber in einem Simulator mit wechselndem Licht, Hindernissen und verrauschten Sensoren laufen lassen"
+ },
+ "lessons.3.steps.6.steps.2": {
+  "en": "Test the low-voltage robot alone in an empty room at slow speed with a reachable emergency stop",
+  "t": "Den Kleinspannungsroboter allein in einem leeren Raum langsam testen, mit einem erreichbaren Not-Aus"
+ },
+ "lessons.3.steps.6.steps.3": {
+  "en": "Run supervised corridor trials during a quiet break with a clear warning lamp and an adult escort",
+  "t": "In einer ruhigen Pause beaufsichtigte Tests im Flur machen, mit einer deutlichen Warnleuchte und einem Erwachsenen als Begleitung"
+ },
+ "lessons.3.steps.6.steps.4": {
+  "en": "Review fault logs, false stops and staff feedback before approving routine school-day trips",
+  "t": "Fehlerprotokolle, Fehlstopps und Rückmeldungen des Personals auswerten, bevor regelmäßige Fahrten während des Schultags freigegeben werden"
+ },
+ "lessons.3.steps.6.explain": {
+  "en": "Staged testing catches layout surprises on paper, logic and perception edge cases in simulation, and wiring or braking issues in an empty room before any student shares the hallway.",
+  "t": "Tests in Stufen finden Überraschungen beim Grundriss auf dem Papier, Grenzfälle in Logik und Wahrnehmung in der Simulation und Verkabelungs- oder Bremsprobleme im leeren Raum, bevor ein:e Schüler:in den Flur mit dem Roboter teilt."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "A school health clinic considers a small robot to carry sealed sample boxes between two rooms. Which design choices reduce privacy and perception bias risks? Choose all that apply.",
+  "t": "Das Gesundheitszimmer einer Schule überlegt, einen kleinen Roboter versiegelte Probenboxen zwischen zwei Räumen tragen zu lassen. Welche Entwurfsentscheidungen verringern Risiken für die Privatsphäre und Wahrnehmungsfehler? Wähle alle zutreffenden aus."
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "Process camera frames locally for obstacle positions only and never save corridor video",
+  "t": "Kamerabilder direkt im Roboter nur für die Position von Hindernissen verarbeiten und nie ein Flurvideo speichern"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Test the detector in morning glare, power-cut dimness and around crutches and wheelchairs",
+  "t": "Den Detektor bei Morgenblendung, im Dämmerlicht bei Stromausfall und mit Krücken und Rollstühlen testen"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Upload continuous hallway recordings to an online server for six months",
+  "t": "Sechs Monate lang ununterbrochen Flurvideos auf einen Online-Server hochladen"
+ },
+ "lessons.3.steps.7.options.3.text": {
+  "en": "Light up a clear camera-active indicator and mark private patient doorways as no-entry zones",
+  "t": "Eine deutliche Leuchte „Kamera aktiv“ einschalten und private Patiententüren als Sperrzonen markieren"
+ },
+ "lessons.3.steps.7.options.4.text": {
+  "en": "Train the detector solely on photos of standing adults in bright white clinics",
+  "t": "Den Detektor nur mit Fotos stehender Erwachsener in hellen, weißen Kliniken trainieren"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "Data minimisation keeps navigation working without storing faces or clinic visits, status lights and no-entry boundaries protect patient dignity, and testing across realistic lighting and mobility aids catches perception bias early.",
+  "t": "Datensparsamkeit hält die Navigation am Laufen, ohne Gesichter oder Besuche im Gesundheitszimmer zu speichern, Statusleuchten und Sperrzonen schützen die Würde der Patienten, und Tests bei realistischem Licht und mit Mobilitätshilfen decken Wahrnehmungsfehler früh auf."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Complete the core checks for writing a responsible school robot design brief.",
+  "t": "Vervollständige die wichtigsten Prüfungen für einen verantwortungsvollen Design-Steckbrief für einen Schulroboter."
+ },
+ "lessons.3.steps.8.sentence": {
+  "en": [
+   "Start a design brief by checking whether a robot fits better than a simpler ",
+   {
+    "blank": 0
+   },
+   ", record potential harms and safeguards in a ",
+   {
+    "blank": 1
+   },
+   ", and verify each stage under a ",
+   {
+    "blank": 2
+   },
+   " before students share the space."
+  ],
+  "t": [
+   "Beginne einen Design-Steckbrief mit der Frage, ob ein Roboter besser passt als ein einfacheres ",
+   {
+    "blank": 0
+   },
+   ", halte mögliche Schäden und Schutzmaßnahmen in einer ",
+   {
+    "blank": 1
+   },
+   " fest und prüfe jede Stufe nach einem ",
+   {
+    "blank": 2
+   },
+   ", bevor Schüler:innen den Raum teilen."
+  ]
+ },
+ "lessons.3.steps.8.bank": {
+  "en": [
+   "tool",
+   "risk check",
+   "test plan",
+   "camera feed",
+   "guess"
+  ],
+  "t": [
+   "Werkzeug",
+   "Risikoprüfung",
+   "Testplan",
+   "Kamerabild",
+   "Bauchgefühl"
+  ]
+ },
+ "lessons.3.steps.8.answers": {
+  "en": [
+   "tool",
+   "risk check",
+   "test plan"
+  ],
+  "t": [
+   "Werkzeug",
+   "Risikoprüfung",
+   "Testplan"
+  ]
+ },
+ "lessons.3.steps.8.explain": {
+  "en": "Good engineers first check if a simple manual tool beats a robot, then list harms and safeguards in a risk check, and verify every stage in a test plan before live use.",
+  "t": "Gute Ingenieurinnen und Ingenieure prüfen zuerst, ob ein einfaches Handwerkzeug besser ist als ein Roboter, listen dann Schäden und Schutzmaßnahmen in einer Risikoprüfung auf und prüfen jede Stufe nach einem Testplan, bevor es in den echten Einsatz geht."
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "What should Tunde suggest?",
+  "t": "Was sollte Tunde vorschlagen?"
+ },
+ "lessons.3.steps.9.who": {
+  "en": "Tunde, 15",
+  "t": "Tunde, 15"
+ },
+ "lessons.3.steps.9.initial": {
+  "en": "T",
+  "t": "T"
+ },
+ "lessons.3.steps.9.situation": {
+  "en": "Tunde's school wants to build a robotic arm at the canteen counter to hand out lunch trays faster. The design team plans to salvage high-voltage motors, mount an always-recording camera facing the queue, and skip dim-light tests because the canteen bulbs are usually on.",
+  "t": "Tundes Schule will an der Essensausgabe der Mensa einen Roboterarm bauen, der Tabletts schneller ausgibt. Das Designteam plant, ausgebaute Hochspannungsmotoren zu verwenden, eine Kamera anzubringen, die ständig die Warteschlange filmt, und Tests bei schwachem Licht zu überspringen, weil die Lampen in der Mensa meistens an sind."
+ },
+ "lessons.3.steps.9.choices.0.label": {
+  "en": "Approve the plan as written so queues clear faster right away.",
+  "t": "Den Plan so freigeben, wie er ist, damit sich die Schlangen sofort schneller auflösen."
+ },
+ "lessons.3.steps.9.choices.0.consequence": {
+  "en": "High-voltage motors near lunch queues risk shock and crush injuries, an always-recording queue camera invades privacy, and a power cut or afternoon shadow could make the perception system misread hands as trays.",
+  "t": "Hochspannungsmotoren neben der Essensschlange bergen die Gefahr von Stromschlägen und Quetschungen, eine Kamera, die ständig die Schlange filmt, verletzt die Privatsphäre, und ein Stromausfall oder Schatten am Nachmittag könnten dazu führen, dass das Wahrnehmungssystem Hände für Tabletts hält."
+ },
+ "lessons.3.steps.9.choices.1.label": {
+  "en": "Ask first if a two-lane serving counter beats a robot; if a robot stays, use low-voltage actuators behind a physical barrier with an emergency stop, drop face recording, and test dim lighting.",
+  "t": "Zuerst fragen, ob eine Ausgabe mit zwei Spuren besser ist als ein Roboter; falls der Roboter bleibt, Kleinspannungsaktoren hinter einer physischen Absperrung mit Not-Aus verwenden, auf Gesichtsaufnahmen verzichten und schwaches Licht testen."
+ },
+ "lessons.3.steps.9.choices.1.consequence": {
+  "en": "This balances usefulness against real hazards: check simpler solutions first, enforce low voltage and physical workspace barriers with an authoritative emergency stop, respect privacy, and audit poor-lighting performance.",
+  "t": "Das wägt Nutzen gegen echte Gefahren ab: zuerst einfachere Lösungen prüfen, Kleinspannung und physische Absperrungen um den Arbeitsraum mit einem maßgeblichen Not-Aus durchsetzen, die Privatsphäre respektieren und die Leistung bei schlechtem Licht prüfen."
+ },
+ "lessons.3.steps.9.choices.2.label": {
+  "en": "Keep the high-voltage motors, and tape a warning sign telling students not to reach across the counter.",
+  "t": "Die Hochspannungsmotoren behalten und ein Warnschild aufkleben, das Schüler:innen sagt, sie sollen nicht über die Theke greifen."
+ },
+ "lessons.3.steps.9.choices.2.consequence": {
+  "en": "A paper sign cannot physically stop someone reaching for a slipping tray or bumping the counter. Physical guards, low voltage, an accessible emergency stop, privacy protection and lighting tests are all needed.",
+  "t": "Ein Papierschild kann niemanden körperlich davon abhalten, nach einem rutschenden Tablett zu greifen oder gegen die Theke zu stoßen. Nötig sind physische Schutzvorrichtungen, Kleinspannung, ein erreichbarer Not-Aus, Schutz der Privatsphäre und Lichttests."
+ },
+ "lessons.3.steps.10.prompt": {
+  "en": "Think of a helpful job at your school or home. Would a robot truly solve it better than a simpler tool, and which robotics career role would you most like to try on that team?",
+  "t": "Denk an eine nützliche Aufgabe in deiner Schule oder zu Hause. Würde ein Roboter sie wirklich besser lösen als ein einfacheres Werkzeug, und welche Robotik-Berufsrolle würdest du in diesem Team am liebsten ausprobieren?"
+ },
+ "lessons.3.steps.10.placeholder": {
+  "en": "For example: “A simple ramp and hand cart is better for carrying books upstairs, while a low-voltage solar-panel wiper could help on the roof—I'd enjoy the electronics and safety interlock role.”",
+  "t": "Zum Beispiel: „Eine einfache Rampe und eine Sackkarre sind besser, um Bücher nach oben zu bringen, während ein Kleinspannungs-Wischer für Solarmodule auf dem Dach helfen könnte; mir würde die Rolle für Elektronik und Sicherheitsverriegelungen Spaß machen.“"
+ },
+ "lessons.3.steps.11.prompt": {
+  "en": "Project: Your school robot design brief",
+  "t": "Projekt: Der Design-Steckbrief für deinen Schulroboter"
+ },
+ "lessons.3.steps.11.task": {
+  "en": "Write a one-page design brief on paper for a helpful, realistic school or community robot—or explain why a simpler non-robot tool is the smarter choice. Include: (1) who it helps, its sense–decide–act plan, workspace boundaries, and any camera coordinates or bounded hardware drivers it uses, (2) two robotics career roles your team would need, (3) a risk check covering physical safety (stay clear of moving workspaces, reachable emergency stop, low-voltage batteries only, adults handling sharp tools), camera privacy, lighting or user bias, and human accountability, and (4) a four-stage test plan starting with paper or cardboard mockups and simulation before supervised low-voltage runs.",
+  "t": "Schreib auf Papier einen einseitigen Design-Steckbrief für einen hilfreichen, realistischen Roboter für die Schule oder die Gemeinschaft, oder erklär, warum ein einfacheres Werkzeug ohne Roboter die klügere Wahl ist. Darin soll stehen: (1) wem er hilft, sein Plan aus Wahrnehmen, Entscheiden und Handeln, die Grenzen seines Arbeitsraums und alle Kamerakoordinaten oder begrenzten Hardwaretreiber, die er nutzt; (2) zwei Robotik-Berufsrollen, die dein Team bräuchte; (3) eine Risikoprüfung zu körperlicher Sicherheit (Abstand zu bewegten Arbeitsräumen, erreichbarer Not-Aus, nur Kleinspannungsakkus, scharfe Werkzeuge nur in den Händen Erwachsener), Privatsphäre bei Kameras, Verzerrung durch Licht oder Nutzer und menschlicher Verantwortung; und (4) ein Testplan mit vier Stufen, der mit Papier- oder Pappmodellen und Simulation beginnt, bevor beaufsichtigte Kleinspannungsläufe folgen."
+ },
+ "lessons.3.steps.11.deliverable": {
+  "en": "A photo or clean copy of your one-page design brief, risk check table and four-stage test plan (no faces needed), plus two sentences on the hardest trade-off you balanced.",
+  "t": "Ein Foto oder eine saubere Kopie deines einseitigen Design-Steckbriefs, deiner Risikoprüfungs-Tabelle und deines Testplans mit vier Stufen (keine Gesichter nötig), dazu zwei Sätze über die schwierigste Abwägung, die du treffen musstest."
+ },
+ "lessons.3.steps.11.rubric.0.criterion": {
+  "en": "I can: write a clear design brief stating who the robot helps, its sense–decide–act plan and why it fits better than a simpler tool.",
+  "t": "Ich kann: einen klaren Design-Steckbrief schreiben, der sagt, wem der Roboter hilft, wie sein Plan aus Wahrnehmen, Entscheiden und Handeln aussieht und warum er besser passt als ein einfacheres Werkzeug."
+ },
+ "lessons.3.steps.11.rubric.1.criterion": {
+  "en": "I can: list concrete physical safety, privacy, perception bias and accountability hazards and pair each with a realistic safeguard.",
+  "t": "Ich kann: konkrete Gefahren für körperliche Sicherheit, Privatsphäre, Wahrnehmungsfehler und Verantwortung auflisten und jeder eine realistische Schutzmaßnahme zuordnen."
+ },
+ "lessons.3.steps.11.rubric.2.criterion": {
+  "en": "I can: plan a four-stage test sequence from paper mockups and simulation to supervised low-voltage runs, and name two career roles needed.",
+  "t": "Ich kann: eine Testfolge mit vier Stufen von Papiermodellen und Simulation bis zu beaufsichtigten Kleinspannungsläufen planen und zwei nötige Berufsrollen nennen."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Ethics, careers and your school robot design",
+  "t": "Ethik, Berufe und dein Entwurf für einen Schulroboter"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "Robotics, Level 4, Lesson 4",
+  "t": "Robotik, Niveau 4, Lektion 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "Before a single wheel turns, ask who the robot helps and how you will keep everyone safe.",
+  "t": "Bevor sich auch nur ein Rad dreht, frag dich, wem der Roboter hilft und wie du alle sicher hältst."
+ },
+ "lessons.3.slides.1.title": {
+  "en": "Today you will",
+  "t": "Heute wirst du"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Examine five ethical checks: physical safety, changing jobs, camera privacy, perception bias and human accountability.",
+   "Explore five robotics careers across mechanics, electronics, software, AI perception and field operations.",
+   "Write a school robot design brief complete with a risk check and a staged test plan."
+  ],
+  "t": [
+   "Fünf ethische Prüfungen untersuchen: körperliche Sicherheit, sich wandelnde Arbeitsplätze, Privatsphäre bei Kameras, Wahrnehmungsfehler und menschliche Verantwortung.",
+   "Fünf Robotikberufe aus Mechanik, Elektronik, Software, KI-Wahrnehmung und Außeneinsatz kennenlernen.",
+   "Einen Design-Steckbrief für einen Schulroboter mit Risikoprüfung und gestuftem Testplan schreiben."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Ethics, careers and good design",
+  "t": "Ethik, Berufe und gutes Design"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Hardware limits, interlocks and emergency stops stay authoritative",
+   "Minimise camera data and audit dim-light or mobility-aid bias",
+   "People, not models or motors, remain accountable for harm",
+   "Five teams: mechanics, electronics, software, AI perception, field operations",
+   "Write a design brief, risk check and staged test plan before building"
+  ],
+  "t": [
+   "Hardwaregrenzen, Verriegelungen und Not-Aus-Schalter bleiben maßgeblich",
+   "Kameradaten sparsam halten und Verzerrungen bei schwachem Licht oder mit Mobilitätshilfen prüfen",
+   "Menschen, nicht Modelle oder Motoren, bleiben für Schäden verantwortlich",
+   "Fünf Teams: Mechanik, Elektronik, Software, KI-Wahrnehmung, Außeneinsatz",
+   "Vor dem Bauen Design-Steckbrief, Risikoprüfung und gestuften Testplan schreiben"
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "School robot design brief",
+  "t": "Design-Steckbrief für einen Schulroboter"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Pick a real school or community job and check if a simpler tool beats a robot",
+   "Sketch the sense–decide–act loop, workspace and two needed careers",
+   "Build a risk check table for safety, privacy, bias and accountability",
+   "Write a four-stage test plan from paper mockup to supervised low-voltage runs",
+   "Spot the hardest trade-off and check your brief with a friend or teacher"
+  ],
+  "t": [
+   "Wähl eine echte Aufgabe in Schule oder Gemeinschaft und prüf, ob ein einfacheres Werkzeug besser ist als ein Roboter",
+   "Skizzier die Schleife aus Wahrnehmen, Entscheiden und Handeln, den Arbeitsraum und zwei nötige Berufe",
+   "Erstell eine Risikoprüfungs-Tabelle für Sicherheit, Privatsphäre, Verzerrung und Verantwortung",
+   "Schreib einen Testplan mit vier Stufen vom Papiermodell bis zu beaufsichtigten Kleinspannungsläufen",
+   "Finde die schwierigste Abwägung und lass deinen Steckbrief von einem Freund oder einer Lehrkraft prüfen"
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Choose one everyday task at school or home—such as moving heavy lab crates, sorting clean recyclables or wiping dust off low solar panels—and note first why a simpler cart or tool would or would not work better.",
+   "On one clean sheet, describe the robot's sensors, reasoning/planning brain, bounded actuators, workspace size and which two career roles from this lesson your team needs most.",
+   "Draw a four-row risk check table covering physical safety, camera privacy, perception bias across real lighting and human accountability, with one concrete safeguard per row.",
+   "List four test stages with a pass check for each: (1) paper or cardboard mockup, (2) varied simulation, (3) slow empty-room low-voltage run, and (4) supervised trial with clear warning lights.",
+   "Underline your toughest trade-off—such as cost versus extra safety sensors—and explain your design brief aloud to a classmate or family member in under two minutes."
+  ],
+  "t": [
+   "Wähl eine alltägliche Aufgabe in der Schule oder zu Hause, zum Beispiel schwere Laborkisten tragen, saubere Wertstoffe sortieren oder Staub von niedrigen Solarmodulen wischen, und notier zuerst, warum ein einfacherer Wagen oder ein einfacheres Werkzeug besser funktionieren würde oder nicht.",
+   "Beschreib auf einem sauberen Blatt die Sensoren des Roboters, sein Denk- und Planungsgehirn, seine begrenzten Aktoren, die Größe seines Arbeitsraums und welche zwei Berufsrollen aus dieser Lektion dein Team am meisten braucht.",
+   "Zeichne eine Risikoprüfungs-Tabelle mit vier Zeilen zu körperlicher Sicherheit, Privatsphäre bei Kameras, Wahrnehmungsfehlern bei echtem Licht und menschlicher Verantwortung, mit einer konkreten Schutzmaßnahme pro Zeile.",
+   "Nenn vier Teststufen mit je einem Bestehenskriterium: (1) Papier- oder Pappmodell, (2) abwechslungsreiche Simulation, (3) langsamer Kleinspannungslauf im leeren Raum und (4) beaufsichtigter Test mit deutlichen Warnleuchten.",
+   "Unterstreich deine schwierigste Abwägung, etwa Kosten gegen zusätzliche Sicherheitssensoren, und erklär deinen Design-Steckbrief in weniger als zwei Minuten laut einer Mitschülerin, einem Mitschüler oder einem Familienmitglied."
+  ]
+ },
+ "lessons.3.slides.3.note": {
+  "en": "Safety first: keep hands out of any moving workspace, place the emergency stop within easy reach, power school builds with low-voltage batteries only, let adults handle sharp tools and never save corridor faces.",
+  "t": "Sicherheit zuerst: Halte die Hände aus jedem bewegten Arbeitsraum heraus, platzier den Not-Aus gut erreichbar, betreib Schulprojekte nur mit Kleinspannungsakkus, überlass scharfe Werkzeuge den Erwachsenen und speichere nie Gesichter aus dem Flur."
+ },
+ "lessons.3.slides.3.narration": {
+  "en": "Plan your paper mockup, risk check and test stages before powering a single motor.",
+  "t": "Plane dein Papiermodell, deine Risikoprüfung und deine Teststufen, bevor du auch nur einen Motor einschaltest."
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "When is a simpler mechanical tool safer and smarter than building a robot?",
+   "How should a school notify students and staff if a delivery robot carries a navigation camera?",
+   "Which of the five robotics career paths fits your strengths best, and why?"
+  ],
+  "t": [
+   "Wann ist ein einfacheres mechanisches Werkzeug sicherer und klüger, als einen Roboter zu bauen?",
+   "Wie sollte eine Schule Schüler:innen und Personal informieren, wenn ein Lieferroboter eine Navigationskamera trägt?",
+   "Welcher der fünf Robotik-Berufswege passt am besten zu deinen Stärken, und warum?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "Name one physical safeguard, one privacy safeguard and one bias check every school robot needs before live trials."
+  ],
+  "t": [
+   "Nenn eine körperliche Schutzmaßnahme, eine Schutzmaßnahme für die Privatsphäre und eine Prüfung auf Verzerrung, die jeder Schulroboter vor echten Tests braucht."
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "Low-voltage limits with a reachable emergency stop, local obstacle-only image processing with no saved video, and dim-light tests around varied mobility aids.",
+  "t": "Kleinspannungsgrenzen mit einem erreichbaren Not-Aus, lokale Bildverarbeitung nur für Hindernisse ohne gespeichertes Video und Tests bei schwachem Licht mit verschiedenen Mobilitätshilfen."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Ethics, careers and your school robot design",
+  "t": "Folien zum Wiederholen: Ethik, Berufe und dein Entwurf für einen Schulroboter"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Worksheet and notes: Ethics, careers and your school robot design",
+  "t": "Arbeitsblatt und Notizen: Ethik, Berufe und dein Entwurf für einen Schulroboter"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum erneuten Ansehen oder Teilen)"
+ },
+ "lessons.4.title": {
+  "en": "Autonomous robots in our world: unit check",
+  "t": "Abschlusstest: Autonome Roboter in unserer Welt"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Pick one helpful robot idea for your school or neighbourhood and sketch a one-page plan: list its sensors, what could fail in real lighting or clutter, its emergency stop and who stays accountable for it.",
+  "t": "Such dir eine Idee für einen hilfreichen Roboter für deine Schule oder deine Nachbarschaft aus und skizzier einen einseitigen Plan: Liste seine Sensoren auf, was bei echtem Licht oder Unordnung schiefgehen könnte, seinen Not-Aus und wer für ihn verantwortlich bleibt."
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A sorting robot at a clinic misses a medicine bottle by 4 cm even though its arm reaches the exact coordinates it was given. The 2D box looked fine, but bright glare threw off the depth reading. Why did the grasp fail?",
+  "t": "Ein Sortierroboter in einer Klinik verfehlt ein Medikamentenfläschchen um 4 cm, obwohl sein Arm genau die Koordinaten erreicht, die er bekommen hat. Die 2D-Box sah gut aus, aber starke Blendung hat die Tiefenmessung verfälscht. Warum ist der Griff gescheitert?"
+ },
+ "lessons.4.steps.0.options.0.text": {
+  "en": "Inverse kinematics only works for classroom cardboard arms, not clinic robots",
+  "t": "Inverse Kinematik funktioniert nur bei Papparmen im Unterricht, nicht bei Klinikrobotern"
+ },
+ "lessons.4.steps.0.options.1.text": {
+  "en": "An error in an early perception stage (depth estimation) passed wrong 3D coordinates to the planner and controller downstream",
+  "t": "Ein Fehler in einer frühen Wahrnehmungsstufe (der Tiefenschätzung) hat falsche 3D-Koordinaten an den nachfolgenden Planer und die Steuerung weitergegeben"
+ },
+ "lessons.4.steps.0.options.2.text": {
+  "en": "The 2D bounding box directly sent motor pulses to the wrong joint",
+  "t": "Die 2D-Bounding-Box hat Motorimpulse direkt an das falsche Gelenk geschickt"
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "In a perception pipeline, every stage depends on the one before it. Glare corrupts the depth map, so 3D position estimation computes the wrong place in space; inverse kinematics and the arm controller accurately reach that wrong target. A 2D box is only a picture description and never drives motors directly.",
+  "t": "In einer Wahrnehmungskette hängt jede Stufe von der vorherigen ab. Die Blendung verfälscht die Tiefenkarte, deshalb berechnet die 3D-Positionsschätzung den falschen Ort im Raum; inverse Kinematik und Armsteuerung erreichen dieses falsche Ziel ganz genau. Eine 2D-Box ist nur eine Bildbeschreibung und treibt nie direkt Motoren an."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "Put the four stages of a tabletop perception pipeline in order.",
+  "t": "Bring die vier Stufen einer Wahrnehmungskette auf dem Tisch in die richtige Reihenfolge."
+ },
+ "lessons.4.steps.1.steps.0": {
+  "en": "Capture a camera frame (colour pixels and depth data)",
+  "t": "Ein Kamerabild aufnehmen (Farbpixel und Tiefendaten)"
+ },
+ "lessons.4.steps.1.steps.1": {
+  "en": "Run 2D detection to place labels, points or boxes on objects",
+  "t": "2D-Erkennung ausführen, um Labels, Punkte oder Boxen auf Objekte zu setzen"
+ },
+ "lessons.4.steps.1.steps.2": {
+  "en": "Combine 2D detections with depth and camera calibration to estimate 3D positions",
+  "t": "2D-Erkennungen mit Tiefe und Kamerakalibrierung kombinieren, um 3D-Positionen zu schätzen"
+ },
+ "lessons.4.steps.1.steps.3": {
+  "en": "Track those 3D positions smoothly across consecutive video frames",
+  "t": "Diese 3D-Positionen über aufeinanderfolgende Videobilder hinweg gleichmäßig verfolgen"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "The pipeline starts with raw camera capture, finds objects in the 2D image, lifts those detections into 3D space using depth and calibration, and tracks them over time across video frames.",
+  "t": "Die Kette beginnt mit der rohen Kameraaufnahme, findet Objekte im 2D-Bild, hebt diese Erkennungen mit Tiefe und Kalibrierung in den 3D-Raum und verfolgt sie über die Zeit von Videobild zu Videobild."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "An embodied-reasoning vision-language model such as Gemini Robotics-ER 2 simulates joint physics directly and drives motors itself whenever it outputs a trajectory.",
+  "t": "Ein Bild-Sprach-Modell für verkörpertes Denken wie Gemini Robotics-ER 2 simuliert die Gelenkphysik direkt und treibt die Motoren selbst an, sobald es eine Bahn ausgibt."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "Embodied-reasoning models such as Gemini Robotics-ER 2 act as the reasoning brain: they take images and text and reply with text or JSON (points, 2D boxes, trajectories, plans or progress judgements). They do not simulate physics or move motors; a separate controller or a vision-language-action (VLA) model acts on the plan, and people still need to check outputs.",
+  "t": "Modelle für verkörpertes Denken wie Gemini Robotics-ER 2 sind das denkende Gehirn: Sie bekommen Bilder und Text und antworten mit Text oder JSON (Punkte, 2D-Boxen, Bahnen, Pläne oder Fortschrittseinschätzungen). Sie simulieren keine Physik und bewegen keine Motoren; eine eigene Steuerung oder ein Bild-Sprache-Handlung-Modell (VLA) setzt den Plan um, und Menschen müssen die Ausgaben weiterhin prüfen."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "Match each robotics concept from this course to what it does.",
+  "t": "Ordne jedem Robotikbegriff aus diesem Kurs zu, was er tut."
+ },
+ "lessons.4.steps.3.pairs.0.left": {
+  "en": "Frame-by-frame progress evaluation",
+  "t": "Bildweise Fortschrittsbewertung"
+ },
+ "lessons.4.steps.3.pairs.0.right": {
+  "en": "Judges whether a step is not started, in progress or done",
+  "t": "Beurteilt, ob ein Schritt nicht begonnen ist, läuft oder fertig ist"
+ },
+ "lessons.4.steps.3.pairs.1.left": {
+  "en": "Vision-language-action (VLA) model",
+  "t": "Bild-Sprache-Handlung-Modell (VLA)"
+ },
+ "lessons.4.steps.3.pairs.1.right": {
+  "en": "Turns camera views and instructions into motor action commands",
+  "t": "Wandelt Kameraansichten und Anweisungen in Handlungsbefehle für die Motoren um"
+ },
+ "lessons.4.steps.3.pairs.2.left": {
+  "en": "Domain randomisation",
+  "t": "Domänen-Randomisierung"
+ },
+ "lessons.4.steps.3.pairs.2.right": {
+  "en": "Varies friction, lighting and mass in simulation so plans survive real rooms",
+  "t": "Verändert Reibung, Licht und Masse in der Simulation, damit Pläne in echten Räumen bestehen"
+ },
+ "lessons.4.steps.3.pairs.3.left": {
+  "en": "Risk check in a design brief",
+  "t": "Risikoprüfung in einem Design-Steckbrief"
+ },
+ "lessons.4.steps.3.pairs.3.right": {
+  "en": "Lists pinch points, privacy limits, low voltage and emergency stops before building",
+  "t": "Listet Quetschstellen, Grenzen der Privatsphäre, Kleinspannung und Not-Aus-Schalter auf, bevor gebaut wird"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Progress evaluation checks ordered frames instead of assuming a step worked. A VLA model outputs motor actions, domain randomisation prepares simulated policies for messy reality, and a risk check inspects physical, electrical and privacy hazards before a build begins.",
+  "t": "Die Fortschrittsbewertung prüft geordnete Bilder, statt anzunehmen, dass ein Schritt geklappt hat. Ein VLA-Modell gibt Motorbefehle aus, Domänen-Randomisierung bereitet simulierte Policies auf die unordentliche Realität vor, und eine Risikoprüfung untersucht körperliche, elektrische und Privatsphäre-Gefahren, bevor ein Bau beginnt."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "Complete this summary of Anthropic's Model Hardware Standard (MHS) research preview.",
+  "t": "Vervollständige diese Zusammenfassung von Anthropics Forschungsvorschau Model Hardware Standard (MHS)."
+ },
+ "lessons.4.steps.4.sentence": {
+  "en": [
+   "In the provisional MHS research preview, AI agents talk to devices through a standardised ",
+   {
+    "blank": 0
+   },
+   " driver, and the robot's own safety bounds and ",
+   {
+    "blank": 1
+   },
+   " stay authoritative."
+  ],
+  "t": [
+   "In der vorläufigen MHS-Forschungsvorschau sprechen KI-Agenten über einen standardisierten ",
+   {
+    "blank": 0
+   },
+   "-Treiber mit Geräten, und die eigenen Sicherheitsgrenzen und der ",
+   {
+    "blank": 1
+   },
+   " des Roboters bleiben maßgeblich."
+  ]
+ },
+ "lessons.4.steps.4.bank": {
+  "en": [
+   "read/write",
+   "emergency stop",
+   "open-source",
+   "video-only"
+  ],
+  "t": [
+   "Lese-/Schreib",
+   "Not-Aus",
+   "Open-Source",
+   "Nur-Video"
+  ]
+ },
+ "lessons.4.steps.4.answers": {
+  "en": [
+   "read/write",
+   "emergency stop"
+  ],
+  "t": [
+   "Lese-/Schreib",
+   "Not-Aus"
+  ]
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "MHS is a provisional research preview (not yet open source or generally available). Its model-agnostic driver uses simple read/write primitives over MCP, CLI or code APIs, while devices declare bounds, interlocks and emergency stops—with the robot's own safety system remaining authoritative.",
+  "t": "MHS ist eine vorläufige Forschungsvorschau (noch nicht Open Source und nicht allgemein verfügbar). Sein modellunabhängiger Treiber nutzt einfache Lese-/Schreib-Primitive über MCP, CLI oder Code-APIs, während Geräte Grenzen, Verriegelungen und Not-Aus-Schalter angeben und das eigene Sicherheitssystem des Roboters maßgeblich bleibt."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Why do engineers keep expert oversight, step checks and hardware limits active even with foundation models and an MHS-style bounded driver? Choose all that apply.",
+  "t": "Warum lassen Fachleute die Aufsicht durch Experten, Prüfungen bei jedem Schritt und Hardwaregrenzen aktiv, selbst mit Basismodellen und einem begrenzten Treiber im MHS-Stil? Wähle alle zutreffenden aus."
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "Language models learn from text and images, so their spatial and physical reasoning remains limited",
+  "t": "Sprachmodelle lernen aus Texten und Bildern, deshalb bleibt ihr räumliches und physikalisches Denken begrenzt"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "Devices declare bounds, interlocks and emergency stops that stay authoritative over any agent command",
+  "t": "Geräte geben Grenzen, Verriegelungen und Not-Aus-Schalter an, die über jedem Befehl eines Agenten stehen"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "Task planning verifies each subtask before moving on so a missed grasp triggers a stop or re-plan",
+  "t": "Die Aufgabenplanung prüft jede Teilaufgabe, bevor es weitergeht, sodass ein verfehlter Griff einen Stopp oder eine neue Planung auslöst"
+ },
+ "lessons.4.steps.5.options.3.text": {
+  "en": "MHS is already a finished open-source standard that replaces physical testing",
+  "t": "MHS ist schon ein fertiger Open-Source-Standard, der physische Tests ersetzt"
+ },
+ "lessons.4.steps.5.options.4.text": {
+  "en": "Deterministic scripts never fail when an object slides or tips over on a real table",
+  "t": "Deterministische Skripte scheitern nie, wenn ein Gegenstand auf einem echten Tisch rutscht oder umkippt"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "Anthropic notes that language models have limited spatial and physical reasoning because they learn from text and images, so expert oversight stays necessary. Hardware bounds, interlocks, emergency stops and per-step verification protect real spaces. MHS is a provisional research preview (not open source), and real objects can always slip or move.",
+  "t": "Anthropic weist darauf hin, dass Sprachmodelle ein begrenztes räumliches und physikalisches Denken haben, weil sie aus Texten und Bildern lernen, deshalb bleibt die Aufsicht durch Fachleute nötig. Hardwaregrenzen, Verriegelungen, Not-Aus-Schalter und die Prüfung jedes Schritts schützen echte Räume. MHS ist eine vorläufige Forschungsvorschau (nicht Open Source), und echte Gegenstände können immer rutschen oder sich bewegen."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Two delivery carts share a narrow clinic corridor that fits only one robot at a time. Each plans its own shortest ⁦A*⁩ path independently, and they meet nose-to-nose in the doorway and wait forever. What prevents this deadlock?",
+  "t": "Zwei Lieferwagen teilen sich einen schmalen Klinikflur, in den immer nur ein Roboter passt. Jeder plant unabhängig seinen eigenen kürzesten ⁦A*⁩-Weg, sie treffen sich Nase an Nase in der Tür und warten ewig. Was verhindert diese Verklemmung?"
+ },
+ "lessons.4.steps.6.options.0.text": {
+  "en": "Remove the safety margin around walls so both carts squeeze past together",
+  "t": "Den Sicherheitsabstand zu den Wänden entfernen, damit sich beide Wagen gemeinsam durchquetschen"
+ },
+ "lessons.4.steps.6.options.1.text": {
+  "en": "Coordinate the team with clean task allocation and time-reserved corridor scheduling",
+  "t": "Das Team mit klarer Aufgabenverteilung und Korridorplanung mit reservierten Zeitfenstern koordinieren"
+ },
+ "lessons.4.steps.6.options.2.text": {
+  "en": "Turn up wheel speed so the heavier cart pushes the lighter one backward",
+  "t": "Die Radgeschwindigkeit erhöhen, damit der schwerere Wagen den leichteren zurückschiebt"
+ },
+ "lessons.4.steps.6.options.3.text": {
+  "en": "Switch off obstacle detection inside doorways so neither cart stops",
+  "t": "Die Hinderniserkennung in Türen abschalten, damit kein Wagen anhält"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Planning each robot alone on a static map misses moving teammates and creates deadlocks in single-lane bottlenecks. Multi-robot coordination allocates jobs efficiently and reserves narrow corridors in time so one cart waits in a passing zone until the doorway is clear. Removing safety margins, speeding up or disabling sensors risks damage and injury.",
+  "t": "Wer jeden Roboter allein auf einer starren Karte plant, übersieht fahrende Teamkollegen und erzeugt Verklemmungen an einspurigen Engstellen. Koordination mehrerer Roboter verteilt Aufgaben effizient und reserviert schmale Korridore zeitlich, sodass ein Wagen in einer Ausweichbucht wartet, bis die Tür frei ist. Sicherheitsabstände entfernen, schneller fahren oder Sensoren abschalten riskiert Schäden und Verletzungen."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "If a robot's navigation plan finishes cleanly in a computer simulator, it is guaranteed to work identically on a dusty, uneven school floor.",
+  "t": "Wenn der Navigationsplan eines Roboters in einem Computersimulator sauber durchläuft, funktioniert er garantiert genauso auf einem staubigen, unebenen Schulboden."
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Simulation is great for testing safely and fast, yet the physical world brings a reality gap: dust and uneven tiles change friction, heavy loads shift balance, lighting fluctuates and motors have real delays. Engineers bridge that gap with domain randomisation and wider safety margins before real tests.",
+  "t": "Simulation ist großartig, um schnell und sicher zu testen, doch die physische Welt bringt eine Realitätslücke mit: Staub und unebene Fliesen verändern die Reibung, schwere Lasten verschieben das Gleichgewicht, das Licht schwankt und Motoren haben echte Verzögerungen. Fachleute überbrücken diese Lücke vor echten Tests mit Domänen-Randomisierung und breiteren Sicherheitsabständen."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "A school tests a camera-equipped robot to help return sports equipment. Which decisions respect robotics ethics? Choose all that apply.",
+  "t": "Eine Schule testet einen Roboter mit Kamera, der beim Zurückbringen von Sportgeräten hilft. Welche Entscheidungen respektieren die Ethik der Robotik? Wähle alle zutreffenden aus."
+ },
+ "lessons.4.steps.8.options.0.text": {
+  "en": "Process frames locally without storing students' faces, and post clear notices where the robot operates",
+  "t": "Bilder direkt im Roboter verarbeiten, ohne Gesichter von Schüler:innen zu speichern, und dort, wo der Roboter fährt, deutliche Hinweise aufhängen"
+ },
+ "lessons.4.steps.8.options.1.text": {
+  "en": "Test vision in both bright outdoor sun and dim storage rooms so lighting bias does not cause misses or collisions",
+  "t": "Die Bilderkennung sowohl in praller Sonne draußen als auch in dunklen Lagerräumen testen, damit Verzerrungen durch Licht keine Aussetzer oder Zusammenstöße verursachen"
+ },
+ "lessons.4.steps.8.options.2.text": {
+  "en": "Name the human supervisor responsible for the trial and keep low-voltage limits plus a reachable emergency stop",
+  "t": "Die erwachsene Aufsichtsperson benennen, die für den Test verantwortlich ist, und Kleinspannungsgrenzen sowie einen erreichbaren Not-Aus beibehalten"
+ },
+ "lessons.4.steps.8.options.3.text": {
+  "en": "Keep store-room staff out of the planning and blame 'the software' if a student is bumped",
+  "t": "Das Personal des Lagerraums aus der Planung heraushalten und „der Software“ die Schuld geben, wenn ein:e Schüler:in angerempelt wird"
+ },
+ "lessons.4.steps.8.options.4.text": {
+  "en": "Upload raw hallway camera footage online so anyone can browse it",
+  "t": "Rohe Aufnahmen der Flurkamera online stellen, damit sie sich jeder ansehen kann"
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "Good robotics ethics protects camera privacy (local processing, no unnecessary face storage, clear signs), audits for lighting and environment bias, respects staff affected by automation, and assigns clear human accountability alongside physical safety limits.",
+  "t": "Gute Robotikethik schützt die Privatsphäre bei Kameras (Verarbeitung im Roboter, keine unnötige Speicherung von Gesichtern, deutliche Schilder), prüft Verzerrungen durch Licht und Umgebung, respektiert das von der Automatisierung betroffene Personal und legt neben den physischen Sicherheitsgrenzen eine klare menschliche Verantwortung fest."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "Your student team just finished a design brief for a helpful library book-return cart. What should come next before testing anything on hardware?",
+  "t": "Dein Schülerteam hat gerade einen Design-Steckbrief für einen hilfreichen Bücherrückgabe-Wagen für die Bibliothek fertiggestellt. Was sollte als Nächstes kommen, bevor ihr irgendetwas an Hardware testet?"
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "Drive a full-speed prototype down the crowded library aisle immediately",
+  "t": "Sofort einen Prototyp mit voller Geschwindigkeit durch den vollen Gang der Bibliothek fahren lassen"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "Complete a risk check (pinch points, workspace bounds, privacy, low voltage and emergency stop) and a staged test plan starting in simulation or paper dry runs",
+  "t": "Eine Risikoprüfung (Quetschstellen, Grenzen des Arbeitsraums, Privatsphäre, Kleinspannung und Not-Aus) und einen gestuften Testplan erstellen, der mit Simulation oder Probeläufen auf Papier beginnt"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "Leave out the emergency stop and safety margin to simplify the wiring",
+  "t": "Not-Aus und Sicherheitsabstand weglassen, um die Verkabelung einfacher zu machen"
+ },
+ "lessons.4.steps.9.options.3.text": {
+  "en": "Ask an embodied-reasoning model to certify the cart without any human review",
+  "t": "Ein Modell für verkörpertes Denken bitten, den Wagen ohne jede menschliche Prüfung zu zertifizieren"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "A helpful school robot moves from a clear design brief to a thorough risk check and a staged test plan: verifying paths in simulation or on paper, checking bounds and privacy, and only then testing low-voltage hardware under adult supervision.",
+  "t": "Ein hilfreicher Schulroboter geht von einem klaren Design-Steckbrief zu einer gründlichen Risikoprüfung und einem gestuften Testplan über: Wege in der Simulation oder auf Papier prüfen, Grenzen und Privatsphäre kontrollieren und erst dann Kleinspannungshardware unter Aufsicht Erwachsener testen."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Autonomous robots in our world: review",
+  "t": "Rückblick: Autonome Roboter in unserer Welt"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "Robotics, Level 4, Unit check",
+  "t": "Robotik · Niveau 4 · Abschlusstest"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Pull together everything from perception pipelines and safe drivers to teams, simulation and ethics.",
+  "t": "Bring alles zusammen, von Wahrnehmungsketten und sicheren Treibern bis zu Teams, Simulation und Ethik."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this course",
+  "t": "In diesem Kurs"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "Perception pipelines and tracking progress",
+   "Task planning, foundation models and hardware drivers",
+   "Multi-robot teams and sim-to-real",
+   "Ethics, careers and your school robot design"
+  ],
+  "t": [
+   "Wahrnehmungsketten und Fortschritt",
+   "Aufgabenplanung, Basismodelle und Hardwaretreiber",
+   "Roboterteams und Simulation zur Realität",
+   "Ethik, Berufe und dein Entwurf für einen Schulroboter"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Die großen Ideen"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "Perception chains capture, 2D detection, 3D estimation and tracking—and verify task progress from frames",
+   "ER models reason in text while VLA models or controllers act, bounded by authoritative hardware limits such as MHS-style drivers",
+   "Teams avoid deadlocks through task allocation and corridor scheduling, while domain randomisation helps cross the reality gap",
+   "Safe school robotics combines ethics, privacy, human accountability, a risk check and a staged test plan"
+  ],
+  "t": [
+   "Wahrnehmungsketten verbinden Aufnahme, 2D-Erkennung, 3D-Schätzung und Tracking und prüfen den Fortschritt einer Aufgabe anhand von Bildern",
+   "ER-Modelle denken in Text, während VLA-Modelle oder Steuerungen handeln, begrenzt durch maßgebliche Hardwaregrenzen wie Treiber im MHS-Stil",
+   "Teams vermeiden Verklemmungen durch Aufgabenverteilung und Korridorplanung, und Domänen-Randomisierung hilft, die Realitätslücke zu überbrücken",
+   "Sichere Schulrobotik verbindet Ethik, Privatsphäre, menschliche Verantwortung, eine Risikoprüfung und einen gestuften Testplan"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Quiz yourself",
+  "t": "Teste dich"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Answer each question on paper first, without looking back",
+   "Check your answers and read every explanation",
+   "Revisit the er-scene or planpath lab for any topic that felt rusty",
+   "Walk a friend or family member through your school robot design brief and risk check"
+  ],
+  "t": [
+   "Beantworte jede Frage zuerst auf Papier, ohne zurückzuschauen",
+   "Prüf deine Antworten und lies jede Erklärung",
+   "Geh für jedes Thema, das sich eingerostet anfühlt, zurück ins Lab ER-Szene oder ins Wegplanungs-Lab",
+   "Erklär einem Freund oder einem Familienmitglied den Design-Steckbrief und die Risikoprüfung deines Schulroboters"
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Where is the weakest link between camera perception and real hardware in a school robot, and how would you guard against it?",
+   "Why must the robot's own bounds and emergency stop outrank any AI agent's plan?",
+   "Which robotics career—mechanics, electronics, perception, planning, field maintenance or safety—would you like to explore next?"
+  ],
+  "t": [
+   "Wo ist bei einem Schulroboter das schwächste Glied zwischen Kamerawahrnehmung und echter Hardware, und wie würdest du dich dagegen absichern?",
+   "Warum müssen die eigenen Grenzen und der Not-Aus des Roboters über dem Plan jedes KI-Agenten stehen?",
+   "Welchen Robotikberuf (Mechanik, Elektronik, Wahrnehmung, Planung, Wartung vor Ort oder Sicherheit) würdest du als Nächstes gern erkunden?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Check yourself",
+  "t": "Teste dich selbst"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One pipeline risk I can spot now, and one safety rule I will never skip when designing a robot"
+  ],
+  "t": [
+   "Ein Risiko in der Wahrnehmungskette, das ich jetzt erkennen kann, und eine Sicherheitsregel, die ich beim Entwerfen eines Roboters nie auslasse"
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Autonomous robots in our world",
+  "t": "Folien zum Wiederholen: Autonome Roboter in unserer Welt"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Quiz sheet: Autonomous robots in our world",
+  "t": "Quizblatt: Autonome Roboter in unserer Welt"
+ }
+}

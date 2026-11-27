@@ -53,7 +53,7 @@ describe("track styles", () => {
   });
   it("gives each of the eight built-in tracks its own colour and an icon", () => {
     const styles = Object.values(BUILTIN_TRACK_STYLES);
-    expect(Object.keys(BUILTIN_TRACK_STYLES)).toEqual(["ai", "iot", "cyber", "code", "data", "agents", "opt", "aisec", "data-science"]);
+    expect(Object.keys(BUILTIN_TRACK_STYLES)).toEqual(["ai", "iot", "cyber", "code", "data", "agents", "opt", "aisec", "data-science", "robotics"]);
     expect(new Set(styles.map((s) => s.tone)).size).toBe(8);
     for (const s of styles) expect(ICON_NAMES).toContain(s.icon);
   });

@@ -6,7 +6,8 @@ import type { LocalText } from "./types";
  * - S.*  UNESCO AI Competency Framework for Students (2024): 4 dimensions × 3 levels (Understand, Apply, Create).
  * - DC.* EU DigComp 2.2 competences (used for cyber security and digital safety).
  * - IOT.* Darsi IoT strands (no international teacher framework exists yet for IoT).
- * - CODE.*, DATA.*, AGT.*, OPT.*, AIS.*, DS.* Darsi strands for programming, data engineering, AI agents, optimization, AI security and data science.
+ * - CODE.*, DATA.*, AGT.*, OPT.*, AIS.*, DS.*, ROB.* Darsi strands for programming, data engineering, AI agents, optimization, AI security, data
+ *   science and robotics.
  */
 export interface Competency { code: string; framework: "UNESCO-T" | "UNESCO-S" | "DigComp" | "Darsi"; area: LocalText; level?: LocalText; label: LocalText }
 
@@ -64,6 +65,12 @@ const STRANDS: [LocalText, [string, LocalText][]][] = [
     ["DS.2", { en: "Visualising and exploring data", ar: "تمثيل البيانات بصريًا واستكشافها" }],
     ["DS.3", { en: "Modelling and prediction", ar: "النمذجة والتنبؤ" }],
     ["DS.4", { en: "Evaluating, communicating and using data responsibly", ar: "تقييم البيانات وعرضها واستخدامها بمسؤولية" }],
+  ]],
+  [{ en: "Robotics", ar: "الروبوتات" }, [
+    ["ROB.1", { en: "Robot mechanisms, sensors, actuators and kinematics", ar: "آليات الروبوت ومستشعراته ومشغّلاته وحساب حركته" }],
+    ["ROB.2", { en: "Spatial perception, scene coordinates and progress tracking", ar: "الإدراك المكاني وإحداثيات المشهد وتتبّع الإنجاز" }],
+    ["ROB.3", { en: "Robot planning, control, foundation models and multi-robot systems", ar: "تخطيط الروبوت والتحكم فيه ونماذجه التأسيسية والأنظمة المتعددة" }],
+    ["ROB.4", { en: "Robot safety, human oversight, ethics and design", ar: "سلامة الروبوت والإشراف البشري والأخلاقيات والتصميم" }],
   ]],
   [{ en: "AI agents", ar: "وكلاء الذكاء الاصطناعي" }, [
     ["AGT.1", { en: "How agents work: the loop, tools and memory", ar: "كيف يعمل الوكلاء: الحلقة والأدوات والذاكرة" }],

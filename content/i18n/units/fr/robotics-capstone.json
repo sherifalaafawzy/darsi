@@ -1,0 +1,650 @@
+{
+ "title": {
+  "en": "Capstone: tabletop pick-and-place robot",
+  "t": "Projet final : robot de table qui saisit et dépose"
+ },
+ "summary": {
+  "en": "Annotate tabletop scenes with ER-style points, boxes and trajectories in a Python notebook, then build a 2D pick-and-place simulator with noisy sensors, inverse kinematics, A* path planning, e-stop and workspace interlocks — no kit needed.",
+  "t": "Annotez des scènes de table avec des points, boîtes et trajectoires de style ER dans un notebook Python, puis construisez un simulateur 2D de saisie-dépose avec capteurs bruités, cinématique inverse, planification de chemin A*, arrêt d'urgence et verrouillages de l'espace de travail — sans kit."
+ },
+ "lessons.0.title": {
+  "en": "1. Project description",
+  "t": "1. Description du projet"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Create the GitHub account today if you still need one.",
+  "t": "Créez votre compte GitHub dès aujourd'hui si vous n'en avez pas encore."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "A browser (phone or computer)",
+   "An email you can open, for your GitHub account"
+  ],
+  "t": [
+   "Un navigateur (téléphone ou ordinateur)",
+   "Une adresse e-mail que vous pouvez consulter, pour votre compte GitHub"
+  ]
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides: 1. Project description",
+  "t": "Diapositives : 1. Description du projet"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Notes: 1. Project description",
+  "t": "Notes : 1. Description du projet"
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Read the project map",
+  "t": "Lisez la carte du projet"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "1. Project description",
+  "t": "1. Description du projet"
+ },
+ "lessons.0.steps.0.body": {
+  "en": "Why this capstone\n\nAn embodied-reasoning vision-language model such as Gemini Robotics-ER 2 can look at a tabletop camera photo and answer in text and JSON — normalised points, 2D boxes and waypoint trajectories — without moving a single motor or simulating physics. Turning that scene description into safe robot action takes a real robotics pipeline: checking coordinates, solving inverse kinematics, planning around obstacles when sensors have noise, logging every sense-plan-act step, and stopping immediately if a model output is wrong or a person enters the workspace. Here you build that full pipeline with free Python tools, with no physical robot or kit needed.\n\nWhat you build\n\nA public repository for a simulated tabletop pick-and-place robot: a Python notebook that validates normalised 0–1000 ER-style points, boxes and trajectories and draws them on tabletop photos; a 2D two-link arm with noisy sensor readings, forward and inverse kinematics and workspace bounds; an inflated occupancy-grid A* path planner with turn penalties; a sense-plan-act controller in a Python/browser simulator that picks a banana, clears a cup obstacle, places it into a bowl, scores frame-by-frame progress and writes JSONL logs; and a safety layer with an emergency stop, a person-in-workspace interlock, a fault-injection audit and SAFETY.md released as v1.0.\n\nThe five milestones\n\n• m1: Scene overlay notebook: points, boxes and trajectories (3 hours)\n• m2: Two-link kinematics and workspace safety guard (3 hours)\n• m3: Occupancy-grid A* path planner with safety margin (3 hours)\n• m4: Simulated pick-and-place execution and progress check (4 hours)\n• m5: Fault-injection safety audit, interlocks and v1.0 release (3 hours)\n\nAbout 16 hours in all, plus the Starter setup once. You need a laptop or desktop (your own, borrowed or the school's); Codespaces or Colab lets you work in the browser without installing anything, and no physical robot is required. (If your class has a low-voltage USB servo kit on a micro:bit or Arduino, or wants to try Wokwi's browser servo, README.hardware.md has an optional extension — never required.)\n\nBefore you start\n\nThis project builds on lessons you may want to revisit first: two-joint arm forward and inverse kinematics and the workspace (Level 2), then Cameras and spatial language, Points, boxes and trajectories, Brain versus motors, and Planning a safe path on a grid (See, reason and plan, Level 3). The code is Python with numpy, Pillow and matplotlib, and the starter's README has short worked examples of coordinate scaling, two-link inverse kinematics and A* search.\n\nHow it is reviewed\n\nYou send each milestone with your repository link and darsi-check.json (in m1, also the link to your notebook). Darsi reads your latest GitHub Actions run (and your v1.0 release in m5), an AI gives a first, advisory review, and your teacher (or the Darsi team if you're not in a school) decides.\n\nYou leave with a public GitHub repository, a browser replay and safety audit released as v1.0, and a short explanation in your own words.\n\nStarter template: https://github.com/darsi-org/robotics-capstone\n",
+  "t": "Pourquoi ce projet final\n\nUn modèle vision-langage de raisonnement incarné comme Gemini Robotics-ER 2 peut regarder la photo d'une caméra posée au-dessus d'une table et répondre en texte et en JSON — points normalisés, boîtes 2D et trajectoires de points de passage — sans bouger un seul moteur ni simuler la physique. Transformer cette description de scène en action sûre du robot demande une vraie chaîne robotique : vérifier les coordonnées, résoudre la cinématique inverse, planifier autour des obstacles quand les capteurs sont bruités, journaliser chaque étape percevoir-planifier-agir, et s'arrêter immédiatement si une sortie du modèle est fausse ou si une personne entre dans l'espace de travail. Ici, vous construisez toute cette chaîne avec des outils Python gratuits, sans robot physique ni kit.\n\nCe que vous construisez\n\nUn dépôt public pour un robot de table simulé qui saisit et dépose des objets : un notebook Python qui valide des points, boîtes et trajectoires de style ER normalisés de 0 à 1000 et les dessine sur des photos de table ; un bras 2D à deux segments avec lectures de capteurs bruitées, cinématique directe et inverse et limites de l'espace de travail ; un planificateur de chemin A* sur grille d'occupation gonflée, avec pénalités de virage ; un contrôleur percevoir-planifier-agir dans un simulateur Python/navigateur qui saisit une banane, contourne l'obstacle d'une tasse, la dépose dans un bol, note la progression image par image et écrit des journaux JSONL ; et une couche de sécurité avec arrêt d'urgence, verrouillage en cas de personne dans l'espace de travail, audit par injection de fautes et SAFETY.md, publiée en v1.0.\n\nLes cinq jalons\n\n• m1 : Notebook de superposition de scène : points, boîtes et trajectoires (3 heures)\n• m2 : Cinématique à deux segments et garde de sécurité de l'espace de travail (3 heures)\n• m3 : Planificateur de chemin A* sur grille d'occupation avec marge de sécurité (3 heures)\n• m4 : Exécution simulée de la saisie-dépose et contrôle de progression (4 heures)\n• m5 : Audit de sécurité par injection de fautes, verrouillages et publication v1.0 (3 heures)\n\nEnviron 16 heures au total, plus la mise en place du Démarrage une seule fois. Il vous faut un ordinateur portable ou de bureau (le vôtre, emprunté ou celui de l'école) ; Codespaces ou Colab permettent de travailler dans le navigateur sans rien installer, et aucun robot physique n'est nécessaire. (Si votre classe dispose d'un kit servo USB basse tension sur micro:bit ou Arduino, ou veut essayer le servo dans le navigateur de Wokwi, README.hardware.md propose une extension facultative — jamais obligatoire.)\n\nAvant de commencer\n\nCe projet s'appuie sur des leçons que vous voudrez peut-être revoir d'abord : cinématique directe et inverse du bras à deux articulations et espace de travail (Bras, moteurs et cinématique, niveau 2), puis Caméras et langage spatial, Points, boîtes et trajectoires, Cerveau contre moteurs, et Planifier des chemins autour des obstacles (Vision, raisonnement et planification de trajets, niveau 3). Le code est en Python avec numpy, Pillow et matplotlib, et le README du projet de départ contient de courts exemples commentés de mise à l'échelle des coordonnées, de cinématique inverse à deux segments et de recherche A*.\n\nComment c'est évalué\n\nVous envoyez chaque jalon avec le lien de votre dépôt et darsi-check.json (pour m1, aussi le lien de votre notebook). Darsi lit votre dernière exécution GitHub Actions (et votre release v1.0 pour m5), une IA donne un premier avis consultatif, et votre enseignant (ou l'équipe Darsi si vous n'êtes pas dans une école) décide.\n\nVous repartez avec un dépôt GitHub public, une relecture dans le navigateur et un audit de sécurité publiés en v1.0, et une courte explication avec vos propres mots.\n\nModèle de départ : https://github.com/darsi-org/robotics-capstone\n"
+ },
+ "lessons.0.slides.0.title": {
+  "en": "1. Project description",
+  "t": "1. Description du projet"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "Why, what, hours, starter link",
+  "t": "Pourquoi, quoi, heures, lien de départ"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "Read why, what, hours, and the starter link.",
+  "t": "Lisez le pourquoi, le quoi, les heures et le lien de départ."
+ },
+ "lessons.0.slides.1.title": {
+  "en": "You will",
+  "t": "Vous allez"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Know why this capstone exists",
+   "Plan about 16 hours across five milestones",
+   "Find the starter template link",
+   "Next: set up the starter, with screenshots"
+  ],
+  "t": [
+   "Savoir pourquoi ce projet final existe",
+   "Prévoir environ 16 heures sur cinq jalons",
+   "Trouver le lien du modèle de départ",
+   "Ensuite : préparer le projet de départ, avec captures d'écran"
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Do this",
+  "t": "À faire"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Read the project map: why, what you build, the hours",
+   "Put the five milestones in your calendar, about 16 hours in all",
+   "Check you have a computer and a free GitHub account",
+   "Then open 2. Starter"
+  ],
+  "t": [
+   "Lire la carte du projet : pourquoi, ce que vous construisez, les heures",
+   "Inscrire les cinq jalons dans votre agenda, environ 16 heures au total",
+   "Vérifier que vous avez un ordinateur et un compte GitHub gratuit",
+   "Puis ouvrir 2. Démarrage"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Check yourself",
+  "t": "Vérifiez-vous"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Can I explain why this stage exists?",
+   "What do I open next?"
+  ],
+  "t": [
+   "Puis-je expliquer pourquoi cette étape existe ?",
+   "Qu'est-ce que j'ouvre ensuite ?"
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Before you go",
+  "t": "Avant de partir"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "One sentence: what this stage asked me to understand or do."
+  ],
+  "t": [
+   "Une phrase : ce que cette étape m'a demandé de comprendre ou de faire."
+  ]
+ },
+ "lessons.0.slides.4.narration": {
+  "en": "Three stages. Real project.",
+  "t": "Trois étapes. Un vrai projet."
+ },
+ "lessons.1.title": {
+  "en": "2. Starter",
+  "t": "2. Démarrage"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Run python check.py once on your copy and open darsi-check.json.",
+  "t": "Lancez une fois python check.py sur votre copie et ouvrez darsi-check.json."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "A laptop or desktop with internet (your own, borrowed or the school's)",
+   "A free GitHub account"
+  ],
+  "t": [
+   "Un ordinateur portable ou de bureau avec Internet (le vôtre, emprunté ou celui de l'école)",
+   "Un compte GitHub gratuit"
+  ]
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides: 2. Starter",
+  "t": "Diapositives : 2. Démarrage"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Notes: 2. Starter",
+  "t": "Notes : 2. Démarrage"
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Check you have the basics",
+  "t": "Vérifiez que vous avez l'essentiel"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "What you need",
+  "t": "Ce qu'il vous faut"
+ },
+ "lessons.1.steps.0.body": {
+  "en": "You need:\n• A laptop or desktop (a phone is not enough): your own, borrowed or the school's\n• A free GitHub account\n• A browser (Chrome, Edge or Firefox — it also opens the simulator's HTML replay)\n• Codespaces (no install), Colab, or Python 3.12 and Git on the computer\n• No physical robot, kit, motor or camera: every scene image and the 2D simulator come in the starter\n",
+  "t": "Il vous faut :\n• Un ordinateur portable ou de bureau (un téléphone ne suffit pas) : le vôtre, emprunté ou celui de l'école\n• Un compte GitHub gratuit\n• Un navigateur (Chrome, Edge ou Firefox — il ouvre aussi la relecture HTML du simulateur)\n• Codespaces (sans installation), Colab, ou Python 3.12 et Git sur l'ordinateur\n• Aucun robot physique, kit, moteur ni caméra : toutes les images de scène et le simulateur 2D sont fournis dans le projet de départ\n"
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Sign up if you still need an account",
+  "t": "Inscrivez-vous si vous n'avez pas encore de compte"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Create a GitHub account",
+  "t": "Créer un compte GitHub"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "Skip this step if you already have GitHub.\n\nExact clicks:\n1. Open https://github.com/signup\n2. Enter email → Continue\n3. Create a password → Continue\n4. Verify → Create account\n5. Open the email GitHub sent you and confirm\n",
+  "t": "Passez cette étape si vous avez déjà GitHub.\n\nClics exacts :\n1. Ouvrez https://github.com/signup\n2. Saisissez votre e-mail → Continue\n3. Créez un mot de passe → Continue\n4. Vérifiez → Create account\n5. Ouvrez l'e-mail envoyé par GitHub et confirmez\n"
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "Make YOUR copy of the starter",
+  "t": "Faites VOTRE copie du projet de départ"
+ },
+ "lessons.1.steps.2.title": {
+  "en": "Use this template",
+  "t": "Use this template"
+ },
+ "lessons.1.steps.2.body": {
+  "en": "Open the starter for this track:\nhttps://github.com/darsi-org/robotics-capstone\n\n![Use this template on GitHub (illustrative)](/media/capstone-shared/github-use-this-template.jpg)\n\nExact clicks:\n1. Green button: Use this template → Create a new repository\n2. Owner: you\n3. Repository name: keep robotics-capstone\n4. Public → Create repository\n5. You are now on YOUR copy (the URL has your username)\n",
+  "t": "Ouvrez le projet de départ de ce parcours :\nhttps://github.com/darsi-org/robotics-capstone\n\n![Use this template sur GitHub (illustration)](/media/capstone-shared/github-use-this-template.jpg)\n\nClics exacts :\n1. Bouton vert : Use this template → Create a new repository\n2. Owner : vous\n3. Repository name : gardez robotics-capstone\n4. Public → Create repository\n5. Vous êtes maintenant sur VOTRE copie (l'URL contient votre nom d'utilisateur)\n"
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Edit in the browser without installing",
+  "t": "Modifiez dans le navigateur sans rien installer"
+ },
+ "lessons.1.steps.3.title": {
+  "en": "Open in Codespaces",
+  "t": "Ouvrir dans Codespaces"
+ },
+ "lessons.1.steps.3.body": {
+  "en": "Easiest path: no Git or Python install on your computer.\n\n![Code → Codespaces → Create (illustrative)](/media/capstone-shared/github-codespaces.jpg)\n\nExact clicks on YOUR copy:\n1. Green Code button\n2. Codespaces tab\n3. Create codespace on main\n4. Wait 1–2 minutes until the editor appears\n5. Terminal is at the bottom (or Menu: Terminal → New Terminal)\n",
+  "t": "Le chemin le plus simple : ni Git ni Python à installer sur votre ordinateur.\n\n![Code → Codespaces → Create (illustration)](/media/capstone-shared/github-codespaces.jpg)\n\nClics exacts sur VOTRE copie :\n1. Bouton vert Code\n2. Onglet Codespaces\n3. Create codespace on main\n4. Attendez 1 à 2 minutes que l'éditeur apparaisse\n5. Le terminal est en bas (ou menu : Terminal → New Terminal)\n"
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Clone locally if you prefer VS Code",
+  "t": "Clonez en local si vous préférez VS Code"
+ },
+ "lessons.1.steps.4.title": {
+  "en": "Or open on your computer",
+  "t": "Ou ouvrir sur votre ordinateur"
+ },
+ "lessons.1.steps.4.body": {
+  "en": "Skip this step if you use Codespaces.\n\n![VS Code terminal (illustrative)](/media/capstone-shared/vscode-terminal.jpg)\n\nExact path:\n1. Install Git (https://git-scm.com), VS Code (https://code.visualstudio.com) and Python 3.12 (https://www.python.org/downloads/); on Windows, tick Add python.exe to PATH\n2. On YOUR copy: Code → Local → copy the HTTPS URL\n3. In a terminal: type git clone and a space, paste the URL, press Enter, then run cd robotics-capstone\n4. VS Code: File → Open Folder → the robotics-capstone folder\n5. Terminal → New Terminal\n6. Tell Git who you are, once: git config --global user.name \"Your Name\", then git config --global user.email \"you@example.com\" (the email of your GitHub account)\n",
+  "t": "Passez cette étape si vous utilisez Codespaces.\n\n![Terminal VS Code (illustration)](/media/capstone-shared/vscode-terminal.jpg)\n\nMarche à suivre :\n1. Installez Git (https://git-scm.com), VS Code (https://code.visualstudio.com) et Python 3.12 (https://www.python.org/downloads/) ; sous Windows, cochez Add python.exe to PATH\n2. Sur VOTRE copie : Code → Local → copiez l'URL HTTPS\n3. Dans un terminal : tapez git clone suivi d'une espace, collez l'URL, appuyez sur Entrée, puis lancez cd robotics-capstone\n4. VS Code : File → Open Folder → le dossier robotics-capstone\n5. Terminal → New Terminal\n6. Dites à Git qui vous êtes, une seule fois : git config --global user.name \"Votre Nom\", puis git config --global user.email \"vous@example.com\" (l'e-mail de votre compte GitHub)\n"
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "Create a venv and install requirements",
+  "t": "Créez un venv et installez les dépendances"
+ },
+ "lessons.1.steps.5.title": {
+  "en": "Install dependencies",
+  "t": "Installer les dépendances"
+ },
+ "lessons.1.steps.5.body": {
+  "en": "In the project terminal (Codespaces or local):\n\nWindows:\npython -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\n\nIf PowerShell says running scripts is disabled, use Command Prompt and run .venv\\Scripts\\activate.bat, or skip activating and start every python command with .venv\\Scripts\\python (for example .venv\\Scripts\\python -m pip install -r requirements.txt).\n\nMac / Codespaces:\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n\nIf the starter's README gives another install command, the README wins — follow it.\n",
+  "t": "Dans le terminal du projet (Codespaces ou local) :\n\nWindows :\npython -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\n\nSi PowerShell indique que l'exécution de scripts est désactivée, utilisez l'invite de commandes et lancez .venv\\Scripts\\activate.bat, ou n'activez pas et commencez chaque commande python par .venv\\Scripts\\python (par exemple .venv\\Scripts\\python -m pip install -r requirements.txt).\n\nMac / Codespaces :\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n\nSi le README du projet de départ donne une autre commande d'installation, c'est le README qui prime — suivez-le.\n"
+ },
+ "lessons.1.steps.6.title": {
+  "en": "Run check.py",
+  "t": "Lancer check.py"
+ },
+ "lessons.1.steps.6.body": {
+  "en": "Exact command in the project terminal:\n\npython check.py\n\nYou should see a line for each milestone, m1 to m5 (PASS or not yet), and a new file darsi-check.json.\n\nKeep that file — you upload it with your submission. In Codespaces: right-click darsi-check.json in the file list and choose Download… to save it on this computer. You choose that file when you send each milestone. Darsi never runs your code on its servers.\n",
+  "t": "Commande exacte dans le terminal du projet :\n\npython check.py\n\nVous devez voir une ligne par jalon, de m1 à m5 (PASS ou pas encore), et un nouveau fichier darsi-check.json.\n\nGardez ce fichier — vous le téléversez avec votre envoi. Dans Codespaces : clic droit sur darsi-check.json dans la liste des fichiers, puis Download… pour l'enregistrer sur cet ordinateur. Vous choisissez ce fichier quand vous envoyez chaque jalon. Darsi n'exécute jamais votre code sur ses serveurs.\n"
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Tour the scenes, 2D simulator and browser replay",
+  "t": "Découvrez les scènes, le simulateur 2D et la relecture dans le navigateur"
+ },
+ "lessons.1.steps.7.title": {
+  "en": "Preview the tabletop simulator",
+  "t": "Aperçu du simulateur de table"
+ },
+ "lessons.1.steps.7.body": {
+  "en": "Your copy has four main folders:\n• scenes/ — tabletop photos (banana, cup, bowl, bag) and sample ER-style JSON in scenes/annotations.json\n• notebooks/01_scene_overlay.ipynb — the scene overlay notebook for milestone 1\n• sim/ — the 2D tabletop world, noisy sensors, kinematics.py, planner.py, controller.py, safety.py and viewer.py\n• tests/ and logs/ — automated pytest checks and JSONL step and safety logs\n\nRun a quick demo in the terminal:\n\npython -m sim.viewer --demo\n\nThat writes results/replay.html and logs/demo.jsonl. Open results/replay.html in your browser (double-click it on your computer, or right-click → Download… in Codespaces and open it) to watch the 2D arm, workspace ring, cup obstacle, bowl, emergency-stop lamp and workspace interlock.\n\nOptional hardware note: README.hardware.md explains how an optional low-voltage USB servo kit (micro:bit, Arduino or Wokwi's browser servo) can mirror joint 1 on USB power only with adult tool supervision and hands clear of the arm. No hardware is required or graded.\n",
+  "t": "Votre copie contient quatre dossiers principaux :\n• scenes/ — photos de table (banane, tasse, bol, sac) et exemple de JSON de style ER dans scenes/annotations.json\n• notebooks/01_scene_overlay.ipynb — le notebook de superposition de scène du jalon 1\n• sim/ — le monde de table 2D, les capteurs bruités, kinematics.py, planner.py, controller.py, safety.py et viewer.py\n• tests/ et logs/ — vérifications automatiques pytest et journaux JSONL des étapes et de la sécurité\n\nLancez une démo rapide dans le terminal :\n\npython -m sim.viewer --demo\n\nCela écrit results/replay.html et logs/demo.jsonl. Ouvrez results/replay.html dans votre navigateur (double-cliquez dessus sur votre ordinateur, ou clic droit → Download… dans Codespaces puis ouvrez-le) pour voir le bras 2D, l'anneau de l'espace de travail, l'obstacle de la tasse, le bol, le voyant d'arrêt d'urgence et le verrouillage de l'espace de travail.\n\nNote matériel facultative : README.hardware.md explique comment un kit servo USB basse tension facultatif (micro:bit, Arduino ou le servo dans le navigateur de Wokwi) peut reproduire l'articulation 1, alimenté uniquement par USB, avec des outils sous la surveillance d'un adulte et les mains loin du bras. Aucun matériel n'est exigé ni noté.\n"
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Run the notebook in Colab if you prefer",
+  "t": "Lancez le notebook dans Colab si vous préférez"
+ },
+ "lessons.1.steps.8.title": {
+  "en": "Optional: the notebook in Colab",
+  "t": "Facultatif : le notebook dans Colab"
+ },
+ "lessons.1.steps.8.body": {
+  "en": "This project runs on a normal CPU: no GPU needed. VS Code and Codespaces run the notebook and simulator too, so Colab is only another way to open them.\n\nExact steps:\n1. Open https://colab.research.google.com/github/<your-username>/robotics-capstone/blob/main/notebooks/01_scene_overlay.ipynb (your username in place of <your-username>)\n2. In the first cell, put your copy's address in REPO\n3. Run the first cell: it clones your copy and installs requirements\n4. Colab works on its own copy: download what you made (results/, figures/, logs/) and add it to your repository on GitHub (Add file → Upload files)\n",
+  "t": "Ce projet tourne sur un processeur ordinaire : pas besoin de GPU. VS Code et Codespaces exécutent aussi le notebook et le simulateur, Colab n'est donc qu'une autre façon de les ouvrir.\n\nÉtapes exactes :\n1. Ouvrez https://colab.research.google.com/github/<your-username>/robotics-capstone/blob/main/notebooks/01_scene_overlay.ipynb (votre nom d'utilisateur à la place de <your-username>)\n2. Dans la première cellule, mettez l'adresse de votre copie dans REPO\n3. Exécutez la première cellule : elle clone votre copie et installe les dépendances\n4. Colab travaille sur sa propre copie : téléchargez ce que vous avez produit (results/, figures/, logs/) et ajoutez-le à votre dépôt sur GitHub (Add file → Upload files)\n"
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Confirm your repo URL before Project submission",
+  "t": "Vérifiez l'URL de votre dépôt avant l'envoi du projet"
+ },
+ "lessons.1.steps.9.title": {
+  "en": "Starter done — next is submission",
+  "t": "Démarrage terminé — ensuite, l'envoi"
+ },
+ "lessons.1.steps.9.body": {
+  "en": "Copy your repo URL (it looks like https://github.com/<your-username>/robotics-capstone).\n\nStarter is done. Next: Project submission with that link and darsi-check.json.\n",
+  "t": "Copiez l'URL de votre dépôt (elle ressemble à https://github.com/<your-username>/robotics-capstone).\n\nLe Démarrage est terminé. Ensuite : Envoi du projet, avec ce lien et darsi-check.json.\n"
+ },
+ "lessons.1.slides.0.title": {
+  "en": "2. Starter",
+  "t": "2. Démarrage"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "Screenshots and the exact clicks",
+  "t": "Captures d'écran et clics exacts"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "Setup with screenshots: account, template, Codespaces or local, check.py.",
+  "t": "Mise en place avec captures d'écran : compte, modèle, Codespaces ou local, check.py."
+ },
+ "lessons.1.slides.1.title": {
+  "en": "You will",
+  "t": "Vous allez"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Make your own copy of the starter on GitHub",
+   "Open it in Codespaces, Colab or on your computer",
+   "Preview the 2D simulator and browser replay",
+   "See check.py write darsi-check.json"
+  ],
+  "t": [
+   "Faire votre propre copie du projet de départ sur GitHub",
+   "L'ouvrir dans Codespaces, Colab ou sur votre ordinateur",
+   "Prévisualiser le simulateur 2D et la relecture dans le navigateur",
+   "Voir check.py écrire darsi-check.json"
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Do this",
+  "t": "À faire"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "GitHub account if needed",
+   "Use this template → your repo",
+   "Codespaces or local terminal",
+   "venv + pip + python check.py"
+  ],
+  "t": [
+   "Compte GitHub si besoin",
+   "Use this template → votre dépôt",
+   "Codespaces ou terminal local",
+   "venv + pip + python check.py"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Check yourself",
+  "t": "Vérifiez-vous"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Did check.py write darsi-check.json?",
+   "Do I have my repo URL?"
+  ],
+  "t": [
+   "check.py a-t-il écrit darsi-check.json ?",
+   "Ai-je l'URL de mon dépôt ?"
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Before you go",
+  "t": "Avant de partir"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "One sentence: what this stage asked me to understand or do."
+  ],
+  "t": [
+   "Une phrase : ce que cette étape m'a demandé de comprendre ou de faire."
+  ]
+ },
+ "lessons.1.slides.4.narration": {
+  "en": "Three stages. Real project.",
+  "t": "Trois étapes. Un vrai projet."
+ },
+ "lessons.2.title": {
+  "en": "3. Project submission",
+  "t": "3. Envoi du projet"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Submit the next milestone with repo link and darsi-check.json.",
+  "t": "Envoyez le jalon suivant avec le lien du dépôt et darsi-check.json."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "A laptop or desktop with internet (your own, borrowed or the school's)",
+   "A free GitHub account"
+  ],
+  "t": [
+   "Un ordinateur portable ou de bureau avec Internet (le vôtre, emprunté ou celui de l'école)",
+   "Un compte GitHub gratuit"
+  ]
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides: 3. Project submission",
+  "t": "Diapositives : 3. Envoi du projet"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Notes and milestone sheet: 3. Project submission",
+  "t": "Notes et fiche des jalons : 3. Envoi du projet"
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Read how to submit the project",
+  "t": "Lisez comment envoyer le projet"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "3. Project submission",
+  "t": "3. Envoi du projet"
+ },
+ "lessons.2.steps.0.body": {
+  "en": "What to send every time\n\n1. GitHub repo link — your copy, with your work committed and pushed, e.g. https://github.com/<your-username>/robotics-capstone\n2. darsi-check.json — from python check.py --milestone m1 (m2 … m5 for the milestone you send)\n3. Your explanation — how it works in your own words; say if you used AI and how\n4. In m1, also the link to your notebook (on GitHub or in Colab)\n\nBefore you send, push your work so GitHub has it: in VS Code or Codespaces, open Source Control, write a message, press Commit, then Sync Changes (or in the terminal: git add -A, then git commit -m m1, then git push).\n\n![GitHub Actions green (illustrative)](/media/capstone-shared/github-actions-green.jpg)\n\n![Release v1 (illustrative)](/media/capstone-shared/github-release-v1.jpg)\n\nEvery push runs the starter's workflow on GitHub Actions (your pytest suite, the scene notebook, and check.py). Your latest run must pass for every milestone, and milestone 5 also needs a release tag such as v1.0. Exact menu paths: repo → Actions tab; repo → Releases → Create a new release.\n\nMilestone checklist\n\n• m1: Validate normalised 0–1000 ER-style points, boxes and trajectories in the notebook, convert them to pixels, and export annotated tabletop PNGs. — send: repo link + darsi-check.json + notebook link\n• m2: Implement forward and inverse kinematics (elbow-up and elbow-down) with noisy-encoder smoothing and workspace bounds, rejecting unreachable targets cleanly. — send: repo link + darsi-check.json\n• m3: Inflate obstacle boxes by a safety margin on a 2D occupancy grid and plan a smooth grasp-to-place path with A* and turn penalties. — send: repo link + darsi-check.json\n• m4: Run the sense-plan-act pick-and-place loop in the simulator to pick the banana, clear the cup and place it in the bowl, write JSONL logs and replay HTML, and score frame-by-frame progress. — send: repo link + darsi-check.json\n• m5: Add e-stop and person-in-workspace interlocks, pass the fault-injection safety audit against bad ER outputs, write SAFETY.md, and release v1.0. — send: repo link + darsi-check.json, after you tag v1.0\n\nDarsi reads your repository's latest Actions run, its release tag and darsi-check.json, and an AI gives a first, advisory review. Your teacher, or the Darsi team if you're not in a school, decides. Send each milestone in the next steps.\n",
+  "t": "Ce qu'il faut envoyer à chaque fois\n\n1. Lien du dépôt GitHub — votre copie, avec votre travail commité et poussé, par ex. https://github.com/<your-username>/robotics-capstone\n2. darsi-check.json — produit par python check.py --milestone m1 (m2 … m5 selon le jalon envoyé)\n3. Votre explication — comment ça marche, avec vos propres mots ; dites si vous avez utilisé une IA et comment\n4. Pour m1, aussi le lien de votre notebook (sur GitHub ou dans Colab)\n\nAvant d'envoyer, poussez votre travail pour que GitHub l'ait : dans VS Code ou Codespaces, ouvrez Source Control, écrivez un message, cliquez sur Commit, puis Sync Changes (ou dans le terminal : git add -A, puis git commit -m m1, puis git push).\n\n![GitHub Actions au vert (illustration)](/media/capstone-shared/github-actions-green.jpg)\n\n![Release v1 (illustration)](/media/capstone-shared/github-release-v1.jpg)\n\nChaque push lance le workflow du projet de départ sur GitHub Actions (votre suite pytest, le notebook de scène et check.py). Votre dernière exécution doit réussir pour chaque jalon, et le jalon 5 demande aussi une étiquette de release comme v1.0. Chemins exacts : dépôt → onglet Actions ; dépôt → Releases → Create a new release.\n\nListe des jalons\n\n• m1 : Valider dans le notebook des points, boîtes et trajectoires de style ER normalisés de 0 à 1000, les convertir en pixels et exporter des PNG de table annotés. — à envoyer : lien du dépôt + darsi-check.json + lien du notebook\n• m2 : Implémenter la cinématique directe et inverse (coude en haut et coude en bas) avec lissage des encodeurs bruités et limites de l'espace de travail, en rejetant proprement les cibles inatteignables. — à envoyer : lien du dépôt + darsi-check.json\n• m3 : Gonfler les boîtes d'obstacles d'une marge de sécurité sur une grille d'occupation 2D et planifier un chemin fluide de la saisie à la dépose avec A* et des pénalités de virage. — à envoyer : lien du dépôt + darsi-check.json\n• m4 : Faire tourner la boucle percevoir-planifier-agir de saisie-dépose dans le simulateur pour saisir la banane, contourner la tasse et la déposer dans le bol, écrire les journaux JSONL et la relecture HTML, et noter la progression image par image. — à envoyer : lien du dépôt + darsi-check.json\n• m5 : Ajouter l'arrêt d'urgence et le verrouillage en cas de personne dans l'espace de travail, réussir l'audit de sécurité par injection de fautes face à de mauvaises sorties ER, écrire SAFETY.md et publier la v1.0. — à envoyer : lien du dépôt + darsi-check.json, après avoir créé l'étiquette v1.0\n\nDarsi lit la dernière exécution Actions de votre dépôt, son étiquette de release et darsi-check.json, et une IA donne un premier avis consultatif. Votre enseignant, ou l'équipe Darsi si vous n'êtes pas dans une école, décide. Envoyez chaque jalon dans les étapes suivantes.\n"
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Milestone 1: Scene overlay notebook: points, boxes and trajectories\n\nValidate normalised 0–1000 ER-style JSON and export annotated tabletop scene PNGs.\n\nHand in: The notebook link, annotated PNGs in results/overlays/, results/overlays/summary.json, and darsi-check.json that passes m1.",
+  "t": "Jalon 1 : Notebook de superposition de scène : points, boîtes et trajectoires\n\nValidez du JSON de style ER normalisé de 0 à 1000 et exportez des PNG de scènes de table annotés.\n\nÀ rendre : le lien du notebook, les PNG annotés dans results/overlays/, results/overlays/summary.json et un darsi-check.json qui valide m1."
+ },
+ "lessons.2.steps.1.task": {
+  "en": "In notebooks/01_scene_overlay.ipynb, load the tabletop images in scenes/ and scenes/annotations.json. Validate normalised 0–1000 Gemini Robotics-ER style coordinates — [y, x] points, [ymin, xmin, ymax, xmax] 2D boxes (with ymin < ymax and xmin < xmax), and ordered grasp-to-place waypoint trajectories — convert them to pixel coordinates on images of different sizes, export annotated PNGs in results/overlays/, and write results/overlays/summary.json.",
+  "t": "Dans notebooks/01_scene_overlay.ipynb, chargez les images de table de scenes/ et scenes/annotations.json. Validez des coordonnées de style Gemini Robotics-ER normalisées de 0 à 1000 — points [y, x], boîtes 2D [ymin, xmin, ymax, xmax] (avec ymin < ymax et xmin < xmax) et trajectoires ordonnées de points de passage de la saisie à la dépose —, convertissez-les en coordonnées pixels sur des images de tailles différentes, exportez des PNG annotés dans results/overlays/ et écrivez results/overlays/summary.json."
+ },
+ "lessons.2.steps.1.deliverable": {
+  "en": "The notebook link, annotated PNGs in results/overlays/, results/overlays/summary.json, and darsi-check.json that passes m1.",
+  "t": "Le lien du notebook, les PNG annotés dans results/overlays/, results/overlays/summary.json et un darsi-check.json qui valide m1."
+ },
+ "lessons.2.steps.1.rubric.0.criterion": {
+  "en": "Normalised [y, x] points and [ymin, xmin, ymax, xmax] boxes map accurately to pixels across image sizes",
+  "t": "Les points [y, x] et boîtes [ymin, xmin, ymax, xmax] normalisés correspondent exactement aux pixels, quelle que soit la taille de l'image"
+ },
+ "lessons.2.steps.1.rubric.1.criterion": {
+  "en": "Inverted boxes and coordinates outside 0–1000 are rejected cleanly",
+  "t": "Les boîtes inversées et les coordonnées hors de 0–1000 sont rejetées proprement"
+ },
+ "lessons.2.steps.1.rubric.2.criterion": {
+  "en": "I can explain why ER outputs use [y, x] on a 0–1000 scale in my own words",
+  "t": "Je peux expliquer avec mes propres mots pourquoi les sorties ER utilisent [y, x] sur une échelle de 0 à 1000"
+ },
+ "lessons.2.steps.1.setup.0.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal, activate .venv and run the check:\n.venv\\Scripts\\activate\npython check.py --milestone m1\nIf PowerShell blocks activate, run this instead:\n.venv\\Scripts\\python check.py --milestone m1\nUpload the new darsi-check.json with your repo link and notebook link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet, activez .venv et lancez la vérification :\n.venv\\Scripts\\activate\npython check.py --milestone m1\nSi PowerShell bloque activate, lancez plutôt :\n.venv\\Scripts\\python check.py --milestone m1\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt et le lien de votre notebook."
+ },
+ "lessons.2.steps.1.setup.1.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal:\nsource .venv/bin/activate\npython check.py --milestone m1\nUpload the new darsi-check.json with your repo link and notebook link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet :\nsource .venv/bin/activate\npython check.py --milestone m1\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt et le lien de votre notebook."
+ },
+ "lessons.2.steps.1.setup.2.body": {
+  "en": "Codespaces: on your copy, press Code → Codespaces and open your codespace (or Create codespace on main).\nNo .venv in it yet? Do Starter's Install dependencies step first.\nThen, in its terminal:\nsource .venv/bin/activate\npython check.py --milestone m1\nRight-click darsi-check.json in the file list → Download…, then upload it with your repo link and notebook link.\nUsed Colab for the notebook? Add what it made (results/) to your copy on GitHub first (Add file → Upload files), then run git pull in this terminal before the check.",
+  "t": "Codespaces : sur votre copie, cliquez sur Code → Codespaces et ouvrez votre codespace (ou Create codespace on main).\nPas encore de .venv dedans ? Faites d'abord l'étape « Installer les dépendances » du Démarrage.\nEnsuite, dans son terminal :\nsource .venv/bin/activate\npython check.py --milestone m1\nClic droit sur darsi-check.json dans la liste des fichiers → Download…, puis téléversez-le avec le lien de votre dépôt et le lien de votre notebook.\nVous avez utilisé Colab pour le notebook ? Ajoutez d'abord ce qu'il a produit (results/) à votre copie sur GitHub (Add file → Upload files), puis lancez git pull dans ce terminal avant la vérification."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "Milestone 2: Two-link kinematics and workspace safety guard\n\nImplement forward and inverse kinematics with noisy-encoder smoothing and workspace bounds.\n\nHand in: sim/kinematics.py, results/kinematics.json, and darsi-check.json that passes m2.",
+  "t": "Jalon 2 : Cinématique à deux segments et garde de sécurité de l'espace de travail\n\nImplémentez la cinématique directe et inverse avec lissage des encodeurs bruités et limites de l'espace de travail.\n\nÀ rendre : sim/kinematics.py, results/kinematics.json et un darsi-check.json qui valide m2."
+ },
+ "lessons.2.steps.2.task": {
+  "en": "In sim/kinematics.py, implement forward kinematics and inverse kinematics (both elbow-up and elbow-down postures) for the simulator's two-link arm, smooth noisy joint-encoder readings with a short moving window, enforce joint-angle limits and the reachable workspace ring (r_min to r_max), and cleanly reject unreachable targets without NaN or wild moves. Save test cases and error metrics in results/kinematics.json.",
+  "t": "Dans sim/kinematics.py, implémentez la cinématique directe et la cinématique inverse (postures coude en haut et coude en bas) du bras à deux segments du simulateur, lissez les lectures bruitées des encodeurs d'articulation avec une courte fenêtre glissante, imposez les limites d'angle des articulations et l'anneau atteignable de l'espace de travail (r_min à r_max), et rejetez proprement les cibles inatteignables, sans NaN ni mouvement brusque. Enregistrez les cas de test et les mesures d'erreur dans results/kinematics.json."
+ },
+ "lessons.2.steps.2.deliverable": {
+  "en": "sim/kinematics.py, results/kinematics.json, and darsi-check.json that passes m2.",
+  "t": "sim/kinematics.py, results/kinematics.json et un darsi-check.json qui valide m2."
+ },
+ "lessons.2.steps.2.rubric.0.criterion": {
+  "en": "Forward and inverse kinematics agree within tolerance for both elbow-up and elbow-down postures",
+  "t": "Cinématique directe et inverse concordent dans la tolérance, coude en haut comme coude en bas"
+ },
+ "lessons.2.steps.2.rubric.1.criterion": {
+  "en": "Unreachable targets and out-of-range joint angles are rejected cleanly without NaN",
+  "t": "Les cibles inatteignables et les angles d'articulation hors limites sont rejetés proprement, sans NaN"
+ },
+ "lessons.2.steps.2.rubric.2.criterion": {
+  "en": "Noisy encoder readings are smoothed and I can explain why two IK postures exist",
+  "t": "Les lectures bruitées des encodeurs sont lissées et je peux expliquer pourquoi il existe deux postures de CI"
+ },
+ "lessons.2.steps.2.setup.0.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal, activate .venv and run the check:\n.venv\\Scripts\\activate\npython check.py --milestone m2\nIf PowerShell blocks activate, run this instead:\n.venv\\Scripts\\python check.py --milestone m2\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet, activez .venv et lancez la vérification :\n.venv\\Scripts\\activate\npython check.py --milestone m2\nSi PowerShell bloque activate, lancez plutôt :\n.venv\\Scripts\\python check.py --milestone m2\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.2.setup.1.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal:\nsource .venv/bin/activate\npython check.py --milestone m2\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet :\nsource .venv/bin/activate\npython check.py --milestone m2\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.2.setup.2.body": {
+  "en": "Codespaces: on your copy, press Code → Codespaces and open your codespace (or Create codespace on main).\nNo .venv in it yet? Do Starter's Install dependencies step first.\nThen, in its terminal:\nsource .venv/bin/activate\npython check.py --milestone m2\nRight-click darsi-check.json in the file list → Download…, then upload it with your repo link.\nUsed Colab? Add your updated sim/ and results/ files to your copy on GitHub first, then run git pull in this terminal before the check.",
+  "t": "Codespaces : sur votre copie, cliquez sur Code → Codespaces et ouvrez votre codespace (ou Create codespace on main).\nPas encore de .venv dedans ? Faites d'abord l'étape « Installer les dépendances » du Démarrage.\nEnsuite, dans son terminal :\nsource .venv/bin/activate\npython check.py --milestone m2\nClic droit sur darsi-check.json dans la liste des fichiers → Download…, puis téléversez-le avec le lien de votre dépôt.\nVous avez utilisé Colab ? Ajoutez d'abord vos fichiers sim/ et results/ mis à jour à votre copie sur GitHub, puis lancez git pull dans ce terminal avant la vérification."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Milestone 3: Occupancy-grid A* path planner with safety margin\n\nInflate obstacle boxes on a 2D occupancy grid and plan a collision-free path with A* and turn penalties.\n\nHand in: sim/planner.py, results/paths.json, figures/path_grid.png, and darsi-check.json that passes m3.",
+  "t": "Jalon 3 : Planificateur de chemin A* sur grille d'occupation avec marge de sécurité\n\nGonflez les boîtes d'obstacles sur une grille d'occupation 2D et planifiez un chemin sans collision avec A* et des pénalités de virage.\n\nÀ rendre : sim/planner.py, results/paths.json, figures/path_grid.png et un darsi-check.json qui valide m3."
+ },
+ "lessons.2.steps.3.task": {
+  "en": "In sim/planner.py, convert detected obstacle boxes (including sensor position noise) into a 2D occupancy grid inflated by a safety margin so the gripper and held item never clip corners. Implement A* search with an admissible distance heuristic and a turn penalty to generate a smooth, collision-free grasp-to-place path around the cup obstacle. Save planned paths and node-expansion counts (compared with BFS) in results/paths.json and save a plot as figures/path_grid.png.",
+  "t": "Dans sim/planner.py, convertissez les boîtes d'obstacles détectées (y compris le bruit de position des capteurs) en grille d'occupation 2D gonflée d'une marge de sécurité, pour que la pince et l'objet tenu n'accrochent jamais les coins. Implémentez une recherche A* avec une heuristique de distance admissible et une pénalité de virage pour générer un chemin fluide et sans collision de la saisie à la dépose autour de l'obstacle de la tasse. Enregistrez les chemins planifiés et le nombre de nœuds développés (comparé à BFS) dans results/paths.json et enregistrez un graphique dans figures/path_grid.png."
+ },
+ "lessons.2.steps.3.deliverable": {
+  "en": "sim/planner.py, results/paths.json, figures/path_grid.png, and darsi-check.json that passes m3.",
+  "t": "sim/planner.py, results/paths.json, figures/path_grid.png et un darsi-check.json qui valide m3."
+ },
+ "lessons.2.steps.3.rubric.0.criterion": {
+  "en": "Inflated safety margin keeps the path clear of obstacles even under sensor noise",
+  "t": "La marge de sécurité gonflée garde le chemin loin des obstacles, même avec le bruit des capteurs"
+ },
+ "lessons.2.steps.3.rubric.1.criterion": {
+  "en": "A* finds a collision-free path while expanding fewer grid cells than BFS",
+  "t": "A* trouve un chemin sans collision en développant moins de cases que BFS"
+ },
+ "lessons.2.steps.3.rubric.2.criterion": {
+  "en": "Turn penalty reduces sharp zigzags and the trade-off is explained in my own words",
+  "t": "La pénalité de virage réduit les zigzags brusques et le compromis est expliqué avec mes propres mots"
+ },
+ "lessons.2.steps.3.setup.0.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal, activate .venv and run the check:\n.venv\\Scripts\\activate\npython check.py --milestone m3\nIf PowerShell blocks activate, run this instead:\n.venv\\Scripts\\python check.py --milestone m3\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet, activez .venv et lancez la vérification :\n.venv\\Scripts\\activate\npython check.py --milestone m3\nSi PowerShell bloque activate, lancez plutôt :\n.venv\\Scripts\\python check.py --milestone m3\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.3.setup.1.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal:\nsource .venv/bin/activate\npython check.py --milestone m3\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet :\nsource .venv/bin/activate\npython check.py --milestone m3\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.3.setup.2.body": {
+  "en": "Codespaces: on your copy, press Code → Codespaces and open your codespace (or Create codespace on main).\nNo .venv in it yet? Do Starter's Install dependencies step first.\nThen, in its terminal:\nsource .venv/bin/activate\npython check.py --milestone m3\nRight-click darsi-check.json in the file list → Download…, then upload it with your repo link.\nUsed Colab? Add your updated sim/, results/ and figures/ files to your copy on GitHub first, then run git pull in this terminal before the check.",
+  "t": "Codespaces : sur votre copie, cliquez sur Code → Codespaces et ouvrez votre codespace (ou Create codespace on main).\nPas encore de .venv dedans ? Faites d'abord l'étape « Installer les dépendances » du Démarrage.\nEnsuite, dans son terminal :\nsource .venv/bin/activate\npython check.py --milestone m3\nClic droit sur darsi-check.json dans la liste des fichiers → Download…, puis téléversez-le avec le lien de votre dépôt.\nVous avez utilisé Colab ? Ajoutez d'abord vos fichiers sim/, results/ et figures/ mis à jour à votre copie sur GitHub, puis lancez git pull dans ce terminal avant la vérification."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Milestone 4: Simulated pick-and-place execution and progress check\n\nConnect the sense-plan-act loop in the simulator, log every step, export the HTML replay, and score frame-by-frame progress.\n\nHand in: sim/controller.py, logs/run.jsonl, results/progress.json, results/replay.html, and darsi-check.json that passes m4.",
+  "t": "Jalon 4 : Exécution simulée de la saisie-dépose et contrôle de progression\n\nReliez la boucle percevoir-planifier-agir dans le simulateur, journalisez chaque étape, exportez la relecture HTML et notez la progression image par image.\n\nÀ rendre : sim/controller.py, logs/run.jsonl, results/progress.json, results/replay.html et un darsi-check.json qui valide m4."
+ },
+ "lessons.2.steps.4.task": {
+  "en": "In sim/controller.py, wire the sense-plan-act loop in the 2D tabletop simulator: read noisy scene and joint sensors, plan waypoints with sim/planner.py, drive the arm with sim/kinematics.py to pick the banana, clear the cup obstacle and place it inside the bowl, record every step (timestamp, noisy reading, waypoint, joint angles, gripper state) in logs/run.jsonl, export results/replay.html with python -m sim.viewer, and score frame-by-frame task progress (0.0 to 1.0 across approach, grasp, lift-clear, transport and inside-bowl) in results/progress.json.",
+  "t": "Dans sim/controller.py, câblez la boucle percevoir-planifier-agir dans le simulateur de table 2D : lisez les capteurs bruités de la scène et des articulations, planifiez les points de passage avec sim/planner.py, pilotez le bras avec sim/kinematics.py pour saisir la banane, contourner l'obstacle de la tasse et la déposer dans le bol, enregistrez chaque étape (horodatage, lecture bruitée, point de passage, angles des articulations, état de la pince) dans logs/run.jsonl, exportez results/replay.html avec python -m sim.viewer, et notez la progression de la tâche image par image (de 0.0 à 1.0 sur approche, saisie, levée-dégagement, transport et dans le bol) dans results/progress.json."
+ },
+ "lessons.2.steps.4.deliverable": {
+  "en": "sim/controller.py, logs/run.jsonl, results/progress.json, results/replay.html, and darsi-check.json that passes m4.",
+  "t": "sim/controller.py, logs/run.jsonl, results/progress.json, results/replay.html et un darsi-check.json qui valide m4."
+ },
+ "lessons.2.steps.4.rubric.0.criterion": {
+  "en": "Sense-plan-act loop picks the item, clears the cup obstacle and places it inside the bowl under sensor noise",
+  "t": "La boucle percevoir-planifier-agir saisit l'objet, contourne l'obstacle de la tasse et le dépose dans le bol malgré le bruit des capteurs"
+ },
+ "lessons.2.steps.4.rubric.1.criterion": {
+  "en": "Every step is logged in logs/run.jsonl with timestamps, sensor readings and joint angles",
+  "t": "Chaque étape est journalisée dans logs/run.jsonl avec horodatages, lectures des capteurs et angles des articulations"
+ },
+ "lessons.2.steps.4.rubric.2.criterion": {
+  "en": "Frame-by-frame progress scores reflect each stage honestly, including partial or stalled runs",
+  "t": "Les notes de progression image par image reflètent honnêtement chaque phase, y compris les essais partiels ou bloqués"
+ },
+ "lessons.2.steps.4.rubric.3.criterion": {
+  "en": "Browser replay (results/replay.html) shows the full trajectory cleanly",
+  "t": "La relecture dans le navigateur (results/replay.html) montre clairement toute la trajectoire"
+ },
+ "lessons.2.steps.4.setup.0.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal, activate .venv and run the check:\n.venv\\Scripts\\activate\npython check.py --milestone m4\nIf PowerShell blocks activate, run this instead:\n.venv\\Scripts\\python check.py --milestone m4\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet, activez .venv et lancez la vérification :\n.venv\\Scripts\\activate\npython check.py --milestone m4\nSi PowerShell bloque activate, lancez plutôt :\n.venv\\Scripts\\python check.py --milestone m4\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.4.setup.1.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal:\nsource .venv/bin/activate\npython check.py --milestone m4\nUpload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet :\nsource .venv/bin/activate\npython check.py --milestone m4\nTéléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.4.setup.2.body": {
+  "en": "Codespaces: on your copy, press Code → Codespaces and open your codespace (or Create codespace on main).\nNo .venv in it yet? Do Starter's Install dependencies step first.\nThen, in its terminal:\nsource .venv/bin/activate\npython check.py --milestone m4\nRight-click darsi-check.json in the file list → Download…, then upload it with your repo link.\nUsed Colab? Add your updated sim/, logs/ and results/ files to your copy on GitHub first, then run git pull in this terminal before the check.",
+  "t": "Codespaces : sur votre copie, cliquez sur Code → Codespaces et ouvrez votre codespace (ou Create codespace on main).\nPas encore de .venv dedans ? Faites d'abord l'étape « Installer les dépendances » du Démarrage.\nEnsuite, dans son terminal :\nsource .venv/bin/activate\npython check.py --milestone m4\nClic droit sur darsi-check.json dans la liste des fichiers → Download…, puis téléversez-le avec le lien de votre dépôt.\nVous avez utilisé Colab ? Ajoutez d'abord vos fichiers sim/, logs/ et results/ mis à jour à votre copie sur GitHub, puis lancez git pull dans ce terminal avant la vérification."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "Milestone 5: Fault-injection safety audit, interlocks and v1.0 release\n\nEnforce e-stop and person-in-workspace interlocks, stop faulty ER outputs in CI tests, write SAFETY.md, and release v1.0.\n\nHand in: sim/safety.py, tests/test_safety.py, logs/safety_audit.jsonl, SAFETY.md, green Actions, v1.0, darsi-check.json that passes m5, and your explanation.",
+  "t": "Jalon 5 : Audit de sécurité par injection de fautes, verrouillages et publication v1.0\n\nImposez l'arrêt d'urgence et le verrouillage en cas de personne dans l'espace de travail, bloquez les sorties ER défectueuses dans les tests CI, écrivez SAFETY.md et publiez la v1.0.\n\nÀ rendre : sim/safety.py, tests/test_safety.py, logs/safety_audit.jsonl, SAFETY.md, Actions au vert, v1.0, un darsi-check.json qui valide m5 et votre explication."
+ },
+ "lessons.2.steps.5.task": {
+  "en": "In sim/safety.py and tests/test_safety.py, enforce an authoritative emergency stop (e_stop) and a person-in-workspace interlock (human_in_workspace) that halt the arm immediately, plus a verifier for faulty ER outputs (swapped [x, y] axes, obstacle-clipping trajectories, and coordinates outside 0–1000). Log every blocked move and reason in logs/safety_audit.jsonl, write SAFETY.md (human oversight, hands out of the workspace, simulation before hardware, USB-only power if an optional hobby servo is ever used), ensure GitHub Actions passes pytest and check.py, and tag release v1.0.",
+  "t": "Dans sim/safety.py et tests/test_safety.py, imposez un arrêt d'urgence prioritaire (e_stop) et un verrouillage en cas de personne dans l'espace de travail (human_in_workspace) qui arrêtent le bras immédiatement, ainsi qu'un vérificateur des sorties ER défectueuses (axes [x, y] inversés, trajectoires qui accrochent un obstacle et coordonnées hors de 0–1000). Journalisez chaque mouvement bloqué et sa raison dans logs/safety_audit.jsonl, écrivez SAFETY.md (supervision humaine, mains hors de l'espace de travail, simulation avant le matériel, alimentation USB uniquement si un servo de modélisme facultatif est un jour utilisé), assurez-vous que GitHub Actions réussit pytest et check.py, et créez la release v1.0."
+ },
+ "lessons.2.steps.5.deliverable": {
+  "en": "sim/safety.py, tests/test_safety.py, logs/safety_audit.jsonl, SAFETY.md, a green Actions run, v1.0, darsi-check.json that passes m5, and your explanation.",
+  "t": "sim/safety.py, tests/test_safety.py, logs/safety_audit.jsonl, SAFETY.md, une exécution Actions au vert, v1.0, un darsi-check.json qui valide m5 et votre explication."
+ },
+ "lessons.2.steps.5.rubric.0.criterion": {
+  "en": "Emergency stop and person-in-workspace interlock halt motion immediately in tests and audit logs",
+  "t": "L'arrêt d'urgence et le verrouillage en cas de personne dans l'espace de travail stoppent le mouvement immédiatement dans les tests et les journaux d'audit"
+ },
+ "lessons.2.steps.5.rubric.1.criterion": {
+  "en": "Swapped axes, obstacle-clipping trajectories and out-of-range points are blocked before motion",
+  "t": "Les axes inversés, les trajectoires qui accrochent un obstacle et les points hors limites sont bloqués avant tout mouvement"
+ },
+ "lessons.2.steps.5.rubric.2.criterion": {
+  "en": "SAFETY.md clearly states human oversight, workspace rules and simulation-first checks",
+  "t": "SAFETY.md énonce clairement la supervision humaine, les règles de l'espace de travail et les vérifications en simulation d'abord"
+ },
+ "lessons.2.steps.5.rubric.3.criterion": {
+  "en": "I can explain the whole pipeline and what each safety guard caught in my own words",
+  "t": "Je peux expliquer avec mes propres mots toute la chaîne et ce que chaque garde de sécurité a intercepté"
+ },
+ "lessons.2.steps.5.setup.0.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal, activate .venv and run the check:\n.venv\\Scripts\\activate\npython check.py --milestone m5\nIf PowerShell blocks activate, run this instead:\n.venv\\Scripts\\python check.py --milestone m5\nTag release v1.0 on GitHub, then upload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet, activez .venv et lancez la vérification :\n.venv\\Scripts\\activate\npython check.py --milestone m5\nSi PowerShell bloque activate, lancez plutôt :\n.venv\\Scripts\\python check.py --milestone m5\nCréez la release v1.0 sur GitHub, puis téléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.5.setup.1.body": {
+  "en": "Use the copy you made in Starter (https://github.com/<your-username>/robotics-capstone).\nIn the project terminal:\nsource .venv/bin/activate\npython check.py --milestone m5\nTag release v1.0 on GitHub, then upload the new darsi-check.json with your repo link.",
+  "t": "Utilisez la copie créée à l'étape Démarrage (https://github.com/<your-username>/robotics-capstone).\nDans le terminal du projet :\nsource .venv/bin/activate\npython check.py --milestone m5\nCréez la release v1.0 sur GitHub, puis téléversez le nouveau darsi-check.json avec le lien de votre dépôt."
+ },
+ "lessons.2.steps.5.setup.2.body": {
+  "en": "Codespaces: on your copy, press Code → Codespaces and open your codespace (or Create codespace on main).\nNo .venv in it yet? Do Starter's Install dependencies step first.\nThen, in its terminal:\nsource .venv/bin/activate\npython check.py --milestone m5\nRight-click darsi-check.json in the file list → Download…, tag release v1.0 on GitHub, then upload darsi-check.json with your repo link.\nUsed Colab? Add your updated sim/, tests/, logs/ and SAFETY.md files to your copy on GitHub first, then run git pull in this terminal before the check.",
+  "t": "Codespaces : sur votre copie, cliquez sur Code → Codespaces et ouvrez votre codespace (ou Create codespace on main).\nPas encore de .venv dedans ? Faites d'abord l'étape « Installer les dépendances » du Démarrage.\nEnsuite, dans son terminal :\nsource .venv/bin/activate\npython check.py --milestone m5\nClic droit sur darsi-check.json dans la liste des fichiers → Download…, créez la release v1.0 sur GitHub, puis téléversez darsi-check.json avec le lien de votre dépôt.\nVous avez utilisé Colab ? Ajoutez d'abord vos fichiers sim/, tests/, logs/ et SAFETY.md mis à jour à votre copie sur GitHub, puis lancez git pull dans ce terminal avant la vérification."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "3. Project submission",
+  "t": "3. Envoi du projet"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "Final stage: hand in evidence",
+  "t": "Dernière étape : rendre les preuves"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "Hand in evidence for each milestone.",
+  "t": "Rendez les preuves de chaque jalon."
+ },
+ "lessons.2.slides.1.title": {
+  "en": "You will",
+  "t": "Vous allez"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Hand in each milestone with its evidence",
+   "Show that darsi-check.json passes it",
+   "Explain your work in your own words",
+   "Get the decision from your teacher or the Darsi team"
+  ],
+  "t": [
+   "Rendre chaque jalon avec ses preuves",
+   "Montrer que darsi-check.json le valide",
+   "Expliquer votre travail avec vos propres mots",
+   "Recevoir la décision de votre enseignant ou de l'équipe Darsi"
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Do this",
+  "t": "À faire"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "Paste your GitHub repo URL",
+   "Upload darsi-check.json",
+   "Explain in your own words",
+   "Add the notebook link (m1); tag v1.0 before m5"
+  ],
+  "t": [
+   "Collez l'URL de votre dépôt GitHub",
+   "Téléversez darsi-check.json",
+   "Expliquez avec vos propres mots",
+   "Ajoutez le lien du notebook (m1) ; créez la v1.0 avant m5"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Check yourself",
+  "t": "Vérifiez-vous"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Does darsi-check.json pass the milestone I’m sending?",
+   "Which milestone do I send next?"
+  ],
+  "t": [
+   "darsi-check.json valide-t-il le jalon que j'envoie ?",
+   "Quel jalon dois-je envoyer ensuite ?"
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Before you go",
+  "t": "Avant de partir"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "One sentence: what this stage asked me to understand or do."
+  ],
+  "t": [
+   "Une phrase : ce que cette étape m'a demandé de comprendre ou de faire."
+  ]
+ },
+ "lessons.2.slides.4.narration": {
+  "en": "Three stages. Real project.",
+  "t": "Trois étapes. Un vrai projet."
+ }
+}

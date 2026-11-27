@@ -27,5 +27,7 @@ export const CATEGORIES: { id: CategoryId; track: Track; name: LocalStr }[] = [
   { id: "ds-explore", track: "data-science", name: { en: "Describing and exploring data", ar: "وصف البيانات واستكشافها" } },
   { id: "ds-models", track: "data-science", name: { en: "Samples, models and evidence", ar: "العيّنات والنماذج والأدلة" } },
   { id: "aisec-models", track: "aisec", name: { en: "Protecting models and data", ar: "حماية النماذج والبيانات" } },
+  { id: "rob-motion", track: "robotics", name: { en: "Robots and motion", ar: "الروبوتات والحركة" } },
+  { id: "rob-perception", track: "robotics", name: { en: "Robot perception and planning", ar: "إدراك الروبوت والتخطيط" } },
 ];
 export const categoryOf = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)!;

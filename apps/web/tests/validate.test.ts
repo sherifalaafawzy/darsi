@@ -206,11 +206,11 @@ describe("validateUnit", () => {
 });
 
 describe("capstone fields", () => {
-  const caps = ["agents", "ai", "aisec", "code", "cyber", "data", "ds", "iot", "opt"].map((t) => JSON.parse(readFileSync(join(__dirname, `../../../content/units/${t}-capstone.json`), "utf8")) as AnyObj);
+  const caps = ["agents", "ai", "aisec", "code", "cyber", "data", "ds", "iot", "opt", "robotics"].map((t) => JSON.parse(readFileSync(join(__dirname, `../../../content/units/${t}-capstone.json`), "utf8")) as AnyObj);
   const cap = () => structuredClone(caps[1]);
   const proj = (u: AnyObj) => stepOf(u, "project");
 
-  it("accepts all nine capstone units with no errors", () => {
+  it("accepts all ten capstone units with no errors", () => {
     for (const u of caps) expect(errs(u), u.id).toEqual([]);
   });
 

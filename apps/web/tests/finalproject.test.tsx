@@ -39,7 +39,7 @@ const CONTENT = {
   loadCatalog: async () => ({ version: 1, units: [{ id: "ai-s3", title: { en: "Train your own model" } }] }) as never,
   loadUnit: async () => JSON.parse(readFileSync(join(__dirname, "../../../content/units/ai-s3.json"), "utf8")) as Unit,
 };
-const TRACKS = ["agents", "ai", "aisec", "code", "cyber", "data", "ds", "iot", "opt"];
+const TRACKS = ["agents", "ai", "aisec", "code", "cyber", "data", "ds", "iot", "opt", "robotics"];
 const unit = (t: string) => JSON.parse(readFileSync(join(__dirname, `../../../content/units/${t}-s3.json`), "utf8")) as Unit;
 
 const capstone = (t: string) => JSON.parse(readFileSync(join(__dirname, `../../../content/units/${t}-capstone.json`), "utf8")) as Unit;
