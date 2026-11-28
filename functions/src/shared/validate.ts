@@ -49,7 +49,7 @@ export const SLIDE_LAYOUTS = ["title", "bullets", "activity", "questions", "exit
 export const KIT_KINDS = ["slides", "lesson-plan", "worksheet", "video"] as const;
 export const KIT_FORMATS = ["pdf", "pptx", "mp4"] as const;
 /** Firestore keeps a draft in one document (1 MiB); the brand book's budget is 300 KB per lesson. */
-export const MAX_UNIT_BYTES = 600_000;
+export const MAX_UNIT_BYTES = 900_000;
 export const MAX_LESSON_BYTES = 300_000;
 export const UNIT_ID = /^[a-z0-9][a-z0-9-]{1,39}$/;
 export const STEP_ID = /^[A-Za-z0-9_-]{1,40}$/;

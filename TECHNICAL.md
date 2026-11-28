@@ -438,7 +438,7 @@ units/{unitId}              owner ("public" | orgId), title {en, ar}, track, lev
                             published {version, rev, at, by, entry (its catalog.json entry)} | null   ← published: functions only
                             lastVersion (the version counter, kept through an unpublish)   ← functions only
                             same {version, rev} | absent   ← the editor: draft rev `rev` holds exactly published `version`
-unitDrafts/{unitId}         owner, rev, unit (the whole draft Unit, ≤ 600 KB)   ← the course editor; lists never read it
+unitDrafts/{unitId}         owner, rev, unit (the whole draft Unit, ≤ 900 KB)   ← the course editor; lists never read it
 config/settings             tracks [TrackDef], rev, updatedAt, updatedBy   ← saveSettings
                             languages [LanguageDef: code, native, english, dir, numerals, version]   ← publishLanguage
                                                                  (each writer merges its own part; platform admins read)
@@ -1402,7 +1402,7 @@ The course editor lets **platform admins publish units for everyone** (guests in
 - Step ids (`choice1`, `video2`, …) only need to be unique within a lesson.
 
 **Validation** (`apps/web/src/content/validate.ts`): pure, dependency-free, and takes `unknown`, so pasted JSON can't crash it.
-- **Errors** block publishing. They are everything that would crash a lesson or leave it stuck: an answer missing from the options, fill-in blanks that aren't numbered 0…n-1 or whose answers aren't each once in the word bank, hotspots outside the stage, unsafe media links (only `https:`, `/media/` and `/kits/`), duplicate ids, a lesson over 300 KB or a unit over 600 KB.
+- **Errors** block publishing. They are everything that would crash a lesson or leave it stuck: an answer missing from the options, fill-in blanks that aren't numbered 0…n-1 or whose answers aren't each once in the word bank, hotspots outside the stage, unsafe media links (only `https:`, `/media/` and `/kits/`), duplicate ids, a lesson over 300 KB or a unit over 900 KB.
 - **Warnings** don't block: a missing translation (`missingLang`, for Arabic or the languages the editor shows), unknown competency codes, no slides.
 - **Track and level:** with the `tracks` option (track id → number of levels), the track must be one platform admins set up and the level must be one it has. Without it, any well-formed id (`[a-z][a-z0-9-]{1,23}`) and levels 1–12 pass. The editor and `publishUnit` both pass the saved tracks.
 - `functions/scripts/copy-shared.mjs` (npm `prebuild` in `functions/`) copies `types.ts`, `validate.ts`, `tracks.ts`, `languages.ts`, `robot.ts`, `runtimes.ts`, `capstone.ts`, `orgCourses.ts` and `sites.ts` from `apps/web/src/content/` into `functions/src/shared/`, and writes `labs.ts` (every Labs app id, from the `meta.ts` files) for `collect`. The copies are committed, and a functions test fails if they drift from the web source.
