@@ -69,7 +69,7 @@ export function plan(g: Grid, algo: Algo, margin = false): Plan {
 }
 
 const walls = (rows: string[]): Cell[] => rows.flatMap((r, y) => [...r].flatMap((ch, x) => (ch === "#" ? [{ x, y }] : [])));
-/** Three maps: a classroom, a warehouse with shelves, and a maze-like corridor. */
+/** Five maps: a classroom, a warehouse with shelves, a maze-like corridor, an open hall and a maze. */
 export const MAPS: Grid[] = [
   { w: 12, h: 8, start: { x: 0, y: 7 }, goal: { x: 11, y: 0 }, walls: walls([
     "............",
@@ -98,4 +98,37 @@ export const MAPS: Grid[] = [
     "...#...#..#.",
     "...#......#.",
     "...#........"]) },
+  { w: 14, h: 9, start: { x: 0, y: 4 }, goal: { x: 13, y: 4 }, walls: walls([
+    "..............",
+    "..............",
+    "......#.......",
+    "......#.......",
+    "......#.......",
+    "..............",
+    "..............",
+    "..............",
+    ".............."]) },
+  { w: 13, h: 9, start: { x: 0, y: 0 }, goal: { x: 12, y: 8 }, walls: walls([
+    ".#.....#.....",
+    ".#.###.#.###.",
+    ".#.#...#...#.",
+    ".#.#.#####.#.",
+    "...#.....#.#.",
+    "####.###.#.#.",
+    "...#...#...#.",
+    ".#.###.#####.",
+    ".#.....#....."]) },
 ];
+
+/* ---------- challenges ---------- */
+/** "Half the work": the open hall, where A* explores at most half the squares breadth-first search does. */
+export const HALL = 3;
+export const MAZE = 4;
+export function saves(g: Grid): { bfs: number; astar: number; half: boolean } {
+  const b = plan(g, "bfs").explored.length, a = plan(g, "astar").explored.length;
+  return { bfs: b, astar: a, half: a * 2 <= b };
+}
+/** "The long way round": walls added to the classroom so the shortest path is at least this many moves (it is 18). */
+export const DETOUR_MIN = 24;
+export const detour = (p: Plan) => !!p.path && p.path.length - 1 >= DETOUR_MIN;
+

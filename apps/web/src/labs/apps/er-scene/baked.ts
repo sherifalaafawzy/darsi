@@ -4,7 +4,10 @@
  * against TRUTH (points on their object, boxes over 50% overlap, a trajectory that misses the cup, the right object and
  * progress) and reviewed before it was baked in. The lab never calls a model. `raw` is the model's own text.
  * Review notes: it called the cup "mug" (same object); in frame 3 its reason says "preparing to pick it up" though the
- * banana is already lifted: the verdict is right but the reason is wrong, a useful example of checking a model.
+ * banana is already lifted: the verdict is right but the reason is wrong, a useful example of checking a model (the lab's
+ * "Check the model" mission asks the learner to find it).
+ * Nov 2026: the scene was redrawn with shading, shadows and a realistic banana, keeping every object inside the same
+ * TRUTH box, so these answers still describe where everything is; the model was not asked again about the new drawing.
  */
 import type { Box, ObjId, Progress, YX } from "./model";
 export const BAKED: {
