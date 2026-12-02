@@ -1,0 +1,1906 @@
+{
+ "title": {
+  "en": "Data and the network",
+  "t": "Données et le réseau"
+ },
+ "summary": {
+  "en": "Give your app one source of truth, so every screen shows the same, latest data, and call a server asynchronously, showing honest loading, empty, error and data states with a timeout and retry. Keep each piece of data where it survives what it must, from process death to a new phone, and design an outbox and a version-checked sync that loses nobody's change, with Python on your phone for each rule and Flutter for your project. Before this: “Your first app: screens and state” (Programming, university).",
+  "t": "Donnez à votre application une seule source de vérité, pour que chaque écran affiche les mêmes données, les plus récentes, et appelez un serveur de façon asynchrone, en montrant des états honnêtes de chargement, vide, erreur et données, avec un délai d’attente et une nouvelle tentative. Conservez chaque donnée là où elle survit à ce qu’elle doit, de la mort du processus à un nouveau téléphone, et concevez une boîte d’envoi et une synchronisation contrôlée par version qui ne perd la modification de personne, avec Python sur votre téléphone pour chaque règle et Flutter pour votre projet. Avant ceci : « Votre première application : écrans et état » (Programmation, université)."
+ },
+ "lessons.0.title": {
+  "en": "One source of truth",
+  "t": "Une seule source de vérité"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Find two screens in an app you use that disagree after a change, and guess which one is drawing an old copy.",
+  "t": "Trouvez deux écrans dans une application que vous utilisez qui ne sont plus d’accord après un changement, et devinez lequel dessine une ancienne copie."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "A whiteboard and a marker",
+   "Paper and pens for three copiers",
+   "A phone with Darsi, for the lab"
+  ],
+  "t": [
+   "Un tableau blanc et un feutre",
+   "Du papier et des stylos pour trois copistes",
+   "Un téléphone avec Darsi, pour le labo"
+  ]
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Regarder"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "One source of truth",
+  "t": "Une seule source de vérité"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Which screen is right?",
+  "t": "Quel écran a raison ?"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "One notice board",
+  "t": "Un seul tableau d’affichage"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "Copies or one repository",
+  "t": "Des copies ou un seul repository"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Where else it happens",
+  "t": "Où cela arrive ailleurs"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "À retenir et à essayer"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "A timetable app keeps today's lectures on its Home screen and a separate copy on its Week screen. You move a lecture to eleven o'clock on the Week screen. What does Home show?",
+  "t": "Une application d’emploi du temps garde les cours d’aujourd’hui sur son écran Accueil et une copie séparée sur son écran Semaine. Vous déplacez un cours à onze heures sur l’écran Semaine. Que montre Accueil ?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "Eleven o'clock, because it's the same data",
+  "t": "Onze heures, parce que ce sont les mêmes données"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "Nothing: the Home screen crashes",
+  "t": "Rien : l’écran Accueil plante"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "The old time, until something reloads it",
+  "t": "L’ancienne heure, jusqu’à ce que quelque chose le recharge"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "The old time. It was the same data once, then it was copied, and copies don't hear about each other's changes. That's the usual wrong idea: “same data” means one owner, not two copies.",
+  "t": "L’ancienne heure. C’étaient les mêmes données une fois, puis elles ont été copiées, et les copies n’entendent pas les changements des unes et des autres. C’est l’idée fausse habituelle : « les mêmes données » signifie un seul propriétaire, pas deux copies."
+ },
+ "lessons.0.steps.0.transcript": {
+  "en": "On the list, family seven has three boxes. You open it, change three to four, and save. Back on the list: still three, until you restart the app. Which screen is telling the truth? Today: how to give each kind of data one owner, so every screen shows the same, latest data, and what goes wrong when each screen keeps its own copy. Think of the faculty notice board. Students photograph it, and when the board changes, every photo is out of date. The board is the single source of truth. The clerk who changes the board is the repository. Notes go up to the clerk, and everyone reads the board. That is unidirectional data flow: events go up, and state flows down. Now look at the app. With two copies, the details screen shows 4 and the list still shows 3. Restarting seems to fix it, but only because both screens load again, and the next edit brings the bug back. With one repository, details sends the save up, the repository holds 4, and both screens draw 4. Two copies become one. Three edits in a row, 4, then 5, then 2, stay consistent on both screens. So details was right; the list was drawing its own old copy. Give each kind of data one owner. Text you are still typing belongs to that screen until you press Save. In Flutter, screens listen to a ChangeNotifier and redraw when it changes. Quick check! A timetable app keeps today's lectures on Home, and a separate copy on Week. You move a lecture to eleven o'clock on the Week screen. What does Home show? The old time, until something reloads it. It was the same data once, then it was copied, and copies do not hear about each other's changes. Same data means one owner, not two copies. Remember: give each kind of data one owner, send events up, and draw the state that flows down. Screens never talk sideways, and then every screen shows the same, latest data. Try it yourself: in Darsi's lab, choose Each screen keeps a copy, save 4, and watch the list stay at 3; then choose One repository and save 4, 5 and 2. After that, find two screens in an app you use that disagree after a change.",
+  "t": "Sur la liste, la famille sept a trois boîtes. Vous l’ouvrez, vous changez trois en quatre, et vous enregistrez. De retour sur la liste : toujours trois, jusqu’à ce que vous relanciez l’application. Quel écran dit la vérité ? Aujourd’hui : comment donner à chaque type de données un seul propriétaire, pour que chaque écran montre les mêmes données, les plus récentes, et ce qui cloche quand chaque écran garde sa propre copie. Pensez au tableau d’affichage de la faculté. Les étudiants le photographient, et quand le tableau change, chaque photo est périmée. Le tableau est l’unique source de vérité. L’employé qui change le tableau est le repository. Les notes montent vers l’employé, et tout le monde lit le tableau. C’est le flux de données unidirectionnel : les événements montent, et l’état descend. Regardez maintenant l’application. Avec deux copies, l’écran des détails montre 4 et la liste montre encore 3. Relancer semble corriger cela, mais seulement parce que les deux écrans se rechargent, et la modification suivante ramène le bogue. Avec un seul repository, les détails envoient l’enregistrement vers le haut, le repository détient 4, et les deux écrans dessinent 4. Deux copies n’en font plus qu’une. Trois modifications d’affilée, 4, puis 5, puis 2, restent cohérentes sur les deux écrans. Donc les détails avaient raison ; la liste dessinait sa propre ancienne copie. Donnez à chaque type de données un seul propriétaire. Le texte que vous êtes encore en train de taper appartient à cet écran jusqu’à ce que vous appuyiez sur Enregistrer. En Flutter, les écrans écoutent un ChangeNotifier et redessinent quand il change. Vérification rapide ! Une application d’emploi du temps garde les cours d’aujourd’hui sur Accueil, et une copie séparée sur Semaine. Vous déplacez un cours à onze heures sur l’écran Semaine. Que montre Accueil ? L’ancienne heure, jusqu’à ce que quelque chose le recharge. C’étaient les mêmes données une fois, puis elles ont été copiées, et les copies n’entendent pas les changements des unes et des autres. « Les mêmes données » signifie un seul propriétaire, pas deux copies. Retenez : donnez à chaque type de données un seul propriétaire, envoyez les événements vers le haut, et dessinez l’état qui descend. Les écrans ne se parlent jamais entre eux, et alors chaque écran montre les mêmes données, les plus récentes. Essayez vous-même : dans le labo de Darsi, choisissez Chaque écran garde une copie, enregistrez 4, et regardez la liste rester à 3 ; puis choisissez Un repository et enregistrez 4, 5 et 2. Ensuite, trouvez deux écrans dans une application que vous utilisez qui ne sont plus d’accord après un changement."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lire"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Give each kind of data one owner",
+  "t": "Donnez à chaque type de données un seul propriétaire"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "When two screens show the same data, it's tempting to let each keep its own copy. The details screen loads family 7 as {7: 3}, the list loads its own {7: 3}, and all looks fine until someone edits. Save 4 on the details screen and it shows 4, while the list still shows 3: two copies, one of them stale. Restarting the app seems to fix it, but only because both screens load again; the next edit brings the bug back.\n\nThe cure is a single source of truth: one place owns each piece of data, every screen reads it from there, and every change goes through it. In an app, that place is a repository: the part of the data layer that owns one kind of data, such as families or deliveries, and hides where it comes from (a database on the phone, a server, or both).\n\nA repository works with unidirectional data flow. Events go up: the details screen doesn't change the list, it sends save(7, 4) to the repository. State flows down: the repository now holds {7: 4}, and both screens redraw 4. Copies of family 7 drop from 2 to 1, and three edits in a row (4, then 5, then 2) stay consistent on both screens. Screens never talk sideways.\n\nSo each layer has one job: the UI layer draws state and sends events; the data layer owns the data and decides how it changes. Not every value on a screen is a second copy, though: text you're still typing in a form belongs to that screen until you press Save. In Flutter, a repository is often a ChangeNotifier or ValueNotifier that screens listen to, so they redraw when it changes.",
+  "t": "Quand deux écrans affichent les mêmes données, on est tenté de laisser chacun garder sa propre copie. L’écran de détails charge la famille 7 comme {7: 3}, la liste charge la sienne {7: 3}, et tout a l’air bien jusqu’à ce que quelqu’un modifie. Enregistrez 4 sur l’écran de détails et il affiche 4, tandis que la liste affiche encore 3 : deux copies, l’une d’elles périmée. Relancer l’application semble corriger le problème, mais seulement parce que les deux écrans rechargent ; la modification suivante ramène le bogue.\n\nLe remède est une seule source de vérité : un seul endroit possède chaque donnée, chaque écran la lit depuis là, et chaque changement y passe. Dans une application, cet endroit est un repository : la partie de la couche de données qui possède un type de données, comme les familles ou les livraisons, et cache d’où elles viennent (une base de données sur le téléphone, un serveur, ou les deux).\n\nUn repository fonctionne avec un flux de données unidirectionnel. Les événements montent : l’écran de détails ne change pas la liste, il envoie save(7, 4) au repository. L’état descend : le repository tient maintenant {7: 4}, et les deux écrans redessinent 4. Les copies de la famille 7 passent de 2 à 1, et trois modifications de suite (4, puis 5, puis 2) restent cohérentes sur les deux écrans. Les écrans ne se parlent jamais de côté.\n\nChaque couche a donc un seul travail : la couche d’interface dessine l’état et envoie les événements ; la couche de données possède les données et décide comment elles changent. Toute valeur à l’écran n’est pas pour autant une deuxième copie : le texte que vous êtes encore en train de taper dans un formulaire appartient à cet écran jusqu’à ce que vous appuyiez sur Enregistrer. En Flutter, un repository est souvent un ChangeNotifier ou un ValueNotifier que les écrans écoutent, pour qu’ils redessinent quand il change."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Single source of truth",
+  "t": "Source unique de vérité"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "One place that owns each piece of data; every screen reads it from there and every change goes through it.",
+  "t": "Un seul endroit qui possède chaque donnée ; chaque écran la lit depuis là et chaque changement y passe."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Repository",
+  "t": "Repository"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "The part of the data layer that owns one kind of data (families, deliveries), hides where it comes from (a database, a server) and offers it to screens.",
+  "t": "La partie de la couche de données qui possède un type de données (familles, livraisons), cache d’où elles viennent (une base de données, un serveur) et les offre aux écrans."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Unidirectional data flow",
+  "t": "Flux de données unidirectionnel"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "Events go up from screens to the repository and state flows down from it to the screens, never sideways from screen to screen.",
+  "t": "Les événements montent des écrans vers le repository et l’état descend de celui-ci vers les écrans, jamais de côté d’un écran à l’autre."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "After saving four on the details screen, the list still says three until you restart. Which screen is telling the truth?",
+  "t": "Après avoir enregistré quatre sur l’écran de détails, la liste dit encore trois jusqu’à ce que vous relanciez. Quel écran dit la vérité ?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "The list, because it loaded first",
+  "t": "La liste, parce qu’elle a chargé la première"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "Details: the list draws a stale copy",
+  "t": "Les détails : la liste dessine une copie périmée"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "Neither: only the server knows",
+  "t": "Ni l’un ni l’autre : seul le serveur sait"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "The save changed the details screen's data; the list drew a copy nobody updated. Restarting only hid the bug, because both screens loaded again.",
+  "t": "L’enregistrement a changé les données de l’écran de détails ; la liste a dessiné une copie que personne n’a mise à jour. Relancer n’a fait que cacher le bogue, parce que les deux écrans ont rechargé."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "Match each part of the app to its job.",
+  "t": "Associez chaque partie de l’application à son travail."
+ },
+ "lessons.0.steps.3.pairs.0.left": {
+  "en": "UI layer",
+  "t": "Couche d’interface"
+ },
+ "lessons.0.steps.3.pairs.0.right": {
+  "en": "Draws state and sends events",
+  "t": "Dessine l’état et envoie les événements"
+ },
+ "lessons.0.steps.3.pairs.1.left": {
+  "en": "Repository",
+  "t": "Repository"
+ },
+ "lessons.0.steps.3.pairs.1.right": {
+  "en": "Owns one kind of data and hides where it comes from",
+  "t": "Possède un type de données et cache d’où elles viennent"
+ },
+ "lessons.0.steps.3.pairs.2.left": {
+  "en": "Event",
+  "t": "Événement"
+ },
+ "lessons.0.steps.3.pairs.2.right": {
+  "en": "A request to change data, sent up",
+  "t": "Une demande de changer des données, envoyée vers le haut"
+ },
+ "lessons.0.steps.3.pairs.3.left": {
+  "en": "State",
+  "t": "État"
+ },
+ "lessons.0.steps.3.pairs.3.right": {
+  "en": "The data screens draw, flowing down",
+  "t": "Les données que les écrans dessinent, qui descendent"
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "Each part has one job, so each piece of data has one owner: screens draw and ask, and the repository owns the data and changes it.",
+  "t": "Chaque partie a un seul travail, donc chaque donnée a un seul propriétaire : les écrans dessinent et demandent, et le repository possède les données et les change."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "After save(7, 4) both screens should show 4 boxes, but the list shows 3. Exactly one line is wrong: find it and fix it so both lines print 4.",
+  "t": "Après save(7, 4), les deux écrans devraient afficher 4 cases, mais la liste en affiche 3. Exactement une ligne est fausse : trouvez-la et corrigez-la pour que les deux lignes affichent 4."
+ },
+ "lessons.0.steps.4.tests.0.hint": {
+  "en": "The list must read the repository itself, not a copy of it.",
+  "t": "La liste doit lire le repository lui-même, pas une copie de celui-ci."
+ },
+ "lessons.0.steps.4.hints.0": {
+  "en": "Run it first: which screen prints 3? Look at the line that makes that screen's data.",
+  "t": "Exécutez d’abord : quel écran affiche 3 ? Regardez la ligne qui crée les données de cet écran."
+ },
+ "lessons.0.steps.4.hints.1": {
+  "en": "dict(store) builds a second, separate dictionary. Make list_data point at store itself.",
+  "t": "dict(store) construit un deuxième dictionnaire, distinct. Faites pointer list_data vers store lui-même."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "The fix is list_data = store: read the repository, don't copy it. dict(store) makes a second, separate dictionary, so the list screen drew a copy that the save never touched. Real screens listen to the repository (a stream or a notifier) and redraw when it changes; here both names simply point at one dictionary.",
+  "t": "La correction est list_data = store : lisez le repository, ne le copiez pas. dict(store) crée un deuxième dictionnaire, distinct, donc l’écran de la liste a dessiné une copie que l’enregistrement n’a jamais touchée. Les vrais écrans écoutent le repository (un flux ou un notifier) et redessinent quand il change ; ici les deux noms pointent simplement vers un seul dictionnaire."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Keeping a copy of the data in each screen is fine as long as you reload when they disagree.",
+  "t": "Garder une copie des données dans chaque écran convient, tant que vous rechargez quand ils ne sont plus d’accord."
+ },
+ "lessons.0.steps.5.explain": {
+  "en": "Nobody knows when they disagree; the user sees the stale copy first. One owner removes the problem instead of patching it.",
+  "t": "Personne ne sait quand ils ne sont plus d’accord ; l’utilisateur voit d’abord la copie périmée. Un seul propriétaire supprime le problème au lieu de le rapiécer."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Try it: choose “Each screen keeps a copy”, open “Details” and press “Save 4”, and watch “List”, “Details” and the stale badge; then press “Restart app”. Now choose “One repository”, press “Save 4”, “Save 5” and “Save 2”, and watch both screens and “Copies of family 7”.",
+  "t": "Essayez : choisissez « Chaque écran garde une copie », ouvrez « Détails » et appuyez sur « Enregistrer 4 », et observez « Liste », « Détails » et le badge périmé ; puis appuyez sur « Relancer l’application ». Maintenant choisissez « Un seul repository », appuyez sur « Enregistrer 4 », « Enregistrer 5 » et « Enregistrer 2 », et observez les deux écrans et « Copies de la famille 7 »."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "Your faculty library's app shows Available: 2 in the search list and Available: 1 on the book's page after you borrow a copy. Two students walk to the shelf for the last copy. What's the fix?",
+  "t": "L’application de la bibliothèque de votre faculté affiche Disponible : 2 dans la liste de recherche et Disponible : 1 sur la page du livre après que vous avez emprunté un exemplaire. Deux étudiants se rendent à l’étagère pour le dernier exemplaire. Quelle est la correction ?"
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "Reload the search list every five seconds to catch up",
+  "t": "Recharger la liste de recherche toutes les cinq secondes pour rattraper"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "Both screens read one repository, and borrowing goes through it",
+  "t": "Les deux écrans lisent un seul repository, et l’emprunt y passe"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "Hide the count on the search list so nobody is misled",
+  "t": "Cacher le nombre dans la liste de recherche pour que personne ne soit induit en erreur"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "One repository owns the count and every borrowing goes through it, so both screens show 1 at once. Reloading wastes data and is still wrong between reloads; hiding the count loses useful information.",
+  "t": "Un seul repository possède le nombre et chaque emprunt y passe, donc les deux écrans affichent 1 en même temps. Recharger gaspille des données et reste faux entre les rechargements ; cacher le nombre fait perdre une information utile."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Where in the app you built in “Your first app: screens and state” do two places keep the same data? What would one repository change?",
+  "t": "Où, dans l’application que vous avez construite dans « Votre première application : écrans et état », deux endroits gardent les mêmes données ? Que changerait un seul repository ?"
+ },
+ "lessons.0.steps.8.placeholder": {
+  "en": "For example: “My list and details screens each held the chores list; with one repository, ticking Done shows on both at once.”",
+  "t": "Par exemple : « Mes écrans de liste et de détails tenaient chacun la liste des tâches ; avec un seul repository, cocher Terminé s’affiche sur les deux en même temps. »"
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "Project: One repository",
+  "t": "Projet : Un seul repository"
+ },
+ "lessons.0.steps.9.task": {
+  "en": "Milestone 1 of your final project, “An app that works without signal”. Move your app's records into one repository class (a ChangeNotifier or ValueNotifier, as in Flutter's architecture guide). Screens listen to it and call its methods; nothing else holds a copy. Add a unit test that calls save() and checks that every reader sees the new value.",
+  "t": "Étape 1 de votre projet final, « Une application qui fonctionne sans signal ». Déplacez les enregistrements de votre application dans une classe repository (un ChangeNotifier ou un ValueNotifier, comme dans le guide d’architecture de Flutter). Les écrans l’écoutent et appellent ses méthodes ; rien d’autre ne tient une copie. Ajoutez un test unitaire qui appelle save() et vérifie que chaque lecteur voit la nouvelle valeur."
+ },
+ "lessons.0.steps.9.deliverable": {
+  "en": "The code, the test, and a diagram in the README: screens → events → repository → state → screens.",
+  "t": "Le code, le test, et un schéma dans le README : écrans → événements → repository → état → écrans."
+ },
+ "lessons.0.steps.9.rubric.0.criterion": {
+  "en": "I can: find duplicated copies of data and remove them.",
+  "t": "Je peux : trouver les copies en double des données et les supprimer."
+ },
+ "lessons.0.steps.9.rubric.1.criterion": {
+  "en": "I can: route every change through one repository.",
+  "t": "Je peux : faire passer chaque changement par un seul repository."
+ },
+ "lessons.0.steps.9.rubric.2.criterion": {
+  "en": "I can: test that every screen sees a change.",
+  "t": "Je peux : tester que chaque écran voit un changement."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "One source of truth",
+  "t": "Une seule source de vérité"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "Programming · Level 4 · Lesson 1",
+  "t": "Programmation, niveau 4, leçon 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "You change three boxes to four and save, but the list still says three. Which screen is telling the truth?",
+  "t": "Vous changez trois cases en quatre et vous enregistrez, mais la liste dit encore trois. Quel écran dit la vérité ?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Dans cette leçon, vous allez"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Find copies of data that make screens go stale.",
+   "Make every screen read one repository.",
+   "Say what the UI and data layers own."
+  ],
+  "t": [
+   "Trouver les copies de données qui rendent les écrans périmés.",
+   "Faire lire un seul repository à chaque écran.",
+   "Dire ce que possèdent les couches d’interface et de données."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Idées clés"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "One owner for each kind of data.",
+   "Events up, state down.",
+   "Copies go stale; one source doesn't."
+  ],
+  "t": [
+   "Un seul propriétaire pour chaque type de données.",
+   "Les événements montent, l’état descend.",
+   "Les copies périment ; une seule source, non."
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "One board, many photos",
+  "t": "Un tableau, plusieurs photos"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): Which screen is right?",
+   "Photos (5 min): Three copy the board.",
+   "One board (5 min): Everyone reads the board.",
+   "Exit ticket (2 min): Events up, state down."
+  ],
+  "t": [
+   "Mise en route (3 min) : Quel écran a raison ?",
+   "Photos (5 min) : Trois copient le tableau.",
+   "Un seul tableau (5 min) : Tout le monde lit le tableau.",
+   "Ticket de sortie (2 min) : Les événements montent, l’état descend."
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Read the hook aloud: the details screen says four boxes, the list says three. Vote on which screen is telling the truth, and give one reason.",
+   "Photos (5 min): One student keeps the “board” on the whiteboard and three others copy it onto paper. The keeper changes the board twice; compare every copy with the board.",
+   "One board (5 min): Do it again, but now nobody copies: everyone reads only the board and sends each change to its keeper. Count the copies of each number.",
+   "Exit ticket (2 min): Draw two screens and a repository, with events going up and state coming down."
+  ],
+  "t": [
+   "Mise en route (3 min) : Lisez le fil conducteur à voix haute : l’écran de détails dit quatre cases, la liste dit trois. Votez sur quel écran dit la vérité, et donnez une raison.",
+   "Photos (5 min) : Un étudiant tient le « tableau » sur le tableau blanc et trois autres le copient sur papier. Le gardien change le tableau deux fois ; comparez chaque copie avec le tableau.",
+   "Un seul tableau (5 min) : Recommencez, mais cette fois personne ne copie : tout le monde lit seulement le tableau et envoie chaque changement à son gardien. Comptez les copies de chaque nombre.",
+   "Ticket de sortie (2 min) : Dessinez deux écrans et un repository, avec les événements qui montent et l’état qui descend."
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Discutons"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Which app have you seen show two values for one thing?",
+   "What does the repository own, and what does a screen own?",
+   "Why does restarting only hide the bug?"
+  ],
+  "t": [
+   "Quelle application avez-vous vue afficher deux valeurs pour une seule chose ?",
+   "Que possède le repository, et que possède un écran ?",
+   "Pourquoi relancer ne fait-il que cacher le bogue ?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Ticket de sortie"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "Draw two screens and one repository. Add the arrows for events and for state."
+  ],
+  "t": [
+   "Dessinez deux écrans et un seul repository. Ajoutez les flèches pour les événements et pour l’état."
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "Events go up to the repository; state flows down to every screen.",
+  "t": "Les événements montent vers le repository ; l’état descend vers chaque écran."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: One source of truth",
+  "t": "Diapositives pour réviser : Une seule source de vérité"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Activity sheet: One source of truth",
+  "t": "Fiche d’activité : Une seule source de vérité"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "La vidéo de la leçon (240p, à revoir ou à partager)"
+ },
+ "lessons.1.title": {
+  "en": "Loading, empty or failed?",
+  "t": "Chargement, vide ou échec ?"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "On a slow connection, name the state three apps show while they wait.",
+  "t": "Sur une connexion lente, nommez l’état que trois applications affichent pendant qu’elles attendent."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "Four answer cards: food, “nothing left”, “closed” and no answer",
+   "A timer (a phone's is fine)",
+   "A phone with Darsi, for the lab"
+  ],
+  "t": [
+   "Quatre cartes-réponses : de la nourriture, « plus rien », « fermé » et pas de réponse",
+   "Un minuteur (celui d’un téléphone convient)",
+   "Un téléphone avec Darsi, pour le labo"
+  ]
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Regarder"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Loading, empty or failed?",
+  "t": "Chargement, vide ou échec ?"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "A white screen on the metro",
+  "t": "Un écran blanc dans le métro"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Lunch by phone",
+  "t": "Le déjeuner par téléphone"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "The timeline on 3G, 2G and the metro",
+  "t": "La chronologie en 3G, en 2G et dans le métro"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Search, refresh and pictures",
+  "t": "Recherche, actualisation et images"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "À retenir et à essayer"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "The library app shows “No books found” the moment you search, before the server answers. What's wrong?",
+  "t": "L’application de la bibliothèque affiche « Aucun livre trouvé » dès que vous cherchez, avant que le serveur réponde. Qu’est-ce qui ne va pas ?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Nothing: the server is just very fast",
+  "t": "Rien : le serveur est simplement très rapide"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "It shows the empty state while still loading",
+  "t": "Elle affiche l’état vide alors qu’elle charge encore"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "The library really has no books at all",
+  "t": "La bibliothèque n’a vraiment aucun livre"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "It shows “empty” while still loading. Empty is a real answer from the server; until an answer arrives, the honest state is loading. An empty screen is not proof of no data.",
+  "t": "Elle affiche « vide » alors qu’elle charge encore. Vide est une vraie réponse du serveur ; tant qu’une réponse n’est pas arrivée, l’état honnête est le chargement. Un écran vide n’est pas la preuve qu’il n’y a pas de données."
+ },
+ "lessons.1.steps.0.transcript": {
+  "en": "You open the club's app on the metro to see today's deliveries. The screen stays white for twenty seconds, then shows an empty list. Were there no deliveries? Or did something go wrong? Today: how to fetch data from a server and show the user what is really happening, instead of a white screen that hides the wait. Think of ordering lunch by phone. The restaurant says it will call you back, and you get on with your day. That is an asynchronous call: the request starts, the screen keeps responding, and the answer arrives later. The wait is the loading state, such as a spinner. Sorry, we are closed, is the error state, with a way to retry. Giving up after ten minutes is your timeout: the longest the app waits before showing that error. Now the timeline. Time is three round trips, plus the server, plus the transfer. On 3G, at 0.2 seconds a trip, that is 0.95 seconds. On 2G the same request takes 2.62 seconds, and the round trips are most of it. On the metro there is no answer, so a 10 second timeout ends the wait. The broken app hid the loading, retried once in silence, and turned the error into an empty list: 20 seconds of white, then no deliveries. The fixed app shows Loading at once, and at 10 seconds an error with Retry. The same four states apply everywhere: loading, empty, error and data. A search must not show no books found before the server answers; that is still loading. A refresh should keep the old data on screen. A list can show its rows while the pictures are still loading. Quick check! The library app shows no books found the moment you search, before the server answers. What is wrong? It shows the empty state while still loading. Empty is a real answer from the server; until an answer arrives, the honest state is loading. An empty screen is not proof of no data. Remember: start the call and keep the screen responding, show all four states, and set a timeout. Empty is an answer, not a wait, and a white screen hides both the wait and the failure. Try it yourself: in Darsi's lab, choose 3G and press Load, then 2G, then Metro with the three switches on, and watch twenty seconds of white. After that, on a slow connection, name the state three apps show while they wait.",
+  "t": "Vous ouvrez l’application du club dans le métro pour voir les livraisons d’aujourd’hui. L’écran reste blanc pendant vingt secondes, puis affiche une liste vide. N’y avait-il aucune livraison ? Ou quelque chose a-t-il mal tourné ? Aujourd’hui : comment récupérer des données depuis un serveur et montrer à l’utilisateur ce qui se passe vraiment, au lieu d’un écran blanc qui cache l’attente. Pensez à commander le déjeuner par téléphone. Le restaurant dit qu’il vous rappellera, et vous continuez votre journée. C’est un appel asynchrone : la requête démarre, l’écran continue de répondre, et la réponse arrive plus tard. L’attente est l’état de chargement, par exemple une roue. Désolés, nous sommes fermés, est l’état d’erreur, avec un moyen de réessayer. Renoncer au bout de dix minutes est votre délai d’attente : le plus long temps que l’application attend avant d’afficher cette erreur. Voici la chronologie. Le temps, c’est trois allers-retours, plus le serveur, plus le transfert. En 3G, à 0,2 seconde par trajet, cela fait 0,95 seconde. En 2G, la même requête prend 2,62 secondes, et les allers-retours en sont la plus grande part. Dans le métro il n’y a pas de réponse, donc un délai de 10 secondes termine l’attente. L’application défectueuse cachait le chargement, réessayait une fois en silence, et transformait l’erreur en liste vide : 20 secondes de blanc, puis aucune livraison. L’application corrigée affiche Chargement tout de suite, et à 10 secondes une erreur avec Réessayer. Les quatre mêmes états s’appliquent partout : chargement, vide, erreur et données. Une recherche ne doit pas afficher « aucun livre trouvé » avant que le serveur réponde ; c’est encore le chargement. Une actualisation doit garder les anciennes données à l’écran. Une liste peut montrer ses lignes pendant que les images chargent encore. Vérification rapide ! L’application de la bibliothèque affiche « aucun livre trouvé » dès que vous cherchez, avant que le serveur réponde. Qu’est-ce qui ne va pas ? Elle affiche l’état vide alors qu’elle charge encore. Vide est une vraie réponse du serveur ; tant qu’une réponse n’est pas arrivée, l’état honnête est le chargement. Un écran vide n’est pas la preuve qu’il n’y a pas de données. Retenez : démarrez l’appel et gardez l’écran qui répond, montrez les quatre états, et fixez un délai d’attente. Vide est une réponse, pas une attente, et un écran blanc cache à la fois l’attente et l’échec. Essayez vous-même : dans le labo de Darsi, choisissez 3G et appuyez sur Charger, puis 2G, puis Métro avec les trois interrupteurs activés, et regardez vingt secondes de blanc. Ensuite, sur une connexion lente, nommez l’état que trois applications affichent pendant qu’elles attendent."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lire"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Show the user what is really happening",
+  "t": "Montrez à l’utilisateur ce qui se passe vraiment"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "First, two reminders. An app talks to a server over HTTP: it sends a request to an address with a method (GET to read, POST to send) and gets a response with a status code (200 OK, 404 not found, 500 server error) and a body. The body is often JSON, text such as {\"family\": 7, \"boxes\": 4}. After import json, json.loads(text) turns that text into Python dictionaries and lists, so json.loads(text)[\"boxes\"] is 4.\n\nA request takes time, so your code makes an asynchronous call: it starts the request without stopping, the screen keeps responding, and the answer arrives later as an event (in Dart, a Future you await). Meanwhile the screen shows a loading state, such as a spinner. If the call fails, it shows an error state: what happened, in plain words, and a way to retry. A timeout is the longest the app waits before showing that error.\n\nTake GET /deliveries?day=today: a 500-byte request, a 12 KB JSON answer (40 deliveries) and 0.3 s on the server. Time = 3 round trips (connect, secure the connection, request) + server time + upload + download. On 3G (0.2 s round trip, 1 Mbps up, 2 Mbps down): 0.6 + 0.3 + 0.004 + 0.048 = 0.95 s. On 2G (0.6 s, 100 kbps up, 200 kbps down): 1.8 + 0.3 + 0.04 + 0.48 = 2.62 s; the round trips are most of it.\n\nOn the metro no answer comes, so the 10 s timeout ends the wait. The hook's app had no loading state, retried once silently (another 10 s) and turned the error into an empty list: 20 s of white, then “no deliveries”. An empty screen is not proof of no data. The fixed app shows Loading at 0 s and, at 10 s, “No connection. Showing nothing new. Retry”, or at once when the phone already reports no network.",
+  "t": "D’abord, deux rappels. Une application parle à un serveur par HTTP : elle envoie une requête à une adresse avec une méthode (GET pour lire, POST pour envoyer) et reçoit une réponse avec un code d’état (200 OK, 404 introuvable, 500 erreur serveur) et un corps. Le corps est souvent du JSON, un texte tel que {\"family\": 7, \"boxes\": 4}. Après import json, json.loads(text) transforme ce texte en dictionnaires et listes Python, donc json.loads(text)[\"boxes\"] vaut 4.\n\nUne requête prend du temps, donc votre code fait un appel asynchrone : il lance la requête sans s’arrêter, l’écran continue de répondre, et la réponse arrive plus tard comme un événement (en Dart, un Future que vous attendez avec await). Pendant ce temps, l’écran affiche un état de chargement, par exemple une roue. Si l’appel échoue, il affiche un état d’erreur : ce qui s’est passé, en mots simples, et un moyen de réessayer. Un délai d’attente (timeout) est le temps maximal que l’application attend avant d’afficher cette erreur.\n\nPrenez GET /deliveries?day=today : une requête de 500 octets, une réponse JSON de 12 Ko (40 livraisons) et 0,3 s sur le serveur. Temps = 3 allers-retours (connexion, sécuriser la connexion, requête) + temps serveur + envoi + téléchargement. En 3G (0,2 s d’aller-retour, 1 Mbit/s en envoi, 2 Mbit/s en réception) : 0,6 + 0,3 + 0,004 + 0,048 = 0,95 s. En 2G (0,6 s, 100 kbit/s en envoi, 200 kbit/s en réception) : 1,8 + 0,3 + 0,04 + 0,48 = 2,62 s ; les allers-retours en font la plus grande part.\n\nDans le métro, aucune réponse n’arrive, donc le délai d’attente de 10 s met fin à l’attente. L’application du fil conducteur n’avait pas d’état de chargement, réessayait une fois en silence (encore 10 s) et transformait l’erreur en une liste vide : 20 s de blanc, puis « aucune livraison ». Un écran vide n’est pas la preuve qu’il n’y a pas de données. L’application corrigée affiche Chargement à 0 s et, à 10 s, « Pas de connexion. Rien de nouveau à afficher. Réessayer », ou tout de suite quand le téléphone signale déjà qu’il n’y a pas de réseau."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Asynchronous call",
+  "t": "Appel asynchrone"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "A request your code starts and doesn't stop for; the screen keeps responding, and the answer arrives later as an event.",
+  "t": "Une requête que votre code lance et pour laquelle il ne s’arrête pas ; l’écran continue de répondre, et la réponse arrive plus tard comme un événement."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Loading state",
+  "t": "État de chargement"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "What the screen shows while it waits, such as a spinner, or the last data marked “updating”.",
+  "t": "Ce que l’écran affiche pendant qu’il attend, par exemple une roue, ou les dernières données marquées « mise à jour »."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "Error state",
+  "t": "État d’erreur"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "What the screen shows when the call fails: what happened, in plain words, and a way to retry.",
+  "t": "Ce que l’écran affiche quand l’appel échoue : ce qui s’est passé, en mots simples, et un moyen de réessayer."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "Timeout",
+  "t": "Délai d’attente (timeout)"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "The longest the app waits for an answer before it gives up and shows the error state.",
+  "t": "Le temps maximal que l’application attend une réponse avant d’abandonner et d’afficher l’état d’erreur."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "The screen stays white for twenty seconds, then shows an empty list. Were there no deliveries?",
+  "t": "L’écran reste blanc pendant vingt secondes, puis affiche une liste vide. N’y avait-il aucune livraison ?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "Yes: an empty list means there were none",
+  "t": "Oui : une liste vide signifie qu’il n’y en avait aucune"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "No: the server sent them, but the phone lost them",
+  "t": "Non : le serveur les a envoyées, mais le téléphone les a perdues"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "You can't tell: it hid the wait and showed an error as empty",
+  "t": "On ne peut pas le dire : elle a caché l’attente et a affiché une erreur comme vide"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "Without a loading state and an error state, “empty” can mean three different things: still waiting, failed, or really none.",
+  "t": "Sans état de chargement ni état d’erreur, « vide » peut signifier trois choses différentes : encore en attente, échec, ou vraiment aucune."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Work out the 3G timeline.",
+  "t": "Calculez la chronologie en 3G."
+ },
+ "lessons.1.steps.3.sentence": {
+  "en": [
+   "On 3G, three round trips of 0.2 s take ",
+   {
+    "blank": 0
+   },
+   " s; with 0.3 s on the server and 0.05 s to move the data, the list arrives after about ",
+   {
+    "blank": 1
+   },
+   " s."
+  ],
+  "t": [
+   "En 3G, trois allers-retours de 0,2 s prennent ",
+   {
+    "blank": 0
+   },
+   " s ; avec 0,3 s sur le serveur et 0,05 s pour déplacer les données, la liste arrive au bout d’environ ",
+   {
+    "blank": 1
+   },
+   " s."
+  ]
+ },
+ "lessons.1.steps.3.bank": {
+  "en": [
+   "0.6",
+   "0.95",
+   "0.2",
+   "2.62"
+  ],
+  "t": [
+   "0.6",
+   "0.95",
+   "0.2",
+   "2.62"
+  ]
+ },
+ "lessons.1.steps.3.answers": {
+  "en": [
+   "0.6",
+   "0.95"
+  ],
+  "t": [
+   "0.6",
+   "0.95"
+  ]
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "Round trips × their time, plus the server, plus the transfer: 3 × 0.2 = 0.6 s, and 0.6 + 0.3 + 0.05 = 0.95 s. 2.62 s is the same request on 2G.",
+  "t": "Allers-retours × leur durée, plus le serveur, plus le transfert : 3 × 0,2 = 0,6 s, et 0,6 + 0,3 + 0,05 = 0,95 s. 2,62 s est la même requête en 2G."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Finish screen(result) so it returns the text for each state: “Loading...”, the error with its reason and Retry, “No deliveries today”, or the number of deliveries and boxes read from the JSON body.",
+  "t": "Terminez screen(result) pour qu’elle renvoie le texte de chaque état : « Chargement... », l’erreur avec sa raison et Réessayer, « Aucune livraison aujourd’hui », ou le nombre de livraisons et de cases lu dans le corps JSON."
+ },
+ "lessons.1.steps.4.tests.0.hint": {
+  "en": "Check the status first; only an “ok” result has a body to parse.",
+  "t": "Vérifiez d’abord le statut ; seul un résultat « ok » a un corps à analyser."
+ },
+ "lessons.1.steps.4.hints.0": {
+  "en": "For an error, build the text from result[\"why\"]: \"Couldn't load (\" + result[\"why\"] + \"). Retry\".",
+  "t": "Pour une erreur, construisez le texte à partir de result[\"why\"] : \"Couldn’t load (\" + result[\"why\"] + \"). Retry\"."
+ },
+ "lessons.1.steps.4.hints.1": {
+  "en": "json.loads(result[\"body\"])[\"deliveries\"] is a list: len() counts the deliveries and sum() adds their boxes.",
+  "t": "json.loads(result[\"body\"])[\"deliveries\"] est une liste : len() compte les livraisons et sum() additionne leurs cases."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "Each outcome gets its own text: loading while waiting, an error with its reason and Retry, empty only when the server really said none, and otherwise the counts read from the JSON. The real app also waits without blocking, can cancel, and has a clock that fires the timeout; this function only decides what the screen says.",
+  "t": "Chaque issue a son propre texte : chargement pendant l’attente, une erreur avec sa raison et Réessayer, vide seulement quand le serveur a vraiment dit aucune, et sinon les nombres lus dans le JSON. La vraie application attend aussi sans bloquer, peut annuler, et a une horloge qui déclenche le délai d’attente ; cette fonction décide seulement ce que dit l’écran."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "If a screen shows nothing, the server has no data for it.",
+  "t": "Si un écran n’affiche rien, le serveur n’a pas de données pour lui."
+ },
+ "lessons.1.steps.5.explain": {
+  "en": "It may still be loading, or the call may have failed; only a real answer saying “none” means empty.",
+  "t": "Il est peut-être encore en train de charger, ou l’appel a pu échouer ; seule une vraie réponse qui dit « aucune » signifie vide."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "Try it: choose “3G” and press “Load”, and watch the state strip go from Loading to Data at 0.95 s; then choose “2G” (2.62 s). Choose “Metro (no signal)” with “Hide loading”, “Errors as an empty list” and “Silent retry” on: 20 s of white, then “No deliveries”. Switch them off and press “Load” again.",
+  "t": "Essayez : choisissez « 3G » et appuyez sur « Charger », et observez la bande d’état passer de Chargement à Données à 0,95 s ; puis choisissez « 2G » (2,62 s). Choisissez « Métro (pas de signal) » avec « Cacher le chargement », « Erreurs comme une liste vide » et « Nouvelle tentative silencieuse » activés : 20 s de blanc, puis « Aucune livraison ». Désactivez-les et appuyez à nouveau sur « Charger »."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Results day at your faculty: thousands of students open the results app at ten o'clock; the server takes 20 to 40 seconds and many calls fail. What should the app do?",
+  "t": "Jour des résultats à votre faculté : des milliers d’étudiants ouvrent l’application des résultats à dix heures ; le serveur met 20 à 40 secondes et beaucoup d’appels échouent. Que devrait faire l’application ?"
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "Show Loading with Cancel, time out at 15 s, then retry after 2, 4 and 8 s plus a little randomness",
+  "t": "Afficher Chargement avec Annuler, interrompre au bout de 15 s, puis réessayer après 2, 4 et 8 s plus un peu d’aléatoire"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "Retry every second from every phone until the server answers",
+  "t": "Réessayer chaque seconde depuis chaque téléphone jusqu’à ce que le serveur réponde"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "Show “No results yet” and keep calling quietly until it works",
+  "t": "Afficher « Pas encore de résultats » et continuer à appeler en silence jusqu’à ce que cela marche"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Instant retries from thousands of phones make the overload worse; growing waits with a random part spread them out (exponential backoff with jitter), and the screen stays honest. “No results yet” would be a lie.",
+  "t": "Des nouvelles tentatives instantanées depuis des milliers de téléphones aggravent la surcharge ; des attentes croissantes avec une part aléatoire les étalent (backoff exponentiel avec jitter), et l’écran reste honnête. « Pas encore de résultats » serait un mensonge."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Which app you use is most honest about waiting and failing? What exactly does it show?",
+  "t": "Quelle application que vous utilisez est la plus honnête sur l’attente et l’échec ? Qu’affiche-t-elle exactement ?"
+ },
+ "lessons.1.steps.8.placeholder": {
+  "en": "For example: “My bus app says ‘Showing times from 8:05, updating…’, then ‘No connection’ with a retry button.”",
+  "t": "Par exemple : « Mon application de bus dit “Horaires affichés de 8 h 05, mise à jour…”, puis “Pas de connexion” avec un bouton réessayer. »"
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Project: A real server",
+  "t": "Projet : Un vrai serveur"
+ },
+ "lessons.1.steps.9.task": {
+  "en": "Milestone 2 of your final project. Fetch your records as JSON from a free, real address: a records.json file in your public repository, served by GitHub Pages. Use package:http with a 10 s timeout, show the four states with a Retry button, and keep the last good data in the repository class. Write widget tests with a fake client for each state.",
+  "t": "Étape 2 de votre projet final. Récupérez vos enregistrements en JSON depuis une vraie adresse gratuite : un fichier records.json dans votre dépôt public, servi par GitHub Pages. Utilisez package:http avec un délai d’attente de 10 s, affichez les quatre états avec un bouton Réessayer, et gardez les dernières bonnes données dans la classe repository. Écrivez des tests de widget avec un client factice pour chaque état."
+ },
+ "lessons.1.steps.9.deliverable": {
+  "en": "The code, four passing widget tests, and a screenshot of each state.",
+  "t": "Le code, quatre tests de widget qui réussissent, et une capture d’écran de chaque état."
+ },
+ "lessons.1.steps.9.rubric.0.criterion": {
+  "en": "I can: call a server without freezing the screen.",
+  "t": "Je peux : appeler un serveur sans figer l’écran."
+ },
+ "lessons.1.steps.9.rubric.1.criterion": {
+  "en": "I can: show loading, empty, error and data honestly, with Retry.",
+  "t": "Je peux : afficher honnêtement le chargement, le vide, l’erreur et les données, avec Réessayer."
+ },
+ "lessons.1.steps.9.rubric.2.criterion": {
+  "en": "I can: estimate my call's time on 2G and 3G.",
+  "t": "Je peux : estimer le temps de mon appel en 2G et en 3G."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Loading, empty or failed?",
+  "t": "Chargement, vide ou échec ?"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "Programming · Level 4 · Lesson 2",
+  "t": "Programmation, niveau 4, leçon 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "The screen stays white for twenty seconds, then shows an empty list. Were there no deliveries, or did something go wrong?",
+  "t": "L’écran reste blanc pendant vingt secondes, puis affiche une liste vide. N’y avait-il aucune livraison, ou quelque chose a-t-il mal tourné ?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Dans cette leçon, vous allez"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Call a server without freezing the screen.",
+   "Show loading, empty, error and data honestly.",
+   "Estimate a request's time on 2G and 3G."
+  ],
+  "t": [
+   "Appeler un serveur sans figer l’écran.",
+   "Afficher honnêtement le chargement, le vide, l’erreur et les données.",
+   "Estimer le temps d’une requête en 2G et en 3G."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Idées clés"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Empty is an answer, not a wait.",
+   "Four states, each with its own screen.",
+   "A timeout decides when bad news comes."
+  ],
+  "t": [
+   "Vide est une réponse, pas une attente.",
+   "Quatre états, chacun avec son propre écran.",
+   "Un délai d’attente décide quand la mauvaise nouvelle arrive."
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Lunch by phone",
+  "t": "Le déjeuner par téléphone"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): What does the white screen mean?",
+   "Pairs (5 min): A caller and a restaurant.",
+   "Write (5 min): What the screen shows.",
+   "Exit ticket (2 min): The four states."
+  ],
+  "t": [
+   "Mise en route (3 min) : Que signifie l’écran blanc ?",
+   "Binômes (5 min) : Un appelant et un restaurant.",
+   "Écrire (5 min) : Ce que l’écran affiche.",
+   "Ticket de sortie (2 min) : Les quatre états."
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Read the hook: twenty seconds of white, then an empty list. List everything that white screen could mean.",
+   "Pairs (5 min): One of you calls and one is the restaurant, which answers after a random delay with food, “nothing left” or “closed”, or doesn't answer at all.",
+   "Write (5 min): The caller writes what the app's screen should show at each moment: loading, data, empty, or an error with Retry.",
+   "Exit ticket (2 min): Name the four states and draw what each one looks like."
+  ],
+  "t": [
+   "Mise en route (3 min) : Lisez le fil conducteur : vingt secondes de blanc, puis une liste vide. Listez tout ce que cet écran blanc pourrait signifier.",
+   "Binômes (5 min) : L’un de vous appelle et l’autre est le restaurant, qui répond après un délai aléatoire avec de la nourriture, « plus rien » ou « fermé », ou ne répond pas du tout.",
+   "Écrire (5 min) : L’appelant écrit ce que l’écran de l’application devrait afficher à chaque moment : chargement, données, vide, ou une erreur avec Réessayer.",
+   "Ticket de sortie (2 min) : Nommez les quatre états et dessinez à quoi ressemble chacun."
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Discutons"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Which app you use is most honest about waiting?",
+   "When is an empty list the truth?",
+   "How long should your app wait before bad news?"
+  ],
+  "t": [
+   "Quelle application que vous utilisez est la plus honnête sur l’attente ?",
+   "Quand une liste vide est-elle la vérité ?",
+   "Combien de temps votre application devrait-elle attendre avant la mauvaise nouvelle ?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Ticket de sortie"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "Name the four states a screen can show while it fetches data, with one example of each."
+  ],
+  "t": [
+   "Nommez les quatre états qu’un écran peut afficher pendant qu’il récupère des données, avec un exemple de chacun."
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "Loading, data, empty, and an error with Retry.",
+  "t": "Chargement, données, vide, et une erreur avec Réessayer."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Loading, empty or failed?",
+  "t": "Diapositives pour réviser : Chargement, vide ou échec ?"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Activity sheet: Loading, empty or failed?",
+  "t": "Fiche d’activité : Chargement, vide ou échec ?"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "La vidéo de la leçon (240p, à revoir ou à partager)"
+ },
+ "lessons.2.title": {
+  "en": "Data that survives",
+  "t": "Des données qui survivent"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Half-fill a form in an app, open five other apps, then come back: did it survive?",
+  "t": "Remplissez à moitié un formulaire dans une application, ouvrez cinq autres applications, puis revenez : a-t-il survécu ?"
+ },
+ "lessons.2.materials": {
+  "en": [
+   "A board and a marker",
+   "Sticky notes",
+   "A notebook to be the register",
+   "A phone with Darsi, for the lab"
+  ],
+  "t": [
+   "Un tableau et un feutre",
+   "Des pense-bêtes",
+   "Un cahier pour être le registre",
+   "Un téléphone avec Darsi, pour le labo"
+  ]
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Regarder"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Data that survives",
+  "t": "Des données qui survivent"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "An empty form after a call",
+  "t": "Un formulaire vide après un appel"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Whiteboard, sticky note, register",
+  "t": "Tableau, pense-bête, registre"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "Six fields through each event",
+  "t": "Six champs à travers chaque événement"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "What goes where",
+  "t": "Ce qui va où"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "À retenir et à essayer"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "You leave a half-written note in a notes app and play a game for an hour. Android needs memory and closes the notes app. You come back. What's gone?",
+  "t": "Vous laissez une note à moitié écrite dans une application de notes et vous jouez à un jeu pendant une heure. Android a besoin de mémoire et ferme l’application de notes. Vous revenez. Qu’est-ce qui a disparu ?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "Whatever was only in memory, not saved",
+  "t": "Ce qui n’était que dans la mémoire, pas enregistré"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "Nothing: the app was only paused",
+  "t": "Rien : l’application n’était que en pause"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "Every note in the app's database",
+  "t": "Toutes les notes de la base de données de l’application"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "Whatever was only in memory. The system closed the whole app, and memory went with it. “In the background means paused” is the usual wrong idea: it may mean gone, without warning.",
+  "t": "Ce qui n’était que dans la mémoire. Le système a fermé toute l’application, et la mémoire est partie avec. « En arrière-plan signifie en pause » est l’idée fausse habituelle : cela peut signifier disparu, sans avertissement."
+ },
+ "lessons.2.steps.0.transcript": {
+  "en": "You're halfway through registering a new family when your phone rings. After the call, the club's app shows an empty form. Your friend's app kept every field. What did her app do that yours didn't? Today: how to decide where each piece of data is kept, so nothing the user expects is lost. We'll follow six typed fields, and 42 families sent. Picture a whiteboard, wiped when the cleaner comes, a sticky note, a register book, and a copy in the office. The cleaner's round is the lifecycle, and the wipe while you're out is process death. The sticky note is saved state. The register book is the local database, and the office copy is the server. The system moves every app through a lifecycle: opened, visible, in the background, stopped, and possibly closed. An app in the background isn't simply paused. To free memory, the system may close it without asking: that is process death. When the user comes back, anything that was only in memory is gone. Now the six typed fields: family code, area, members, phone, notes and consent. In memory, the call leaves 0 of 6. In saved state, 6 of 6 come back. Saved state is a small note the system keeps through process death. If the user swipes the app away, saved state goes too, as it should. The 42 families already sent stay in the local database after a phone restart. On a new phone, only the server's copy is sure, unless Auto Backup restores the files, up to 25 MB. Typed text belongs in saved state, or a draft on disk; sent families in the local database; records others need, on the server. Flutter needs RestorationMixin, or that draft, for process death. To test, send the app to the background, kill it, and come back. Quick check! You leave a half-written note in a notes app and play a game for an hour. Android needs memory and closes the notes app. You come back. What's gone? Whatever was only in memory, not saved. The system closed the whole app, and memory went with it. In the background may mean gone, without warning. Remember: in the background may mean gone. Put data where it must survive: memory for a rotation, saved state for a call, the database for your records, and the server for a new phone. Try it yourself: in Darsi's lab, set Typed fields to Memory, press Call, then Come back: 0 of 6. Set it to Saved state and do it again: 6 of 6. Then half-fill a form, open five other apps, and come back: did it survive?",
+  "t": "Vous êtes à mi-chemin de l’inscription d’une nouvelle famille quand votre téléphone sonne. Après l’appel, l’application du club affiche un formulaire vide. L’application de votre amie a gardé tous les champs. Qu’a fait son application que la vôtre n’a pas fait ? Aujourd’hui : comment décider où chaque donnée est conservée, pour que rien de ce que l’utilisateur attend ne soit perdu. Nous suivrons six champs saisis, et 42 familles envoyées. Imaginez un tableau, effacé quand le nettoyeur arrive, un pense-bête, un registre, et une copie au bureau. La tournée du nettoyeur est le cycle de vie, et l’effacement pendant que vous êtes dehors est la mort du processus. Le pense-bête est l’état sauvegardé. Le registre est la base de données locale, et la copie du bureau est le serveur. Le système fait passer chaque application par un cycle de vie : ouverte, visible, en arrière-plan, arrêtée, et éventuellement fermée. Une application en arrière-plan n’est pas simplement en pause. Pour libérer de la mémoire, le système peut la fermer sans lui demander : c’est la mort du processus. Quand l’utilisateur revient, tout ce qui n’était que dans la mémoire a disparu. Voici les six champs saisis : code de la famille, zone, membres, téléphone, notes et consentement. Dans la mémoire, l’appel laisse 0 sur 6. Dans l’état sauvegardé, 6 sur 6 reviennent. L’état sauvegardé est une petite note que le système garde à travers la mort du processus. Si l’utilisateur écarte l’application, l’état sauvegardé disparaît aussi, et c’est normal. Les 42 familles envoyées restent dans la base de données locale après un redémarrage du téléphone. Sur un nouveau téléphone, seule la copie du serveur est sûre, sauf si la sauvegarde automatique restaure les fichiers, jusqu’à 25 Mo. Le texte saisi va dans l’état sauvegardé, ou dans un brouillon sur le disque ; les familles envoyées dans la base de données locale ; les enregistrements dont d’autres ont besoin, sur le serveur. Flutter a besoin de RestorationMixin, ou de ce brouillon, pour la mort du processus. Pour tester, envoyez l’application en arrière-plan, tuez-la, et revenez. Vérification rapide ! Vous laissez une note à moitié écrite dans une app de notes et jouez une heure. Android a besoin de mémoire et ferme l’app. Vous revenez. Qu’est-ce qui a disparu ? Ce qui n’était que dans la mémoire, pas enregistré. Le système a fermé toute l’application, et la mémoire est partie avec. En arrière-plan peut signifier disparu, sans avertissement. Retenez : en arrière-plan peut signifier disparu. Placez les données là où elles doivent survivre : la mémoire pour une rotation, l’état sauvegardé pour un appel, la base de données pour vos enregistrements, et le serveur pour un nouveau téléphone. Essayez vous-même : dans le labo de Darsi, réglez Champs saisis sur Mémoire, appuyez sur Appel, puis Revenir : 0 sur 6. Réglez-le sur État sauvegardé et recommencez : 6 sur 6. Puis remplissez un formulaire à moitié, ouvrez cinq autres applications, et revenez : a-t-il survécu ?"
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lire"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Keep each piece of data where it survives",
+  "t": "Conservez chaque donnée là où elle survit"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "Phones are short of memory, so the system moves every app through a lifecycle: opened, visible, in the background, stopped, and possibly closed. An app in the background isn't simply paused like a sleeping laptop. To free memory, the system may close it without asking: process death. When the user comes back, the app starts again, and anything that was only in memory is gone.\n\nSo each piece of data needs a place that survives what it must. Memory (on Android, a ViewModel) survives a configuration change such as a rotation, but not process death. Saved state, a small note the system keeps for the app, survives a configuration change and process death, but not the user closing the app on purpose. A local database, a file of tables on the phone (SQLite, through sqflite or drift in Flutter, or Room on Android), survives all three, until the app is uninstalled. Only the server's copy reaches every phone.\n\nTake the lab's “Register a family”: six typed fields (family code, area, members 5, phone, notes, consent) and 42 families already sent. With the typed fields in memory, a phone call during which the system closes the app leaves 0 of 6. In saved state, 6 of 6 come back. If the user swipes the app away from Recents, saved state goes too, as it should, but the 42 families stay in the database, and through a restart of the phone. On a new phone only the server's copy is sure, unless Android Auto Backup restores the app's files (up to 25 MB).\n\nIn Flutter on Android, rotation doesn't restart the app, so Dart state survives it; process death needs RestorationMixin or a draft saved to disk. To test, send the app to the background, kill it, and come back.",
+  "t": "Les téléphones manquent de mémoire, donc le système fait passer chaque application par un cycle de vie : ouverte, visible, en arrière-plan, arrêtée, et éventuellement fermée. Une application en arrière-plan n’est pas simplement en pause comme un ordinateur portable endormi. Pour libérer de la mémoire, le système peut la fermer sans demander : c’est la mort du processus. Quand l’utilisateur revient, l’application redémarre, et tout ce qui n’était que dans la mémoire a disparu.\n\nChaque donnée a donc besoin d’un endroit qui survit à ce qu’elle doit. La mémoire (sur Android, un ViewModel) survit à un changement de configuration tel qu’une rotation, mais pas à la mort du processus. L’état sauvegardé, une petite note que le système garde pour l’application, survit à un changement de configuration et à la mort du processus, mais pas à la fermeture volontaire de l’application par l’utilisateur. Une base de données locale, un fichier de tables sur le téléphone (SQLite, via sqflite ou drift en Flutter, ou Room sur Android), survit aux trois, jusqu’à la désinstallation de l’application. Seule la copie du serveur atteint tous les téléphones.\n\nPrenez « Inscrire une famille » du labo : six champs saisis (code famille, quartier, membres 5, téléphone, notes, consentement) et 42 familles déjà envoyées. Avec les champs saisis en mémoire, un appel téléphonique pendant lequel le système ferme l’application en laisse 0 sur 6. Dans l’état sauvegardé, 6 sur 6 reviennent. Si l’utilisateur écarte l’application des Récents, l’état sauvegardé part aussi, comme il se doit, mais les 42 familles restent dans la base de données, et après un redémarrage du téléphone. Sur un nouveau téléphone, seule la copie du serveur est sûre, sauf si la sauvegarde automatique d’Android (Auto Backup) restaure les fichiers de l’application (jusqu’à 25 Mo).\n\nEn Flutter sur Android, la rotation ne relance pas l’application, donc l’état Dart y survit ; la mort du processus a besoin de RestorationMixin ou d’un brouillon enregistré sur le disque. Pour tester, envoyez l’application en arrière-plan, tuez-la, et revenez."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Lifecycle",
+  "t": "Cycle de vie"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "The stages the system moves an app through: opened, visible, in the background, stopped, and possibly closed.",
+  "t": "Les étapes par lesquelles le système fait passer une application : ouverte, visible, en arrière-plan, arrêtée, et éventuellement fermée."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Process death",
+  "t": "Mort du processus"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "The system closing an app that is in the background to free memory, without asking it; when the user returns, the app starts again.",
+  "t": "Le système qui ferme une application en arrière-plan pour libérer de la mémoire, sans lui demander ; quand l’utilisateur revient, l’application redémarre."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Saved state",
+  "t": "État sauvegardé"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "A small note the system keeps for the app (typed text, which screen was open) so it can be put back after process death; it's dropped when the user closes the app on purpose.",
+  "t": "Une petite note que le système garde pour l’application (texte saisi, quel écran était ouvert) pour pouvoir la remettre en place après la mort du processus ; elle est abandonnée quand l’utilisateur ferme l’application volontairement."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Local database",
+  "t": "Base de données locale"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "A file of tables on the phone (SQLite, used through sqflite or drift in Flutter, Room on Android) that keeps records until the app is uninstalled.",
+  "t": "Un fichier de tables sur le téléphone (SQLite, utilisé via sqflite ou drift en Flutter, Room sur Android) qui conserve les enregistrements jusqu’à la désinstallation de l’application."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "After a phone call, your app shows an empty form; your friend's kept every field. What did her app do?",
+  "t": "Après un appel téléphonique, votre application affiche un formulaire vide ; celle de votre amie a gardé tous les champs. Qu’a fait son application ?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "Nothing special: her phone has more memory",
+  "t": "Rien de spécial : son téléphone a plus de mémoire"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "Nothing special: she typed faster than you",
+  "t": "Rien de spécial : elle a tapé plus vite que vous"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "It kept the fields in saved state, or a draft on disk",
+  "t": "Elle a gardé les champs dans l’état sauvegardé, ou un brouillon sur le disque"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "Any phone may close a background app. Hers was written to come back, with the typed fields in saved state or a draft on disk.",
+  "t": "N’importe quel téléphone peut fermer une application en arrière-plan. La sienne était écrite pour revenir, avec les champs saisis dans l’état sauvegardé ou un brouillon sur le disque."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Match each piece of the club's data to where it should live.",
+  "t": "Associez chaque donnée du club à l’endroit où elle devrait vivre."
+ },
+ "lessons.2.steps.3.pairs.0.left": {
+  "en": "Typed but unsent form text",
+  "t": "Texte de formulaire saisi mais non envoyé"
+ },
+ "lessons.2.steps.3.pairs.0.right": {
+  "en": "Saved state",
+  "t": "État sauvegardé"
+ },
+ "lessons.2.steps.3.pairs.1.left": {
+  "en": "Families already sent",
+  "t": "Familles déjà envoyées"
+ },
+ "lessons.2.steps.3.pairs.1.right": {
+  "en": "Local database",
+  "t": "Base de données locale"
+ },
+ "lessons.2.steps.3.pairs.2.left": {
+  "en": "Records other volunteers need",
+  "t": "Enregistrements dont d’autres bénévoles ont besoin"
+ },
+ "lessons.2.steps.3.pairs.2.right": {
+  "en": "The server",
+  "t": "Le serveur"
+ },
+ "lessons.2.steps.3.pairs.3.left": {
+  "en": "The angle of a loading spinner",
+  "t": "L’angle d’une roue de chargement"
+ },
+ "lessons.2.steps.3.pairs.3.right": {
+  "en": "Memory only",
+  "t": "La mémoire seulement"
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "Match where data lives to what it must survive: typed text must survive process death, sent families a restart, shared records a new phone, and a spinner's angle nothing at all.",
+  "t": "Faites correspondre l’endroit où vivent les données à ce qu’elles doivent survivre : le texte saisi doit survivre à la mort du processus, les familles envoyées à un redémarrage, les enregistrements partagés à un nouveau téléphone, et l’angle d’une roue à rien du tout."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Fill the two gaps (___) in the table of what each event keeps, so the program prints what survives. Choose from [\"memory\", \"saved\", \"database\"], [\"saved\", \"database\"], [\"saved\"] and [\"database\"].",
+  "t": "Remplissez les deux trous (___) dans le tableau de ce que chaque événement conserve, pour que le programme affiche ce qui survit. Choisissez parmi [\"memory\", \"saved\", \"database\"], [\"saved\", \"database\"], [\"saved\"] et [\"database\"]."
+ },
+ "lessons.2.steps.4.tests.0.hint": {
+  "en": "Process death takes memory; a deliberate swipe takes saved state too.",
+  "t": "La mort du processus emporte la mémoire ; un écartement volontaire emporte aussi l’état sauvegardé."
+ },
+ "lessons.2.steps.4.hints.0": {
+  "en": "“killed” is process death: memory goes, while saved state and the database stay.",
+  "t": "« killed » est la mort du processus : la mémoire part, tandis que l’état sauvegardé et la base de données restent."
+ },
+ "lessons.2.steps.4.hints.1": {
+  "en": "“swiped” is the user closing the app on purpose: only the database stays.",
+  "t": "« swiped » est l’utilisateur qui ferme l’application volontairement : seule la base de données reste."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "Process death keeps [\"saved\", \"database\"]; swiping away keeps only [\"database\"]. So the typed fields come back after the system closes the app, but not after the user swipes it away, and the families sent survive both. The real system decides by memory pressure when to close an app, and Auto Backup and the server aren't modelled here.",
+  "t": "La mort du processus conserve [\"saved\", \"database\"] ; écarter l’application ne conserve que [\"database\"]. Donc les champs saisis reviennent après que le système a fermé l’application, mais pas après que l’utilisateur l’a écartée, et les familles envoyées survivent aux deux. Le vrai système décide selon la pression sur la mémoire quand fermer une application, et Auto Backup et le serveur ne sont pas modélisés ici."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "When an app goes to the background, Android keeps it in memory until you come back.",
+  "t": "Quand une application passe en arrière-plan, Android la garde en mémoire jusqu’à votre retour."
+ },
+ "lessons.2.steps.5.explain": {
+  "en": "The system may close it at any time to free memory. That's process death, and it sends no warning you can rely on.",
+  "t": "Le système peut la fermer à tout moment pour libérer de la mémoire. C’est la mort du processus, et elle n’envoie aucun avertissement sur lequel on puisse compter."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Try it: set “Typed fields” to “Memory”, press “Phone call: system closes the app”, then “Return”: 0 of 6. Set it to “Saved state” and repeat: 6 of 6. Then press “Swipe away from Recents”, “Restart phone” and “New phone”, with “Auto Backup” off and on, and watch what each one keeps.",
+  "t": "Essayez : réglez « Champs saisis » sur « Mémoire », appuyez sur « Appel : le système ferme l’application », puis « Revenir » : 0 sur 6. Réglez-le sur « État sauvegardé » et recommencez : 6 sur 6. Puis appuyez sur « Écarter des Récents », « Redémarrer le téléphone » et « Nouveau téléphone », avec « Sauvegarde automatique » désactivée et activée, et observez ce que chacun conserve."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "A volunteer in a village near Minya registers 15 families offline during the morning. At noon her two-gigabyte phone restarts. Which design loses nothing?",
+  "t": "Une bénévole dans un village près de Minya inscrit 15 familles hors ligne pendant la matinée. À midi, son téléphone de deux gigaoctets redémarre. Quelle conception ne perd rien ?"
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Write each family to the local database when she taps Save, with the open form in saved state",
+  "t": "Écrire chaque famille dans la base de données locale quand elle appuie sur Enregistrer, avec le formulaire ouvert dans l’état sauvegardé"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Keep all 15 in memory and write them when she taps Send all",
+  "t": "Garder les 15 en mémoire et les écrire quand elle appuie sur Tout envoyer"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Send each family straight to the server the moment she saves it",
+  "t": "Envoyer chaque famille directement au serveur dès qu’elle l’enregistre"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "A restart wipes memory, and the server can't be reached offline; only the local database survives a reboot, and saved state keeps the open form through process death.",
+  "t": "Un redémarrage efface la mémoire, et le serveur est injoignable hors ligne ; seule la base de données locale survit à un redémarrage, et l’état sauvegardé garde le formulaire ouvert à travers la mort du processus."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Which app has lost your work after a call or a switch? Where should it have kept it?",
+  "t": "Quelle application a perdu votre travail après un appel ou un changement ? Où aurait-elle dû le garder ?"
+ },
+ "lessons.2.steps.8.placeholder": {
+  "en": "For example: “A bank transfer form forgot the amount after a call; it should keep typed fields in saved state.”",
+  "t": "Par exemple : « Un formulaire de virement bancaire a oublié le montant après un appel ; il devrait garder les champs saisis dans l’état sauvegardé. »"
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "Project: Survive the lifecycle",
+  "t": "Projet : Survivre au cycle de vie"
+ },
+ "lessons.2.steps.9.task": {
+  "en": "Milestone 3 of your final project. Save submitted records in a local database (sqflite or drift) and let the open form survive process death (RestorationMixin with RestorableTextEditingController, or a drafts table). Test it: send the app to the background, run adb shell am kill <your package> (or switch on “Don't keep activities” in Developer options), then reopen it from Recents.",
+  "t": "Étape 3 de votre projet final. Enregistrez les enregistrements soumis dans une base de données locale (sqflite ou drift) et laissez le formulaire ouvert survivre à la mort du processus (RestorationMixin avec RestorableTextEditingController, ou une table de brouillons). Testez : envoyez l’application en arrière-plan, exécutez adb shell am kill <votre paquet> (ou activez « Ne pas conserver les activités » dans les options pour les développeurs), puis rouvrez-la depuis les Récents."
+ },
+ "lessons.2.steps.9.deliverable": {
+  "en": "The code, a short test protocol with before-and-after screenshots, and a table of your app's data and where each piece lives.",
+  "t": "Le code, un court protocole de test avec des captures d’écran avant et après, et un tableau des données de votre application et de l’endroit où vit chacune."
+ },
+ "lessons.2.steps.9.rubric.0.criterion": {
+  "en": "I can: predict what survives each lifecycle event.",
+  "t": "Je peux : prédire ce qui survit à chaque événement du cycle de vie."
+ },
+ "lessons.2.steps.9.rubric.1.criterion": {
+  "en": "I can: place each piece of data where it must survive.",
+  "t": "Je peux : placer chaque donnée là où elle doit survivre."
+ },
+ "lessons.2.steps.9.rubric.2.criterion": {
+  "en": "I can: test my app against process death.",
+  "t": "Je peux : tester mon application face à la mort du processus."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Data that survives",
+  "t": "Des données qui survivent"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "Programming · Level 4 · Lesson 3",
+  "t": "Programmation, niveau 4, leçon 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "After a phone call, your form is empty, but your friend's app kept every field. What did her app do?",
+  "t": "Après un appel téléphonique, votre formulaire est vide, mais l’application de votre amie a gardé tous les champs. Qu’a fait son application ?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Dans cette leçon, vous allez"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Predict what survives each lifecycle event.",
+   "Place each piece of data where it must survive.",
+   "Test an app against process death."
+  ],
+  "t": [
+   "Prédire ce qui survit à chaque événement du cycle de vie.",
+   "Placer chaque donnée là où elle doit survivre.",
+   "Tester une application face à la mort du processus."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Idées clés"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "In the background may mean gone.",
+   "Memory, saved state, database, server.",
+   "Kill the app and come back to test."
+  ],
+  "t": [
+   "En arrière-plan peut signifier disparu.",
+   "Mémoire, état sauvegardé, base de données, serveur.",
+   "Tuez l’application et revenez pour tester."
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Whiteboard, sticky note, register",
+  "t": "Tableau, pense-bête, registre"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): Why was the form empty?",
+   "Wipe (6 min): The cleaner comes at random.",
+   "Place (4 min): Where does each item belong?",
+   "Exit ticket (2 min): One item for each place."
+  ],
+  "t": [
+   "Mise en route (3 min) : Pourquoi le formulaire était-il vide ?",
+   "Effacer (6 min) : Le nettoyeur arrive au hasard.",
+   "Placer (4 min) : Où chaque élément appartient-il ?",
+   "Ticket de sortie (2 min) : Un élément pour chaque endroit."
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Read the hook and list what could have emptied the form during the call.",
+   "Wipe (6 min): The board holds a half-filled form, with a sticky note and a register book beside it. The “cleaner” wipes the board at random moments; after each wipe, check what comes back from the note and the register.",
+   "Place (4 min): Decide together where each item belongs: typed text, families already sent, records others need, and a spinner's angle.",
+   "Exit ticket (2 min): Write one item for memory, saved state, the local database and the server."
+  ],
+  "t": [
+   "Mise en route (3 min) : Lisez le fil conducteur et listez ce qui a pu vider le formulaire pendant l’appel.",
+   "Effacer (6 min) : Le tableau tient un formulaire à moitié rempli, avec un pense-bête et un registre à côté. Le « nettoyeur » efface le tableau à des moments aléatoires ; après chaque effacement, vérifiez ce qui revient du pense-bête et du registre.",
+   "Placer (4 min) : Décidez ensemble où chaque élément appartient : texte saisi, familles déjà envoyées, enregistrements dont d’autres ont besoin, et l’angle d’une roue.",
+   "Ticket de sortie (2 min) : Écrivez un élément pour la mémoire, l’état sauvegardé, la base de données locale et le serveur."
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Discutons"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Which app has lost your work after a call?",
+   "What should survive the user swiping an app away?",
+   "Why does only the server's copy reach a new phone for sure?"
+  ],
+  "t": [
+   "Quelle application a perdu votre travail après un appel ?",
+   "Que devrait survivre quand l’utilisateur écarte une application ?",
+   "Pourquoi seule la copie du serveur atteint-elle à coup sûr un nouveau téléphone ?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Ticket de sortie"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "Where should a half-typed form live, and where should the families already sent live?"
+  ],
+  "t": [
+   "Où devrait vivre un formulaire à moitié saisi, et où devraient vivre les familles déjà envoyées ?"
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Typed fields in saved state; sent families in the local database, and on the server.",
+  "t": "Les champs saisis dans l’état sauvegardé ; les familles envoyées dans la base de données locale, et sur le serveur."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Data that survives",
+  "t": "Diapositives pour réviser : Des données qui survivent"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Activity sheet: Data that survives",
+  "t": "Fiche d’activité : Des données qui survivent"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "La vidéo de la leçon (240p, à revoir ou à partager)"
+ },
+ "lessons.3.title": {
+  "en": "Offline first: outbox, sync and conflicts",
+  "t": "Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Send a chat message in airplane mode and watch it wait, then turn airplane mode off and watch it go.",
+  "t": "Envoyez un message de discussion en mode avion et voyez-le attendre, puis désactivez le mode avion et voyez-le partir."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "Printed copies of one form, stamped “copy number 4”",
+   "Two pens of different colours",
+   "A phone with Darsi, for the lab"
+  ],
+  "t": [
+   "Des copies imprimées d’un formulaire, tamponnées « copie numéro 4 »",
+   "Deux stylos de couleurs différentes",
+   "Un téléphone avec Darsi, pour le labo"
+  ]
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Regarder"
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Offline first: outbox, sync and conflicts",
+  "t": "Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Whose change survives?",
+  "t": "Quelle modification survit ?"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Two clerks, one form",
+  "t": "Deux employés, un formulaire"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "The outbox, one entry at a time",
+  "t": "La boîte d’envoi, une entrée à la fois"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "Chats, documents and payments",
+  "t": "Discussions, documents et paiements"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "À retenir et à essayer"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "Two volunteers edit family twelve offline. You change its boxes to five; Karim changes its area. Each app sends the whole record, and the last one to arrive wins. What happens?",
+  "t": "Deux bénévoles modifient la famille douze hors ligne. Vous changez ses cases à cinq ; Karim change son quartier. Chaque application envoie tout l’enregistrement, et le dernier arrivé gagne. Que se passe-t-il ?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "Both changes are kept on the server",
+  "t": "Les deux modifications sont conservées sur le serveur"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "The later send erases the other's change",
+  "t": "L’envoi le plus tardif efface la modification de l’autre"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "The server refuses both changes",
+  "t": "Le serveur refuse les deux modifications"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "The later send erases the other's change, silently. Each app sent the whole record, so the last one carried an old copy of the field it didn't touch. “The newest wins, so nothing's lost” is the usual wrong idea.",
+  "t": "L’envoi le plus tardif efface la modification de l’autre, en silence. Chaque application a envoyé tout l’enregistrement, donc le dernier portait une ancienne copie du champ qu’elle n’avait pas touché. « Le plus récent gagne, donc rien n’est perdu » est l’idée fausse habituelle."
+ },
+ "lessons.3.steps.0.transcript": {
+  "en": "In a village with no signal, you record three deliveries. Back on campus, the app says three waiting to send. Meanwhile, Nour changed family seven's phone number from her phone. When you send yours, whose change survives? Today: how to let people work without signal and send their changes later, without losing anyone's work. We'll use an outbox, version numbers, and a field-by-field merge. Picture two clerks correcting copies of the same form. An office that keeps only the last copy loses the first clerk's corrections. A careful office compares each line with the original. The waiting tray is the outbox, and delivering it is sync. Offline first means people keep working without signal, and the app sends their changes later. Each change goes into an outbox, and nothing leaves until the server confirms it. You queued 5 boxes for family 7, 4 for family 12, and a new family 20: the outbox holds 3. Family 7 was made on version 4, and the server is at 5, after Nour set the phone to B. A merge keeps your 5 boxes and her phone B, at version 6. Family 12 is accepted, and family 20 is created once, with an idempotency key. The outbox is then empty. Under last write wins on whole records, your send writes 5 boxes and phone A. Nour's phone change is lost, and nobody is told. If she had also changed the boxes to 4, you'd both have changed one field. That is a real conflict, so the app asks a person. A chat message in airplane mode should wait in the outbox until it is confirmed. A shared document can merge line by line. A payment must not be charged twice, so each create needs an idempotency key. Quick check! Two volunteers edit family twelve offline. You change its boxes to five; Karim changes its area. Each app sends the whole record, and the last one to arrive wins. What happens? The later send erases the other's change, silently. Each app sent the whole record, so the last one carried an old copy of the field it didn't touch. “The newest wins, so nothing's lost” is the usual wrong idea. Remember: nothing leaves the outbox unconfirmed. Send the version each change was made on, and merge field by field. If the same field changed twice, ask a person. Try it yourself: in Darsi's lab, go offline, queue the three changes, and watch Outbox: 3. Compare last write wins with versions and a field merge. After that, send a chat message in airplane mode, then turn it off and watch the message go.",
+  "t": "Dans un village sans réseau, vous enregistrez trois livraisons. De retour sur le campus, l’application dit trois en attente d’envoi. Pendant ce temps, Nour a changé le numéro de téléphone de la famille sept depuis son téléphone. Quand vous envoyez les vôtres, quelle modification survit ? Aujourd’hui : comment laisser les gens travailler sans réseau et envoyer leurs modifications plus tard, sans perdre le travail de personne. Nous utiliserons une boîte d’envoi, des numéros de version, et une fusion champ par champ. Imaginez deux employés qui corrigent des copies du même formulaire. Un bureau qui ne garde que la dernière copie perd les corrections du premier employé. Un bureau soigneux compare chaque ligne avec l’original. Le plateau d’attente est la boîte d’envoi, et le livrer est la synchronisation. Hors ligne d’abord signifie que les gens continuent de travailler sans réseau, et que l’application envoie leurs modifications plus tard. Chaque modification va dans une boîte d’envoi, et rien n’en sort tant que le serveur ne l’a pas confirmée. Vous avez mis en file 5 cases pour la famille 7, 4 pour la famille 12, et une nouvelle famille 20 : la boîte d’envoi en contient 3. La famille 7 a été faite sur la version 4, et le serveur est à 5, après que Nour a mis le téléphone à B. Une fusion garde vos 5 cases et son téléphone B, à la version 6. La famille 12 est acceptée, et la famille 20 est créée une seule fois, avec une clé d’idempotence. La boîte d’envoi est alors vide. Sous « le dernier écrit gagne » sur des enregistrements entiers, votre envoi écrit 5 cases et le téléphone A. La modification du téléphone par Nour est perdue, et personne n’est prévenu. Si elle avait aussi changé les cases à 4, vous auriez tous les deux changé un même champ. C’est un vrai conflit, donc l’application demande à une personne. Un message de discussion en mode avion devrait attendre dans la boîte d’envoi jusqu’à confirmation. Un document partagé peut fusionner ligne par ligne. Un paiement ne doit pas être débité deux fois, donc chaque création a besoin d’une clé d’idempotence. Vérification rapide ! Deux bénévoles éditent la famille 12 hors ligne. Vous passez les cases à cinq, Karim change le quartier. Chaque app envoie l’enregistrement, et le dernier arrivé gagne. Que se passe-t-il ? L’envoi le plus tardif efface la modification de l’autre, en silence. Chaque application a envoyé tout l’enregistrement, donc le dernier portait une ancienne copie du champ qu’elle n’avait pas touché. « Le plus récent gagne, donc rien n’est perdu » est l’idée fausse habituelle. Retenez : rien ne quitte la boîte d’envoi sans confirmation. Envoyez la version sur laquelle chaque modification a été faite, et fusionnez champ par champ. Si le même champ a changé deux fois, demandez à une personne. Essayez vous-même : dans le labo de Darsi, passez hors ligne, mettez les trois modifications en file, et observez Boîte d’envoi : 3. Comparez le dernier écrit gagne avec les versions et une fusion des champs. Ensuite, envoyez un message de discussion en mode avion, puis désactivez-le et voyez le message partir."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lire"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Queue offline changes and merge them by version",
+  "t": "Mettez les modifications hors ligne en file et fusionnez-les par version"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "Offline first means people keep working without signal and the app sends their changes later. Each change goes into an outbox: a list of changes waiting on the phone, kept in the local database, sent in order when there's signal and removed only when the server confirms each one. Sync then brings the phone and the server to the same data: send the outbox, then fetch what others changed.\n\nThe danger is a conflict: two changes to the same record, each made without seeing the other. To spot one, every record has a version number that goes up with every saved change, and every queued change carries the version it was made on.\n\nThe server holds family 7 at version 4 {boxes 3, phone A} and family 12 at version 2 {boxes 2}. Offline, you change family 7's boxes to 5 and family 12's to 4, and add family 20: the outbox holds 3. Meanwhile Nour changes family 7's phone to B, so the server is at version 5. You sync. Family 7 was made on version 4 and the server is at 5: a conflict, so the server merges field by field against the old values. Only you changed the boxes, so 5; only Nour changed the phone, so B: version 6 {boxes 5, phone B}. Family 12 was made on version 2 and the server is at 2: accepted, version 3. Family 20 is created at version 1 with an idempotency key, so a retry after a dropped connection doesn't create it twice. The outbox is empty.\n\nUnder “last write wins” on whole records, your send writes {boxes 5, phone A}: Nour's phone change is lost, and nobody is told. And if Nour had changed the boxes too, to 4, you'd both have changed one field: a real conflict, so the app asks a person to keep 5 or 4.",
+  "t": "Hors ligne d’abord signifie que les gens continuent de travailler sans signal et que l’application envoie leurs modifications plus tard. Chaque modification va dans une boîte d’envoi : une liste de modifications en attente sur le téléphone, conservée dans la base de données locale, envoyée dans l’ordre quand il y a du signal et retirée seulement quand le serveur confirme chacune. La synchronisation amène ensuite le téléphone et le serveur aux mêmes données : envoyer la boîte d’envoi, puis récupérer ce que les autres ont changé.\n\nLe danger est un conflit : deux modifications du même enregistrement, chacune faite sans voir l’autre. Pour en repérer un, chaque enregistrement a un numéro de version qui augmente à chaque modification enregistrée, et chaque modification en file porte la version sur laquelle elle a été faite.\n\nLe serveur tient la famille 7 à la version 4 {cases 3, téléphone A} et la famille 12 à la version 2 {cases 2}. Hors ligne, vous changez les cases de la famille 7 à 5 et celles de la famille 12 à 4, et vous ajoutez la famille 20 : la boîte d’envoi en tient 3. Pendant ce temps, Nour change le téléphone de la famille 7 en B, donc le serveur est à la version 5. Vous synchronisez. La famille 7 a été faite sur la version 4 et le serveur est à 5 : un conflit, donc le serveur fusionne champ par champ par rapport aux anciennes valeurs. Vous seul avez changé les cases, donc 5 ; Nour seule a changé le téléphone, donc B : version 6 {cases 5, téléphone B}. La famille 12 a été faite sur la version 2 et le serveur est à 2 : acceptée, version 3. La famille 20 est créée à la version 1 avec une clé d’idempotence, donc une nouvelle tentative après une connexion interrompue ne la crée pas deux fois. La boîte d’envoi est vide.\n\nSous « le dernier écrit gagne » sur des enregistrements entiers, votre envoi écrit {cases 5, téléphone A} : le changement de téléphone de Nour est perdu, et personne n’est prévenu. Et si Nour avait aussi changé les cases, à 4, vous auriez tous les deux changé un champ : un vrai conflit, donc l’application demande à une personne de garder 5 ou 4."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Outbox",
+  "t": "Boîte d’envoi"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "A list of changes waiting on the phone, kept in the local database, sent in order when there's signal and removed only when the server confirms each one.",
+  "t": "Une liste de modifications en attente sur le téléphone, conservée dans la base de données locale, envoyée dans l’ordre quand il y a du signal et retirée seulement quand le serveur confirme chacune."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Sync",
+  "t": "Synchronisation"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "Bringing the phone and the server to the same data: sending the outbox, then fetching what others changed.",
+  "t": "Amener le téléphone et le serveur aux mêmes données : envoyer la boîte d’envoi, puis récupérer ce que les autres ont changé."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Conflict",
+  "t": "Conflit"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "Two changes to the same record, each made without seeing the other.",
+  "t": "Deux modifications du même enregistrement, chacune faite sans voir l’autre."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Version number",
+  "t": "Numéro de version"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "A counter on each record that goes up with every saved change, so the server can tell whether a change was made on the latest copy.",
+  "t": "Un compteur sur chaque enregistrement qui augmente à chaque modification enregistrée, pour que le serveur puisse savoir si une modification a été faite sur la copie la plus récente."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "You recorded three deliveries offline; Nour changed family seven's phone meanwhile. When you send yours, whose change survives?",
+  "t": "Vous avez enregistré trois livraisons hors ligne ; Nour a changé le téléphone de la famille sept entre-temps. Quand vous envoyez les vôtres, quelle modification survit ?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "Both: the version shows the conflict, and a field merge keeps both",
+  "t": "Les deux : la version montre le conflit, et une fusion des champs conserve les deux"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "Yours, because your change reaches the server last",
+  "t": "La vôtre, parce que votre modification arrive la dernière au serveur"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "Hers, because she saved her change on the server first",
+  "t": "La sienne, parce qu’elle a enregistré sa modification sur le serveur en premier"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Each of you changed a different field. The version shows a conflict, and only a merge that compares with the old values keeps your boxes and her phone.",
+  "t": "Chacun de vous a changé un champ différent. La version montre un conflit, et seule une fusion qui compare avec les anciennes valeurs conserve vos cases et son téléphone."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "Put the steps of a safe sync in order.",
+  "t": "Mettez dans l’ordre les étapes d’une synchronisation sûre."
+ },
+ "lessons.3.steps.3.steps.0": {
+  "en": "Save the change in the local database and the outbox",
+  "t": "Enregistrer la modification dans la base de données locale et la boîte d’envoi"
+ },
+ "lessons.3.steps.3.steps.1": {
+  "en": "When online, send the oldest entry with the version it was made on",
+  "t": "Une fois en ligne, envoyer l’entrée la plus ancienne avec la version sur laquelle elle a été faite"
+ },
+ "lessons.3.steps.3.steps.2": {
+  "en": "The server compares versions and merges or reports a conflict",
+  "t": "Le serveur compare les versions et fusionne ou signale un conflit"
+ },
+ "lessons.3.steps.3.steps.3": {
+  "en": "The server confirms with the new version",
+  "t": "Le serveur confirme avec la nouvelle version"
+ },
+ "lessons.3.steps.3.steps.4": {
+  "en": "Remove the entry from the outbox",
+  "t": "Retirer l’entrée de la boîte d’envoi"
+ },
+ "lessons.3.steps.3.steps.5": {
+  "en": "Fetch what others changed",
+  "t": "Récupérer ce que les autres ont changé"
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "Nothing leaves the outbox until the server confirms it: delete an entry earlier, and a dropped connection loses the change.",
+  "t": "Rien ne quitte la boîte d’envoi tant que le serveur ne l’a pas confirmé : supprimez une entrée plus tôt, et une connexion interrompue perd la modification."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "Finish merge(old, mine, theirs): for each field, take mine if theirs is unchanged; keep theirs if mine is unchanged (or the same as theirs); otherwise keep theirs and list the field as a conflict.",
+  "t": "Terminez merge(old, mine, theirs) : pour chaque champ, prenez mine si theirs est inchangé ; gardez theirs si mine est inchangé (ou identique à theirs) ; sinon gardez theirs et inscrivez le champ comme conflit."
+ },
+ "lessons.3.steps.4.tests.0.hint": {
+  "en": "Compare each side with old[k] first: that tells you who changed the field.",
+  "t": "Comparez d’abord chaque côté avec old[k] : cela vous dit qui a changé le champ."
+ },
+ "lessons.3.steps.4.hints.0": {
+  "en": "If theirs[k] == old[k], only you changed it: result[k] = mine[k].",
+  "t": "Si theirs[k] == old[k], vous seul l’avez changé : result[k] = mine[k]."
+ },
+ "lessons.3.steps.4.hints.1": {
+  "en": "If mine[k] == old[k] or mine[k] == theirs[k], keep theirs[k]; otherwise keep theirs[k] and append k to conflicts.",
+  "t": "Si mine[k] == old[k] ou mine[k] == theirs[k], gardez theirs[k] ; sinon gardez theirs[k] et ajoutez k à conflicts."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "Comparing with the old values tells you who changed what. Your boxes and Nour's phone merge into 5 B with no conflict; when both changed the boxes (5 and 4), the merge keeps the server's 4 and lists the field for a person; when both made the same change, there is nothing to settle. The network, the outbox's order, idempotency keys and the person who settles a real conflict are left out.",
+  "t": "Comparer avec les anciennes valeurs vous dit qui a changé quoi. Vos cases et le téléphone de Nour fusionnent en 5 B sans conflit ; quand tous les deux ont changé les cases (5 et 4), la fusion garde le 4 du serveur et inscrit le champ pour une personne ; quand tous les deux ont fait le même changement, il n’y a rien à régler. Le réseau, l’ordre de la boîte d’envoi, les clés d’idempotence et la personne qui règle un vrai conflit sont laissés de côté."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "Last write wins never loses anyone's work, because the newest data is kept.",
+  "t": "Le dernier écrit gagne ne perd jamais le travail de personne, parce que les données les plus récentes sont conservées."
+ },
+ "lessons.3.steps.5.explain": {
+  "en": "The last whole record carries old copies of the fields its sender didn't touch, and overwrites other people's changes to them without telling anyone.",
+  "t": "Le dernier enregistrement entier porte d’anciennes copies des champs que son expéditeur n’a pas touchés, et écrase les modifications des autres à ceux-ci sans en prévenir personne."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Try it: press “Go offline”, then “Family 7: 5 boxes”, “Family 12: 4 boxes” and “Add family 20”, and watch “Outbox: 3”. Press “Nour: family 7 phone → B”, choose “Last write wins (whole record)” and press “Go online”: watch the lost-update flag. Press “Reset”, choose “Versions + merge fields” and sync again; then add “Nour: family 7 boxes → 4” and watch for the conflict card.",
+  "t": "Essayez : appuyez sur « Passer hors ligne », puis « Famille 7 : 5 cases », « Famille 12 : 4 cases » et « Ajouter la famille 20 », et observez « Boîte d’envoi : 3 ». Appuyez sur « Nour : téléphone famille 7 → B », choisissez « Le dernier écrit gagne (enregistrement entier) » et appuyez sur « Passer en ligne » : observez le drapeau de mise à jour perdue. Appuyez sur « Réinitialiser », choisissez « Versions + fusionner les champs » et synchronisez à nouveau ; puis ajoutez « Nour : cases famille 7 → 4 » et surveillez la carte de conflit."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "Two nurses at a village clinic near Luxor record weights offline on two tablets. Both update patient 31: one writes 64 kg, the other 65 kg. What should sync do?",
+  "t": "Deux infirmières dans un dispensaire de village près de Louxor enregistrent des poids hors ligne sur deux tablettes. Toutes les deux mettent à jour la patiente 31 : l’une écrit 64 kg, l’autre 65 kg. Que devrait faire la synchronisation ?"
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "Keep whichever weight reaches the server last",
+  "t": "Garder le poids qui arrive le dernier au serveur"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Store the average of the two, 64.5 kg",
+  "t": "Stocker la moyenne des deux, 64,5 kg"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Report a conflict and ask a nurse which is right",
+  "t": "Signaler un conflit et demander à une infirmière lequel est juste"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "Both changed the same field, so only a person who knows the patient can decide. Last write wins silently loses one weight, and averaging invents a value nobody measured.",
+  "t": "Toutes les deux ont changé le même champ, donc seule une personne qui connaît la patiente peut décider. Le dernier écrit gagne perd un poids en silence, et la moyenne invente une valeur que personne n’a mesurée."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Which data in your own app could two people change offline? Which fields are safe to merge, and which need a person?",
+  "t": "Quelles données, dans votre propre application, deux personnes pourraient-elles changer hors ligne ? Quels champs peut-on fusionner sans danger, et lesquels ont besoin d’une personne ?"
+ },
+ "lessons.3.steps.8.placeholder": {
+  "en": "For example: “Two flatmates can both tick chores; ticks merge, but two different names for ‘who's next’ need us to agree.”",
+  "t": "Par exemple : « Deux colocataires peuvent tous les deux cocher des tâches ; les coches se fusionnent, mais deux noms différents pour “à qui le tour” demandent que nous nous mettions d’accord. »"
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "Project: Offline and sync",
+  "t": "Projet : Hors ligne et synchronisation"
+ },
+ "lessons.3.steps.9.task": {
+  "en": "Milestone 4 of your final project. Add an outbox table and a sync function: each change carries its version and old values; sync sends in order, merges field by field, shows a conflict card when both changed one field, and removes entries only after confirmation. Use a fake server in tests; for a real one, use Firebase Cloud Firestore on the free Spark plan, with a version field checked inside a transaction.",
+  "t": "Étape 4 de votre projet final. Ajoutez une table de boîte d’envoi et une fonction de synchronisation : chaque modification porte sa version et ses anciennes valeurs ; la synchronisation envoie dans l’ordre, fusionne champ par champ, affiche une carte de conflit quand tous les deux ont changé un champ, et retire les entrées seulement après confirmation. Utilisez un serveur factice dans les tests ; pour un vrai, utilisez Firebase Cloud Firestore sur le forfait gratuit Spark, avec un champ de version vérifié à l’intérieur d’une transaction."
+ },
+ "lessons.3.steps.9.deliverable": {
+  "en": "The code, four unit tests of merge (yours only, theirs only, both the same, both different) and an airplane-mode test note.",
+  "t": "Le code, quatre tests unitaires de fusion (les vôtres seulement, les leurs seulement, les deux identiques, les deux différents) et une note de test en mode avion."
+ },
+ "lessons.3.steps.9.rubric.0.criterion": {
+  "en": "I can: keep offline changes in an outbox until confirmed.",
+  "t": "Je peux : garder les modifications hors ligne dans une boîte d’envoi jusqu’à confirmation."
+ },
+ "lessons.3.steps.9.rubric.1.criterion": {
+  "en": "I can: detect conflicts with version numbers.",
+  "t": "Je peux : détecter les conflits avec les numéros de version."
+ },
+ "lessons.3.steps.9.rubric.2.criterion": {
+  "en": "I can: merge field by field and hand true conflicts to a person.",
+  "t": "Je peux : fusionner champ par champ et confier les vrais conflits à une personne."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Offline first: outbox, sync and conflicts",
+  "t": "Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "Programming · Level 4 · Lesson 4",
+  "t": "Programmation, niveau 4, leçon 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "You recorded three deliveries offline; Nour changed family seven's phone meanwhile. Whose change survives?",
+  "t": "Vous avez enregistré trois livraisons hors ligne ; Nour a changé le téléphone de la famille sept entre-temps. Quelle modification survit ?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Dans cette leçon, vous allez"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Keep offline changes in an outbox until confirmed.",
+   "Spot conflicts with version numbers.",
+   "Merge field by field, and ask a person when needed."
+  ],
+  "t": [
+   "Garder les modifications hors ligne dans une boîte d’envoi jusqu’à confirmation.",
+   "Repérer les conflits avec les numéros de version.",
+   "Fusionner champ par champ, et demander à une personne au besoin."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Idées clés"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Nothing leaves the outbox unconfirmed.",
+   "Send the version each change was made on.",
+   "Same field changed twice: a person decides."
+  ],
+  "t": [
+   "Rien ne quitte la boîte d’envoi sans confirmation.",
+   "Envoyer la version sur laquelle chaque modification a été faite.",
+   "Le même champ changé deux fois : une personne décide."
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Two clerks, one form",
+  "t": "Deux employés, un formulaire"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): Whose change survives?",
+   "Last in (5 min): Keep the last form only.",
+   "Compare (5 min): Stamps, line by line.",
+   "Exit ticket (2 min): When must a person decide?"
+  ],
+  "t": [
+   "Mise en route (3 min) : Quelle modification survit ?",
+   "Le dernier arrivé (5 min) : Garder seulement le dernier formulaire.",
+   "Comparer (5 min) : Les tampons, ligne par ligne.",
+   "Ticket de sortie (2 min) : Quand une personne doit-elle décider ?"
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Read the hook and guess whose change will survive: yours, Nour's, or both.",
+   "Last in (5 min): Two students correct copies of one form (version 4) in two separate places, in different colours. The office keeps only the copy that arrives last; find what was lost.",
+   "Compare (5 min): Do it again with “copy number” stamps, and compare each line with the original before keeping a change.",
+   "Exit ticket (2 min): Write when the office can merge by itself and when a person must decide."
+  ],
+  "t": [
+   "Mise en route (3 min) : Lisez le fil conducteur et devinez quelle modification survivra : la vôtre, celle de Nour, ou les deux.",
+   "Le dernier arrivé (5 min) : Deux étudiants corrigent des copies d’un formulaire (version 4) en deux endroits séparés, de couleurs différentes. Le bureau ne garde que la copie qui arrive en dernier ; trouvez ce qui a été perdu.",
+   "Comparer (5 min) : Recommencez avec des tampons « numéro de copie », et comparez chaque ligne avec l’original avant de garder une modification.",
+   "Ticket de sortie (2 min) : Écrivez quand le bureau peut fusionner tout seul et quand une personne doit décider."
+  ]
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Discutons"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Which app have you seen lose a change after sync?",
+   "Which data should never be edited offline?",
+   "Why does each queued create need an idempotency key?"
+  ],
+  "t": [
+   "Quelle application avez-vous vue perdre une modification après une synchronisation ?",
+   "Quelles données ne devraient jamais être modifiées hors ligne ?",
+   "Pourquoi chaque création en file a-t-elle besoin d’une clé d’idempotence ?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Ticket de sortie"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "The boxes were 3. Offline, you write 5 and Nour writes 4. What should sync do?"
+  ],
+  "t": [
+   "Les cases étaient 3. Hors ligne, vous écrivez 5 et Nour écrit 4. Que devrait faire la synchronisation ?"
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "Both changed one field: a real conflict, so a person decides.",
+  "t": "Tous les deux ont changé un champ : un vrai conflit, donc une personne décide."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Offline first: outbox, sync and conflicts",
+  "t": "Diapositives pour réviser : Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Activity sheet: Offline first: outbox, sync and conflicts",
+  "t": "Fiche d’activité : Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "La vidéo de la leçon (240p, à revoir ou à partager)"
+ },
+ "lessons.4.title": {
+  "en": "Data and the network: unit check",
+  "t": "Données et le réseau : contrôle de l’unité"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Turn on airplane mode, change something in an app you use, then turn it off: does the app wait, sync and keep every change?",
+  "t": "Activez le mode avion, changez quelque chose dans une application que vous utilisez, puis désactivez-le : l’application attend-elle, synchronise-t-elle et conserve-t-elle chaque modification ?"
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "With unidirectional data flow, screens send events up and draw the state that flows down.",
+  "t": "Avec un flux de données unidirectionnel, les écrans envoient les événements vers le haut et dessinent l’état qui descend."
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "Events go up to the repository and state flows down to every screen, never sideways. Revisit lesson 1, “One source of truth”.",
+  "t": "Les événements montent vers le repository et l’état descend vers chaque écran, jamais de côté. Revenez à la leçon 1, « Une seule source de vérité »."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "After a price change, your faculty canteen's app shows a falafel sandwich at 15 pounds on the menu screen and 12 pounds on the order screen. What should you restructure?",
+  "t": "Après un changement de prix, l’application de la cantine de votre faculté affiche un sandwich au falafel à 15 livres sur l’écran du menu et à 12 livres sur l’écran de commande. Que devriez-vous restructurer ?"
+ },
+ "lessons.4.steps.1.options.0.text": {
+  "en": "Reload the order screen every time it opens",
+  "t": "Recharger l’écran de commande à chaque ouverture"
+ },
+ "lessons.4.steps.1.options.1.text": {
+  "en": "Make both screens read prices from one repository",
+  "t": "Faire lire les prix aux deux écrans depuis un seul repository"
+ },
+ "lessons.4.steps.1.options.2.text": {
+  "en": "Copy the menu's prices to the order screen on each change",
+  "t": "Copier les prix du menu vers l’écran de commande à chaque changement"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "The two copies of the price went stale. One repository that owns prices, with every change going through it, keeps both screens the same; reloading and copying only patch it. Revisit lesson 1, “One source of truth”.",
+  "t": "Les deux copies du prix ont périmé. Un seul repository qui possède les prix, avec chaque changement qui y passe, maintient les deux écrans identiques ; recharger et copier ne font que rapiécer. Revenez à la leçon 1, « Une seule source de vérité »."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "On 2G, one round trip takes 0.6 s.",
+  "t": "En 2G, un aller-retour prend 0,6 s."
+ },
+ "lessons.4.steps.2.sentence": {
+  "en": [
+   "Three round trips, 0.3 s on the server and 0.5 s of transfer take about ",
+   {
+    "blank": 0
+   },
+   " s."
+  ],
+  "t": [
+   "Trois allers-retours, 0,3 s sur le serveur et 0,5 s de transfert prennent environ ",
+   {
+    "blank": 0
+   },
+   " s."
+  ]
+ },
+ "lessons.4.steps.2.bank": {
+  "en": [
+   "2.6",
+   "1.4",
+   "1.8",
+   "0.95"
+  ],
+  "t": [
+   "2.6",
+   "1.4",
+   "1.8",
+   "0.95"
+  ]
+ },
+ "lessons.4.steps.2.answers": {
+  "en": [
+   "2.6"
+  ],
+  "t": [
+   "2.6"
+  ]
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "3 × 0.6 = 1.8 s of round trips, plus 0.3 s on the server and 0.5 s of transfer: 2.6 s. On 2G the round trips are most of the wait. Revisit lesson 2, “Loading, empty or failed?”.",
+  "t": "3 × 0,6 = 1,8 s d’allers-retours, plus 0,3 s sur le serveur et 0,5 s de transfert : 2,6 s. En 2G, les allers-retours font la plus grande part de l’attente. Revenez à la leçon 2, « Chargement, vide ou échec ? »."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "Which state should a search screen show between the tap and the server's answer?",
+  "t": "Quel état un écran de recherche devrait-il afficher entre la touche et la réponse du serveur ?"
+ },
+ "lessons.4.steps.3.options.0.text": {
+  "en": "Loading, such as a spinner",
+  "t": "Chargement, par exemple une roue"
+ },
+ "lessons.4.steps.3.options.1.text": {
+  "en": "Empty: “No results found”",
+  "t": "Vide : « Aucun résultat trouvé »"
+ },
+ "lessons.4.steps.3.options.2.text": {
+  "en": "An error, with Retry",
+  "t": "Une erreur, avec Réessayer"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Until an answer arrives, the honest state is loading. Empty is a real answer from the server, and the error state comes only after a failure or the timeout. Revisit lesson 2, “Loading, empty or failed?”.",
+  "t": "Tant qu’une réponse n’est pas arrivée, l’état honnête est le chargement. Vide est une vraie réponse du serveur, et l’état d’erreur n’arrive qu’après un échec ou le délai d’attente. Revenez à la leçon 2, « Chargement, vide ou échec ? »."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "Match each event to what survives it.",
+  "t": "Associez chaque événement à ce qui y survit."
+ },
+ "lessons.4.steps.4.pairs.0.left": {
+  "en": "Rotating the phone",
+  "t": "Tourner le téléphone"
+ },
+ "lessons.4.steps.4.pairs.0.right": {
+  "en": "Memory, saved state and the database",
+  "t": "La mémoire, l’état sauvegardé et la base de données"
+ },
+ "lessons.4.steps.4.pairs.1.left": {
+  "en": "Process death",
+  "t": "Mort du processus"
+ },
+ "lessons.4.steps.4.pairs.1.right": {
+  "en": "Saved state and the database",
+  "t": "L’état sauvegardé et la base de données"
+ },
+ "lessons.4.steps.4.pairs.2.left": {
+  "en": "Swiping the app away from Recents",
+  "t": "Écarter l’application des Récents"
+ },
+ "lessons.4.steps.4.pairs.2.right": {
+  "en": "The database only",
+  "t": "La base de données seulement"
+ },
+ "lessons.4.steps.4.pairs.3.left": {
+  "en": "Moving to a new phone",
+  "t": "Passer à un nouveau téléphone"
+ },
+ "lessons.4.steps.4.pairs.3.right": {
+  "en": "The server's copy, unless a backup restores it",
+  "t": "La copie du serveur, sauf si une sauvegarde la restaure"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "Each event wipes a little more: process death takes memory, a deliberate swipe takes saved state too, and only the server's copy reaches a new phone for sure. Revisit lesson 3, “Data that survives”.",
+  "t": "Chaque événement efface un peu plus : la mort du processus emporte la mémoire, un écartement volontaire emporte aussi l’état sauvegardé, et seule la copie du serveur atteint à coup sûr un nouveau téléphone. Revenez à la leçon 3, « Des données qui survivent »."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Your student union's election app loses half-typed nominations when students switch to WhatsApp to check a name. What should you change?",
+  "t": "L’application d’élection de votre syndicat étudiant perd les nominations à moitié saisies quand les étudiants passent à WhatsApp pour vérifier un nom. Que devriez-vous changer ?"
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "Ask students not to switch apps while they type",
+  "t": "Demander aux étudiants de ne pas changer d’application pendant qu’ils tapent"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "Keep the fields in memory, which Android always keeps",
+  "t": "Garder les champs en mémoire, qu’Android conserve toujours"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "Keep the typed fields in saved state, or a draft on disk",
+  "t": "Garder les champs saisis dans l’état sauvegardé, ou un brouillon sur le disque"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "Switching away can lead to process death, and whatever was only in memory goes with it. Saved state or a draft on disk brings the fields back. Revisit lesson 3, “Data that survives”.",
+  "t": "Changer d’application peut mener à la mort du processus, et ce qui n’était que dans la mémoire part avec. L’état sauvegardé ou un brouillon sur le disque ramène les champs. Revenez à la leçon 3, « Des données qui survivent »."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Volunteers sync the club's app back on campus. Put the steps in order.",
+  "t": "Les bénévoles synchronisent l’application du club de retour sur le campus. Mettez les étapes dans l’ordre."
+ },
+ "lessons.4.steps.6.steps.0": {
+  "en": "Save the change in the local database and the outbox",
+  "t": "Enregistrer la modification dans la base de données locale et la boîte d’envoi"
+ },
+ "lessons.4.steps.6.steps.1": {
+  "en": "When online, send the oldest entry with the version it was made on",
+  "t": "Une fois en ligne, envoyer l’entrée la plus ancienne avec la version sur laquelle elle a été faite"
+ },
+ "lessons.4.steps.6.steps.2": {
+  "en": "The server compares versions and merges or reports a conflict",
+  "t": "Le serveur compare les versions et fusionne ou signale un conflit"
+ },
+ "lessons.4.steps.6.steps.3": {
+  "en": "The server confirms with the new version",
+  "t": "Le serveur confirme avec la nouvelle version"
+ },
+ "lessons.4.steps.6.steps.4": {
+  "en": "Remove the entry from the outbox",
+  "t": "Retirer l’entrée de la boîte d’envoi"
+ },
+ "lessons.4.steps.6.steps.5": {
+  "en": "Fetch what others changed",
+  "t": "Récupérer ce que les autres ont changé"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Nothing leaves the outbox until the server confirms it, and fetching what others changed comes last. Revisit lesson 4, “Offline first: outbox, sync and conflicts”.",
+  "t": "Rien ne quitte la boîte d’envoi tant que le serveur ne l’a pas confirmé, et récupérer ce que les autres ont changé vient en dernier. Revenez à la leçon 4, « Hors ligne d’abord : boîte d’envoi, synchronisation et conflits »."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "Two supervisors at a university hostel in Mansoura change room 214's occupant offline: one to Omar, the other to Youssef. What should sync do?",
+  "t": "Deux surveillants dans une résidence universitaire à Mansourah changent l’occupant de la chambre 214 hors ligne : l’un en Omar, l’autre en Youssef. Que devrait faire la synchronisation ?"
+ },
+ "lessons.4.steps.7.options.0.text": {
+  "en": "Report a conflict and ask a supervisor which is right",
+  "t": "Signaler un conflit et demander à un surveillant lequel est juste"
+ },
+ "lessons.4.steps.7.options.1.text": {
+  "en": "Keep whichever change reaches the server last",
+  "t": "Garder la modification qui arrive la dernière au serveur"
+ },
+ "lessons.4.steps.7.options.2.text": {
+  "en": "Keep the name that was typed first",
+  "t": "Garder le nom qui a été saisi en premier"
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Both changed the same field on the same version: a real conflict. Only a person who knows the room can decide; last write wins would silently lose one name. Revisit lesson 4, “Offline first: outbox, sync and conflicts”.",
+  "t": "Tous les deux ont changé le même champ sur la même version : un vrai conflit. Seule une personne qui connaît la chambre peut décider ; le dernier écrit gagne perdrait un nom en silence. Revenez à la leçon 4, « Hors ligne d’abord : boîte d’envoi, synchronisation et conflits »."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "The club's app is now offline first. You open it on the metro with no signal. What should the screen show? Choose all that apply.",
+  "t": "L’application du club est maintenant hors ligne d’abord. Vous l’ouvrez dans le métro sans signal. Que devrait afficher l’écran ? Cochez toutes les réponses qui s’appliquent."
+ },
+ "lessons.4.steps.8.options.0.text": {
+  "en": "The last saved deliveries, marked as updating",
+  "t": "Les dernières livraisons enregistrées, marquées comme en cours de mise à jour"
+ },
+ "lessons.4.steps.8.options.1.text": {
+  "en": "The outbox count, such as “3 waiting to send”",
+  "t": "Le nombre dans la boîte d’envoi, par exemple « 3 en attente d’envoi »"
+ },
+ "lessons.4.steps.8.options.2.text": {
+  "en": "An error for the refresh only, with Retry",
+  "t": "Une erreur pour l’actualisation seulement, avec Réessayer"
+ },
+ "lessons.4.steps.8.options.3.text": {
+  "en": "An empty list until the server answers",
+  "t": "Une liste vide jusqu’à la réponse du serveur"
+ },
+ "lessons.4.steps.8.options.4.text": {
+  "en": "A white screen until the timeout ends",
+  "t": "Un écran blanc jusqu’à la fin du délai d’attente"
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "The data is in the local database, so the app shows it at once, marked as updating; the outbox shows what's waiting; and only the refresh failed, so only it gets an error. An empty list or a white screen would hide the truth. Revisit lessons 2 and 4.",
+  "t": "Les données sont dans la base de données locale, donc l’application les affiche tout de suite, marquées comme en cours de mise à jour ; la boîte d’envoi montre ce qui attend ; et seule l’actualisation a échoué, donc seule elle reçoit une erreur. Une liste vide ou un écran blanc cacherait la vérité. Revenez aux leçons 2 et 4."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "Three screens show the same list of families. Where should the list live so it stays the same on all three and survives process death?",
+  "t": "Trois écrans affichent la même liste de familles. Où devrait vivre la liste pour qu’elle reste la même sur les trois et survive à la mort du processus ?"
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "In each screen's own saved state",
+  "t": "Dans l’état sauvegardé de chaque écran"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "In one repository backed by the local database",
+  "t": "Dans un seul repository appuyé par la base de données locale"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "In memory, with a copy in each screen",
+  "t": "En mémoire, avec une copie dans chaque écran"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "One repository keeps the three screens consistent, and backing it with the local database keeps the list through process death, swipes and restarts. Revisit lessons 1 and 3.",
+  "t": "Un seul repository maintient les trois écrans cohérents, et l’appuyer par la base de données locale conserve la liste à travers la mort du processus, les écartements et les redémarrages. Revenez aux leçons 1 et 3."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Data and the network: review",
+  "t": "Données et le réseau : révision"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "Programming · Level 4 · Unit check",
+  "t": "Programmation, niveau 4, contrôle de l’unité"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Let’s look back at the whole unit and see what stuck.",
+  "t": "Revenons sur toute l’unité et voyons ce qui est resté."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this unit",
+  "t": "Dans cette unité"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "One source of truth",
+   "Loading, empty or failed?",
+   "Data that survives",
+   "Offline first: outbox, sync and conflicts"
+  ],
+  "t": [
+   "Une seule source de vérité",
+   "Chargement, vide ou échec ?",
+   "Des données qui survivent",
+   "Hors ligne d’abord : boîte d’envoi, synchronisation et conflits"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Les grandes idées"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "One owner: events up, state down",
+   "Four honest states and a timeout",
+   "Each piece of data where it survives",
+   "An outbox, versions and a field merge"
+  ],
+  "t": [
+   "Un seul propriétaire : les événements montent, l’état descend",
+   "Quatre états honnêtes et un délai d’attente",
+   "Chaque donnée là où elle survit",
+   "Une boîte d’envoi, des versions et une fusion des champs"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Revise in pairs",
+  "t": "Révisez à deux"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Pairs (2 min): Find a partner.",
+   "Quiz (15 min): Answer together.",
+   "Check (8 min): Compare with the answers."
+  ],
+  "t": [
+   "Binômes (2 min) : Trouvez un partenaire.",
+   "Quiz (15 min) : Répondez ensemble.",
+   "Vérification (8 min) : Comparez avec les réponses."
+  ]
+ },
+ "lessons.4.slides.3.details": {
+  "en": [
+   "Pairs (2 min): Work with a partner and share one sheet for your answers.",
+   "Quiz (15 min): Read each question, agree on an answer and say which lesson it comes from.",
+   "Check (8 min): Compare with the answers and revisit the lesson named for each one you got wrong."
+  ],
+  "t": [
+   "Binômes (2 min) : Travaillez avec un partenaire et partagez une feuille pour vos réponses.",
+   "Quiz (15 min) : Lisez chaque question, mettez-vous d’accord sur une réponse et dites de quelle leçon elle vient.",
+   "Vérification (8 min) : Comparez avec les réponses et revenez à la leçon indiquée pour chacune que vous avez ratée."
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Discutons"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Which idea will you build into your app first?",
+   "Which app you use handles a lost signal best?",
+   "Where could a lost update hurt someone on campus?"
+  ],
+  "t": [
+   "Quelle idée allez-vous d’abord intégrer à votre application ?",
+   "Quelle application que vous utilisez gère le mieux un signal perdu ?",
+   "Où une mise à jour perdue pourrait-elle faire du mal à quelqu’un sur le campus ?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Ticket de sortie"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One change you will make to your app so it never loses a user's work."
+  ],
+  "t": [
+   "Un changement que vous ferez à votre application pour qu’elle ne perde jamais le travail d’un utilisateur."
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Data and the network: unit check",
+  "t": "Diapositives pour réviser : Données et le réseau : contrôle de l’unité"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Activity sheet: Data and the network: unit check",
+  "t": "Fiche d’activité : Données et le réseau : contrôle de l’unité"
+ }
+}
