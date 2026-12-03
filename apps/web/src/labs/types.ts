@@ -6,10 +6,10 @@ export const LAB_TRACKS: Track[] = ["ai", "iot", "cyber", "code", "data", "agent
 export type LocalStr = { en: string; ar: string } & Partial<Record<string, string>>;
 
 export type CategoryId =
-  | "ai-learning" | "ai-networks" | "ai-vision" | "ai-language" | "ai-decisions" | "ai-use"
-  | "iot-sensors" | "iot-electronics" | "iot-automation"
+  | "ai-learning" | "ai-networks" | "ai-vision" | "ai-language" | "ai-decisions" | "ai-use" | "ai-maths"
+  | "iot-sensors" | "iot-electronics" | "iot-automation" | "iot-edge"
   | "cyber-accounts" | "cyber-threats" | "cyber-crypto" | "cyber-privacy"
-  | "code-basics" | "code-algorithms"
+  | "code-basics" | "code-algorithms" | "code-apps"
   | "data-tables" | "data-pipelines"
   | "agents-how" | "agents-practice"
   | "opt-models" | "opt-search"
