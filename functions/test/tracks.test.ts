@@ -6,7 +6,7 @@ import type { TrackDef, Unit } from "../src/shared/types";
 import { validateTracks, validateUnit } from "../src/shared/validate";
 
 // A track a platform admin added (every id in BUILTIN_TRACKS is built in).
-const geo: TrackDef = { id: "geo", name: { en: "Geography", ar: "الجغرافيا" }, icon: "globe", tone: "leaf", levels: 6, order: 8 };
+const geo: TrackDef = { id: "geo", name: { en: "Geography", ar: "الجغرافيا" }, icon: "globe", tone: "leaf", levels: 6, order: 99 };
 const builtIn = BUILTIN_TRACKS.map((t) => t.id);
 
 describe("mergeTracks", () => {
@@ -43,7 +43,7 @@ describe("validateUnit with tracks", () => {
   const trackIssues = (u: unknown) => validateUnit(u, { tracks }).filter((i) => i.at.field === "track" || i.at.field === "level");
   it("accepts a level the track has", () => { expect(trackIssues(unit("geo", 6))).toEqual([]); });
   it("refuses a level beyond the track's levels", () => { expect(trackIssues(unit("geo", 7))).toMatchObject([{ code: "range", params: { max: 6 } }]); });
-  it("refuses a track nobody set up", () => { expect(trackIssues(unit("robotics", 1))).toMatchObject([{ code: "badValue", at: { field: "track" } }]); });
+  it("refuses a track nobody set up", () => { expect(trackIssues(unit("nobody", 1))).toMatchObject([{ code: "badValue", at: { field: "track" } }]); });
   it("without a tracks list, any well-formed track and levels 1-12 pass", () => {
     expect(validateUnit(unit("robotics", 12)).filter((i) => i.at.field === "track" || i.at.field === "level")).toEqual([]);
     expect(validateUnit(unit("robotics", 13)).some((i) => i.at.field === "level")).toBe(true);
