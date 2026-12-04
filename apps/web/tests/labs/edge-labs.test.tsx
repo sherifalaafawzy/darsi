@@ -9,7 +9,7 @@ const { LabApp } = await import("../../src/screens/Labs");
 const { LAB_METAS } = await import("../../src/labs/catalog");
 
 /** The Edge AI labs of the iot track (grow this list as each lab lands). */
-export const EDGE_LABS = ["edgecloud", "features", "edgedecide", "spectrogram", "edgecam", "anomaly", "shrink"];
+export const EDGE_LABS = ["edgecloud", "features", "edgedecide", "spectrogram", "edgecam", "anomaly", "shrink", "drift"];
 const T = {
   en: { tryThis: "Try this", levels: "Levels", hint: "Show a hint" },
   ar: { tryThis: "جرّب هذا", levels: "المستويات", hint: "أظهر تلميحًا" },
@@ -119,5 +119,25 @@ describe("Make it fit in the page", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Depthwise separable" }));
     expect(screen.getByText("2,336")).toBeTruthy();
     expect(screen.getByText(/7\.9 times fewer/)).toBeTruthy();
+  });
+});
+
+describe("When normal drifts in the page", () => {
+  it("runs the months to July (0.38, 4 false warnings a day), then re-learns to the new line 0.55 and the worn bearing still warns", async () => {
+    render(<StoreProvider><I18nProvider lang="en"><MemoryRouter initialEntries={["/labs/drift"]}><Routes><Route path="/labs/:id" element={<LabApp />} /></Routes></MemoryRouter></I18nProvider></StoreProvider>);
+    expect(await screen.findByRole("radio", { name: "Rooftop pump through the seasons" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Run the months" }));
+    expect(screen.getByText("0.17, 0.18, 0.18, 0.19, 0.18, 0.20, 0.22, 0.25, 0.29, 0.33, 0.36, 0.38")).toBeTruthy();
+    fireEvent.change(screen.getByRole("slider", { name: "Week" }), { target: { value: "9" } });
+    expect(screen.getByText(/time to re-learn/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Collect a week of July data" }));
+    fireEvent.click(screen.getByRole("button", { name: "Re-learn normal" }));
+    expect(screen.getByText("0.45")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Set the line from new normal" }));
+    fireEvent.click(screen.getByRole("button", { name: "Test: worn bearing" }));
+    expect(screen.getByText("0.74")).toBeTruthy();
+    expect(screen.getByText(/Warns/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Version log" }));
+    expect(screen.getByText("v2")).toBeTruthy();
   });
 });

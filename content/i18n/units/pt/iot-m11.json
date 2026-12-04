@@ -1,0 +1,1954 @@
+{
+ "title": {
+  "en": "Models for tiny devices",
+  "t": "Modelos para aparelhos minúsculos"
+ },
+ "summary": {
+  "en": "Train and size a small network on features and judge it with a split by home and a confusion matrix, tune a keyword spotter by its false accepts and false rejects, and size a person detector built from depthwise separable layers. Then catch faults you never recorded with an anomaly threshold set from normal data only, with short Python steps on your phone. Before this: “Edge AI foundations: from sensor to decision” (IoT, university) and “Lists and dictionaries” (Programming, university).",
+  "t": "Treine e dimensione uma rede pequena sobre características e avalie-a com uma divisão por domicílio e uma matriz de confusão, ajuste um detector de palavra-chave pelas suas falsas aceitações e falsas rejeições, e dimensione um detector de pessoas feito de camadas separáveis em profundidade. Depois capture falhas que você nunca gravou, com um limiar de anomalia definido só a partir de dados normais, com passos curtos de Python no seu celular. Antes disto: “Fundamentos da IA no dispositivo: do sensor à decisão” (IoT, universidade) e “Listas e dicionários” (Programação, universidade)."
+ },
+ "lessons.0.title": {
+  "en": "A small network on features",
+  "t": "Uma rede pequena sobre características"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Look at a model’s published results, in a paper, a product page or a course project, and find whether they report a confusion matrix or only accuracy.",
+  "t": "Olhe os resultados publicados de um modelo, num artigo, numa página de produto ou num projeto de curso, e veja se eles informam uma matriz de confusão ou só a exatidão."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "The activity sheet",
+   "A pen and a calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "A ficha de atividades",
+   "Uma caneta e uma calculadora",
+   "Um celular ou um laptop com a Darsi, para o lab e o código"
+  ]
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "A small network on features",
+  "t": "Uma rede pequena sobre características"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Lines drawn by hand",
+  "t": "Retas traçadas à mão"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "A network draws the lines",
+  "t": "Uma rede traça as retas"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "51 numbers, 106 of 120",
+  "t": "51 números, 106 de 120"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "What validation can’t see",
+  "t": "O que a validação não consegue ver"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Lembre e experimente"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "A washing-machine network scores 99% on validation machines, all of the same brand as training. What do you do before trusting it?",
+  "t": "Uma rede para máquina de lavar obtém 99% nas máquinas de validação, todas da mesma marca que o treinamento. O que você faz antes de confiar nela?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "Ship it now: 99% on validation machines is proof enough",
+  "t": "Colocá-la em serviço agora: 99% nas máquinas de validação já é prova suficiente"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "Test it on other brands and read the confusion matrix by state",
+  "t": "Testá-la em outras marcas e ler a matriz de confusão por estado"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "Add neurons and retrain until the validation score is 100%",
+  "t": "Acrescentar neurônios e treinar de novo até a pontuação de validação ser 100%"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "Validation only tells you how it does on machines like the ones you chose it with. Other brands show whether it holds, and the confusion matrix shows which state fails and for whom. Shipping it now is the trap: a perfect validation score can still fail in the field, and more neurons only fit the same brand better.",
+  "t": "A validação só diz como ela se sai em máquinas como aquelas com as quais você a escolheu. Outras marcas mostram se ela se sustenta, e a matriz de confusão mostra qual estado falha e para quem. Colocá-la em serviço agora é a armadilha: uma pontuação de validação perfeita ainda pode falhar no campo, e mais neurônios só se ajustam melhor à mesma marca."
+ },
+ "lessons.0.steps.0.transcript": {
+  "en": "Your motor rule uses two numbers and a line drawn by hand. It catches the dry runs, but the line will not stretch to new motors. You could keep adding lines. Or could the lines be learned instead? Today: let a small network find the boundaries for you, and check it on motors it has never met. Count its parameters, choose it on validation homes, and test it once on new ones. Then read the confusion matrix, not just the score. A dense layer draws the lines itself from labelled windows. Each output is a weighted sum of every input, plus a bias, passed through a bend such as tanh. Before training, each feature becomes a z-score with the training set’s mean and standard deviation. Nobody has to draw the boundary by hand. Ours takes RMS and zero crossings, with 8 hidden neurons and 3 outputs: off, normal and dry. Per layer, multiply inputs by outputs and add the outputs: 2 × 8 + 8 = 24 in the hidden layer, then 8 × 3 + 3 = 27 in the output. That is 51 parameters in all. Two features and three states need nothing like millions. Split by home, never by window. Trained on homes 1 to 8, it scores 120 of 120 on the validation homes, 9 and 10. One test on homes 11 and 12: 106 of 120. With 2 hidden neurons the test falls to 104, and with 32 it stays at 106. A confusion matrix shows where it fails. Rows are true states, columns are predictions. Recall is 100% off, 65% normal and 100% dry: all 14 mistakes are Nour’s healthy motor called dry. The score alone hid that. The validation homes had no motor like Nour’s, so a perfect validation score did not hold. The fix is data from motors like hers, not a bigger network. 32 neurons still scored 106 of 120. Choose on validation, but trust the test and the matrix. Quick check! A washing-machine network scores 99% on validation machines, all of the same brand as training. What do you do before trusting it? Validation only tells you how it does on machines like the ones you chose it with. Other brands show whether it holds, and the confusion matrix shows which state fails and for whom. Shipping it now is the trap: a perfect validation score can still fail in the field, and more neurons only fit the same brand better. Remember: a small network learns the lines, in 51 numbers. Count the parameters, choose the size on validation, and test once on new homes. Read the confusion matrix, not just the score. The mistake to fix first is the one the matrix shows. Try it yourself: Look at a model’s published results, in a paper, a product page or a course project, and find whether they report a confusion matrix or only accuracy. If they report only accuracy, you cannot see which state fails.",
+  "t": "A sua regra para o motor usa dois números e uma reta traçada à mão. Ela pega as marchas a seco, mas a reta não vai se estender a motores novos. Você poderia continuar acrescentando retas. Ou as retas poderiam ser aprendidas no lugar? Hoje: deixe uma rede pequena encontrar as fronteiras por você, e confira-a em motores que ela nunca encontrou. Conte os parâmetros, escolha-a nos domicílios de validação, e teste-a uma vez em outros novos. Depois leia a matriz de confusão, não só a pontuação. Uma camada densa traça as retas ela mesma a partir de janelas rotuladas. Cada saída é uma soma ponderada de todas as entradas, mais um viés, passada por uma curva como tanh. Antes do treinamento, cada característica vira um escore z com a média e o desvio padrão do conjunto de treinamento. Ninguém precisa traçar a fronteira à mão. A nossa pega o RMS e as passagens por zero, com 8 neurônios ocultos e 3 saídas: desligado, normal e a seco. Por camada, multiplique entradas por saídas e some as saídas: 2 × 8 + 8 = 24 na camada oculta, depois 8 × 3 + 3 = 27 na de saída. São 51 parâmetros no total. Duas características e três estados não precisam de nada parecido com milhões. Divida por domicílio, nunca por janela. Treinada nos domicílios 1 a 8, ela obtém 120 de 120 nos de validação, 9 e 10. Um único teste nos domicílios 11 e 12: 106 de 120. Com 2 neurônios ocultos o teste cai para 104, e com 32 permanece em 106. Uma matriz de confusão mostra onde ela falha. As linhas são os estados verdadeiros, as colunas as previsões. A revocação é 100% desligado, 65% normal e 100% a seco: os 14 erros são todos o motor saudável da Nour chamado a seco. A pontuação sozinha escondia isso. Os domicílios de validação não tinham nenhum motor como o da Nour, então uma pontuação de validação perfeita não se sustentou. A correção são dados de motores como o dela, não uma rede maior. 32 neurônios ainda obtiveram 106 de 120. Escolha na validação, mas confie no teste e na matriz. Pergunta rápida! Uma rede para máquina de lavar obtém 99% nas máquinas de validação, todas da mesma marca que o treinamento. O que você faz antes de confiar nela? A validação só diz como ela se sai em máquinas como aquelas com as quais você a escolheu. Outras marcas mostram se ela se sustenta, e a matriz de confusão mostra qual estado falha e para quem. Colocá-la em serviço agora é a armadilha: uma pontuação de validação perfeita ainda pode falhar no campo, e mais neurônios só se ajustam melhor à mesma marca. Lembre: uma rede pequena aprende as retas, em 51 números. Conte os parâmetros, escolha o tamanho na validação, e teste uma vez em domicílios novos. Leia a matriz de confusão, não só a pontuação. O erro a corrigir primeiro é o que a matriz mostra. Experimente você: Olhe os resultados publicados de um modelo, num artigo, numa página de produto ou num projeto de curso, e veja se eles informam uma matriz de confusão ou só a exatidão. Se eles informam só a exatidão, você não consegue ver qual estado falha."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "A small network learns the dividing lines from labelled windows",
+  "t": "Uma rede pequena aprende as retas de divisão a partir de janelas rotuladas"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "Last course, you told the motor’s states apart with two features, RMS and zero crossings a second, and hand-drawn lines, but a new motor’s dots can land on the wrong side. A dense layer learns such lines instead: each output is a weighted sum of every input, plus a bias, passed through a bend such as tanh. Before training, each feature becomes a z-score with the training set’s mean and standard deviation: 0.0919 g and 0.0650 g for RMS, 169.54 and 57.47 for crossings.\n\nOur network is 2 → 8 → 3: two inputs, 8 hidden neurons and three outputs (off, normal, dry). Each weight or bias is a parameter; their count is the model’s size. Per layer, multiply inputs by outputs and add the outputs: 2 × 8 + 8 = 24 in the hidden layer, 8 × 3 + 3 = 27 in the output, 51 in all.\n\nSplit by home, never by window. It trains on homes 1 to 8 (480 windows, 400 rounds). The validation set, homes 9 and 10, chooses the size and when to stop: 120 of 120. The test homes, 11 and 12, are used once: 106 of 120 (88.3%). With 2 neurons (15 parameters) the test falls to 104; with 32 (195 parameters) it stays at 106.\n\nA confusion matrix shows where it fails: rows are true states, columns predictions: off [40, 0, 0], normal [0, 26, 14], dry [0, 0, 40]. Recall, the share of each true state caught, is 100%, 65% and 100%: all 14 mistakes are Nour’s healthy motor called dry. In Python, a dictionary keyed by a pair counts the cells: counts[(true, pred)] = counts.get((true, pred), 0) + 1.\n\nThat isn’t memorising: 51 numbers leave little room for it. The validation homes had no motor like Nour’s; the fix is data from motors like hers, not a bigger network.",
+  "t": "No curso anterior, você distinguiu os estados do motor com duas características, o RMS e as passagens por zero por segundo, e retas traçadas à mão, mas os pontos de um motor novo podem cair do lado errado. Uma camada densa aprende tais retas no lugar: cada saída é uma soma ponderada de todas as entradas, mais um viés, passada por uma curvatura como a tanh. Antes do treinamento, cada característica vira um score z com a média e o desvio padrão do conjunto de treinamento: 0,0919 g e 0,0650 g para o RMS, 169,54 e 57,47 para as passagens.\n\nA nossa rede é 2 → 8 → 3: duas entradas, 8 neurônios ocultos e três saídas (desligado, normal, seco). Cada peso ou viés é um parâmetro; a quantidade deles é o tamanho do modelo. Por camada, multiplique as entradas pelas saídas e some as saídas: 2 × 8 + 8 = 24 na camada oculta, 8 × 3 + 3 = 27 na saída, 51 no total.\n\nDivida por domicílio, nunca por janela. Ela treina nos domicílios 1 a 8 (480 janelas, 400 rodadas). O conjunto de validação, os domicílios 9 e 10, escolhe o tamanho e quando parar: 120 de 120. Os domicílios de teste, 11 e 12, são usados uma vez: 106 de 120 (88,3%). Com 2 neurônios (15 parâmetros) o teste cai para 104; com 32 (195 parâmetros) permanece em 106.\n\nUma matriz de confusão mostra onde ela falha: as linhas são os estados verdadeiros, as colunas as previsões: desligado [40, 0, 0], normal [0, 26, 14], seco [0, 0, 40]. A revocação, a parte de cada estado verdadeiro captada, é 100%, 65% e 100%: todos os 14 erros são o motor saudável da Nour chamado de seco. Em Python, um dicionário indexado por um par conta as células: counts[(true, pred)] = counts.get((true, pred), 0) + 1.\n\nIsso não é memorização: 51 números deixam pouco espaço para isso. Os domicílios de validação não tinham um motor como o da Nour; a correção são dados de motores como o dela, não uma rede maior."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Dense layer",
+  "t": "Camada densa"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "A layer in which every output is a weighted sum of every input, plus a bias, passed through a bend such as tanh.",
+  "t": "Uma camada em que cada saída é uma soma ponderada de todas as entradas, mais um viés, passada por uma curvatura como a tanh."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Parameter",
+  "t": "Parâmetro"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "One number the training sets, a weight or a bias; their count is the model’s size.",
+  "t": "Um número que o treinamento define, um peso ou um viés; a quantidade deles é o tamanho do modelo."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Validation set",
+  "t": "Conjunto de validação"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "Data kept out of training and used to choose the model’s size and when to stop, before the test.",
+  "t": "Dados deixados de fora do treinamento e usados para escolher o tamanho do modelo e quando parar, antes do teste."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "Confusion matrix",
+  "t": "Matriz de confusão"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "A table that counts, for each true state, how often the model predicted each state.",
+  "t": "Uma tabela que conta, para cada estado verdadeiro, com que frequência o modelo previu cada estado."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "Could the lines be learned instead?",
+  "t": "As retas poderiam ser aprendidas no lugar?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "No: only a person who knows motors can draw a boundary",
+  "t": "Não: só uma pessoa que conhece motores pode traçar uma fronteira"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "Yes, but only a network with millions of parameters could",
+  "t": "Sim, mas só uma rede com milhões de parâmetros conseguiria"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "Yes: a small network learns them from labelled windows, in 51 numbers",
+  "t": "Sim: uma rede pequena as aprende a partir de janelas rotuladas, em 51 números"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "A dense layer learns the lines from labelled windows. Here 2 × 8 + 8 = 24 and 8 × 3 + 3 = 27 give 51 parameters: nobody draws them, and two features with three states need nothing like millions.",
+  "t": "Uma camada densa aprende as retas a partir de janelas rotuladas. Aqui 2 × 8 + 8 = 24 e 8 × 3 + 3 = 27 dão 51 parâmetros: ninguém as traça, e duas características com três estados não precisam de nada perto de milhões."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "A dense network is 4 → 16 → 3. Count its parameters, layer by layer.",
+  "t": "Uma rede densa é 4 → 16 → 3. Conte os seus parâmetros, camada por camada."
+ },
+ "lessons.0.steps.3.sentence": {
+  "en": [
+   "The hidden layer has ",
+   {
+    "blank": 0
+   },
+   " parameters, and the whole network has ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "A camada oculta tem ",
+   {
+    "blank": 0
+   },
+   " parâmetros, e a rede inteira tem ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.0.steps.3.bank": {
+  "en": [
+   "80",
+   "131",
+   "64",
+   "112"
+  ],
+  "t": [
+   "80",
+   "131",
+   "64",
+   "112"
+  ]
+ },
+ "lessons.0.steps.3.answers": {
+  "en": [
+   "80",
+   "131"
+  ],
+  "t": [
+   "80",
+   "131"
+  ]
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "4 × 16 + 16 = 80 in the hidden layer, then 16 × 3 + 3 = 51 in the output: 131 in all. 64 and 112 forget the biases.",
+  "t": "4 × 16 + 16 = 80 na camada oculta, depois 16 × 3 + 3 = 51 na saída: 131 no total. 64 e 112 esquecem os vieses."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "Finish params(sizes) so it counts weights and biases layer by layer, then fix the counting line so the confusion matrix and each state’s recall come out right.",
+  "t": "Complete params(sizes) para que conte pesos e vieses camada por camada, depois corrija a linha da contagem para que a matriz de confusão e a revocação de cada estado saiam certas."
+ },
+ "lessons.0.steps.4.tests.0.hint": {
+  "en": "params adds inputs × outputs + outputs for each layer, and each count must add 1 to what is already there.",
+  "t": "params soma entradas × saídas + saídas para cada camada, e cada contagem deve somar 1 ao que já está lá."
+ },
+ "lessons.0.steps.4.hints.0": {
+  "en": "In params, loop i over range(len(sizes) - 1) and add sizes[i] * sizes[i + 1] + sizes[i + 1] to a total.",
+  "t": "Em params, percorra i em range(len(sizes) - 1) e some sizes[i] * sizes[i + 1] + sizes[i + 1] a um total."
+ },
+ "lessons.0.steps.4.hints.1": {
+  "en": "counts.get(pair, 0) + 1 adds one to the count so far; = 1 forgets every earlier window.",
+  "t": "counts.get(pair, 0) + 1 soma um à contagem até agora; = 1 esquece todas as janelas anteriores."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "2 × 8 + 8 = 24 and 8 × 3 + 3 = 27 make 51. The dictionary keyed by (true, pred) counts each cell of the matrix, and recall is the cell on the diagonal over its row: 26 of 40 is 65% for normal.",
+  "t": "2 × 8 + 8 = 24 e 8 × 3 + 3 = 27 fazem 51. O dicionário indexado por (true, pred) conta cada célula da matriz, e a revocação é a célula da diagonal sobre a sua linha: 26 de 40 é 65% para o normal."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Validation was 120 of 120, so the detector will be right on any motor.",
+  "t": "A validação foi 120 de 120, então o detector estará certo em qualquer motor."
+ },
+ "lessons.0.steps.5.explain": {
+  "en": "The validation homes looked like the training homes. On the test homes, 11 and 12, it scored 106 of 120, and all 14 mistakes were on Nour’s motor.",
+  "t": "Os domicílios de validação se pareciam com os de treinamento. Nos domicílios de teste, 11 e 12, ele obteve 106 de 120, e todos os 14 erros foram no motor da Nour."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Try it: in Features, step Classes, choose Small network with 8 hidden neurons and Split by home, press Train and watch the validation homes reach 120 of 120, then press Test and open home 11. Try 2 and 32 neurons too.",
+  "t": "Experimente: em Características, passo Classes, escolha Rede pequena com 8 neurônios ocultos e Divisão por domicílio, pressione Treinar e veja os domicílios de validação chegarem a 120 de 120, depois pressione Testar e abra o domicílio 11. Experimente também 2 e 32 neurônios."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "On the test homes, dry recall is 100% but normal recall is 65%. The hostel’s maintenance technician says the false alarms make him ignore the detector. What do you change first?",
+  "t": "Nos domicílios de teste, a revocação do seco é 100%, mas a do normal é 65%. O técnico de manutenção do alojamento diz que os alarmes falsos fazem ele ignorar o detector. O que você muda primeiro?"
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "Raise the dry threshold until no healthy window anywhere is flagged",
+  "t": "Subir o limiar do seco até nenhuma janela saudável em lugar nenhum ser sinalizada"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "Record motors like Nour’s (older, loosely mounted), add them, test by home again",
+  "t": "Gravar motores como o da Nour (mais velhos, fixados de forma frouxa), acrescentá-los e testar de novo por domicílio"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "Swap in a bigger network with 32 hidden neurons and retrain it",
+  "t": "Trocar por uma rede maior com 32 neurônios ocultos e treiná-la de novo"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "The errors come from missing variety: no motor like Nour’s was in training or validation, so record some, add them and test by home again. Raising the threshold trades false alarms for missed dry runs on other motors, and 32 neurons gave the same 106 of 120.",
+  "t": "Os erros vêm da variedade que falta: nenhum motor como o da Nour estava no treinamento nem na validação, então grave alguns, acrescente-os e teste de novo por domicílio. Subir o limiar troca alarmes falsos por funcionamentos a seco perdidos em outros motores, e 32 neurônios deram os mesmos 106 de 120."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "When did a score you trusted, in a course or a game, turn out not to hold somewhere new? What was missing from where it was measured?",
+  "t": "Quando uma pontuação em que você confiava, num curso ou num jogo, acabou não se sustentando em algum lugar novo? O que faltava no lugar em que ela foi medida?"
+ },
+ "lessons.0.steps.8.placeholder": {
+  "en": "For example: “I scored well on past papers from one lecturer and badly with another; my practice had only one style of question.”",
+  "t": "Por exemplo: “Fui bem em provas antigas de um professor e mal com outro; a minha prática tinha só um estilo de pergunta.”"
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "Project: Train a small network (milestone 1)",
+  "t": "Projeto: Treine uma rede pequena (marco 1)"
+ },
+ "lessons.0.steps.9.task": {
+  "en": "Train a small network on the features you built in “Edge AI foundations” (Edge Impulse’s Classification block, or the capstone notebook in Codespaces), with validation and test split by source. Report its parameters, the validation score you chose it by, and the confusion matrix on the test sources.",
+  "t": "Treine uma rede pequena sobre as características que você montou em “Fundamentos da IA no dispositivo” (o bloco Classification do Edge Impulse, ou o notebook do projeto final no Codespaces), com validação e teste divididos por fonte. Informe os seus parâmetros, a pontuação de validação pela qual você a escolheu, e a matriz de confusão nas fontes de teste."
+ },
+ "lessons.0.steps.9.deliverable": {
+  "en": "The trained model file, a short table of the sizes you tried with their validation scores, and the test confusion matrix with each state’s recall.",
+  "t": "O arquivo do modelo treinado, uma tabela curta dos tamanhos que você tentou com as suas pontuações de validação, e a matriz de confusão de teste com a revocação de cada estado."
+ },
+ "lessons.0.steps.9.rubric.0.criterion": {
+  "en": "I can: count a dense network’s parameters.",
+  "t": "Consigo: contar os parâmetros de uma rede densa."
+ },
+ "lessons.0.steps.9.rubric.1.criterion": {
+  "en": "I can: choose a model on validation sources and test it once on new ones.",
+  "t": "Consigo: escolher um modelo em fontes de validação e testá-lo uma vez em fontes novas."
+ },
+ "lessons.0.steps.9.rubric.2.criterion": {
+  "en": "I can: read a confusion matrix and name the mistake to fix first.",
+  "t": "Consigo: ler uma matriz de confusão e nomear o erro a corrigir primeiro."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "A small network on features",
+  "t": "Uma rede pequena sobre características"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 1",
+  "t": "IoT · Nível 4 · Lição 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "Could the lines be learned instead?",
+  "t": "As retas poderiam ser aprendidas no lugar?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Nesta lição você vai"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Train a small dense network on two features and count its parameters.",
+   "Choose its size on validation homes and test it once on new homes.",
+   "Read a confusion matrix and decide which mistake to fix first."
+  ],
+  "t": [
+   "Treinar uma rede densa pequena sobre duas características e contar os seus parâmetros.",
+   "Escolher o seu tamanho nos domicílios de validação e testá-la uma vez em domicílios novos.",
+   "Ler uma matriz de confusão e decidir qual erro corrigir primeiro."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideias-chave"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "A dense layer learns the lines",
+   "Per layer: inputs × outputs + outputs",
+   "Choose on validation, test once on new homes",
+   "Read the matrix, not just the score"
+  ],
+  "t": [
+   "Uma camada densa aprende as retas",
+   "Por camada: entradas × saídas + saídas",
+   "Escolha na validação, teste uma vez em domicílios novos",
+   "Leia a matriz, não só a pontuação"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Sizes and mistakes",
+  "t": "Tamanhos e erros"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The hand-drawn lines.",
+   "Work (8 min): Count parameters, fill a matrix.",
+   "Wrap-up (4 min): Choose a size and a fix."
+  ],
+  "t": [
+   "Abertura (3 min): As retas traçadas à mão.",
+   "Trabalho (8 min): Conte parâmetros, preencha uma matriz.",
+   "Encerramento (4 min): Escolha um tamanho e uma correção."
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Look at the scatter of RMS against crossings with the hand-drawn lines, and find where a new motor’s dots land on the wrong side.",
+   "Work (8 min): Count the parameters of 2 → 8 → 3, 4 → 16 → 3 and 2 → 32 → 3 networks on the sheet, then fill a confusion matrix from the 20 printed predictions.",
+   "Wrap-up (4 min): With a classmate, choose the size you would put on a chip and the mistake you would fix first, and say why."
+  ],
+  "t": [
+   "Abertura (3 min): Olhe o gráfico de dispersão do RMS contra as passagens com as retas traçadas à mão, e encontre onde os pontos de um motor novo caem do lado errado.",
+   "Trabalho (8 min): Conte os parâmetros das redes 2 → 8 → 3, 4 → 16 → 3 e 2 → 32 → 3 na ficha, depois preencha uma matriz de confusão a partir das 20 previsões impressas.",
+   "Encerramento (4 min): Com um colega, escolham o tamanho que colocariam num chip e o erro que corrigiriam primeiro, e digam por quê."
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos discutir"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why did 32 neurons not beat 8?",
+   "Which motors would you record next?",
+   "When is a perfect validation score a warning?"
+  ],
+  "t": [
+   "Por que 32 neurônios não superaram 8?",
+   "Quais motores você gravaria em seguida?",
+   "Quando uma pontuação de validação perfeita é um alerta?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Bilhete de saída"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "A 3 → 8 → 2 network: how many parameters?"
+  ],
+  "t": [
+   "Uma rede 3 → 8 → 2: quantos parâmetros?"
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "Yes: a small network learns the lines, in 51 numbers.",
+  "t": "Sim: uma rede pequena aprende as retas, em 51 números."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: A small network on features",
+  "t": "Slides para revisar: Uma rede pequena sobre características"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Activity sheet: A small network on features",
+  "t": "Ficha de atividades: Uma rede pequena sobre características"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.1.title": {
+  "en": "Keyword spotting: one word, all day",
+  "t": "Detecção de palavra-chave: uma palavra, o dia inteiro"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Say three similar-sounding words near your phone’s assistant and note which ones wake it.",
+  "t": "Diga três palavras de som parecido perto do assistente do seu celular e anote quais o acordam."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "The printed score strip on the activity sheet",
+   "A ruler and a pen",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "A faixa de pontuações impressa na ficha de atividades",
+   "Uma régua e uma caneta",
+   "Um celular ou um laptop com a Darsi, para o lab e o código"
+  ]
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Keyword spotting: one word, all day",
+  "t": "Detecção de palavra-chave: uma palavra, o dia inteiro"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "One word among many voices",
+  "t": "Uma palavra entre muitas vozes"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Spotting and its two mistakes",
+  "t": "Detectar e os seus dois erros"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "From 161 detections to none wrong",
+  "t": "De 161 detecções a nenhuma errada"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Datasets and benchmarks",
+  "t": "Conjuntos de dados e referências"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Lembre e experimente"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "Your wake word fires three times an hour on TV sound and misses one call in twenty. You raise the threshold. What happens?",
+  "t": "A sua palavra de ativação dispara três vezes por hora no som da TV e perde uma chamada em vinte. Você sobe o limiar. O que acontece?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Both kinds of mistake get better at the same time",
+  "t": "Os dois tipos de erro melhoram ao mesmo tempo"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "Fewer false accepts, but more false rejects",
+  "t": "Menos falsas aceitações, mas mais falsas rejeições"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "More false accepts, but fewer false rejects",
+  "t": "Mais falsas aceitações, mas menos falsas rejeições"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "A threshold only moves the trade-off: fewer TV spikes cross it, but quiet calls miss it too. Expecting both to improve is the trap; smoothing and better “not the word” examples lower the near misses’ scores without adding misses.",
+  "t": "Um limiar só desloca o compromisso: menos picos da TV o atravessam, mas chamadas baixas também o perdem. Esperar que os dois melhorem é a armadilha; a suavização e melhores exemplos de “não é a palavra” baixam as pontuações das quase confusões sem acrescentar omissões."
+ },
+ "lessons.1.steps.0.transcript": {
+  "en": "In the chemistry lab, your gloves are wet. The next step of the experiment is on your phone. You cannot touch the screen. Could the phone wait for one spoken word, and ignore everything else? Today: set up a phone to react to one word, and count both kinds of mistake it makes. This is keyword spotting. A tiny model scores every 20 ms, and three rules decide. Keyword spotting listens for one word with a small model that runs all the time, so nothing needs to leave the phone. A score is not yet a decision, and there are two ways to be wrong. A false accept fires when nobody said the word; count them per hour. A false reject stays silent when the word was said; count them per word. Each second of sound becomes 49 frames, and each frame becomes 10 MFCCs: numbers that describe the shape of its spectrum on a hearing-like scale. That is 49 × 10 = 490 numbers. A tiny model scores the word every 20 ms. Three rules then turn scores into detections: a threshold, smoothing, and a quiet time after each one. Our keyword is “Ya Morshed”. In one minute of lab sound, a threshold of 0.5 alone gives 161 detections, 151 of them false, because one spoken word stays above 0.5 for many scores. Add a quiet time of 1 second: 18 detections, 8 of them false accepts. Average the last 5 scores: the coughs and the door vanish, leaving 4. Raise the threshold to 0.8 instead, and you get no false accepts, but 4 of 10 keywords are missed. A threshold only moves the trade-off. Fewer spikes cross it, and quiet calls miss it too. Expecting both kinds of mistake to get better at the same time is the trap. Teach the model that “Ya Mohamed” is not the word, keep smoothing, and leave the threshold at 0.5: no false accepts and no false rejects. The right examples, including near misses, lower the almost-words’ scores without adding misses. That is the data the spotter needs, not just a higher line. Quick check! Your wake word fires three times an hour on TV sound and misses one call in twenty. You raise the threshold. What happens? A threshold only moves the trade-off: fewer TV spikes cross it, but quiet calls miss it too. Expecting both to improve is the trap; smoothing and better “not the word” examples lower the near misses’ scores without adding misses. Remember: a tiny model scores every 20 ms, and three rules decide. Count false accepts per hour and false rejects per word. Smooth, add a quiet time, and teach near misses first. Raising the threshold alone only moves the trade-off. Try it yourself: Say three similar-sounding words near your phone’s assistant and note which ones wake it. A near miss is the mistake a higher threshold will not fix on its own.",
+  "t": "No laboratório de química, suas luvas estão molhadas. O próximo passo do experimento está no seu celular. Você não pode tocar a tela. O celular poderia esperar uma só palavra falada, e ignorar todo o resto? Hoje: configure um celular para reagir a uma palavra, e conte os dois tipos de erro que ele comete. Isso é a detecção de palavra-chave. Um modelo minúsculo pontua a cada 20 ms, e três regras decidem. A detecção de palavra-chave escuta uma palavra com um modelo pequeno que roda o tempo todo, então nada precisa sair do celular. Uma pontuação ainda não é uma decisão, e há dois jeitos de errar. Uma falsa aceitação dispara quando ninguém disse a palavra; conte-as por hora. Uma falsa rejeição fica em silêncio quando a palavra foi dita; conte-as por palavra. Cada segundo de som vira 49 quadros, e cada quadro vira 10 MFCCs: números que descrevem a forma do seu espectro numa escala parecida com a audição. Isso é 49 × 10 = 490 números. Um modelo minúsculo pontua a palavra a cada 20 ms. Depois três regras transformam as pontuações em detecções: um limiar, uma suavização, e um tempo de silêncio depois de cada uma. Nossa palavra-chave é “Ya Morshed”. Num minuto de som de laboratório, um limiar de 0,5 sozinho dá 161 detecções, 151 delas falsas, porque uma palavra falada fica acima de 0,5 por muitas pontuações. Acrescente um tempo de silêncio de 1 segundo: 18 detecções, 8 delas falsas aceitações. Faça a média das últimas 5 pontuações: as tosses e a porta somem, e restam 4. Suba o limiar para 0,8 em vez disso, e você não tem falsas aceitações, mas 4 de 10 palavras-chave são perdidas. Um limiar só desloca o compromisso. Menos picos o cruzam, e chamadas baixas também o perdem. Esperar que os dois tipos de erro melhorem ao mesmo tempo é a armadilha. Ensine ao modelo que “Ya Mohamed” não é a palavra, mantenha a suavização, e deixe o limiar em 0,5: nenhuma falsa aceitação e nenhuma falsa rejeição. Os exemplos certos, inclusive os quase acertos, baixam as pontuações das quase-palavras sem acrescentar omissões. Esse é o conjunto de dados de que o detector precisa, não só uma linha mais alta. Pergunta rápida! A sua palavra de ativação dispara três vezes por hora no som da TV e perde uma chamada em vinte. Você sobe o limiar. O que acontece? Um limiar só desloca o compromisso: menos picos da TV o atravessam, mas chamadas baixas também o perdem. Esperar que os dois melhorem é a armadilha; a suavização e melhores exemplos de “não é a palavra” baixam as pontuações das quase confusões sem acrescentar omissões. Lembre: um modelo minúsculo pontua a cada 20 ms, e três regras decidem. Conte as falsas aceitações por hora e as falsas rejeições por palavra. Suavize, acrescente um tempo de silêncio, e ensine primeiro os quase acertos. Subir o limiar sozinho só desloca o compromisso. Experimente você: Diga três palavras de som parecido perto do assistente do seu celular e anote quais o acordam. Um quase acerto é o erro que um limiar mais alto não corrige sozinho."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "A tiny model scores every 20 ms, and three rules decide",
+  "t": "Um modelo minúsculo pontua a cada 20 ms, e três regras decidem"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "Keyword spotting listens to a stream of sound for one word, with a small model that runs all the time, so nothing needs to leave the phone. Each second becomes 49 frames, and each frame becomes 10 MFCCs: numbers that describe the shape of its spectrum on a hearing-like scale, made from the spectrogram’s bands with a log and a cosine transform that keeps the broad shape. That is 49 × 10 = 490 numbers, and a small DS-CNN turns them into a score for the word every 20 ms.\n\nA score is not yet a decision, and there are two ways to be wrong. A false accept fires when nobody said the word; count them per hour. A false reject stays silent when the word was said; count them per word. Three rules turn scores into detections: a threshold, smoothing (the average of the last few scores) and a quiet time after each detection.\n\nTake the lab assistant’s keyword, “Ya Morshed”, in one minute of chemistry-lab sound: 10 keywords, “Ya Mohamed” said 4 times to a classmate, 3 coughs and a slammed door. Threshold 0.5 alone: 161 detections, 151 of them false, because one spoken word stays above 0.5 for many scores. A quiet time of 1 s: 18 detections, 10 right and 8 false accepts (480 an hour), 0 false rejects. Averaging the last 5 scores (0.1 s) removes the coughs and the door, leaving 4 false accepts (240 an hour) and still 0 false rejects.\n\nRaising the threshold to 0.8 instead gives 0 false accepts but misses 4 of 10 keywords. Teaching the model that “Ya Mohamed” is not the word, with smoothing and 0.5, gives 0 and 0.\n\nIn Python, a slice takes part of a list: xs[a:b] runs from position a up to, but not including, b. If xs = [5, 6, 7, 8], then xs[1:3] is [6, 7].",
+  "t": "A detecção de palavra-chave escuta um fluxo de som atrás de uma palavra, com um modelo pequeno que roda o tempo todo, então nada precisa sair do celular. Cada segundo vira 49 frames, e cada frame vira 10 MFCCs: números que descrevem a forma do seu espectro numa escala parecida com a audição, feitos das faixas do espectrograma com um logaritmo e uma transformada de cosseno que guarda a forma ampla. Isso dá 49 × 10 = 490 números, e uma DS-CNN pequena os transforma numa pontuação para a palavra a cada 20 ms.\n\nUma pontuação ainda não é uma decisão, e há duas formas de errar. Uma falsa aceitação dispara quando ninguém disse a palavra; conte-as por hora. Uma falsa rejeição fica em silêncio quando a palavra foi dita; conte-as por palavra. Três regras transformam pontuações em detecções: um limiar, a suavização (a média das últimas pontuações) e um tempo de silêncio depois de cada detecção.\n\nPegue a palavra-chave do assistente do lab, “Ya Morshed”, num minuto de som de laboratório de química: 10 palavras-chave, “Ya Mohamed” dito 4 vezes a um colega, 3 tosses e uma porta batida. Limiar 0,5 sozinho: 161 detecções, 151 delas falsas, porque uma palavra falada permanece acima de 0,5 por muitas pontuações. Um tempo de silêncio de 1 s: 18 detecções, 10 certas e 8 falsas aceitações (480 por hora), 0 falsas rejeições. A média das últimas 5 pontuações (0,1 s) tira as tosses e a porta, deixando 4 falsas aceitações (240 por hora) e ainda 0 falsas rejeições.\n\nSubir o limiar para 0,8, em vez disso, dá 0 falsas aceitações, mas perde 4 de 10 palavras-chave. Ensinar ao modelo que “Ya Mohamed” não é a palavra, com suavização e 0,5, dá 0 e 0.\n\nEm Python, um recorte pega parte de uma lista: xs[a:b] vai da posição a até, mas sem incluir, b. Se xs = [5, 6, 7, 8], então xs[1:3] é [6, 7]."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Keyword spotting",
+  "t": "Detecção de palavra-chave"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "Listening to a stream of sound for one or a few words, with a small model that runs all the time.",
+  "t": "Escutar um fluxo de som atrás de uma ou de poucas palavras, com um modelo pequeno que roda o tempo todo."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "MFCC",
+  "t": "MFCC"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "A short list of numbers (here 10) for each frame, describing the shape of its spectrum on a hearing-like scale, made from the spectrogram’s bands with a log and a cosine transform.",
+  "t": "Uma lista curta de números (aqui 10) para cada frame, que descreve a forma do seu espectro numa escala parecida com a audição, feita das faixas do espectrograma com um logaritmo e uma transformada de cosseno."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "False accept",
+  "t": "Falsa aceitação"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "The spotter fires when nobody said the word.",
+  "t": "O detector dispara quando ninguém disse a palavra."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "False reject",
+  "t": "Falsa rejeição"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "The word was said and the spotter stayed silent.",
+  "t": "A palavra foi dita e o detector ficou em silêncio."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "How can the phone wait for one word and ignore the rest?",
+  "t": "Como o celular pode esperar por uma palavra e ignorar o resto?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "A tiny model scores every 20 ms, and three tuned rules decide",
+  "t": "Um modelo minúsculo pontua a cada 20 ms, e três regras ajustadas decidem"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "It records everything and checks each sentence on a server",
+  "t": "Ele grava tudo e confere cada frase num servidor"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "It reacts to any loud sound made close to the screen",
+  "t": "Ele reage a qualquer som alto feito perto da tela"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "A tiny model scores every 20 ms; smoothing, a threshold and a quiet time decide, tuned by false accepts and false rejects. Nothing is recorded or sent, and a loud cough is exactly what the rules learn to ignore.",
+  "t": "Um modelo minúsculo pontua a cada 20 ms; a suavização, um limiar e um tempo de silêncio decidem, ajustados pelas falsas aceitações e pelas falsas rejeições. Nada é gravado nem enviado, e uma tosse alta é exatamente o que as regras aprendem a ignorar."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Match each term to what it means for the spotter.",
+  "t": "Associe cada termo ao que ele significa para o detector."
+ },
+ "lessons.1.steps.3.pairs.0.left": {
+  "en": "False accept",
+  "t": "Falsa aceitação"
+ },
+ "lessons.1.steps.3.pairs.0.right": {
+  "en": "It fires when nobody said the word",
+  "t": "Ele dispara quando ninguém disse a palavra"
+ },
+ "lessons.1.steps.3.pairs.1.left": {
+  "en": "False reject",
+  "t": "Falsa rejeição"
+ },
+ "lessons.1.steps.3.pairs.1.right": {
+  "en": "It stays silent when the word was said",
+  "t": "Ele fica em silêncio quando a palavra foi dita"
+ },
+ "lessons.1.steps.3.pairs.2.left": {
+  "en": "Smoothing",
+  "t": "Suavização"
+ },
+ "lessons.1.steps.3.pairs.2.right": {
+  "en": "It averages the last few scores",
+  "t": "Ele calcula a média das últimas pontuações"
+ },
+ "lessons.1.steps.3.pairs.3.left": {
+  "en": "Quiet time",
+  "t": "Tempo de silêncio"
+ },
+ "lessons.1.steps.3.pairs.3.right": {
+  "en": "It ignores new detections just after one",
+  "t": "Ele ignora novas detecções logo depois de uma"
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "The two mistakes are what you count. Smoothing and the quiet time are two of the three rules that cut them, with the threshold as the third.",
+  "t": "Os dois erros são o que você conta. A suavização e o tempo de silêncio são duas das três regras que os reduzem, com o limiar como a terceira."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Two seconds of scores, one every 0.1 s, hold a cough and a keyword. Finish smooth(xs, n): for each score, the average of the last n scores, fewer at the start. detect is given: a score at or above the threshold counts unless it falls within the quiet time after the last detection.",
+  "t": "Dois segundos de pontuações, uma a cada 0,1 s, têm uma tosse e uma palavra-chave. Complete smooth(xs, n): para cada pontuação, a média das últimas n pontuações, menos no começo. detect já é dado: uma pontuação igual ou acima do limiar conta, a menos que caia dentro do tempo de silêncio depois da última detecção."
+ },
+ "lessons.1.steps.4.tests.0.hint": {
+  "en": "smooth must return a new list as long as xs. Index 3 is the cough, and 12 is the keyword, detected once.",
+  "t": "smooth deve devolver uma lista nova do mesmo comprimento que xs. O índice 3 é a tosse, e o 12 é a palavra-chave, detectada uma vez."
+ },
+ "lessons.1.steps.4.hints.0": {
+  "en": "For each i, take part = xs[max(0, i - n + 1):i + 1] and append sum(part) / len(part) to a new list, then return it.",
+  "t": "Para cada i, pegue part = xs[max(0, i - n + 1):i + 1] e acrescente sum(part) / len(part) a uma lista nova, depois a devolva."
+ },
+ "lessons.1.steps.4.hints.1": {
+  "en": "Index 3 is the cough: one high score. Averaged with the two before it, (0.1 + 0.2 + 0.9) / 3 is 0.4, under 0.5.",
+  "t": "O índice 3 é a tosse: uma pontuação alta. Na média com as duas anteriores, (0.1 + 0.2 + 0.9) / 3 é 0,4, abaixo de 0,5."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "Raw scores fire on the cough (3) and four times on the keyword (11 to 14). A 1-second quiet time, 10 scores here, drops 11 and 12, but 13 fires again. Averaging the last 3 scores lowers the lone cough to 0.4 and keeps the keyword, which crosses 0.5 once, at 12.",
+  "t": "As pontuações brutas disparam na tosse (3) e quatro vezes na palavra-chave (11 a 14). Um tempo de silêncio de 1 segundo, 10 pontuações aqui, descarta 11 e 12, mas 13 dispara de novo. A média das últimas 3 pontuações baixa a tosse isolada para 0,4 e guarda a palavra-chave, que atravessa 0,5 uma vez, no 12."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "The safe fix for false accepts is always to raise the threshold.",
+  "t": "A correção segura para as falsas aceitações é sempre subir o limiar."
+ },
+ "lessons.1.steps.5.explain": {
+  "en": "At 0.8 the misses went from 0 to 4 of 10, while smoothing and teaching the near miss “Ya Mohamed” removed every false accept with no misses.",
+  "t": "Em 0,8 as omissões passaram de 0 para 4 de 10, enquanto a suavização e ensinar a quase confusão “Ya Mohamed” tiraram todas as falsas aceitações sem nenhuma omissão."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "Try it: open From sound to a spectrogram, step Stream, at Threshold 0.5, Smooth over 1 and Quiet 0 (161 detections). Set Quiet after a detection to 1 s, then Smooth over to 5, and watch the red dots; then try Threshold 0.8, and finally turn on Model taught that “Ya Mohamed” is not the word.",
+  "t": "Experimente: abra Do som a um espectrograma, passo Fluxo, com Limiar 0,5, Suavizar em 1 e Silêncio 0 (161 detecções). Defina Silêncio depois de uma detecção para 1 s, depois Suavizar em 5, e observe os pontos vermelhos; em seguida experimente Limiar 0,8 e, por fim, ligue Modelo ensinado de que “Ya Mohamed” não é a palavra."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "In the faculty workshop, your spotter makes 2 false accepts an hour and misses 1 call in 10. Students say a miss makes them repeat themselves with wet, acid-stained gloves near the phone, while a false accept only shows the next step early. What do you change?",
+  "t": "Na oficina da faculdade, o seu detector faz 2 falsas aceitações por hora e perde 1 chamada em 10. Os estudantes dizem que uma omissão os faz se repetir com luvas molhadas e manchadas de ácido perto do celular, enquanto uma falsa aceitação só mostra o próximo passo mais cedo. O que você muda?"
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "Raise the threshold until the 2 false accepts an hour are gone",
+  "t": "Subir o limiar até as 2 falsas aceitações por hora desaparecerem"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "Remove smoothing so the spotter reacts faster to every call",
+  "t": "Tirar a suavização para o detector reagir mais rápido a cada chamada"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "Lower the threshold a little, keep the quiet time, measure again in the workshop",
+  "t": "Baixar um pouco o limiar, manter o tempo de silêncio, medir de novo na oficina"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Here a miss costs more than a false accept, so move the trade-off towards fewer misses: a slightly lower threshold, the 1-second quiet time kept, and both mistakes measured again on workshop recordings. Raising the threshold adds misses, and removing smoothing brings back short spikes such as coughs.",
+  "t": "Aqui uma omissão custa mais do que uma falsa aceitação, então desloque o compromisso para menos omissões: um limiar um pouco mais baixo, o tempo de silêncio de 1 segundo mantido, e os dois erros medidos de novo em gravações da oficina. Subir o limiar acrescenta omissões, e tirar a suavização traz de volta picos curtos como tosses."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Where in your life would a false accept be worse than a false reject, and where the other way round?",
+  "t": "Onde, na sua vida, uma falsa aceitação seria pior do que uma falsa rejeição, e onde o contrário?"
+ },
+ "lessons.1.steps.8.placeholder": {
+  "en": "For example: “A door that opens to a voice: a false accept is worse. A lab timer that starts to a word: a miss is worse.”",
+  "t": "Por exemplo: “Uma porta que abre com a voz: uma falsa aceitação é pior. Um cronômetro de lab que começa com uma palavra: uma omissão é pior.”"
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Project: Test it on a real stream (milestone 2)",
+  "t": "Projeto: Teste-o num fluxo real (marco 2)"
+ },
+ "lessons.1.steps.9.task": {
+  "en": "Run your detector over a 10-minute stream recorded where it will be used (your own voice and room only; for a keyword, an Egyptian Arabic word of your choice). Count false accepts per hour and false rejects, then tune smoothing, threshold and quiet time.",
+  "t": "Rode o seu detector sobre um fluxo de 10 minutos gravado no lugar em que ele será usado (só a sua própria voz e o seu cômodo; para uma palavra-chave, uma palavra em árabe egípcio da sua escolha). Conte as falsas aceitações por hora e as falsas rejeições, depois ajuste a suavização, o limiar e o tempo de silêncio."
+ },
+ "lessons.1.steps.9.deliverable": {
+  "en": "The stream’s results before and after tuning, with the settings, and one sentence on which mistake costs more in your setting.",
+  "t": "Os resultados do fluxo antes e depois do ajuste, com as configurações, e uma frase sobre qual erro custa mais no seu contexto."
+ },
+ "lessons.1.steps.9.rubric.0.criterion": {
+  "en": "I can: measure false accepts per hour and false rejects on a real stream.",
+  "t": "Consigo: medir falsas aceitações por hora e falsas rejeições num fluxo real."
+ },
+ "lessons.1.steps.9.rubric.1.criterion": {
+  "en": "I can: tune smoothing, threshold and quiet time and show the effect.",
+  "t": "Consigo: ajustar suavização, limiar e tempo de silêncio e mostrar o efeito."
+ },
+ "lessons.1.steps.9.rubric.2.criterion": {
+  "en": "I can: justify the trade-off by what each mistake costs.",
+  "t": "Consigo: justificar o compromisso pelo que cada erro custa."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Keyword spotting: one word, all day",
+  "t": "Detecção de palavra-chave: uma palavra, o dia inteiro"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 2",
+  "t": "IoT · Nível 4 · Lição 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "Could the phone wait for one spoken word, and ignore everything else?",
+  "t": "O celular poderia esperar por uma palavra falada, e ignorar todo o resto?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Nesta lição você vai"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Explain how one second of sound becomes 490 numbers and a score every 20 ms.",
+   "Tune threshold, smoothing and quiet time by false accepts per hour and false rejects.",
+   "Justify the trade-off for a given lab."
+  ],
+  "t": [
+   "Explicar como um segundo de som vira 490 números e uma pontuação a cada 20 ms.",
+   "Ajustar limiar, suavização e tempo de silêncio pelas falsas aceitações por hora e pelas falsas rejeições.",
+   "Justificar o compromisso para um lab dado."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideias-chave"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "49 frames × 10 MFCCs = 490 numbers a second",
+   "A score every 20 ms; three rules decide",
+   "Count false accepts per hour, false rejects per word",
+   "Smooth, add a quiet time and teach near misses first"
+  ],
+  "t": [
+   "49 frames × 10 MFCCs = 490 números por segundo",
+   "Uma pontuação a cada 20 ms; três regras decidem",
+   "Conte falsas aceitações por hora, falsas rejeições por palavra",
+   "Suavize, acrescente um tempo de silêncio e ensine quase confusões primeiro"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "One minute on a strip",
+  "t": "Um minuto numa faixa"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The ahwa waiter.",
+   "Work (8 min): Three rules on a score strip.",
+   "Wrap-up (4 min): Which rule did most?"
+  ],
+  "t": [
+   "Abertura (3 min): O garçom da ahwa.",
+   "Trabalho (8 min): Três regras numa faixa de pontuações.",
+   "Encerramento (4 min): Qual regra fez mais?"
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Think of a waiter in a busy ahwa who hears his own name among fifty voices and ignores the rest, and say what he is listening for.",
+   "Work (8 min): On the printed one-minute score strip, apply a threshold of 0.5, then a 1-second quiet time, then a 5-score average, and count the false accepts and misses each time.",
+   "Wrap-up (4 min): Agree with a classmate which rule did the most work, and what it cost."
+  ],
+  "t": [
+   "Abertura (3 min): Pense num garçom numa ahwa cheia que ouve o próprio nome entre cinquenta vozes e ignora o resto, e diga o que ele está escutando.",
+   "Trabalho (8 min): Na faixa de pontuações impressa de um minuto, aplique um limiar de 0,5, depois um tempo de silêncio de 1 segundo, depois uma média de 5 pontuações, e conte as falsas aceitações e as omissões cada vez.",
+   "Encerramento (4 min): Concordem com um colega qual regra fez o maior trabalho, e o que isso custou."
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos discutir"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why does one spoken word cross 0.5 many times?",
+   "Which mistake costs more in a chemistry lab?",
+   "Why teach near misses before touching the threshold?"
+  ],
+  "t": [
+   "Por que uma palavra falada atravessa 0,5 muitas vezes?",
+   "Qual erro custa mais num laboratório de química?",
+   "Por que ensinar quase confusões antes de mexer no limiar?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Bilhete de saída"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "A spotter makes 8 false accepts in one minute. How many is that an hour?"
+  ],
+  "t": [
+   "Um detector faz 8 falsas aceitações num minuto. Quantas são isso por hora?"
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "A tiny model scores every 20 ms, and three rules decide.",
+  "t": "Um modelo minúsculo pontua a cada 20 ms, e três regras decidem."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Keyword spotting: one word, all day",
+  "t": "Slides para revisar: Detecção de palavra-chave: uma palavra, o dia inteiro"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Activity sheet: Keyword spotting: one word, all day",
+  "t": "Ficha de atividades: Detecção de palavra-chave: uma palavra, o dia inteiro"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.2.title": {
+  "en": "Visual wake words: is anyone there?",
+  "t": "Palavras de ativação visuais: tem alguém aí?"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Notice a camera on campus and ask what it keeps and who sees it.",
+  "t": "Note uma câmera no câmpus e pergunte o que ela guarda e quem a vê."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "The activity sheet",
+   "A calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "A ficha de atividades",
+   "Uma calculadora",
+   "Um celular ou um laptop com a Darsi, para o lab e o código"
+  ]
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Visual wake words: is anyone there?",
+  "t": "Palavras de ativação visuais: tem alguém aí?"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "Twelve fans, nobody there",
+  "t": "Doze ventiladores, ninguém lá"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "One question, cheap layers",
+  "t": "Uma pergunta, camadas baratas"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "18,432 against 2,336",
+  "t": "18.432 contra 2.336"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "Real detectors, real limits",
+  "t": "Detectores reais, limites reais"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Lembre e experimente"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "A layer turns 24 × 24 × 64 into 128 channels with 3 × 3 filters. About how many times fewer MACs does the depthwise separable version need?",
+  "t": "Uma camada transforma 24 × 24 × 64 em 128 canais com filtros 3 × 3. Cerca de quantas vezes menos MACs a versão separável em profundidade precisa?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "About 8.4 times fewer",
+  "t": "Cerca de 8,4 vezes menos"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "About 2 times fewer",
+  "t": "Cerca de 2 vezes menos"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "About 128 times fewer",
+  "t": "Cerca de 128 vezes menos"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "The depthwise step costs 1/128 of the standard layer’s work and the pointwise step 1/9. Together that is 0.119, and 1 ÷ 0.119 is about 8.4. 128 would count only the channels.",
+  "t": "O passo em profundidade (depthwise) custa 1/128 do trabalho da camada padrão e o passo pontual (pointwise) custa 1/9. Juntos isso dá 0,119, e 1 ÷ 0,119 é cerca de 8,4. 128 contaria só os canais."
+ },
+ "lessons.2.steps.0.transcript": {
+  "en": "Lecture hall C keeps its twelve fans running until midnight. Everyone left at eight. A camera the size of a stamp could notice. But can a chip with almost no memory tell a person from a chair? Today: tell whether a person detector fits a small chip, and why it never needs to keep a picture. One question, is a person in view, is a visual wake word. The answer would switch the fans off. A visual wake word answers one question, such as whether a person is in view, to wake a bigger system or switch something on. A convolution slides a small grid of weights over the picture and mixes each pixel with its neighbours. A standard layer that turns a 48 × 48 picture with 32 channels into 64, with 3 × 3 filters, has 18,432 weights. Keeping the picture’s size, the work is 42.5 million multiply-accumulates, or MACs. Count the standard layer carefully. 3 × 3 × 32 × 64 = 18,432 weights. For a layer that keeps the picture’s size, the work is width times height times weights: 48 × 48 × 18,432 = 42,467,328 MACs. Each MAC is one multiplication added to a running sum. That is a lot of work for a tiny chip. A depthwise separable convolution splits that layer into two cheap steps. The depthwise step gives each channel its own 3 × 3 filter, and the pointwise step mixes the channels with a 1 × 1 filter. Together that is 2,336 weights and 5.4 million MACs, 7.9 times fewer. The more output channels, the closer the saving gets to nine. The whole hall detector takes a 96 × 96 grey picture, 9,216 bytes, through one convolution and seven depthwise separable blocks. That is 36,626 parameters and 3.7 million MACs. It sits well inside the Visual Wake Words challenge’s 250 KB and 60 million multiply-adds. So yes: a person detector can fit a tiny chip. And it never needs to keep a picture. Each frame lives in RAM for one frame and is overwritten by the next. Only occupied or empty leaves the chip. That is the real limit that protects people: the answer leaves, the picture does not. Quick check! A layer turns 24 × 24 × 64 into 128 channels with 3 × 3 filters. About how many times fewer MACs does the depthwise separable version need? The depthwise step costs 1/128 of the standard layer’s work and the pointwise step 1/9. Together that is 0.119, and 1 ÷ 0.119 is about 8.4. 128 would count only the channels. Remember: one question, is a person in view, can fit a tiny chip. Depthwise separable layers cut the weights and the MACs by about eight. The hall detector uses 36,626 parameters and 3.7 million MACs. Each grey frame is overwritten; only occupied or empty leaves. Try it yourself: Notice a camera on campus and ask what it keeps and who sees it. If it only needs a yes or no, the picture should not leave the device.",
+  "t": "A sala C deixa seus doze ventiladores ligados até meia-noite. Todo mundo saiu às oito. Uma câmera do tamanho de um selo poderia perceber. Mas um chip com quase nada de memória consegue distinguir uma pessoa de uma cadeira? Hoje: diga se um detector de pessoas cabe num chip pequeno, e por que ele nunca precisa guardar uma imagem. Uma pergunta, há uma pessoa à vista, é uma palavra de ativação visual. A resposta desligaria os ventiladores. Uma palavra de ativação visual responde a uma pergunta, por exemplo se há uma pessoa à vista, para acordar um sistema maior ou ligar alguma coisa. Uma convolução desliza uma grade pequena de pesos sobre a imagem e mistura cada pixel com os vizinhos. Uma camada padrão que transforma uma imagem 48 × 48 com 32 canais em 64, com filtros 3 × 3, tem 18.432 pesos. Mantendo o tamanho da imagem, o trabalho é 42,5 milhões de multiplicações-acumulações, ou MACs. Conte a camada padrão com cuidado. 3 × 3 × 32 × 64 = 18.432 pesos. Para uma camada que mantém o tamanho da imagem, o trabalho é largura vezes altura vezes pesos: 48 × 48 × 18.432 = 42.467.328 MACs. Cada MAC é uma multiplicação somada a uma soma corrente. É muito trabalho para um chip minúsculo. Uma convolução separável em profundidade divide essa camada em dois passos baratos. O passo em profundidade dá a cada canal o seu próprio filtro 3 × 3, e o pontual mistura os canais com um filtro 1 × 1. Juntos são 2.336 pesos e 5,4 milhões de MACs, 7,9 vezes menos. Quanto mais canais de saída, mais a economia se aproxima de nove. O detector da sala inteiro pega uma imagem cinza 96 × 96, 9.216 bytes, por uma convolução e sete blocos separáveis em profundidade. São 36.626 parâmetros e 3,7 milhões de MACs. Ele cabe folgado nos 250 KB e 60 milhões de multiplicações-somas do desafio Visual Wake Words. Então sim: um detector de pessoas pode caber num chip minúsculo. E ele nunca precisa guardar uma imagem. Cada quadro vive na RAM por um quadro e é sobrescrito pelo seguinte. Só ocupado ou vazio sai do chip. Esse é o limite de verdade que protege as pessoas: a resposta sai, a imagem não. Pergunta rápida! Uma camada transforma 24 × 24 × 64 em 128 canais com filtros 3 × 3. Cerca de quantas vezes menos MACs a versão separável em profundidade precisa? O passo em profundidade (depthwise) custa 1/128 do trabalho da camada padrão e o passo pontual (pointwise) custa 1/9. Juntos isso dá 0,119, e 1 ÷ 0,119 é cerca de 8,4. 128 contaria só os canais. Lembre: uma pergunta, há uma pessoa à vista, pode caber num chip minúsculo. Camadas separáveis em profundidade cortam os pesos e os MACs umas oito vezes. O detector da sala usa 36.626 parâmetros e 3,7 milhões de MACs. Cada quadro cinza é sobrescrito; só ocupado ou vazio sai. Experimente você: Note uma câmera no câmpus e pergunte o que ela guarda e quem a vê. Se só precisa de um sim ou não, a imagem não deveria sair do aparelho."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Depthwise separable layers make a person detector fit a tiny chip",
+  "t": "Camadas separáveis em profundidade fazem um detector de pessoas caber num chip minúsculo"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "A visual wake word is a tiny vision task that answers one question, such as “is a person in view?”, to wake a bigger system or switch something on. In lecture hall C, the answer would switch off twelve fans after everyone has gone. The question is whether a network that answers it fits a chip with almost no memory.\n\nA convolution slides a small grid of weights over the picture and mixes each pixel with its neighbours. A standard layer that turns a 48 × 48 picture with 32 channels into 64 channels with 3 × 3 filters has 3 × 3 × 32 × 64 = 18,432 weights. For a layer that keeps the picture’s size, the work is width × height × weights: 48 × 48 × 18,432 = 42,467,328 multiply-accumulates (MACs), each one multiplication added to a running sum.\n\nA depthwise separable convolution splits that layer into two cheap steps. The depthwise step gives each channel its own 3 × 3 filter: 3 × 3 × 32 = 288 weights. The pointwise step mixes the channels with a 1 × 1 filter for each output: 32 × 64 = 2,048. Together that is 2,336 weights and 5,382,144 MACs, 7.9 times fewer, because the work falls to 1/64 + 1/9 of the standard layer’s. The more output channels, the closer the saving gets to nine.\n\nThe whole hall detector takes a 96 × 96 grey picture (9,216 bytes) through one convolution and seven depthwise separable blocks to “person or not”: 36,626 parameters and 3.7 million MACs, well inside the Visual Wake Words challenge’s 250 KB and 60 million multiply-adds.\n\nAnd it never needs to keep a picture. Each frame lives in RAM for one frame and is overwritten by the next; only “occupied” or “empty” leaves the chip.",
+  "t": "Uma palavra de ativação visual é uma tarefa minúscula de visão que responde a uma pergunta, como “tem uma pessoa à vista?”, para acordar um sistema maior ou ligar alguma coisa. No auditório C, a resposta desligaria doze ventiladores depois que todos fossem embora. A pergunta é se uma rede que responde isso cabe num chip com quase nenhuma memória.\n\nUma convolução desliza uma grade pequena de pesos sobre a imagem e mistura cada pixel com os seus vizinhos. Uma camada padrão que transforma uma imagem 48 × 48 com 32 canais em 64 canais com filtros 3 × 3 tem 3 × 3 × 32 × 64 = 18.432 pesos. Para uma camada que mantém o tamanho da imagem, o trabalho é largura × altura × pesos: 48 × 48 × 18.432 = 42.467.328 operações de multiplicação-acumulação (MACs), cada uma uma multiplicação somada a um total acumulado.\n\nUma convolução separável em profundidade divide essa camada em dois passos baratos. O passo em profundidade (depthwise) dá a cada canal o seu próprio filtro 3 × 3: 3 × 3 × 32 = 288 pesos. O passo pontual (pointwise) mistura os canais com um filtro 1 × 1 para cada saída: 32 × 64 = 2.048. Juntos isso dá 2.336 pesos e 5.382.144 MACs, 7,9 vezes menos, porque o trabalho cai para 1/64 + 1/9 do da camada padrão. Quanto mais canais de saída, mais a economia se aproxima de nove.\n\nO detector inteiro do auditório leva uma imagem cinza 96 × 96 (9.216 bytes) por uma convolução e sete blocos separáveis em profundidade até “pessoa ou não”: 36.626 parâmetros e 3,7 milhões de MACs, bem dentro dos 250 KB e 60 milhões de multiplicações-adições do desafio Visual Wake Words.\n\nE ele nunca precisa guardar uma imagem. Cada frame vive na RAM por um frame e é sobrescrito pelo seguinte; só “ocupado” ou “vazio” sai do chip."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Visual wake word",
+  "t": "Palavra de ativação visual"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "A tiny vision task that answers one question, such as “is a person in view?”, to wake a bigger system or switch something on.",
+  "t": "Uma tarefa minúscula de visão que responde a uma pergunta, como “tem uma pessoa à vista?”, para acordar um sistema maior ou ligar alguma coisa."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Depthwise separable convolution",
+  "t": "Convolução separável em profundidade"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "A convolution split into two cheap steps: one small filter per channel (depthwise), then a 1 × 1 mix of the channels (pointwise).",
+  "t": "Uma convolução dividida em dois passos baratos: um filtro pequeno por canal (em profundidade, depthwise), depois uma mistura 1 × 1 dos canais (pontual, pointwise)."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Multiply-accumulate (MAC)",
+  "t": "Multiplicação-acumulação (MAC)"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "One multiplication added to a running sum; the unit for counting a network’s work.",
+  "t": "Uma multiplicação somada a um total acumulado; a unidade para contar o trabalho de uma rede."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "Can a chip with almost no memory tell a person from a chair?",
+  "t": "Um chip com quase nenhuma memória consegue distinguir uma pessoa de uma cadeira?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "No: every picture has to be sent to a server to be checked",
+  "t": "Não: cada imagem tem de ser enviada a um servidor para ser conferida"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "Yes: separable layers fit it in tens of KB, one grey frame at a time",
+  "t": "Sim: camadas separáveis a fazem caber em dezenas de KB, um frame cinza por vez"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "Yes, if it stores thousands of photos to compare each frame with",
+  "t": "Sim, se ele armazenar milhares de fotos para comparar cada frame"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "Depthwise separable layers fit a person detector in tens of KB: 36,626 parameters and 3.7 million MACs on a 96 × 96 grey picture kept for one frame. Nothing goes to a server, and no photos are stored to compare with.",
+  "t": "Camadas separáveis em profundidade fazem um detector de pessoas caber em dezenas de KB: 36.626 parâmetros e 3,7 milhões de MACs numa imagem cinza 96 × 96 guardada por um frame. Nada vai a um servidor, e nenhuma foto é armazenada para comparar."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "A depthwise separable layer has 3 × 3 filters, 16 channels in and 32 out.",
+  "t": "Uma camada separável em profundidade tem filtros 3 × 3, 16 canais de entrada e 32 de saída."
+ },
+ "lessons.2.steps.3.sentence": {
+  "en": [
+   "The depthwise step has ",
+   {
+    "blank": 0
+   },
+   " weights, the pointwise step ",
+   {
+    "blank": 1
+   },
+   ", and the whole layer ",
+   {
+    "blank": 2
+   },
+   "."
+  ],
+  "t": [
+   "O passo em profundidade tem ",
+   {
+    "blank": 0
+   },
+   " pesos, o passo pontual ",
+   {
+    "blank": 1
+   },
+   ", e a camada inteira ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.2.steps.3.bank": {
+  "en": [
+   "144",
+   "512",
+   "656",
+   "4,608"
+  ],
+  "t": [
+   "144",
+   "512",
+   "656",
+   "4,608"
+  ]
+ },
+ "lessons.2.steps.3.answers": {
+  "en": [
+   "144",
+   "512",
+   "656"
+  ],
+  "t": [
+   "144",
+   "512",
+   "656"
+  ]
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "Depthwise: 3 × 3 × 16 = 144. Pointwise: 16 × 32 = 512. Together 656 weights, against 3 × 3 × 16 × 32 = 4,608 for a standard layer.",
+  "t": "Em profundidade: 3 × 3 × 16 = 144. Pontual: 16 × 32 = 512. Juntos 656 pesos, contra 3 × 3 × 16 × 32 = 4.608 numa camada padrão."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Finish standard(k, cin, cout) and separable(k, cin, cout) so each returns its layer’s weights. The program prints the weights and multiply-adds of the worked layer, and the ratio.",
+  "t": "Complete standard(k, cin, cout) e separable(k, cin, cout) para que cada uma devolva os pesos da sua camada. O programa imprime os pesos e as multiplicações-adições da camada trabalhada, e a razão."
+ },
+ "lessons.2.steps.4.tests.0.hint": {
+  "en": "Both functions must return a number: k * k * cin * cout for the standard layer, k * k * cin + cin * cout for the separable one.",
+  "t": "As duas funções devem devolver um número: k * k * cin * cout para a camada padrão, k * k * cin + cin * cout para a separável."
+ },
+ "lessons.2.steps.4.hints.0": {
+  "en": "standard: one k × k filter for every pair of input and output channels, so k * k * cin * cout.",
+  "t": "standard: um filtro k × k para cada par de canais de entrada e de saída, então k * k * cin * cout."
+ },
+ "lessons.2.steps.4.hints.1": {
+  "en": "separable: k * k * cin weights for the depthwise step, plus cin * cout for the pointwise step.",
+  "t": "separable: k * k * cin pesos para o passo em profundidade, mais cin * cout para o passo pontual."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "3 × 3 × 32 × 64 = 18,432 and 288 + 2,048 = 2,336 weights. Each is used at 48 × 48 = 2,304 positions, which gives the MACs, and 18,432 ÷ 2,336 is about 7.9.",
+  "t": "3 × 3 × 32 × 64 = 18.432 e 288 + 2.048 = 2.336 pesos. Cada um é usado em 48 × 48 = 2.304 posições, o que dá os MACs, e 18.432 ÷ 2.336 é cerca de 7,9."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "To decide whether a hall is empty, the camera has to store the pictures it sees.",
+  "t": "Para decidir se um auditório está vazio, a câmera tem de armazenar as imagens que vê."
+ },
+ "lessons.2.steps.5.explain": {
+  "en": "Each 96 × 96 grey frame is processed in RAM and overwritten by the next one; only yes or no leaves the chip.",
+  "t": "Cada frame cinza 96 × 96 é processado na RAM e sobrescrito pelo seguinte; só sim ou não sai do chip."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Try it: open Make it fit, step Layer, set Input 48, In channels 32, Out channels 64 and Kernel 3, and switch between Standard and Depthwise separable; then set Out channels to 128 and Input to 24, and open Memory to choose Hall person detector.",
+  "t": "Experimente: abra Fazer caber, passo Camada, defina Entrada 48, Canais de entrada 32, Canais de saída 64 e Kernel 3, e alterne entre Padrão e Separável em profundidade; depois defina Canais de saída em 128 e Entrada em 24, e abra Memória para escolher Detector de pessoas do auditório."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "The faculty wants person detectors in 20 lecture halls to switch off fans. Which choices protect students’ privacy and still work? Select all that apply.",
+  "t": "A faculdade quer detectores de pessoas em 20 auditórios para desligar os ventiladores. Quais escolhas protegem a privacidade dos estudantes e ainda funcionam? Selecione todas as que se aplicam."
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Decide on the camera’s chip and send only occupied or empty",
+  "t": "Decidir no chip da câmera e enviar só ocupado ou vazio"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Save one picture a minute for checking",
+  "t": "Guardar uma imagem por minuto para conferência"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Use grey 96 × 96 frames, overwritten by the next one",
+  "t": "Usar frames cinza 96 × 96, sobrescritos pelo seguinte"
+ },
+ "lessons.2.steps.7.options.3.text": {
+  "en": "Put a notice at each door explaining the sensor",
+  "t": "Colocar um aviso em cada porta explicando o sensor"
+ },
+ "lessons.2.steps.7.options.4.text": {
+  "en": "Add face recognition to count each student",
+  "t": "Acrescentar reconhecimento facial para contar cada estudante"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "Deciding on the chip, keeping each grey frame only until the next one and telling people at the door protect privacy and still switch the fans off. A saved picture is data the answer doesn’t need, and face recognition says who someone is: a far riskier task than “anyone there?”.",
+  "t": "Decidir no chip, guardar cada frame cinza só até o seguinte e avisar as pessoas na porta protegem a privacidade e ainda desligam os ventiladores. Uma imagem guardada é um dado de que a resposta não precisa, e o reconhecimento facial diz quem alguém é: uma tarefa bem mais arriscada do que “tem alguém aí?”."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Name a place on your campus where a yes-or-no camera would help, and one where even that would be wrong.",
+  "t": "Nomeie um lugar no seu câmpus em que uma câmera de sim ou não ajudaria, e um em que até isso seria errado."
+ },
+ "lessons.2.steps.8.placeholder": {
+  "en": "For example: “Empty labs at night, to switch off the air conditioner: yes. Prayer rooms or toilets: never, whatever it stores.”",
+  "t": "Por exemplo: “Labs vazios à noite, para desligar o ar-condicionado: sim. Salas de oração ou banheiros: nunca, o que quer que ela guarde.”"
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "Project: Size your model (milestone 3)",
+  "t": "Projeto: Dimensione o seu modelo (marco 3)"
+ },
+ "lessons.2.steps.9.task": {
+  "en": "Count the parameters and MACs of your network (or read Edge Impulse’s on-device performance estimate) and compare them with a target: the phone’s browser or a named board’s flash and RAM. If your project uses a camera, state what the chip keeps and for how long.",
+  "t": "Conte os parâmetros e os MACs da sua rede (ou leia a estimativa de desempenho no dispositivo do Edge Impulse) e compare-os com um alvo: o navegador do celular ou a flash e a RAM de uma placa nomeada. Se o seu projeto usa uma câmera, declare o que o chip guarda e por quanto tempo."
+ },
+ "lessons.2.steps.9.deliverable": {
+  "en": "A table of parameters, MACs and estimated memory against the target’s limits, and a privacy note.",
+  "t": "Uma tabela de parâmetros, MACs e memória estimada contra os limites do alvo, e uma nota de privacidade."
+ },
+ "lessons.2.steps.9.rubric.0.criterion": {
+  "en": "I can: compute weights and MACs for standard and depthwise separable layers.",
+  "t": "Consigo: calcular pesos e MACs para camadas padrão e separáveis em profundidade."
+ },
+ "lessons.2.steps.9.rubric.1.criterion": {
+  "en": "I can: compare a model’s size and work with a chip’s limits.",
+  "t": "Consigo: comparar o tamanho e o trabalho de um modelo com os limites de um chip."
+ },
+ "lessons.2.steps.9.rubric.2.criterion": {
+  "en": "I can: design a detector that keeps no more data than its answer needs.",
+  "t": "Consigo: projetar um detector que não guarda mais dados do que a sua resposta precisa."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Visual wake words: is anyone there?",
+  "t": "Palavras de ativação visuais: tem alguém aí?"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 3",
+  "t": "IoT · Nível 4 · Lição 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "Can a chip with almost no memory tell a person from a chair?",
+  "t": "Um chip com quase nenhuma memória consegue distinguir uma pessoa de uma cadeira?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Nesta lição você vai"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Compute the weights and MACs of a standard and a depthwise separable layer.",
+   "Compare a whole person detector with a chip’s limits.",
+   "Design a camera detector that keeps no pictures and sends only yes or no."
+  ],
+  "t": [
+   "Calcular os pesos e os MACs de uma camada padrão e de uma separável em profundidade.",
+   "Comparar um detector de pessoas inteiro com os limites de um chip.",
+   "Projetar um detector de câmera que não guarda imagens e envia só sim ou não."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideias-chave"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "A visual wake word answers one question",
+   "Depthwise, then pointwise: about 8 times cheaper",
+   "Count weights and MACs before you choose",
+   "One grey frame at a time; only yes or no leaves"
+  ],
+  "t": [
+   "Uma palavra de ativação visual responde a uma pergunta",
+   "Em profundidade, depois pontual: cerca de 8 vezes mais barato",
+   "Conte pesos e MACs antes de escolher",
+   "Um frame cinza por vez; só sim ou não sai"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Weights, MACs and a notice",
+  "t": "Pesos, MACs e um aviso"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The guard at the doorway.",
+   "Work (8 min): Two layers, one ratio.",
+   "Wrap-up (4 min): A two-line privacy notice."
+  ],
+  "t": [
+   "Abertura (3 min): O guarda na porta.",
+   "Trabalho (8 min): Duas camadas, uma razão.",
+   "Encerramento (4 min): Um aviso de privacidade de duas linhas."
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Picture a security guard who glances at a doorway every few seconds and only asks “anyone there?”, never memorising faces, and compare him with a camera.",
+   "Work (8 min): On the sheet, compute the weights and MACs of one standard and one depthwise separable layer, then their ratio.",
+   "Wrap-up (4 min): Write the two-line privacy notice you would put at the door of a hall with a person detector."
+  ],
+  "t": [
+   "Abertura (3 min): Imagine um guarda que olha para uma porta a cada poucos segundos e só pergunta “tem alguém aí?”, sem nunca memorizar rostos, e compare-o com uma câmera.",
+   "Trabalho (8 min): Na ficha, calcule os pesos e os MACs de uma camada padrão e de uma separável em profundidade, depois a sua razão.",
+   "Encerramento (4 min): Escreva o aviso de privacidade de duas linhas que você colocaria na porta de um auditório com um detector de pessoas."
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos discutir"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why does the saving get close to nine?",
+   "What should a hall camera send, and to whom?",
+   "Where on campus would even a yes-or-no camera be wrong?"
+  ],
+  "t": [
+   "Por que a economia se aproxima de nove?",
+   "O que uma câmera de auditório deve enviar, e a quem?",
+   "Onde no câmpus até uma câmera de sim ou não seria errada?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Bilhete de saída"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "A layer with 3 × 3 filters has 8 channels in and 16 out. How many weights does its depthwise separable version have?"
+  ],
+  "t": [
+   "Uma camada com filtros 3 × 3 tem 8 canais de entrada e 16 de saída. Quantos pesos tem a sua versão separável em profundidade?"
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Yes, with depthwise separable layers and one grey frame at a time.",
+  "t": "Sim, com camadas separáveis em profundidade e um frame cinza por vez."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Visual wake words: is anyone there?",
+  "t": "Slides para revisar: Palavras de ativação visuais: tem alguém aí?"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Activity sheet: Visual wake words: is anyone there?",
+  "t": "Ficha de atividades: Palavras de ativação visuais: tem alguém aí?"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.3.title": {
+  "en": "Anomaly detection: learning normal",
+  "t": "Detecção de anomalias: aprender o normal"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Write down what “normal” sounds like for one machine at home, so you’d notice a change.",
+  "t": "Anote o que “normal” soa para uma máquina em casa, para que você perceba uma mudança."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "The activity sheet",
+   "A pen",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "A ficha de atividades",
+   "Uma caneta",
+   "Um celular ou um laptop com a Darsi, para o lab e o código"
+  ]
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Assistir"
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Anomaly detection: learning normal",
+  "t": "Detecção de anomalias: aprender o normal"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "A fault nobody recorded",
+  "t": "Uma falha que ninguém gravou"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Learn normal, flag the rest",
+  "t": "Aprenda o normal, sinalize o resto"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Errors, a line and two surprises",
+  "t": "Erros, uma linha e duas surpresas"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "Benchmarks and other ways",
+  "t": "Referências e outros caminhos"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Lembre e experimente"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "On 100 normal windows, 95 errors are below 0.9 and 99 below 1.3. You can afford one false alarm in a hundred normal windows. Which threshold?",
+  "t": "Em 100 janelas normais, 95 erros ficam abaixo de 0,9 e 99 abaixo de 1,3. Você pode se permitir um alarme falso em cem janelas normais. Qual limiar?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "A line at 0.9, where 95 of 100 sit below",
+  "t": "Uma linha em 0,9, onde 95 de 100 ficam abaixo"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "A line at 1.3, where 99 of 100 sit below",
+  "t": "Uma linha em 1,3, onde 99 de 100 ficam abaixo"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "A line at the largest error seen on a dry run",
+  "t": "Uma linha no maior erro visto num funcionamento a seco"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "The threshold comes from normal data: at the 99th percentile about one normal window in a hundred is above the line, so about one false alarm in a hundred. 0.9 would give about five. The last option assumes you need fault examples, and you don’t.",
+  "t": "O limiar vem dos dados normais: no 99.º percentil, cerca de uma janela normal em cem fica acima da linha, então cerca de um alarme falso em cem. 0,9 daria cerca de cinco. A última opção pressupõe que você precisa de exemplos de falha, e você não precisa."
+ },
+ "lessons.3.steps.0.transcript": {
+  "en": "Your motor detector knows two states: normal and dry. Then a bearing starts to wear, a fault you have never recorded. Nobody will wreck ten motors just to collect examples. So how can it warn about trouble it has never seen? Today: build a detector from healthy recordings only, and choose how often it may raise a false alarm. An autoencoder learns to rebuild normal windows and flags any it rebuilds badly. A flag means unlike training, not broken. Each window of shaking becomes 8 numbers, its strength in eight 25 Hz bands. An autoencoder squeezes those 8 into 2, then rebuilds them. Ours is 8 → 2 → 8, trained on 160 normal windows from homes 1 to 8 only. Normal windows come back close; a window unlike training comes back badly. The threshold comes from normal data too. On home 9’s 20 normal windows, kept out of training, the reconstruction errors run from 0.42 to 1.36. A percentile is the value below which a given share of the data falls. The 95th percentile here is the 19th smallest of 20, so the line is at 0.92. Dry runs come in at about 11, and the worn bearing from 49 to 60: all are flagged, though it has never seen a bearing fault. Over the test windows, dry runs are caught 80 of 80, and the worn bearing 80 of 80. But a healthy window from home 12 at 1.00, and Nour’s healthy motor at 6.44, are flagged too. A flag means unlike training, not broken. Look closer at the surprises. 2 of home 12’s 20 healthy windows sit just over the line, at 1.00. All 20 of Nour’s healthy windows are flagged, at 6.44, because her motor is new to the detector. Check a flag before you call it a fault. The detector has not seen her motor, so new is not the same as broken. At the 99th percentile, 1.36, home 12 has no false alarm, and every fault is still caught. Another way is to add motors like Nour’s to the normal data, then check again. You do not need fault examples to set the line. You do need to treat a flag as new, and look before you call it a fault. Quick check! On 100 normal windows, 95 errors are below 0.9 and 99 below 1.3. You can afford one false alarm in a hundred normal windows. Which threshold? The threshold comes from normal data: at the 99th percentile about one normal window in a hundred is above the line, so about one false alarm in a hundred. 0.9 would give about five. The last option assumes you need fault examples, and you don’t. Remember: an autoencoder learns to rebuild normal windows and flags any it rebuilds badly. Set the line from normal data, at a percentile you can afford. A worn bearing can be caught with no example of it. A flag means unlike training, not broken. Try it yourself: Write down what “normal” sounds like for one machine at home, so you’d notice a change. A change from that normal sound is the kind of flag this detector is built to raise.",
+  "t": "O seu detector de motor conhece dois estados: normal e a seco. Depois um rolamento começa a se desgastar, uma falha que você nunca gravou. Ninguém vai estragar dez motores só para reunir exemplos. Então como ele pode avisar de um problema que nunca viu? Hoje: construa um detector só com gravações saudáveis, e escolha com que frequência ele pode dar um alarme falso. Um autoencoder aprende a reconstruir as janelas normais e sinaliza as que reconstrói mal. Um sinal quer dizer diferente do treinamento, não quebrado. Cada janela de vibração vira 8 números, sua força em oito faixas de 25 Hz. Um autoencoder comprime esses 8 em 2, e depois os reconstrói. O nosso é 8 → 2 → 8, treinado em 160 janelas normais só dos domicílios 1 a 8. As janelas normais voltam perto; uma janela diferente do treinamento volta mal. O limiar também vem dos dados normais. Nas 20 janelas normais do domicílio 9, deixadas fora do treinamento, os erros de reconstrução vão de 0,42 a 1,36. Um percentil é o valor abaixo do qual cai uma parte dada dos dados. O percentil 95 aqui é o 19.º menor de 20, então a linha está em 0,92. As marchas a seco chegam por volta de 11, e o rolamento desgastado de 49 a 60: todas são sinalizadas, embora ele nunca tenha visto uma falha de rolamento. Nas janelas de teste, as marchas a seco são pegas 80 de 80, e o rolamento desgastado 80 de 80. Mas uma janela saudável do domicílio 12 em 1,00, e o motor saudável da Nour em 6,44, também são sinalizadas. Um sinal quer dizer diferente do treinamento, não quebrado. Olhe mais de perto as surpresas. 2 das 20 janelas saudáveis do domicílio 12 ficam logo acima da linha, em 1,00. Todas as 20 janelas saudáveis da Nour são sinalizadas, em 6,44, porque o motor dela é novo para o detector. Confira um sinal antes de chamá-lo de falha. O detector não viu o motor dela, então novo não é a mesma coisa que quebrado. No percentil 99, 1,36, o domicílio 12 não tem alarme falso, e cada falha ainda é pega. Outro jeito é acrescentar motores como o da Nour aos dados normais, e depois conferir de novo. Você não precisa de exemplos de falhas para fixar a linha. Você precisa tratar um sinal como novo, e olhar antes de chamá-lo de falha. Pergunta rápida! Em 100 janelas normais, 95 erros ficam abaixo de 0,9 e 99 abaixo de 1,3. Você pode se permitir um alarme falso em cem janelas normais. Qual limiar? O limiar vem dos dados normais: no 99.º percentil, cerca de uma janela normal em cem fica acima da linha, então cerca de um alarme falso em cem. 0,9 daria cerca de cinco. A última opção pressupõe que você precisa de exemplos de falha, e você não precisa. Lembre: um autoencoder aprende a reconstruir as janelas normais e sinaliza as que reconstrói mal. Fixe a linha a partir dos dados normais, num percentil que você possa permitir. Um rolamento desgastado pode ser pego sem nenhum exemplo. Um sinal quer dizer diferente do treinamento, não quebrado. Experimente você: Anote o que “normal” soa para uma máquina em casa, para que você perceba uma mudança. Uma mudança em relação a esse som normal é o tipo de sinal que este detector foi feito para levantar."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Ler"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Learn normal, and flag what doesn’t fit",
+  "t": "Aprenda o normal, e sinalize o que não se encaixa"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "An anomaly is a window unlike the normal ones a detector learned, and you can catch one without a single example of it. Each window of shaking becomes 8 numbers, its strength in eight 25 Hz bands, scaled with the training means and standard deviations.\n\nAn autoencoder squeezes its input into a few numbers and rebuilds it. Ours is 8 → 2 → 8, trained on 160 normal windows from homes 1 to 8 only. Normal windows come back close to the original, so their reconstruction error, how far the rebuilt numbers are from the real ones, stays small. A window unlike anything in training comes back badly.\n\nThe threshold comes from normal data too. On home 9’s 20 normal windows, kept out of training, the errors run from 0.42 to 1.36. A percentile is the value below which a given share of the data falls: the 95th percentile here is the 19th smallest of 20, 0.92. In Python, sort the errors and take position round(20 × 0.95) − 1 = 18, because positions count from 0.\n\nNew windows: two dry runs at 11.63 and 10.88, and three worn-bearing windows at 48.85, 60.31 and 48.97, a fault never seen in training. All are flagged; over all the test windows, dry runs are caught 80 of 80 and the worn bearing 80 of 80. But a healthy window from home 12 at 1.00 and Nour’s healthy motor at 6.44 are flagged too: 2 of home 12’s 20 healthy windows, and all 20 of Nour’s. At the 99th percentile (1.36), home 12 has no false alarm, and every fault is still caught.\n\nA flag means “unlike training”, not “broken”. Nour’s motor is flagged because it is new to the detector: check a flag before you call it a fault, and add motors like hers to the normal data.",
+  "t": "Uma anomalia é uma janela diferente das normais que um detector aprendeu, e você pode capturar uma sem um único exemplo dela. Cada janela de tremor vira 8 números, a sua força em oito faixas de 25 Hz, escalados com as médias e os desvios padrão do treinamento.\n\nUm autoencoder comprime a sua entrada em poucos números e a reconstrói. O nosso é 8 → 2 → 8, treinado em 160 janelas normais só dos domicílios 1 a 8. As janelas normais voltam próximas do original, então o seu erro de reconstrução, o quanto os números reconstruídos se afastam dos reais, permanece pequeno. Uma janela diferente de tudo no treinamento volta mal.\n\nO limiar também vem dos dados normais. Nas 20 janelas normais do domicílio 9, deixadas de fora do treinamento, os erros vão de 0,42 a 1,36. Um percentil é o valor abaixo do qual cai uma dada parte dos dados: o 95.º percentil aqui é o 19.º menor de 20, 0,92. Em Python, ordene os erros e pegue a posição round(20 × 0,95) − 1 = 18, porque as posições se contam a partir de 0.\n\nJanelas novas: dois funcionamentos a seco em 11,63 e 10,88, e três janelas de rolamento desgastado em 48,85, 60,31 e 48,97, uma falha nunca vista no treinamento. Todas são sinalizadas; em todas as janelas de teste, os funcionamentos a seco são capturados 80 de 80 e o rolamento desgastado 80 de 80. Mas uma janela saudável do domicílio 12 em 1,00 e o motor saudável da Nour em 6,44 também são sinalizados: 2 das 20 janelas saudáveis do domicílio 12, e todas as 20 da Nour. No 99.º percentil (1,36), o domicílio 12 não tem alarme falso, e toda falha ainda é capturada.\n\nUma sinalização significa “diferente do treinamento”, não “quebrado”. O motor da Nour é sinalizado porque é novo para o detector: confira uma sinalização antes de chamá-la de falha, e acrescente motores como o dela aos dados normais."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Anomaly",
+  "t": "Anomalia"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "A window unlike the normal ones the detector learned.",
+  "t": "Uma janela diferente das normais que o detector aprendeu."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Autoencoder",
+  "t": "Autoencoder"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "A network that squeezes its input into a few numbers and rebuilds it; trained on normal data, it rebuilds normal windows well.",
+  "t": "Uma rede que comprime a sua entrada em poucos números e a reconstrói; treinada em dados normais, ela reconstrói bem as janelas normais."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Reconstruction error",
+  "t": "Erro de reconstrução"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "How far the rebuilt numbers are from the real ones.",
+  "t": "O quanto os números reconstruídos se afastam dos reais."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Percentile",
+  "t": "Percentil"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "The value below which a given share of the data falls; the 95th percentile has 95% of the values at or under it.",
+  "t": "O valor abaixo do qual cai uma dada parte dos dados; o 95.º percentil tem 95% dos valores iguais ou abaixo dele."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "How can it warn about trouble it has never seen?",
+  "t": "Como ele pode avisar de um problema que nunca viu?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "It cannot: it needs recordings of every fault before it can warn",
+  "t": "Não pode: precisa de gravações de cada falha antes de poder avisar"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "It flags the loudest windows, since faults are usually louder",
+  "t": "Ele sinaliza as janelas mais altas, porque as falhas costumam ser mais altas"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "It learns to rebuild normal windows and flags any it rebuilds badly",
+  "t": "Ele aprende a reconstruir janelas normais e sinaliza qualquer uma que reconstrói mal"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "It learns to rebuild normal windows and flags any it rebuilds badly, with a threshold set from normal data. No fault recordings are needed, and loudness is not the test: the worn bearing was caught without one example.",
+  "t": "Ele aprende a reconstruir janelas normais e sinaliza qualquer uma que reconstrói mal, com um limiar definido a partir de dados normais. Não são necessárias gravações de falha, e o volume não é o teste: o rolamento desgastado foi capturado sem um único exemplo."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "Put the steps of building an anomaly detector in order.",
+  "t": "Coloque na ordem os passos para montar um detector de anomalias."
+ },
+ "lessons.3.steps.3.steps.0": {
+  "en": "Record normal running only",
+  "t": "Gravar só o funcionamento normal"
+ },
+ "lessons.3.steps.3.steps.1": {
+  "en": "Train the autoencoder on normal windows",
+  "t": "Treinar o autoencoder em janelas normais"
+ },
+ "lessons.3.steps.3.steps.2": {
+  "en": "Compute errors on held-out normal windows",
+  "t": "Calcular os erros em janelas normais reservadas"
+ },
+ "lessons.3.steps.3.steps.3": {
+  "en": "Set the threshold at the chosen percentile",
+  "t": "Definir o limiar no percentil escolhido"
+ },
+ "lessons.3.steps.3.steps.4": {
+  "en": "Flag new windows above it, and check each flag",
+  "t": "Sinalizar janelas novas acima dele, e conferir cada sinalização"
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "You need only normal data until the very end: train on it, measure its errors on windows the model never trained on, and draw the line there. Flags come last, and each one is checked before anyone calls it a fault.",
+  "t": "Você só precisa de dados normais até o fim: treine neles, meça os seus erros em janelas em que o modelo nunca treinou, e trace a linha ali. As sinalizações vêm por último, e cada uma é conferida antes de alguém chamá-la de falha."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "The lists hold the lab’s errors for home 9’s 20 normal windows and 10 new windows. Finish threshold(errors, keep): sort the errors, then take the value at position round(len × keep) − 1. The program counts the normal windows above it and lists the new windows it flags.",
+  "t": "As listas têm os erros do lab das 20 janelas normais do domicílio 9 e de 10 janelas novas. Complete threshold(errors, keep): ordene os erros, depois pegue o valor na posição round(len × keep) − 1. O programa conta as janelas normais acima dele e lista as janelas novas que ele sinaliza."
+ },
+ "lessons.3.steps.4.tests.0.hint": {
+  "en": "threshold must return a number: the 19th smallest of the 20 normal errors.",
+  "t": "threshold deve devolver um número: o 19.º menor dos 20 erros normais."
+ },
+ "lessons.3.steps.4.hints.0": {
+  "en": "ordered = sorted(errors), then return ordered[round(len(ordered) * keep) - 1].",
+  "t": "ordered = sorted(errors), depois return ordered[round(len(ordered) * keep) - 1]."
+ },
+ "lessons.3.steps.4.hints.1": {
+  "en": "round(20 * 0.95) is 19, and position 18 is the 19th smallest, because Python counts positions from 0.",
+  "t": "round(20 * 0.95) é 19, e a posição 18 é o 19.º menor, porque o Python conta as posições a partir de 0."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "The 19th smallest of the 20 normal errors is 0.92, so one normal window (1.36) is above it. New windows 1 and 4 are dry runs, 3, 7 and 9 the worn bearing, and 2 and 5 healthy: two false alarms, home 12 at 1.00 and Nour’s motor at 6.44.",
+  "t": "O 19.º menor dos 20 erros normais é 0,92, então uma janela normal (1,36) fica acima dele. As janelas novas 1 e 4 são funcionamentos a seco, 3, 7 e 9 o rolamento desgastado, e 2 e 5 saudáveis: dois alarmes falsos, o domicílio 12 em 1,00 e o motor da Nour em 6,44."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "An anomaly detector can only catch faults it saw in training.",
+  "t": "Um detector de anomalias só consegue capturar falhas que viu no treinamento."
+ },
+ "lessons.3.steps.5.explain": {
+  "en": "The worn bearing was never in training, and all 80 of its windows were flagged: the detector learned only what normal looks like.",
+  "t": "O rolamento desgastado nunca esteve no treinamento, e todas as 80 das suas janelas foram sinalizadas: o detector aprendeu só o que o normal parece."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Try it: open Learning normal, press Train on normal and watch the error fall to 0.53, set Threshold from to Home 9 and Keep to 95% (the line sits at 0.92), then show Dry runs, Worn bearing and Healthy motors, and switch Keep to 99%.",
+  "t": "Experimente: abra Aprendendo o normal, pressione Treinar no normal e veja o erro cair para 0,53, defina Limiar a partir de em Domicílio 9 e Manter em 95% (a linha fica em 0,92), depois mostre Funcionamentos a seco, Rolamento desgastado e Motores saudáveis, e mude Manter para 99%."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "At home 11, your detector flags Nour’s healthy water motor all day. What should the team do?",
+  "t": "No domicílio 11, o seu detector sinaliza o motor d’água saudável da Nour o dia inteiro. O que a equipe deve fazer?"
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "Record a day of her healthy running, add it to the normal data, and check again",
+  "t": "Gravar um dia do funcionamento saudável dela, acrescentá-lo aos dados normais, e conferir de novo"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Raise every motor’s threshold until Nour’s healthy motor stops being flagged",
+  "t": "Subir o limiar de todos os motores até o motor saudável da Nour deixar de ser sinalizado"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Tell Nour her motor is broken and ask the technician to replace it",
+  "t": "Dizer à Nour que o motor dela está quebrado e pedir ao técnico que o troque"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "The flag means “unlike training”: her motor is new to the detector, not broken. Record her healthy running and add motors like hers to the normal data, or set her motor’s line from its own first day, then check again. Raising every line blunts every other detector, and calling it broken confuses new with broken.",
+  "t": "A sinalização significa “diferente do treinamento”: o motor dela é novo para o detector, não quebrado. Grave o funcionamento saudável dela e acrescente motores como o dela aos dados normais, ou defina a linha do motor dela a partir do seu próprio primeiro dia, depois confira de novo. Subir todas as linhas enfraquece todos os outros detectores, e chamá-lo de quebrado confunde novo com quebrado."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "What is “normal” for something you know well, and how would you notice it changing before anything broke?",
+  "t": "O que é “normal” para alguma coisa que você conhece bem, e como você perceberia que ela está mudando antes de algo quebrar?"
+ },
+ "lessons.3.steps.8.placeholder": {
+  "en": "For example: “My laptop’s fan: a steady hum. A new whine when it starts would tell me before it overheats.”",
+  "t": "Por exemplo: “O ventilador do meu laptop: um zumbido constante. Um chiado novo ao ligar me avisaria antes de ele superaquecer.”"
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "Project: Add an anomaly detector (milestone 4)",
+  "t": "Projeto: Acrescente um detector de anomalias (marco 4)"
+ },
+ "lessons.3.steps.9.task": {
+  "en": "Add an anomaly detector trained on your normal state only (Edge Impulse’s anomaly block, or the capstone notebook’s autoencoder). Set its threshold at the 95th or 99th percentile of held-out normal windows, then report false alarms on a new normal source and detections on a fault it never saw (for the fan: a strip of tape it never trained on).",
+  "t": "Acrescente um detector de anomalias treinado só no seu estado normal (o bloco de anomalia do Edge Impulse, ou o autoencoder do notebook do projeto final). Defina o seu limiar no 95.º ou no 99.º percentil de janelas normais reservadas, depois informe os alarmes falsos numa fonte normal nova e as detecções numa falha que ele nunca viu (para o ventilador: uma fita adesiva na qual ele nunca treinou)."
+ },
+ "lessons.3.steps.9.deliverable": {
+  "en": "The threshold and the percentile it came from, a strip plot of errors, and the two counts.",
+  "t": "O limiar e o percentil de onde ele veio, um gráfico de faixa dos erros, e as duas contagens."
+ },
+ "lessons.3.steps.9.rubric.0.criterion": {
+  "en": "I can: train a detector on normal data only.",
+  "t": "Consigo: treinar um detector só em dados normais."
+ },
+ "lessons.3.steps.9.rubric.1.criterion": {
+  "en": "I can: set a threshold as a percentile of normal errors and predict its false-alarm rate.",
+  "t": "Consigo: definir um limiar como um percentil dos erros normais e prever a sua taxa de alarme falso."
+ },
+ "lessons.3.steps.9.rubric.2.criterion": {
+  "en": "I can: check a flag before calling it a fault.",
+  "t": "Consigo: conferir uma sinalização antes de chamá-la de falha."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Anomaly detection: learning normal",
+  "t": "Detecção de anomalias: aprender o normal"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 4",
+  "t": "IoT · Nível 4 · Lição 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "How can it warn about trouble it has never seen?",
+  "t": "Como ele pode avisar de um problema que nunca viu?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "Nesta lição você vai"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Explain how an autoencoder trained on normal windows flags unusual ones.",
+   "Set a threshold as a percentile of normal errors and predict its false-alarm rate.",
+   "Judge a flagged window: a fault, or just a motor unlike any in training."
+  ],
+  "t": [
+   "Explicar como um autoencoder treinado em janelas normais sinaliza as incomuns.",
+   "Definir um limiar como um percentil dos erros normais e prever a sua taxa de alarme falso.",
+   "Julgar uma janela sinalizada: uma falha, ou só um motor diferente de qualquer um no treinamento."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideias-chave"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Train on normal only",
+   "The line is a percentile of normal errors",
+   "A flag means new, not broken"
+  ],
+  "t": [
+   "Treine só no normal",
+   "A linha é um percentil dos erros normais",
+   "Uma sinalização significa novo, não quebrado"
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Find the line",
+  "t": "Encontre a linha"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The family car’s new rattle.",
+   "Work (8 min): Percentiles from 20 errors.",
+   "Wrap-up (4 min): A line for a fridge and a fan."
+  ],
+  "t": [
+   "Abertura (3 min): O barulho novo do carro da família.",
+   "Trabalho (8 min): Percentis a partir de 20 erros.",
+   "Encerramento (4 min): Uma linha para um refrigerador e um ventilador."
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Think of a mother who knows every sound of her family’s old car and hears a new rattle at once, though she couldn’t name the fault.",
+   "Work (8 min): Sort the sheet’s 20 normal errors, find the 95th and 99th percentiles, and mark which of the 10 new windows each line flags.",
+   "Wrap-up (4 min): Decide which line you would choose for a hospital fridge and which for a fan, and say why."
+  ],
+  "t": [
+   "Abertura (3 min): Pense numa mãe que conhece cada som do carro velho da família e ouve um barulho novo na hora, embora não soubesse nomear a falha.",
+   "Trabalho (8 min): Ordene os 20 erros normais da ficha, encontre os 95.º e 99.º percentis, e marque quais das 10 janelas novas cada linha sinaliza.",
+   "Encerramento (4 min): Decida qual linha você escolheria para um refrigerador de hospital e qual para um ventilador, e diga por quê."
+  ]
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos discutir"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Why can it catch a fault it never saw?",
+   "What does the 99th percentile promise?",
+   "Why is Nour’s motor flagged?"
+  ],
+  "t": [
+   "Por que ele consegue capturar uma falha que nunca viu?",
+   "O que o 99.º percentil promete?",
+   "Por que o motor da Nour é sinalizado?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Bilhete de saída"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "Of 20 sorted normal errors, which one is the 95th percentile?"
+  ],
+  "t": [
+   "De 20 erros normais ordenados, qual é o 95.º percentil?"
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "It learns normal and flags what it can’t rebuild.",
+  "t": "Ele aprende o normal e sinaliza o que não consegue reconstruir."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Anomaly detection: learning normal",
+  "t": "Slides para revisar: Detecção de anomalias: aprender o normal"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Activity sheet: Anomaly detection: learning normal",
+  "t": "Ficha de atividades: Detecção de anomalias: aprender o normal"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "O vídeo da lição (240p, para rever ou compartilhar)"
+ },
+ "lessons.4.title": {
+  "en": "Models for tiny devices: unit check",
+  "t": "Modelos para aparelhos minúsculos: revisão da unidade"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Pick one device you use every day, and say which tiny model it could run and which of its mistakes would matter most.",
+  "t": "Escolha um aparelho que você usa todos os dias, e diga qual modelo minúsculo ele poderia rodar e qual dos seus erros mais importaria."
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A dense network is 2 → 4 → 3.",
+  "t": "Uma rede densa é 2 → 4 → 3."
+ },
+ "lessons.4.steps.0.sentence": {
+  "en": [
+   "The hidden layer has ",
+   {
+    "blank": 0
+   },
+   " parameters, and the whole network ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "A camada oculta tem ",
+   {
+    "blank": 0
+   },
+   " parâmetros, e a rede inteira ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.4.steps.0.bank": {
+  "en": [
+   "12",
+   "27",
+   "8",
+   "20"
+  ],
+  "t": [
+   "12",
+   "27",
+   "8",
+   "20"
+  ]
+ },
+ "lessons.4.steps.0.answers": {
+  "en": [
+   "12",
+   "27"
+  ],
+  "t": [
+   "12",
+   "27"
+  ]
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "2 × 4 + 4 = 12, then 4 × 3 + 3 = 15: 27 in all. 8 and 20 forget the biases. Revisit lesson 1, “A small network on features”.",
+  "t": "2 × 4 + 4 = 12, depois 4 × 3 + 3 = 15: 27 no total. 8 e 20 esquecem os vieses. Volte à lição 1, “Uma rede pequena sobre características”."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "A detector for the hostel’s water motors scores 81 of 90 on new homes. Its confusion matrix (rows: true off, normal, dry) is [30, 0, 0], [0, 21, 9], [0, 0, 30]. Which mistake do you fix first?",
+  "t": "Um detector para os motores d’água do alojamento obtém 81 de 90 em domicílios novos. A sua matriz de confusão (linhas: verdadeiro desligado, normal, seco) é [30, 0, 0], [0, 21, 9], [0, 0, 30]. Qual erro você corrige primeiro?"
+ },
+ "lessons.4.steps.1.options.0.text": {
+  "en": "Dry runs called normal, in the dry row of the matrix",
+  "t": "Funcionamentos a seco chamados de normal, na linha do seco da matriz"
+ },
+ "lessons.4.steps.1.options.1.text": {
+  "en": "Off motors called normal, in the off row of the matrix",
+  "t": "Motores desligados chamados de normal, na linha do desligado da matriz"
+ },
+ "lessons.4.steps.1.options.2.text": {
+  "en": "Healthy motors called dry: 9 of the 30 normal windows",
+  "t": "Motores saudáveis chamados de seco: 9 das 30 janelas normais"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "Read the rows: off and dry are all on the diagonal, while 9 of 30 normal windows were called dry, a recall of 70%. Those false alarms are the mistake to fix first, with data from motors like those. Revisit lesson 1, “A small network on features”.",
+  "t": "Leia as linhas: desligado e seco estão todos na diagonal, enquanto 9 de 30 janelas normais foram chamadas de seco, uma revocação de 70%. Esses alarmes falsos são o erro a corrigir primeiro, com dados de motores como esses. Volte à lição 1, “Uma rede pequena sobre características”."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "MFCCs keep the exact sound wave.",
+  "t": "Os MFCCs guardam a onda sonora exata."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "They keep only the broad shape of each frame’s spectrum, 10 numbers a frame on a hearing-like scale, and the wave can’t be rebuilt from them. Revisit lesson 2, “Keyword spotting: one word, all day”.",
+  "t": "Eles guardam só a forma ampla do espectro de cada frame, 10 números por frame numa escala parecida com a audição, e a onda não pode ser reconstruída a partir deles. Volte à lição 2, “Detecção de palavra-chave: uma palavra, o dia inteiro”."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "The faculty library’s quiet-zone reminder listens for talking, but it fires on every cough, and several times in a row for one loud phone call. What do you change first?",
+  "t": "O lembrete da zona de silêncio da biblioteca da faculdade escuta conversas, mas dispara a cada tosse, e várias vezes seguidas para uma chamada alta no celular. O que você muda primeiro?"
+ },
+ "lessons.4.steps.3.options.0.text": {
+  "en": "Lower the threshold so it catches every sound earlier",
+  "t": "Baixar o limiar para ele capturar cada som mais cedo"
+ },
+ "lessons.4.steps.3.options.1.text": {
+  "en": "Average the last few scores and add a quiet time after each reminder",
+  "t": "Calcular a média das últimas pontuações e acrescentar um tempo de silêncio depois de cada lembrete"
+ },
+ "lessons.4.steps.3.options.2.text": {
+  "en": "Remove the quiet time so each call is answered at once",
+  "t": "Tirar o tempo de silêncio para cada chamada ser atendida na hora"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "A cough lasts one or two scores and talking lasts many, so averaging the last few scores removes the cough, and a quiet time stops one call firing again and again. Lowering the threshold adds false accepts. Revisit lesson 2, “Keyword spotting: one word, all day”.",
+  "t": "Uma tosse dura uma ou duas pontuações e a conversa dura muitas, então a média das últimas pontuações tira a tosse, e um tempo de silêncio impede que uma chamada dispare de novo e de novo. Baixar o limiar acrescenta falsas aceitações. Volte à lição 2, “Detecção de palavra-chave: uma palavra, o dia inteiro”."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "A layer with 3 × 3 filters turns 32 channels into 64. Match each part to its weights.",
+  "t": "Uma camada com filtros 3 × 3 transforma 32 canais em 64. Associe cada parte aos seus pesos."
+ },
+ "lessons.4.steps.4.pairs.0.left": {
+  "en": "Standard layer",
+  "t": "Camada padrão"
+ },
+ "lessons.4.steps.4.pairs.0.right": {
+  "en": "18,432 weights",
+  "t": "18.432 pesos"
+ },
+ "lessons.4.steps.4.pairs.1.left": {
+  "en": "Depthwise step",
+  "t": "Passo em profundidade"
+ },
+ "lessons.4.steps.4.pairs.1.right": {
+  "en": "288 weights",
+  "t": "288 pesos"
+ },
+ "lessons.4.steps.4.pairs.2.left": {
+  "en": "Pointwise step",
+  "t": "Passo pontual"
+ },
+ "lessons.4.steps.4.pairs.2.right": {
+  "en": "2,048 weights",
+  "t": "2.048 pesos"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "Standard: 3 × 3 × 32 × 64 = 18,432. Depthwise: one 3 × 3 filter per channel, 3 × 3 × 32 = 288. Pointwise: 32 × 64 = 2,048. Revisit lesson 3, “Visual wake words: is anyone there?”.",
+  "t": "Padrão: 3 × 3 × 32 × 64 = 18.432. Em profundidade: um filtro 3 × 3 por canal, 3 × 3 × 32 = 288. Pontual: 32 × 64 = 2.048. Volte à lição 3, “Palavras de ativação visuais: tem alguém aí?”."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "The person detector in lecture hall C switches off the fans. What should it send to the building’s system?",
+  "t": "O detector de pessoas no auditório C desliga os ventiladores. O que ele deve enviar ao sistema do prédio?"
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "Only “occupied” or “empty”, decided on the chip",
+  "t": "Só “ocupado” ou “vazio”, decidido no chip"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "One grey picture a minute, so staff can check it",
+  "t": "Uma imagem cinza por minuto, para a equipe poder conferir"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "The names of the students its camera recognised",
+  "t": "Os nomes dos estudantes que a câmera reconheceu"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "The fans need only yes or no, so that is all the chip sends, and each frame is overwritten by the next. Pictures and names are data the answer doesn’t need. Revisit lesson 3, “Visual wake words: is anyone there?”.",
+  "t": "Os ventiladores precisam só de sim ou não, então é só isso que o chip envia, e cada frame é sobrescrito pelo seguinte. Imagens e nomes são dados de que a resposta não precisa. Volte à lição 3, “Palavras de ativação visuais: tem alguém aí?”."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Put the steps for setting an anomaly threshold in order.",
+  "t": "Coloque na ordem os passos para definir um limiar de anomalia."
+ },
+ "lessons.4.steps.6.steps.0": {
+  "en": "Keep some normal windows out of training",
+  "t": "Deixar algumas janelas normais de fora do treinamento"
+ },
+ "lessons.4.steps.6.steps.1": {
+  "en": "Train the autoencoder on the other normal windows",
+  "t": "Treinar o autoencoder nas outras janelas normais"
+ },
+ "lessons.4.steps.6.steps.2": {
+  "en": "Compute the errors on the held-out windows",
+  "t": "Calcular os erros nas janelas reservadas"
+ },
+ "lessons.4.steps.6.steps.3": {
+  "en": "Sort the errors from smallest to largest",
+  "t": "Ordenar os erros do menor ao maior"
+ },
+ "lessons.4.steps.6.steps.4": {
+  "en": "Take the value at the chosen percentile",
+  "t": "Pegar o valor no percentil escolhido"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "The line must come from normal windows the model never trained on, so hold some out first, then sort their errors and read off the percentile. Revisit lesson 4, “Anomaly detection: learning normal”.",
+  "t": "A linha precisa vir de janelas normais em que o modelo nunca treinou, então reserve algumas primeiro, depois ordene os seus erros e leia o percentil. Volte à lição 4, “Detecção de anomalias: aprender o normal”."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "An anomaly detector’s line is at 0.92. Which of these flagged windows could be false alarms? Select all that apply.",
+  "t": "A linha de um detector de anomalias está em 0,92. Quais destas janelas sinalizadas poderiam ser alarmes falsos? Selecione todas as que se aplicam."
+ },
+ "lessons.4.steps.7.options.0.text": {
+  "en": "A healthy motor installed last week, at 6.44",
+  "t": "Um motor saudável instalado na semana passada, em 6,44"
+ },
+ "lessons.4.steps.7.options.1.text": {
+  "en": "A window recorded just after the sensor was knocked loose",
+  "t": "Uma janela gravada logo depois de o sensor ser solto com um tombo"
+ },
+ "lessons.4.steps.7.options.2.text": {
+  "en": "A dry run at 11.63, far above the line",
+  "t": "Um funcionamento a seco em 11,63, bem acima da linha"
+ },
+ "lessons.4.steps.7.options.3.text": {
+  "en": "A worn-bearing window at 60.31",
+  "t": "Uma janela de rolamento desgastado em 60,31"
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "A flag means “unlike training”. A new motor and a loose sensor both change the shaking with nothing wrong in the motor, so check them first. The dry run and the worn bearing sit far above the line: those are the faults it was built to catch. Revisit lesson 4, “Anomaly detection: learning normal”.",
+  "t": "Uma sinalização significa “diferente do treinamento”. Um motor novo e um sensor frouxo os dois mudam o tremor sem nada errado no motor, então confira-os primeiro. O funcionamento a seco e o rolamento desgastado ficam bem acima da linha: essas são as falhas para as quais ele foi feito. Volte à lição 4, “Detecção de anomalias: aprender o normal”."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "The pharmacy faculty’s 12 vaccine fridges have a year of healthy logs and only 3 recorded faults. Choose the detector and how to test it.",
+  "t": "Os 12 refrigeradores de vacinas da faculdade de farmácia têm um ano de registros saudáveis e só 3 falhas gravadas. Escolha o detector e como testá-lo."
+ },
+ "lessons.4.steps.8.sentence": {
+  "en": [
+   "Build ",
+   {
+    "blank": 0
+   },
+   " trained on normal running, and test it on ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "Monte ",
+   {
+    "blank": 0
+   },
+   " treinado no funcionamento normal, e teste-o em ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.4.steps.8.bank": {
+  "en": [
+   "an anomaly detector",
+   "a classifier",
+   "fridges it never trained on",
+   "windows from its training fridges"
+  ],
+  "t": [
+   "um detector de anomalias",
+   "um classificador",
+   "refrigeradores nos quais ele nunca treinou",
+   "janelas dos seus refrigeradores de treinamento"
+  ]
+ },
+ "lessons.4.steps.8.answers": {
+  "en": [
+   "an anomaly detector",
+   "fridges it never trained on"
+  ],
+  "t": [
+   "um detector de anomalias",
+   "refrigeradores nos quais ele nunca treinou"
+  ]
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "Three faults are far too few to train a classifier, so learn normal and set the line from held-out normal windows. And split by fridge, as you split by home: windows from the training fridges would make the test look better than the field. Revisit lessons 1 and 4, “A small network on features” and “Anomaly detection: learning normal”.",
+  "t": "Três falhas são poucas demais para treinar um classificador, então aprenda o normal e defina a linha a partir de janelas normais reservadas. E divida por refrigerador, como você dividiu por domicílio: janelas dos refrigeradores de treinamento fariam o teste parecer melhor do que o campo. Volte às lições 1 e 4, “Uma rede pequena sobre características” e “Detecção de anomalias: aprender o normal”."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "A teaching lab has a keyword spotter for “Ya Morshed” and a person detector that switches off the fans. How do you count each one’s mistakes, and what does each keep?",
+  "t": "Um lab de ensino tem um detector de palavra-chave para “Ya Morshed” e um detector de pessoas que desliga os ventiladores. Como você conta os erros de cada um, e o que cada um guarda?"
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "Both: accuracy on saved clips and photos, which each device keeps for checking",
+  "t": "Os dois: a exatidão em trechos e fotos guardados, que cada aparelho guarda para conferência"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "Spotter: false accepts per hour of stream; detector: mistakes per frame; each keeps only its answer",
+  "t": "Detector de palavra-chave: falsas aceitações por hora de fluxo; detector de pessoas: erros por frame; cada um guarda só a sua resposta"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "Spotter: mistakes per frame; detector: false accepts per hour; each keeps a day of recordings",
+  "t": "Detector de palavra-chave: erros por frame; detector de pessoas: falsas aceitações por hora; cada um guarda um dia de gravações"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "The spotter runs on a stream, so its false accepts are counted per hour (and its misses per word), while the person detector answers frame by frame. Both decide on the chip and keep only the answer: the sound and each frame are overwritten. Revisit lessons 2 and 3, “Keyword spotting: one word, all day” and “Visual wake words: is anyone there?”.",
+  "t": "O detector de palavra-chave roda num fluxo, então as suas falsas aceitações são contadas por hora (e as suas omissões por palavra), enquanto o detector de pessoas responde frame a frame. Os dois decidem no chip e guardam só a resposta: o som e cada frame são sobrescritos. Volte às lições 2 e 3, “Detecção de palavra-chave: uma palavra, o dia inteiro” e “Palavras de ativação visuais: tem alguém aí?”."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Models for tiny devices: review",
+  "t": "Modelos para aparelhos minúsculos: revisão"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "IoT · Level 4 · Unit check",
+  "t": "IoT · Nível 4 · Controle da unidade"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Let’s look back at the whole unit and see what stuck.",
+  "t": "Vamos olhar para a unidade inteira e ver o que ficou."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this unit",
+  "t": "Nesta unidade"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "A small network on features",
+   "Keyword spotting",
+   "Visual wake words",
+   "Anomaly detection"
+  ],
+  "t": [
+   "Uma rede pequena sobre características",
+   "Detecção de palavra-chave",
+   "Palavras de ativação visuais",
+   "Detecção de anomalias"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "As grandes ideias"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "Choose on validation, test once on new homes",
+   "Count false accepts per hour and false rejects",
+   "Count weights and MACs before you choose",
+   "Set the line from normal data"
+  ],
+  "t": [
+   "Escolha na validação, teste uma vez em domicílios novos",
+   "Conte falsas aceitações por hora e falsas rejeições",
+   "Conte pesos e MACs antes de escolher",
+   "Defina a linha a partir de dados normais"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Revise in pairs",
+  "t": "Revisem em dupla"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Pairs (1 min): Find a partner.",
+   "Quiz (6 min): Answer together.",
+   "Check (3 min): Compare with the answers."
+  ],
+  "t": [
+   "Pares (1 min): Encontre uma parceira ou um parceiro.",
+   "Quiz (6 min): Respondam juntos.",
+   "Conferência (3 min): Comparem com as respostas."
+  ]
+ },
+ "lessons.4.slides.3.details": {
+  "en": [
+   "Pairs (1 min): Work with a partner and share one sheet for your answers.",
+   "Quiz (6 min): Read each question, agree on an answer and say which lesson it comes from.",
+   "Check (3 min): Compare with the answers and revisit the lesson behind each one you got wrong."
+  ],
+  "t": [
+   "Pares (1 min): Trabalhem em dupla e compartilhem uma folha para as respostas.",
+   "Quiz (6 min): Leiam cada pergunta, concordem numa resposta e digam de qual lição ela vem.",
+   "Conferência (3 min): Comparem com as respostas e voltem à lição por trás de cada uma que erraram."
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Vamos discutir"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Which mistake costs most in your own project?",
+   "Which of the four models would fit the smallest chip?",
+   "What would you record next, and why?"
+  ],
+  "t": [
+   "Qual erro custa mais no seu próprio projeto?",
+   "Qual dos quatro modelos caberia no menor chip?",
+   "O que você gravaria em seguida, e por quê?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Bilhete de saída"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One device on your campus that a tiny model could run, and the mistake you would count."
+  ],
+  "t": [
+   "Um aparelho no seu câmpus que um modelo minúsculo poderia rodar, e o erro que você contaria."
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Models for tiny devices: unit check",
+  "t": "Slides para revisar: Modelos para aparelhos minúsculos: revisão da unidade"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Activity sheet: Models for tiny devices: unit check",
+  "t": "Ficha de atividades: Modelos para aparelhos minúsculos: revisão da unidade"
+ }
+}
