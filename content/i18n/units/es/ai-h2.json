@@ -1,0 +1,1902 @@
+{
+ "title": {
+  "en": "Chance and data in AI",
+  "t": "Azar y datos en la IA"
+ },
+ "summary": {
+  "en": "Turn a model’s scores into probabilities and check whether they are honest, work out how likely a flagged text really is to be spam from its base rate, compare values on different scales with z-scores, and give a test score its margin of error to judge whether one model really beats another. Along the way you build an honest spam filter for texts in Egyptian Arabic and English, with short Python programs on your phone. Before this: “The maths inside AI” (AI, upper secondary).",
+  "t": "Convierte las puntuaciones de un modelo en probabilidades y comprueba si son honestas, calcula qué tan probable es que un texto marcado sea de verdad spam a partir de su tasa base, compara valores en escalas distintas con puntuaciones z, y dale a una puntuación de prueba su margen de error para juzgar si un modelo de verdad supera a otro. Por el camino construyes un filtro antispam honesto para textos en árabe egipcio e inglés, con programas cortos de Python en tu teléfono. Antes de esto: «Las matemáticas dentro de la IA» (IA, secundaria superior)."
+ },
+ "lessons.0.title": {
+  "en": "How sure is it?",
+  "t": "¿Qué tan seguro está?"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Every evening for a week, write down tomorrow’s chance of rain from your weather app, and the next day write whether it rained.",
+  "t": "Cada tarde durante una semana, anota la probabilidad de lluvia de mañana de tu aplicación del tiempo, y al día siguiente anota si llovió."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "Paper and a pencil",
+   "A phone calculator",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Papel y un lápiz",
+   "Una calculadora de teléfono",
+   "Un teléfono o una tableta con Darsi, para el lab"
+  ]
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "How sure is it?",
+  "t": "¿Qué tan seguro está?"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "Did the app get it wrong?",
+  "t": "¿Se equivocó la aplicación?"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "Scores into percentages",
+  "t": "De puntuaciones a porcentajes"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "Temperature",
+  "t": "Temperatura"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Honest percentages",
+  "t": "Porcentajes honestos"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Recuerda y pruébalo"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "Two plant apps looked at the same 10 leaves. App A always said 90% sure and was right on 6. App B always said 60% sure and was right on 6. Whose percentages are honest?",
+  "t": "Dos aplicaciones de plantas miraron las mismas 10 hojas. La aplicación A siempre decía un 90% de seguridad y acertó en 6. La aplicación B siempre decía un 60% de seguridad y acertó en 6. ¿De quién son honestos los porcentajes?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "App B’s: it said 60% and was right on 6",
+  "t": "Los de la aplicación B: dijo 60% y acertó en 6"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "App A’s: it is more sure of its answers",
+  "t": "Los de la aplicación A: está más segura de sus respuestas"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "Neither: percentages can’t be checked",
+  "t": "Ninguno: los porcentajes no se pueden comprobar"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "App B’s. Both were right on 6 of 10, but only B said 60%. A surer-sounding app isn’t a better app: compare what it says with how often it’s right.",
+  "t": "Los de la aplicación B. Las dos acertaron en 6 de 10, pero solo B dijo 60%. Una aplicación que suena más segura no es una mejor aplicación: compara lo que dice con la frecuencia con la que acierta."
+ },
+ "lessons.0.steps.0.transcript": {
+  "en": "The weather app said seventy percent chance of rain on Friday. Your class trip went ahead, and it stayed dry all day. Your brother says the app got it wrong. Did it? Today: say how an app turns scores into percentages, and check whether its percentages can be trusted. Softmax makes percentages that add up to 100. A calibrated model’s 70% comes true about 7 times in 10. A text arrives. The sorter gives it three scores: scam 1.5, advert 0.5, personal 0. Those scores are not percentages yet. Softmax raises e, about 2.718, to each score: 4.48, 1.65 and 1, total 7.13. Share it out: 63, 23 and 14 percent. The three percentages add up to 100. Temperature divides the scores first, then softmax runs as usual. At 2 you get 48, 29 and 23: less sure. The app still ranks scam first, but it sounds less certain. At 0.5, scam is about 84: more sure. Temperature flattens or sharpens the percentages. The order never changes. Is a percentage honest? Count: on the 20 days the app said 70%, it rained on 14. So the app wasn’t necessarily wrong: a 70% day stays dry about 3 times in 10. Quick check! Two plant apps looked at the same 10 leaves. App A always said 90% sure and was right on 6. App B always said 60% sure and was right on 6. Whose percentages are honest? App B’s. Both were right on 6 of 10, but only B said 60%. A surer-sounding app isn’t a better app: compare what it says with how often it’s right. Softmax makes percentages that add up to 100. Temperature flattens or sharpens them. A calibrated model’s 70% comes true about 7 times in 10. Remember: compare what the app says with how often it’s right. Try it yourself this week. Every evening, write down tomorrow’s chance of rain from your weather app, and the next day write whether it rained.",
+  "t": "La aplicación del tiempo dijo un setenta por ciento de probabilidad de lluvia el viernes. El viaje de tu clase se hizo, y estuvo seco todo el día. Tu hermano dice que la aplicación se equivocó. ¿De verdad? Hoy: di cómo una aplicación convierte puntuaciones en porcentajes, y comprueba si sus porcentajes merecen confianza. Softmax hace porcentajes que suman 100. El 70% de un modelo calibrado se cumple unas 7 veces de cada 10. Llega un mensaje. El clasificador le da tres puntuaciones: estafa 1.5, anuncio 0.5, personal 0. Esas puntuaciones todavía no son porcentajes. Softmax eleva e, unos 2.718, a cada puntuación: 4.48, 1.65 y 1, en total 7.13. Repártelo: 63, 23 y 14 por ciento. Los tres porcentajes suman 100. La temperatura divide primero las puntuaciones, y luego softmax actúa como siempre. En 2 obtienes 48, 29 y 23: menos seguro. La aplicación sigue poniendo la estafa primero, pero suena menos segura. En 0.5, la estafa es unos 84: más seguro. La temperatura aplana o agudiza los porcentajes. El orden no cambia nunca. ¿Un porcentaje es honesto? Cuenta: en los 20 días en que la aplicación dijo 70%, llovió en 14. Así que la aplicación no tenía por qué haberse equivocado: un día de 70% se queda seco unas 3 veces de cada 10. ¡Pregunta rápida! Dos aplicaciones de plantas miraron las mismas 10 hojas. La aplicación A siempre decía un 90% de seguridad y acertó en 6. La aplicación B siempre decía un 60% de seguridad y acertó en 6. ¿De quién son honestos los porcentajes? Los de la aplicación B. Las dos acertaron en 6 de 10, pero solo B dijo 60%. Una aplicación que suena más segura no es una mejor aplicación: compara lo que dice con la frecuencia con la que acierta. Softmax hace porcentajes que suman 100. La temperatura los aplana o los agudiza. El 70% de un modelo calibrado se cumple unas 7 veces de cada 10. Recuerda: compara lo que dice la aplicación con la frecuencia con la que acierta. Pruébalo tú mismo esta semana. Cada tarde, anota la probabilidad de lluvia de mañana de tu aplicación del tiempo, y al día siguiente anota si llovió."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Softmax turns scores into percentages, and counting checks them",
+  "t": "Softmax convierte las puntuaciones en porcentajes, y contar los comprueba"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "A probability is a number from 0 to 1 (0% to 100%) that says how often something happens in the long run. Many models end with one score per answer instead. Scores can be negative and don’t add up to anything, so you can’t read them as chances. Softmax turns them into percentages that are all positive and add up to 100: raise e (about 2.718) to each score, then share out the total. In Python, math.exp(x) gives e to the power x (after import math).\n\nA phone’s message sorter scores a new text: scam 1.5, advert 0.5, personal 0. Then e^1.5 ≈ 4.48, e^0.5 ≈ 1.65 and e^0 = 1, a total of 7.13. Each share is its power divided by the total: scam 4.48 ÷ 7.13 ≈ 63%, advert 23%, personal 14%. The biggest score always gets the biggest share.\n\nTemperature is a setting that divides every score before softmax; it has nothing to do with the weather. At temperature 2 the scores become 0.75, 0.25 and 0, and the percentages flatten to 48%, 29% and 23%: less sure. At 0.5 they sharpen, and scam reaches about 84%. Scam drops below half at about 1.8. The order never changes: temperature changes how sure a model sounds, never which answer comes first.\n\nSo can you trust a percentage? Not from one day: a 70% day stays dry about 3 times in 10. Calibration means counting. On the 20 days a weather app said 70%, it rained on 14, so its 70% is honest. An over-sure app said 90% on 20 days and was right on 12 (60%). Weather forecasts are often well calibrated; modern neural networks are often over-confident, and raising the temperature is a common repair. A chatbot’s sure tone is not a probability at all, and “battery 70%” is an amount left, not a chance.",
+  "t": "Una probabilidad es un número de 0 a 1 (0% a 100%) que dice con qué frecuencia ocurre algo a la larga. Muchos modelos terminan con una puntuación por cada respuesta. Las puntuaciones pueden ser negativas y no suman nada en concreto, así que no puedes leerlas como probabilidades. Softmax las convierte en porcentajes que son todos positivos y suman 100: eleva e (unos 2.718) a cada puntuación y luego reparte el total. En Python, math.exp(x) da e elevado a x (después de import math).\n\nEl clasificador de mensajes de un teléfono puntúa un texto nuevo: estafa 1.5, anuncio 0.5, personal 0. Entonces e^1.5 ≈ 4.48, e^0.5 ≈ 1.65 y e^0 = 1, un total de 7.13. Cada parte es su potencia dividida por el total: estafa 4.48 ÷ 7.13 ≈ 63%, anuncio 23%, personal 14%. La puntuación más grande siempre se lleva la parte más grande.\n\nLa temperatura es un ajuste que divide cada puntuación antes de softmax; no tiene nada que ver con el tiempo. Con temperatura 2 las puntuaciones se convierten en 0.75, 0.25 y 0, y los porcentajes se aplanan a 48%, 29% y 23%: menos seguro. Con 0.5 se agudizan, y estafa llega a unos 84%. Estafa baja de la mitad hacia 1.8. El orden nunca cambia: la temperatura cambia qué tan seguro suena un modelo, nunca qué respuesta queda primera.\n\n¿Entonces puedes confiar en un porcentaje? No a partir de un solo día: un día al 70% se queda seco unas 3 veces de cada 10. La calibración significa contar. En los 20 días en que una aplicación del tiempo dijo 70%, llovió en 14, así que su 70% es honesto. Una aplicación demasiado segura dijo 90% en 20 días y acertó en 12 (60%). Los pronósticos del tiempo suelen estar bien calibrados; las redes neuronales modernas suelen estar demasiado seguras, y subir la temperatura es una reparación habitual. El tono seguro de un chatbot no es una probabilidad en absoluto, y «batería 70%» es una cantidad que queda, no una probabilidad."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Softmax",
+  "t": "Softmax"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "The rule that turns any scores into percentages that are all positive and add up to 100: raise e (about 2.718) to each score, then share out the total.",
+  "t": "La regla que convierte cualquier puntuación en porcentajes que son todos positivos y suman 100: eleva e (unos 2.718) a cada puntuación y luego reparte el total."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Temperature",
+  "t": "Temperatura"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "A setting that divides the scores before softmax: above 1 the percentages flatten (less sure), below 1 they sharpen (more sure).",
+  "t": "Un ajuste que divide las puntuaciones antes de softmax: por encima de 1 los porcentajes se aplanan (menos seguro), por debajo de 1 se agudizan (más seguro)."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Calibration",
+  "t": "Calibración"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "How well a model’s percentages match reality: a calibrated model’s 70% comes true about 7 times in 10.",
+  "t": "Qué tan bien coinciden los porcentajes de un modelo con la realidad: el 70% de un modelo bien calibrado se cumple unas 7 veces de cada 10."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "The weather app said 70% chance of rain, and it stayed dry. Was the app wrong?",
+  "t": "La aplicación del tiempo dijo un 70% de probabilidad de lluvia, y se quedó seco. ¿Se equivocó la aplicación?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "Not from one day: check all its 70% days",
+  "t": "No a partir de un solo día: comprueba todos sus días al 70%"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "Yes: one dry day proves that it failed",
+  "t": "Sí: un día seco demuestra que falló"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "Yes: a good app would have said 100%",
+  "t": "Sí: una buena aplicación habría dicho 100%"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "Not necessarily wrong: a 70% day stays dry about 3 times in 10. Judge the app over all the days it said 70%, not one.",
+  "t": "No necesariamente se equivocó: un día al 70% se queda seco unas 3 veces de cada 10. Juzga la aplicación en todos los días en que dijo 70%, no en uno."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "Use softmax on the message sorter’s scores.",
+  "t": "Usa softmax con las puntuaciones del clasificador de mensajes."
+ },
+ "lessons.0.steps.3.sentence": {
+  "en": [
+   "With scores scam 1.5, advert 0.5 and personal 0, softmax gives Scam ",
+   {
+    "blank": 0
+   },
+   "%. At temperature 2 it gives Scam ",
+   {
+    "blank": 1
+   },
+   "%."
+  ],
+  "t": [
+   "Con las puntuaciones estafa 1.5, anuncio 0.5 y personal 0, softmax da Estafa ",
+   {
+    "blank": 0
+   },
+   "%. Con temperatura 2 da Estafa ",
+   {
+    "blank": 1
+   },
+   "%."
+  ]
+ },
+ "lessons.0.steps.3.bank": {
+  "en": [
+   "63",
+   "48",
+   "75",
+   "33"
+  ],
+  "t": [
+   "63",
+   "48",
+   "75",
+   "33"
+  ]
+ },
+ "lessons.0.steps.3.answers": {
+  "en": [
+   "63",
+   "48"
+  ],
+  "t": [
+   "63",
+   "48"
+  ]
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "4.48 ÷ 7.13 ≈ 63%. At temperature 2 the scores halve to 0.75, 0.25 and 0, and Scam flattens to 48%. 75% would share out the scores themselves, and 33% ignores them.",
+  "t": "4.48 ÷ 7.13 ≈ 63%. Con temperatura 2 las puntuaciones se reducen a la mitad, a 0.75, 0.25 y 0, y Estafa se aplana a 48%. El 75% repartiría las puntuaciones mismas, y el 33% las ignora."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "Finish softmax(scores, t): e to the power score ÷ t for each score, then each as a whole-number percentage of the total. Print the sorter’s percentages at temperature 1 and 2.",
+  "t": "Termina softmax(scores, t): e elevado a puntuación ÷ t para cada puntuación, luego cada una como un porcentaje entero del total. Imprime los porcentajes del clasificador a temperatura 1 y 2."
+ },
+ "lessons.0.steps.4.tests.0.hint": {
+  "en": "Fill powers in a loop with math.exp(s / t), then fill out with round(100 * p / total).",
+  "t": "Llena powers en un bucle con math.exp(s / t), luego llena out con round(100 * p / total)."
+ },
+ "lessons.0.steps.4.hints.0": {
+  "en": "for s in scores: powers.append(math.exp(s / t))",
+  "t": "for s in scores: powers.append(math.exp(s / t))"
+ },
+ "lessons.0.steps.4.hints.1": {
+  "en": "for p in powers: out.append(round(100 * p / total))",
+  "t": "for p in powers: out.append(round(100 * p / total))"
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "e^1.5 ≈ 4.48, e^0.5 ≈ 1.65 and e^0 = 1 make 7.13, so the shares are 63, 23 and 14. At temperature 2 the scores are halved first, giving 48, 29 and 23: flatter, in the same order.",
+  "t": "e^1.5 ≈ 4.48, e^0.5 ≈ 1.65 y e^0 = 1 suman 7.13, así que las partes son 63, 23 y 14. Con temperatura 2 las puntuaciones se reducen primero a la mitad, y dan 48, 29 y 23: más planas, en el mismo orden."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "An app that says it is 90% sure is more accurate than one that says it is 60% sure.",
+  "t": "Una aplicación que dice que está segura al 90% es más precisa que una que dice que está segura al 60%."
+ },
+ "lessons.0.steps.5.explain": {
+  "en": "False. Only counting how often each one was right can tell: sounding sure is not the same as being right.",
+  "t": "Falso. Solo contar con qué frecuencia acertó cada una puede decirlo: sonar seguro no es lo mismo que acertar."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Try it: in the Softmax lab (preset “Message sorter”), read the bars and press “Show the working”. Slide “Temperature” to 2, then to 0.5, and watch Scam change while the order stays the same. Then open “Check it” and compare “Weather app, 70% days” with “Over-sure app, 90% days”. Can you make Scam drop below 50% with the temperature alone?",
+  "t": "Pruébalo: en el lab Softmax (preajuste «Clasificador de mensajes»), lee las barras y pulsa «Mostrar el cálculo». Desliza «Temperatura» a 2, luego a 0.5, y observa cómo cambia Estafa mientras el orden se queda igual. Luego abre «Comprobar» y compara «Aplicación del tiempo, días al 70%» con «Aplicación demasiado segura, días al 90%». ¿Puedes hacer que Estafa baje del 50% solo con la temperatura?"
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "Your school’s weather club in Alexandria checked a weather app for two winter months. On the 30 days it said 80–90% rain, it rained on 15. Which statements are right? Choose all that apply.",
+  "t": "El club meteorológico de tu escuela en Alejandría comprobó una aplicación del tiempo durante dos meses de invierno. En los 30 días en que dijo un 80–90% de lluvia, llovió en 15. ¿Qué afirmaciones son correctas? Elige todas las que correspondan."
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "Its high percentages are over-confident",
+  "t": "Sus porcentajes altos están demasiado seguros"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "Raising its temperature would make those claims more honest",
+  "t": "Subir su temperatura haría esas afirmaciones más honestas"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "It must be wrong about every rainy day",
+  "t": "Tiene que estar equivocada en cada día de lluvia"
+ },
+ "lessons.0.steps.7.options.3.text": {
+  "en": "Another month of checking would make the picture clearer",
+  "t": "Otro mes de comprobación haría el panorama más claro"
+ },
+ "lessons.0.steps.7.options.4.text": {
+  "en": "A calibrated app would have had rain on all 30 days",
+  "t": "Una aplicación bien calibrada habría tenido lluvia en los 30 días"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "It said 80–90% but rain came on only 15 of 30 days, 50%: over-confident. A higher temperature flattens its percentages, and more days of counting make the check surer. A calibrated app’s 80–90% would come true on about 24 to 27 of the 30 days, not all of them.",
+  "t": "Dijo 80–90% pero la lluvia llegó solo en 15 de 30 días, el 50%: demasiado segura. Una temperatura más alta aplana sus porcentajes, y más días de conteo hacen la comprobación más segura. El 80–90% de una aplicación bien calibrada se cumpliría en unos 24 a 27 de los 30 días, no en todos."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Which app in your life gives you a percentage (weather, a match prediction, a battery)? Is it a chance or an amount, and how could you check it?",
+  "t": "¿Qué aplicación de tu vida te da un porcentaje (el tiempo, una predicción de un partido, una batería)? ¿Es una probabilidad o una cantidad, y cómo podrías comprobarlo?"
+ },
+ "lessons.0.steps.8.placeholder": {
+  "en": "For example: “The weather app. It’s a chance: I’d write down its rain percentages for a month and count.”",
+  "t": "Por ejemplo: «La aplicación del tiempo. Es una probabilidad: anotaría sus porcentajes de lluvia durante un mes y contaría.»"
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "Project: Honest probabilities for your texts",
+  "t": "Proyecto: Probabilidades honestas para tus textos"
+ },
+ "lessons.0.steps.9.task": {
+  "en": "Milestone 1 of your final project, an honest spam filter. Collect 40 to 60 texts you are allowed to use: your own inbox’s offers, alerts, scam attempts and school messages (never private messages from people, unless they agree), with every name and number replaced by [name] and 0XX. Never click a link, call a number or reply to a scam text. Label each “spam” or “not spam”, and put 30 of them in a sealed test list now that you will not look at until lesson 4. From the rest, pick six clue words in Arabic, English or Franco-Arabic (for example «مبروك», “free”, «اتصل», “prize”, “click”, «فلوس») and give each a score by hand (+2 for a strong spam clue, −2 for a clue of a normal text). A text’s spam score is the sum of its clue scores; turn [spam score, 0] into a probability with softmax. For your ten highest texts, count how many really are spam.",
+  "t": "Hito 1 de tu proyecto final, un filtro antispam honesto. Reúne de 40 a 60 textos que tengas permiso de usar: ofertas, alertas, intentos de estafa y mensajes escolares de tu propia bandeja (nunca mensajes privados de personas, salvo que acepten), con cada nombre y cada número reemplazados por [name] y 0XX. Nunca pulses un enlace, llames a un número ni respondas a un texto de estafa. Etiqueta cada uno como «spam» o «no spam», y pon 30 de ellos ahora en una lista de prueba sellada que no mirarás hasta la lección 4. Del resto, elige seis palabras pista en árabe, inglés o francoárabe (por ejemplo «مبروك», “free”, «اتصل», “prize”, “click”, «فلوس») y dale a cada una una puntuación a mano (+2 para una pista fuerte de spam, −2 para una pista de un texto normal). La puntuación de spam de un texto es la suma de las puntuaciones de sus pistas; convierte [spam score, 0] en una probabilidad con softmax. En tus diez textos más altos, cuenta cuántos son de verdad spam."
+ },
+ "lessons.0.steps.9.deliverable": {
+  "en": "Your anonymised labelled list, the clue scores, and a table of ten texts with their probability and real label.",
+  "t": "Tu lista etiquetada y anonimizada, las puntuaciones de las pistas, y una tabla de diez textos con su probabilidad y su etiqueta real."
+ },
+ "lessons.0.steps.9.rubric.0.criterion": {
+  "en": "I can: turn scores into probabilities with softmax.",
+  "t": "Puedo: convertir puntuaciones en probabilidades con softmax."
+ },
+ "lessons.0.steps.9.rubric.1.criterion": {
+  "en": "I can: say what temperature does to a model’s percentages.",
+  "t": "Puedo: decir qué le hace la temperatura a los porcentajes de un modelo."
+ },
+ "lessons.0.steps.9.rubric.2.criterion": {
+  "en": "I can: check by counting whether probabilities are honest.",
+  "t": "Puedo: comprobar contando si las probabilidades son honestas."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "How sure is it?",
+  "t": "¿Qué tan seguro está?"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "AI · Level 3 · Lesson 1",
+  "t": "IA · Nivel 3 · Lección 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "The app said 70% chance of rain, and it stayed dry. Did the app get it wrong?",
+  "t": "La aplicación dijo un 70% de probabilidad de lluvia, y se quedó seco. ¿Se equivocó la aplicación?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Turn a model’s scores into percentages with softmax.",
+   "Predict what temperature does to them.",
+   "Check by counting whether percentages are honest."
+  ],
+  "t": [
+   "Convertir las puntuaciones de un modelo en porcentajes con softmax.",
+   "Predecir qué les hace la temperatura.",
+   "Comprobar contando si los porcentajes son honestos."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Softmax: e to each score, then share out.",
+   "Temperature flattens or sharpens, never reorders.",
+   "Calibrated: a 70% comes true 7 times in 10."
+  ],
+  "t": [
+   "Softmax: e a cada puntuación, luego reparte.",
+   "La temperatura aplana o agudiza, nunca reordena.",
+   "Bien calibrado: un 70% se cumple 7 veces de cada 10."
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "How sure is sure?",
+  "t": "¿Qué tan seguro es estar seguro?"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Guess (3 min): Five percentages.",
+   "Calculate (5 min): Scores into percentages.",
+   "Count (4 min): The class’s forecasts.",
+   "Wrap-up (3 min): What makes a percentage honest?"
+  ],
+  "t": [
+   "Adivinar (3 min): Cinco porcentajes.",
+   "Calcular (5 min): De puntuaciones a porcentajes.",
+   "Contar (4 min): Los pronósticos de la clase.",
+   "Cierre (3 min): ¿Qué hace honesto un porcentaje?"
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Guess (3 min): Everyone writes a percentage for five questions, such as “Will it rain tomorrow?” and “Will the bus be late?”.",
+   "Calculate (5 min): In pairs, turn three scores into percentages with the phone calculator: e to each score, then share out the total.",
+   "Count (4 min): Pool the class’s forecasts from last week, if there are any, and count how often the 70% ones came true.",
+   "Wrap-up (3 min): Say in one sentence what “honest” means for a percentage, then fill in the exit ticket."
+  ],
+  "t": [
+   "Adivinar (3 min): Todos escriben un porcentaje para cinco preguntas, por ejemplo «¿Lloverá mañana?» y «¿Llegará tarde el autobús?».",
+   "Calcular (5 min): En parejas, conviertan tres puntuaciones en porcentajes con la calculadora del teléfono: e a cada puntuación, luego repartan el total.",
+   "Contar (4 min): Junten los pronósticos de la clase de la semana pasada, si los hay, y cuenten con qué frecuencia se cumplieron los del 70%.",
+   "Cierre (3 min): Digan en una oración qué significa «honesto» para un porcentaje, y luego completen el boleto de salida."
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Is a 70% forecast wrong when it stays dry?",
+   "Why can’t temperature change which answer comes first?",
+   "How would you check an app that always sounds sure?"
+  ],
+  "t": [
+   "¿Un pronóstico del 70% está equivocado cuando se queda seco?",
+   "¿Por qué la temperatura no puede cambiar qué respuesta queda primera?",
+   "¿Cómo comprobarías una aplicación que siempre suena segura?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "Scores 1 and 0: what does softmax give each? (e ≈ 2.718)"
+  ],
+  "t": [
+   "Puntuaciones 1 y 0: ¿qué le da softmax a cada una? (e ≈ 2.718)"
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "Softmax shares, temperature tunes, counting checks.",
+  "t": "Softmax reparte, la temperatura ajusta, contar comprueba."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: How sure is it?",
+  "t": "Diapositivas para repasar: ¿Qué tan seguro está?"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Activity sheet: How sure is it?",
+  "t": "Hoja de actividades: ¿Qué tan seguro está?"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.1.title": {
+  "en": "Clues and base rates",
+  "t": "Pistas y tasas base"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Ask two relatives roughly how many of their texts are scams, and draw the tree for their phones.",
+  "t": "Pregunta a dos familiares, más o menos, cuántos de sus textos son estafas, y dibuja el árbol para sus teléfonos."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "Squared paper and a pencil",
+   "A phone calculator",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Papel cuadriculado y un lápiz",
+   "Una calculadora de teléfono",
+   "Un teléfono o una tableta con Darsi, para el lab"
+  ]
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Clues and base rates",
+  "t": "Pistas y tasas base"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "Is it 90% likely?",
+  "t": "¿Es un 90% probable?"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "1,000 texts",
+  "t": "1,000 textos"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "Half the flags",
+  "t": "La mitad de las marcas"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Bayes’ rule",
+  "t": "La regla de Bayes"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Recuerda y pruébalo"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "A plant app catches 9 in 10 sick leaves and wrongly flags 1 in 10 healthy ones. In your garden, 1 leaf in 100 is sick. A leaf is flagged. Is it more likely sick or healthy?",
+  "t": "Una aplicación de plantas detecta 9 de cada 10 hojas enfermas y marca por error 1 de cada 10 sanas. En tu jardín, 1 hoja de cada 100 está enferma. Una hoja queda marcada. ¿Es más probable que esté enferma o sana?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Healthy: most flags are healthy leaves",
+  "t": "Sana: la mayoría de las marcas son hojas sanas"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "Sick: the app is right 9 times in 10",
+  "t": "Enferma: la aplicación acierta 9 veces de cada 10"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "Exactly 50–50: sick or healthy",
+  "t": "Exactamente 50–50: enferma o sana"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "Healthy. Of 1,000 leaves, 10 are sick and 9 of them are flagged, but 99 of the 990 healthy leaves are flagged too: only 9 flags in 108 are right.",
+  "t": "Sana. De 1,000 hojas, 10 están enfermas y 9 de ellas quedan marcadas, pero también quedan marcadas 99 de las 990 hojas sanas: solo 9 marcas de 108 son correctas."
+ },
+ "lessons.1.steps.0.transcript": {
+  "en": "Your phone flags a text from your school as spam. It catches nine in ten spam texts. It wrongly flags only one in ten normal texts. So is your school’s text ninety percent likely to be spam? Today: work out how likely a flagged text really is to be spam, from three simple numbers. Start from the base rate. The catch rate and the false-alarm rate both count. Picture 1,000 texts. One in ten is spam: that’s the base rate: 100 spam and 900 normal. Most texts are normal, before any filter runs. The filter catches 90 of the spam. It wrongly flags one in ten normal texts: another 90. The two 90s look the same size, because the base rate is one in ten. So 180 are flagged, and only 90 of them are spam: 50%. Half of all flags are normal texts. The flag alone does not make spam ninety percent likely. Of the flagged, how many are spam? That’s a conditional probability. You want “spam, given flagged”, not “flagged, given spam”. Bayes’ rule gives the same: 0.9 times 0.1, divided by 0.18, is 0.5. A text from your school is a second clue that makes spam even less likely. Start from the base rate, then update with each clue. Quick check! A plant app catches 9 in 10 sick leaves and wrongly flags 1 in 10 healthy ones. In your garden, 1 leaf in 100 is sick. A leaf is flagged. Is it more likely sick or healthy? Healthy: most flags are healthy leaves. Of 1,000 leaves, 10 are sick and 9 of them are flagged. But 99 of the 990 healthy leaves are flagged too. Only 9 flags in 108 are right. Start from the base rate. The catch rate and the false-alarm rate both count. Bayes’ rule turns “flagged, given spam” into “spam, given flagged”. Remember: half of all flags here are normal texts. Try it yourself. Ask two relatives roughly how many of their texts are scams, and draw the tree for their phones.",
+  "t": "Tu teléfono marca un texto de tu escuela como spam. Detecta nueve de cada diez textos de spam. Marca por error solo uno de cada diez textos normales. ¿Entonces el texto de tu escuela tiene un noventa por ciento de probabilidad de ser spam? Hoy: calcula de verdad qué tan probable es que un texto marcado sea spam, a partir de tres números simples. Empieza por la tasa base. La tasa de acierto y la tasa de falsa alarma cuentan las dos. Imagina 1,000 textos. Uno de cada diez es spam: esa es la tasa base: 100 de spam y 900 normales. La mayoría de los textos son normales, antes de que corra ningún filtro. El filtro detecta 90 de los de spam. Marca por error uno de cada diez textos normales: otros 90. Los dos 90 se ven del mismo tamaño, porque la tasa base es uno de cada diez. Así que 180 quedan marcados, y solo 90 de ellos son spam: 50%. La mitad de todas las marcas son textos normales. La marca por sí sola no hace que el spam sea un noventa por ciento probable. De los marcados, ¿cuántos son spam? Eso es una probabilidad condicional. Quieres “spam, dado que está marcado”, no “marcado, dado que es spam”. La regla de Bayes da lo mismo: 0.9 por 0.1, dividido por 0.18, es 0.5. Un texto de tu escuela es una segunda pista que hace el spam aún menos probable. Empieza por la tasa base, y luego actualiza con cada pista. ¡Pregunta rápida! Una aplicación de plantas detecta 9 de cada 10 hojas enfermas y marca por error 1 de cada 10 sanas. En tu jardín, 1 hoja de cada 100 está enferma. Una hoja queda marcada. ¿Es más probable que esté enferma o sana? Sana: la mayoría de las marcas son hojas sanas. De 1,000 hojas, 10 están enfermas y 9 de ellas quedan marcadas. Pero también quedan marcadas 99 de las 990 hojas sanas. Solo 9 marcas de 108 son correctas. Empieza por la tasa base. La tasa de acierto y la tasa de falsa alarma cuentan las dos. La regla de Bayes convierte “marcado, dado que es spam” en “spam, dado que está marcado”. Recuerda: la mitad de todas las marcas aquí son textos normales. Pruébalo tú mismo. Pregunta a dos familiares, más o menos, cuántos de sus textos son estafas, y dibuja el árbol para sus teléfonos."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "A flag’s meaning depends on how common spam is",
+  "t": "El significado de una marca depende de qué tan común es el spam"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "A filter’s flag is a clue, not a verdict, and what it tells you depends on three numbers. The base rate is how common spam is before any clue: say 1 text in 10. The catch rate is how often spam gets flagged: 9 in 10. The false-alarm rate is how often a normal text gets flagged by mistake, a false positive: 1 in 10.\n\nCount with a natural-frequency tree. Start with 1,000 texts: 100 spam and 900 normal. The filter catches 90 of the spam and wrongly flags 90 normal texts, so 180 are flagged and 90 of them are spam: 50%. That is a conditional probability, the chance a text is spam given that it was flagged. It is not the chance a spam text gets flagged (90%).\n\nThe base rate changes everything. If only 1 text in 100 is spam, 9 of the 10 spam texts are caught while 99 of the 990 normal ones are flagged: only 9 of 108 flags are spam, about 8%. Bayes’ rule does the tree in one line: chance(spam, given flagged) = chance(flagged, given spam) × chance(spam) ÷ chance(flagged) = 0.9 × 0.1 ÷ 0.18 = 0.5.\n\nTo combine clues, use odds, as the free Elements of AI course does. Your inbox starts at 1 spam to 9 normal. A clue’s ratio says how much more often it appears in spam: for the flag, 90% ÷ 10% = 9. Multiply: 1 to 9 becomes 9 to 9, which is 50%. A second clue with ratio 3 makes it 27 to 9, or 3 to 1: 75%. Spam filters multiply many clue words like this (naive Bayes).\n\nAny detector of something rare, from scam calls to AI-written essays, raises many false alarms, so a positive screening test means “test again”.",
+  "t": "La marca de un filtro es una pista, no un veredicto, y lo que te dice depende de tres números. La tasa base es qué tan común es el spam antes de cualquier pista: por ejemplo, 1 texto de cada 10. La tasa de detección es con qué frecuencia el spam queda marcado: 9 de cada 10. La tasa de falsas alarmas es con qué frecuencia un texto normal queda marcado por error, un falso positivo: 1 de cada 10.\n\nCuenta con un árbol de frecuencias naturales. Empieza con 1,000 textos: 100 de spam y 900 normales. El filtro detecta 90 de los de spam y marca por error 90 textos normales, así que 180 quedan marcados y 90 de ellos son spam: 50%. Esa es una probabilidad condicional, la probabilidad de que un texto sea spam dado que quedó marcado. No es la probabilidad de que un texto de spam quede marcado (90%).\n\nLa tasa base lo cambia todo. Si solo 1 texto de cada 100 es spam, se detectan 9 de los 10 textos de spam mientras quedan marcados 99 de los 990 normales: solo 9 de 108 marcas son spam, unos 8%. La regla de Bayes hace el árbol en una sola línea: probabilidad(spam, dado marcado) = probabilidad(marcado, dado spam) × probabilidad(spam) ÷ probabilidad(marcado) = 0.9 × 0.1 ÷ 0.18 = 0.5.\n\nPara combinar pistas, usa odds, como hace el curso gratuito Elements of AI. Tu bandeja empieza en 1 de spam por 9 normales. El cociente de una pista dice con cuánta más frecuencia aparece en el spam: para la marca, 90% ÷ 10% = 9. Multiplica: 1 a 9 se convierte en 9 a 9, que es 50%. Una segunda pista con cociente 3 lo deja en 27 a 9, o 3 a 1: 75%. Los filtros antispam multiplican así muchas palabras pista (naive Bayes).\n\nCualquier detector de algo raro, desde llamadas de estafa hasta ensayos escritos por IA, genera muchas falsas alarmas, así que una prueba de cribado positiva significa «vuelve a comprobar»."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Conditional probability",
+  "t": "Probabilidad condicional"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "The chance of one thing given that another is true, such as the chance a text is spam, given that it was flagged.",
+  "t": "La probabilidad de una cosa dado que otra es verdad, por ejemplo la probabilidad de que un texto sea spam, dado que quedó marcado."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Base rate",
+  "t": "Tasa base"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "How common something is before any clue, such as 1 text in 10 being spam.",
+  "t": "Qué tan común es algo antes de cualquier pista, por ejemplo que 1 texto de cada 10 sea spam."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "Bayes’ rule",
+  "t": "La regla de Bayes"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "chance(spam, given flagged) = chance(flagged, given spam) × chance(spam) ÷ chance(flagged): it turns “how often spam gets flagged” into “how often a flag is spam”.",
+  "t": "probabilidad(spam, dado marcado) = probabilidad(marcado, dado spam) × probabilidad(spam) ÷ probabilidad(marcado): convierte «con qué frecuencia el spam queda marcado» en «con qué frecuencia una marca es spam»."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "Your phone flags a text from your school as spam. It catches 9 in 10 spam texts and wrongly flags 1 in 10 normal ones; 1 text in 10 is spam. Is your school’s text 90% likely to be spam?",
+  "t": "Tu teléfono marca como spam un texto de tu escuela. Detecta 9 de cada 10 textos de spam y marca por error 1 de cada 10 normales; 1 texto de cada 10 es spam. ¿El texto de tu escuela tiene un 90% de probabilidad de ser spam?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "No: with 1 spam in 10, half of all flags are wrong",
+  "t": "No: con 1 de spam de cada 10, la mitad de todas las marcas están equivocadas"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "Yes: the filter catches 9 in 10 spam texts",
+  "t": "Sí: el filtro detecta 9 de cada 10 textos de spam"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "No: it is exactly 10% likely, the base rate",
+  "t": "No: es exactamente un 10% probable, la tasa base"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "No. Out of 1,000 texts, 90 spam and 90 normal texts are flagged, so a flag is right only half the time, and a text from your school is less likely still to be spam.",
+  "t": "No. De 1,000 textos, quedan marcados 90 de spam y 90 normales, así que una marca acierta solo la mitad de las veces, y un texto de tu escuela tiene todavía menos probabilidad de ser spam."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "Put the steps of the 1,000-text tree in order.",
+  "t": "Pon en orden los pasos del árbol de 1,000 textos."
+ },
+ "lessons.1.steps.3.steps.0": {
+  "en": "Start with 1,000 texts",
+  "t": "Empieza con 1,000 textos"
+ },
+ "lessons.1.steps.3.steps.1": {
+  "en": "Split them by the base rate: 100 spam, 900 normal",
+  "t": "Sepáralos según la tasa base: 100 de spam, 900 normales"
+ },
+ "lessons.1.steps.3.steps.2": {
+  "en": "Apply the catch rate and the false-alarm rate: 90 and 90 flagged",
+  "t": "Aplica la tasa de detección y la tasa de falsas alarmas: 90 y 90 marcados"
+ },
+ "lessons.1.steps.3.steps.3": {
+  "en": "Add up the flagged texts: 180",
+  "t": "Suma los textos marcados: 180"
+ },
+ "lessons.1.steps.3.steps.4": {
+  "en": "Divide the spam among them: 90 ÷ 180 = 50%",
+  "t": "Divide el spam entre ellos: 90 ÷ 180 = 50%"
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "Split by how common spam is first; only then can you count both kinds of flag, add them and divide.",
+  "t": "Separa primero según qué tan común es el spam; solo entonces puedes contar los dos tipos de marca, sumarlos y dividir."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Finish really_spam(base, catch, false_alarm): out of 1,000 texts, print how many are flagged and return the share of flagged texts that are spam. Print it for a base rate of 1 in 10 and of 1 in 100.",
+  "t": "Termina really_spam(base, catch, false_alarm): de 1,000 textos, imprime cuántos quedan marcados y devuelve la parte de los textos marcados que son spam. Imprímelo para una tasa base de 1 de cada 10 y de 1 de cada 100."
+ },
+ "lessons.1.steps.4.tests.0.hint": {
+  "en": "Set wrong = normal * false_alarm, then return caught / (caught + wrong).",
+  "t": "Pon wrong = normal * false_alarm, luego devuelve caught / (caught + wrong)."
+ },
+ "lessons.1.steps.4.hints.0": {
+  "en": "The normal texts flagged by mistake: wrong = normal * false_alarm",
+  "t": "Los textos normales marcados por error: wrong = normal * false_alarm"
+ },
+ "lessons.1.steps.4.hints.1": {
+  "en": "The share of flags that are spam: caught / (caught + wrong)",
+  "t": "La parte de las marcas que son spam: caught / (caught + wrong)"
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "With 1 in 10: 90 caught and 90 false alarms, so 90 of 180 flags are spam, 0.5. With 1 in 100: 9 caught and 99 false alarms, so 9 of 108, about 0.08.",
+  "t": "Con 1 de cada 10: 90 detectados y 90 falsas alarmas, así que 90 de 180 marcas son spam, 0.5. Con 1 de cada 100: 9 detectados y 99 falsas alarmas, así que 9 de 108, unos 0.08."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "A filter that catches 90% of spam texts is right about 90% of the texts it flags.",
+  "t": "Un filtro que detecta el 90% de los textos de spam acierta en el 90% de los textos que marca."
+ },
+ "lessons.1.steps.5.explain": {
+  "en": "False. That depends on how common spam is: at 1 spam text in 100, only 8% of the flags are spam.",
+  "t": "Falso. Eso depende de qué tan común es el spam: con 1 texto de spam de cada 100, solo el 8% de las marcas son spam."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "Try it: in the Bayes lab (preset “Spam filter”), read the grid: “Really spam: 90 of 180 (50%)”. Slide “How common it is” to 1 in 100, then to 1 in 2, and watch the flagged squares change colour. Back at 1 in 10, lower “False-alarm rate” to 1%. Find two different settings that both make a flag 90% reliable.",
+  "t": "Pruébalo: en el lab Bayes (preajuste «Filtro antispam»), lee la cuadrícula: «Realmente spam: 90 de 180 (50%)». Desliza «Qué tan frecuente es» a 1 de cada 100, luego a 1 de cada 2, y observa cómo cambian de color los cuadrados marcados. De vuelta en 1 de cada 10, baja «Tasa de falsas alarmas» al 1%. Encuentra dos ajustes distintos que hagan los dos que una marca sea fiable al 90%."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Your aunt in Alexandria gets about 5 scam texts in every 100. Her phone catches 19 in 20 scams and wrongly flags 1 in 20 normal texts. She says: “Anything flagged is surely a scam; I’ll delete it unread.” What do you tell her?",
+  "t": "Tu tía en Alejandría recibe unos 5 textos de estafa de cada 100. Su teléfono detecta 19 de cada 20 estafas y marca por error 1 de cada 20 textos normales. Ella dice: «Todo lo marcado es seguro una estafa; lo borraré sin leerlo.» ¿Qué le dices?"
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "About half the flags are normal texts: glance first",
+  "t": "Más o menos la mitad de las marcas son textos normales: míralos primero"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "She’s right: 19 in every 20 flagged texts are scams",
+  "t": "Tiene razón: 19 de cada 20 textos marcados son estafas"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "The filter is useless: she should ignore its flags",
+  "t": "El filtro no sirve: debería ignorar sus marcas"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Of 2,000 texts, 100 are scams and 95 of them are caught; 1,900 are normal and 95 of them are flagged. So about half of the flags are normal texts, and a quick look before deleting saves real messages.",
+  "t": "De 2,000 textos, 100 son estafas y se detectan 95 de ellas; 1,900 son normales y quedan marcados 95 de ellos. Así que más o menos la mitad de las marcas son textos normales, y una mirada rápida antes de borrar salva mensajes reales."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Think of a warning in your life (a phone alert, a school notice, a test). How common is the thing it warns about, and how far should you trust the warning?",
+  "t": "Piensa en una alerta de tu vida (un aviso del teléfono, un aviso de la escuela, una prueba). ¿Qué tan común es aquello de lo que avisa, y hasta qué punto deberías confiar en la alerta?"
+ },
+ "lessons.1.steps.8.placeholder": {
+  "en": "For example: “My phone marks some calls as ‘suspected spam’. Most calls I get are family, so some warnings will be wrong; I check the number first.”",
+  "t": "Por ejemplo: «Mi teléfono marca algunas llamadas como “posible spam”. La mayoría de las llamadas que recibo son de la familia, así que algunas alertas estarán equivocadas; primero compruebo el número.»"
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Project: Your inbox’s tree",
+  "t": "Proyecto: El árbol de tu bandeja"
+ },
+ "lessons.1.steps.9.task": {
+  "en": "Milestone 2 of your final project. From your labelled texts (not the sealed test list), count for one clue (a link, or «مبروك») how many spam and how many normal texts contain it. Draw your inbox’s natural-frequency tree: the base rate (spam ÷ all texts), the catch rate (spam with the clue ÷ spam), the false-alarm rate (normal with the clue ÷ normal), and the chance that a text with the clue is spam. If the clue never appears in normal texts, add 1 to every count and say so. Then combine two clues by multiplying their “spam to normal” ratios onto your inbox’s starting odds, as the reading shows, and compare with your lesson 1 scores.",
+  "t": "Hito 2 de tu proyecto final. A partir de tus textos etiquetados (no la lista de prueba sellada), cuenta para una pista (un enlace, o «مبروك») cuántos textos de spam y cuántos normales la contienen. Dibuja el árbol de frecuencias naturales de tu bandeja: la tasa base (spam ÷ todos los textos), la tasa de detección (spam con la pista ÷ spam), la tasa de falsas alarmas (normales con la pista ÷ normales), y la probabilidad de que un texto con la pista sea spam. Si la pista no aparece nunca en textos normales, suma 1 a cada conteo y dilo. Luego combina dos pistas multiplicando sus cocientes «spam a normal» por los odds iniciales de tu bandeja, como muestra la lectura, y compara con tus puntuaciones de la lección 1."
+ },
+ "lessons.1.steps.9.deliverable": {
+  "en": "Your tree with real counts, the chance for one clue, and one example that combines two clues.",
+  "t": "Tu árbol con conteos reales, la probabilidad para una pista, y un ejemplo que combina dos pistas."
+ },
+ "lessons.1.steps.9.rubric.0.criterion": {
+  "en": "I can: draw a natural-frequency tree from real counts.",
+  "t": "Puedo: dibujar un árbol de frecuencias naturales a partir de conteos reales."
+ },
+ "lessons.1.steps.9.rubric.1.criterion": {
+  "en": "I can: work out how likely a flagged text is to be spam.",
+  "t": "Puedo: calcular qué tan probable es que un texto marcado sea spam."
+ },
+ "lessons.1.steps.9.rubric.2.criterion": {
+  "en": "I can: explain why the base rate matters.",
+  "t": "Puedo: explicar por qué importa la tasa base."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Clues and base rates",
+  "t": "Pistas y tasas base"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "AI · Level 3 · Lesson 2",
+  "t": "IA · Nivel 3 · Lección 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "Your phone flags a school text as spam. Is it 90% likely to be spam?",
+  "t": "Tu teléfono marca como spam un texto de la escuela. ¿Tiene un 90% de probabilidad de ser spam?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Draw a 1,000-text tree from three numbers.",
+   "Work out how likely a flagged text is to be spam.",
+   "Use Bayes’ rule to judge a flag."
+  ],
+  "t": [
+   "Dibujar un árbol de 1,000 textos a partir de tres números.",
+   "Calcular qué tan probable es que un texto marcado sea spam.",
+   "Usar la regla de Bayes para juzgar una marca."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Start from the base rate.",
+   "The catch rate and the false-alarm rate both count.",
+   "“Flagged, given spam” is not “spam, given flagged”."
+  ],
+  "t": [
+   "Empieza por la tasa base.",
+   "Cuentan tanto la tasa de detección como la de falsas alarmas.",
+   "«Marcado, dado spam» no es «spam, dado marcado»."
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "The 1,000-text tree",
+  "t": "El árbol de 1,000 textos"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Guess (3 min): The hook’s question.",
+   "Draw (6 min): The tree for 1,000 texts.",
+   "Redo (3 min): 1 spam text in 100.",
+   "Wrap-up (3 min): What did your guess ignore?"
+  ],
+  "t": [
+   "Adivinar (3 min): La pregunta del gancho.",
+   "Dibujar (6 min): El árbol de 1,000 textos.",
+   "Repetir (3 min): 1 texto de spam de cada 100.",
+   "Cierre (3 min): ¿Qué ignoró tu predicción?"
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Guess (3 min): Everyone writes a guess: is the school’s flagged text 90% likely to be spam?",
+   "Draw (6 min): On squared paper, draw the tree for 1,000 texts: 100 spam and 900 normal, then the flagged texts on each branch.",
+   "Redo (3 min): Draw it again for 1 spam text in 100 and work out the share of flags that are spam.",
+   "Wrap-up (3 min): Compare with your guess, say what you ignored, then fill in the exit ticket."
+  ],
+  "t": [
+   "Adivinar (3 min): Todos escriben una predicción: ¿el texto marcado de la escuela tiene un 90% de probabilidad de ser spam?",
+   "Dibujar (6 min): En papel cuadriculado, dibujen el árbol de 1,000 textos: 100 de spam y 900 normales, luego los textos marcados en cada rama.",
+   "Repetir (3 min): Dibújenlo otra vez para 1 texto de spam de cada 100 y calculen la parte de las marcas que son spam.",
+   "Cierre (3 min): Comparen con su predicción, digan qué ignoraron y luego completen el boleto de salida."
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why were half of the flags wrong?",
+   "What happens to a flag when spam gets rarer?",
+   "Where else does a rare thing meet many false alarms?"
+  ],
+  "t": [
+   "¿Por qué estaba equivocada la mitad de las marcas?",
+   "¿Qué le pasa a una marca cuando el spam se vuelve más raro?",
+   "¿Dónde más algo raro se encuentra con muchas falsas alarmas?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "1 text in 2 is spam; the filter catches 9 in 10 and wrongly flags 1 in 10. What share of the flags is spam?"
+  ],
+  "t": [
+   "1 texto de cada 2 es spam; el filtro detecta 9 de cada 10 y marca por error 1 de cada 10. ¿Qué parte de las marcas es spam?"
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "Start from how common it is.",
+  "t": "Empieza por qué tan común es."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Clues and base rates",
+  "t": "Diapositivas para repasar: Pistas y tasas base"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Activity sheet: Clues and base rates",
+  "t": "Hoja de actividades: Pistas y tasas base"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.2.title": {
+  "en": "Normal, spread and fair scales",
+  "t": "Normal, dispersión y escalas justas"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Compare two of your own results in different subjects with z-scores, using your class’s mean and spread.",
+  "t": "Compara dos de tus propios resultados en materias distintas con puntuaciones z, usando la media y la dispersión de tu clase."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "Paper and a pencil",
+   "A phone calculator",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Papel y un lápiz",
+   "Una calculadora de teléfono",
+   "Un teléfono o una tableta con Darsi, para el lab"
+  ]
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Normal, spread and fair scales",
+  "t": "Normal, dispersión y escalas justas"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "Which result was best?",
+  "t": "¿Cuál fue el mejor resultado?"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Two classes, two spreads",
+  "t": "Dos clases, dos dispersiones"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "The z-score",
+  "t": "La puntuación z"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "Standardise first",
+  "t": "Estandariza primero"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Recuerda y pruébalo"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "Physics: 45 out of 60 (class mean 40, standard deviation 10). Chemistry: 30 out of 40 (mean 27, standard deviation 2). Which result stands out more?",
+  "t": "Física: 45 de 60 (media de la clase 40, desviación estándar 10). Química: 30 de 40 (media 27, desviación estándar 2). ¿Qué resultado destaca más?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "Chemistry: z = 1.5 against 0.5",
+  "t": "Química: z = 1.5 frente a 0.5"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "Neither: both results are 75%",
+  "t": "Ninguno: los dos resultados son 75%"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "Physics: 45 is more than 30",
+  "t": "Física: 45 es más que 30"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "Chemistry. Both are 75%, but the chemistry class was tightly packed, so 30 is one and a half standard deviations above average; physics’ 45 is only half a standard deviation above.",
+  "t": "Química. Los dos son 75%, pero la clase de química estaba muy agrupada, así que 30 está a una desviación estándar y media por encima del promedio; el 45 de física está solo a media desviación estándar por encima."
+ },
+ "lessons.2.steps.0.transcript": {
+  "en": "You got eighteen out of twenty in Arabic. In maths, you got forty out of fifty. That’s ninety percent against eighty, so your mum says Arabic was your best result. Was it? Today: compare marks or measurements on different scales fairly, and say how unusual a value is. A z-score counts standard deviations from the mean. Standardise features before you add or compare them. In Arabic the marks are packed tight: mean 17, standard deviation 1. In maths they spread out: mean 30, standard deviation 5. The two scales are not the same, so the percentages are not a fair comparison. A z-score counts standard deviations from the mean. Subtract the mean, then divide by the standard deviation. That puts both subjects on the same scale. Arabic: 18 minus 17, divided by 1, is 1. Maths: 40 minus 30, divided by 5, is 2. Compared with your classes, maths stands out more. On the normal curve, z = 1 beats about 84 in 100. And z = 2 beats about 98 in 100. A higher z-score is more unusual in its own class. Four pupils: add raw marks and Omar beats Mona. Add z-scores and Mona beats Omar. So standardise first, before you add or compare. Quick check! Physics: 45 out of 60 (class mean 40, standard deviation 10). Chemistry: 30 out of 40 (mean 27, standard deviation 2). Which result stands out more? Chemistry. Both results are 75%. But the chemistry class was tightly packed, so 30 is one and a half standard deviations above average. Physics’ 45 is only half a standard deviation above. A z-score counts standard deviations from the mean. On a normal curve, z = 2 beats about 98 in 100. Standardise features before you add or compare them. Remember: compared with your classes, the higher z-score stands out more. Try it yourself. Compare two of your own results in different subjects with z-scores, using your class’s mean and spread.",
+  "t": "Sacaste dieciocho de veinte en árabe. En mates, sacaste cuarenta de cincuenta. Eso es noventa por ciento contra ochenta, así que tu madre dice que árabe fue tu mejor resultado. ¿Lo fue? Hoy: compara con justicia notas o medidas en escalas distintas, y di qué tan inusual es un valor. Una puntuación z cuenta desviaciones estándar desde la media. Estandariza las características antes de sumarlas o compararlas. En árabe las notas están muy juntas: media 17, desviación estándar 1. En mates se dispersan: media 30, desviación estándar 5. Las dos escalas no son iguales, así que los porcentajes no son una comparación justa. Una puntuación z cuenta desviaciones estándar desde la media. Resta la media, y luego divide por la desviación estándar. Eso pone las dos materias en la misma escala. Árabe: 18 menos 17, dividido por 1, es 1. Mates: 40 menos 30, dividido por 5, es 2. Comparado con tus clases, mates destaca más. En la curva normal, z = 1 supera a unas 84 de cada 100. Y z = 2 supera a unas 98 de cada 100. Una puntuación z más alta es más inusual en su propia clase. Cuatro alumnos: suma las notas en bruto y Omar supera a Mona. Suma las puntuaciones z y Mona supera a Omar. Así que estandariza primero, antes de sumar o comparar. ¡Pregunta rápida! Física: 45 de 60 (media de la clase 40, desviación estándar 10). Química: 30 de 40 (media 27, desviación estándar 2). ¿Qué resultado destaca más? Química. Los dos resultados son 75%. Pero la clase de química estaba muy agrupada, así que 30 está a una desviación estándar y media por encima del promedio. El 45 de física está solo a media desviación estándar por encima. Una puntuación z cuenta desviaciones estándar desde la media. En una curva normal, z = 2 supera a unas 98 de cada 100. Estandariza las características antes de sumarlas o compararlas. Recuerda: comparado con tus clases, la puntuación z más alta destaca más. Pruébalo tú mismo. Compara dos de tus propios resultados en materias distintas con puntuaciones z, usando la media y la dispersión de tu clase."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Z-scores put values from different scales on one fair scale",
+  "t": "Las puntuaciones z ponen valores de escalas distintas en una sola escala justa"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "The standard deviation is the typical distance of the values from their mean. A z-score uses it as a ruler: it counts how many standard deviations a value is above (+) or below (−) the mean. z = (value − mean) ÷ standard deviation.\n\nYour Arabic class has mean 17 and standard deviation 1; your maths class has mean 30 and standard deviation 5. Your 18 in Arabic gives z = (18 − 17) ÷ 1 = 1, and your 40 in maths gives z = (40 − 30) ÷ 5 = 2. Ninety percent beats eighty, yet maths stands out more: the maths class is spread out, and you still beat its mean by two standard deviations.\n\nMany measurements follow the normal curve, a bell shape: about 68 in 100 values lie within one standard deviation of the mean, and 95 within two. So z = 1 is above about 84 in 100, and z = 2 above about 98 in 100. Not every measurement is normal: journey times are skewed, with a long tail of late days.\n\nAdding raw values lets the widest spread decide. Four pupils (Arabic, maths): You (18, 40), Mona (19, 32), Omar (16, 38) and Laila (17, 30). Raw totals 58, 51, 54 and 47 put Omar above Mona. To standardise, turn every value into its z-score first: z totals 3.0, 2.4, 0.6 and 0.0 put Mona above Omar. Python gives Omar 0.6000000000000001, because computers store most decimals slightly off; round(x, 1) shows 0.6.\n\nAI standardises features before nearest neighbours or similarity, so a feature counted in thousands (a price) can’t swamp one counted in ones (rooms); it also helps gradient descent take even steps. A z-score of 3 or more flags a reading worth checking, such as a sensor value. Dividing by the biggest value (scaling to 0–1) changes the scale too, but it is not a z-score.",
+  "t": "La desviación estándar es la distancia típica de los valores a su media. Una puntuación z la usa como regla: cuenta cuántas desviaciones estándar está un valor por encima (+) o por debajo (−) de la media. z = (valor − media) ÷ desviación estándar.\n\nTu clase de árabe tiene media 17 y desviación estándar 1; tu clase de matemáticas tiene media 30 y desviación estándar 5. Tu 18 en árabe da z = (18 − 17) ÷ 1 = 1, y tu 40 en matemáticas da z = (40 − 30) ÷ 5 = 2. Noventa por ciento gana a ochenta, pero matemáticas destaca más: la clase de matemáticas está más dispersa, y aun así superaste su media por dos desviaciones estándar.\n\nMuchas medidas siguen la curva normal, una forma de campana: unos 68 de cada 100 valores quedan a una desviación estándar de la media, y 95 a dos. Así que z = 1 está por encima de unos 84 de cada 100, y z = 2 por encima de unos 98 de cada 100. No toda medida es normal: los tiempos de trayecto están sesgados, con una cola larga de días de retraso.\n\nSumar los valores en bruto deja que decida la mayor dispersión. Cuatro alumnos (árabe, matemáticas): Tú (18, 40), Mona (19, 32), Omar (16, 38) y Laila (17, 30). Los totales en bruto 58, 51, 54 y 47 ponen a Omar por encima de Mona. Para estandarizar, convierte primero cada valor en su puntuación z: los totales z 3.0, 2.4, 0.6 y 0.0 ponen a Mona por encima de Omar. Python le da a Omar 0.6000000000000001, porque las computadoras guardan la mayoría de los decimales un poco desviados; round(x, 1) muestra 0.6.\n\nLa IA estandariza las características antes de los vecinos más cercanos o de la similitud, para que una característica contada en miles (un precio) no ahogue una contada en unidades (habitaciones); también ayuda a que el descenso por gradiente dé pasos parejos. Una puntuación z de 3 o más señala una lectura que vale la pena comprobar, por ejemplo el valor de un sensor. Dividir por el valor más grande (escalar a 0–1) también cambia la escala, pero no es una puntuación z."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Normal curve",
+  "t": "Curva normal"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "The bell-shaped curve many measurements follow: about 68 in 100 values lie within one standard deviation of the mean, and 95 within two.",
+  "t": "La curva en forma de campana que siguen muchas medidas: unos 68 de cada 100 valores quedan a una desviación estándar de la media, y 95 a dos."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Z-score",
+  "t": "Puntuación z"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "How many standard deviations a value is above (+) or below (−) the mean: (value − mean) ÷ standard deviation.",
+  "t": "Cuántas desviaciones estándar está un valor por encima (+) o por debajo (−) de la media: (valor − media) ÷ desviación estándar."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Standardise",
+  "t": "Estandarizar"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "Turn every value of a feature into its z-score, so all features share one scale (mean 0, standard deviation 1).",
+  "t": "Convertir cada valor de una característica en su puntuación z, para que todas las características compartan una sola escala (media 0, desviación estándar 1)."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "You got 18 of 20 in Arabic (class mean 17, standard deviation 1) and 40 of 50 in maths (mean 30, standard deviation 5). Your mum says Arabic was your best result. Was it?",
+  "t": "Sacaste 18 de 20 en árabe (media de la clase 17, desviación estándar 1) y 40 de 50 en matemáticas (media 30, desviación estándar 5). Tu mamá dice que el árabe fue tu mejor resultado. ¿Lo fue?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "No: maths is z = 2, Arabic only z = 1",
+  "t": "No: matemáticas es z = 2, árabe solo z = 1"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "Yes: ninety percent beats eighty",
+  "t": "Sí: noventa por ciento gana a ochenta"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "No: maths had more marks to win",
+  "t": "No: matemáticas tenía más puntos para ganar"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "No: compared with your classes, maths stands out more. Arabic is (18 − 17) ÷ 1 = 1 standard deviation above the mean; maths is (40 − 30) ÷ 5 = 2.",
+  "t": "No: comparado con tus clases, matemáticas destaca más. El árabe está (18 − 17) ÷ 1 = 1 desviación estándar por encima de la media; matemáticas está (40 − 30) ÷ 5 = 2."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Work out Mona’s z-scores.",
+  "t": "Calcula las puntuaciones z de Mona."
+ },
+ "lessons.2.steps.3.sentence": {
+  "en": [
+   "Mona got 19 in Arabic (mean 17, standard deviation 1): z = ",
+   {
+    "blank": 0
+   },
+   ". In maths she got 32 (mean 30, standard deviation 5): z = ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "Mona sacó 19 en árabe (media 17, desviación estándar 1): z = ",
+   {
+    "blank": 0
+   },
+   ". En matemáticas sacó 32 (media 30, desviación estándar 5): z = ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.2.steps.3.bank": {
+  "en": [
+   "2",
+   "0.4",
+   "1",
+   "0.2"
+  ],
+  "t": [
+   "2",
+   "0.4",
+   "1",
+   "0.2"
+  ]
+ },
+ "lessons.2.steps.3.answers": {
+  "en": [
+   "2",
+   "0.4"
+  ],
+  "t": [
+   "2",
+   "0.4"
+  ]
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "(19 − 17) ÷ 1 = 2 and (32 − 30) ÷ 5 = 0.4, so Mona’s z total is 2.4.",
+  "t": "(19 − 17) ÷ 1 = 2 y (32 − 30) ÷ 5 = 0.4, así que el total z de Mona es 2.4."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Write z(x, mean, sd), then print each pupil’s raw total and z total (rounded to one decimal).",
+  "t": "Escribe z(x, mean, sd), luego imprime el total en bruto y el total z de cada alumno (redondeado a un decimal)."
+ },
+ "lessons.2.steps.4.tests.0.hint": {
+  "en": "z returns (x - mean) / sd, and fair = z(arabic[i], 17, 1) + z(maths[i], 30, 5).",
+  "t": "z devuelve (x - mean) / sd, y fair = z(arabic[i], 17, 1) + z(maths[i], 30, 5)."
+ },
+ "lessons.2.steps.4.hints.0": {
+  "en": "A z-score: (x - mean) / sd",
+  "t": "Una puntuación z: (x - mean) / sd"
+ },
+ "lessons.2.steps.4.hints.1": {
+  "en": "fair = z(arabic[i], 17, 1) + z(maths[i], 30, 5)",
+  "t": "fair = z(arabic[i], 17, 1) + z(maths[i], 30, 5)"
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "Raw totals put Omar (54) above Mona (51), because maths’ bigger spread decides them. In z-scores Mona has 2.4 and Omar 0.6. Omar’s 0.6000000000000001 is a tiny storage error that round(x, 1) hides.",
+  "t": "Los totales en bruto ponen a Omar (54) por encima de Mona (51), porque la mayor dispersión de matemáticas los decide. En puntuaciones z Mona tiene 2.4 y Omar 0.6. El 0.6000000000000001 de Omar es un error diminuto de almacenamiento que round(x, 1) oculta."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "The subject with the higher percentage is always your better result.",
+  "t": "La materia con el porcentaje más alto es siempre tu mejor resultado."
+ },
+ "lessons.2.steps.5.explain": {
+  "en": "False. It depends on how your class did, the mean and the spread: 80% in maths was two standard deviations above the mean, 90% in Arabic only one.",
+  "t": "Falso. Depende de cómo le fue a tu clase, de la media y de la dispersión: el 80% en matemáticas estaba a dos desviaciones estándar por encima de la media, el 90% en árabe solo a una."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Try it: in the Normal lab, mode “Two subjects”, read your z-scores (1.0 and 2.0) and the shading, then press “Put both on one scale”. In “Rank four pupils”, switch between “Add raw marks” and “Add z-scores” and watch Mona and Omar swap. In “Nearest text”, switch between “Raw” and “Standardised” and see the nearest neighbour change. Which maths mark would stand out exactly as much as your Arabic 18?",
+  "t": "Pruébalo: en el lab Normal, modo «Dos materias», lee tus puntuaciones z (1.0 y 2.0) y el sombreado, luego pulsa «Poner las dos en una sola escala». En «Clasificar a cuatro alumnos», alterna entre «Sumar las notas en bruto» y «Sumar las puntuaciones z» y observa cómo se intercambian Mona y Omar. En «Texto más cercano», alterna entre «En bruto» y «Estandarizado» y verás cambiar al vecino más cercano. ¿Qué nota de matemáticas destacaría exactamente tanto como tu 18 de árabe?"
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "A Cairo school chooses a scholarship winner by adding raw marks in Arabic (out of 20) and maths (out of 50). Maths marks spread much more widely than Arabic marks. What should the committee do?",
+  "t": "Una escuela de El Cairo elige al ganador de una beca sumando las notas en bruto de árabe (sobre 20) y matemáticas (sobre 50). Las notas de matemáticas se dispersan mucho más que las de árabe. ¿Qué debería hacer el comité?"
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Standardise each subject into z-scores before adding",
+  "t": "Estandarizar cada materia en puntuaciones z antes de sumar"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Keep raw totals: they are simpler to explain",
+  "t": "Conservar los totales en bruto: son más simples de explicar"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Count only maths, which has the bigger numbers",
+  "t": "Contar solo matemáticas, que tiene los números más grandes"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "Raw totals let maths decide, because its marks spread more. Z-scores make each subject count fairly, in standard deviations.",
+  "t": "Los totales en bruto dejan que decida matemáticas, porque sus notas se dispersan más. Las puntuaciones z hacen que cada materia cuente de forma justa, en desviaciones estándar."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Where do people compare numbers on different scales (prices in two currencies, marks out of 20 and out of 50, speeds)? How would a z-score help?",
+  "t": "¿Dónde comparan las personas números en escalas distintas (precios en dos monedas, notas sobre 20 y sobre 50, velocidades)? ¿Cómo ayudaría una puntuación z?"
+ },
+ "lessons.2.steps.8.placeholder": {
+  "en": "For example: “Comparing my running time in PE with my swimming time: I’d compare each with my class’s average and spread.”",
+  "t": "Por ejemplo: «Comparar mi tiempo de carrera en educación física con mi tiempo de natación: compararía cada uno con el promedio y la dispersión de mi clase.»"
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "Project: Fair scales for your filter",
+  "t": "Proyecto: Escalas justas para tu filtro"
+ },
+ "lessons.2.steps.9.task": {
+  "en": "Milestone 3 of your final project. Add two number clues to your filter: each text’s length in characters and its count of digits. Work out each clue’s mean and standard deviation over your labelled texts (not the sealed list), turn every text into z-scores, and list the texts with a z above 2. Then classify five new texts by their nearest labelled text, once with raw numbers and once standardised.",
+  "t": "Hito 3 de tu proyecto final. Añade dos pistas numéricas a tu filtro: la longitud de cada texto en caracteres y su conteo de dígitos. Calcula la media y la desviación estándar de cada pista en tus textos etiquetados (no la lista sellada), convierte cada texto en puntuaciones z, y lista los textos con una z por encima de 2. Luego clasifica cinco textos nuevos según su texto etiquetado más cercano, una vez con números en bruto y una vez estandarizados."
+ },
+ "lessons.2.steps.9.deliverable": {
+  "en": "A table of means, standard deviations and z-scores, your unusual texts (anonymised), and the five nearest-neighbour results both ways.",
+  "t": "Una tabla de medias, desviaciones estándar y puntuaciones z, tus textos inusuales (anonimizados), y los cinco resultados de vecinos más cercanos de las dos formas."
+ },
+ "lessons.2.steps.9.rubric.0.criterion": {
+  "en": "I can: compute z-scores from a mean and a standard deviation.",
+  "t": "Puedo: calcular puntuaciones z a partir de una media y una desviación estándar."
+ },
+ "lessons.2.steps.9.rubric.1.criterion": {
+  "en": "I can: standardise two features and explain why.",
+  "t": "Puedo: estandarizar dos características y explicar por qué."
+ },
+ "lessons.2.steps.9.rubric.2.criterion": {
+  "en": "I can: show how standardising changed a nearest-neighbour answer.",
+  "t": "Puedo: mostrar cómo el estandarizar cambió una respuesta de vecinos más cercanos."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Normal, spread and fair scales",
+  "t": "Normal, dispersión y escalas justas"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "AI · Level 3 · Lesson 3",
+  "t": "IA · Nivel 3 · Lección 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "18 of 20 in Arabic, 40 of 50 in maths: which result is better?",
+  "t": "18 de 20 en árabe, 40 de 50 en matemáticas: ¿qué resultado es mejor?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Compute a z-score from the mean and the standard deviation.",
+   "Compare results from different scales fairly.",
+   "Standardise features before comparing them."
+  ],
+  "t": [
+   "Calcular una puntuación z a partir de la media y la desviación estándar.",
+   "Comparar con justicia resultados de escalas distintas.",
+   "Estandarizar las características antes de compararlas."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "z = (value − mean) ÷ standard deviation.",
+   "On the normal curve, z = 2 beats about 98 in 100.",
+   "Standardise before you add or compare."
+  ],
+  "t": [
+   "z = (valor − media) ÷ desviación estándar.",
+   "En la curva normal, z = 2 supera a unos 98 de cada 100.",
+   "Estandariza antes de sumar o comparar."
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Fair marks",
+  "t": "Notas justas"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "List (3 min): Marks for A to E.",
+   "Calculate (5 min): Mean and standard deviation.",
+   "Convert (4 min): Every mark to a z-score.",
+   "Rank (3 min): Raw totals and z totals."
+  ],
+  "t": [
+   "Listar (3 min): Notas de A a E.",
+   "Calcular (5 min): Media y desviación estándar.",
+   "Convertir (4 min): Cada nota a una puntuación z.",
+   "Ordenar (3 min): Totales en bruto y totales z."
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "List (3 min): Write five friends’ marks in two subjects, made up or real (with permission), with letters A to E instead of names.",
+   "Calculate (5 min): Find each subject’s mean and standard deviation with the phone calculator.",
+   "Convert (4 min): Turn every mark into a z-score: (mark − mean) ÷ standard deviation.",
+   "Rank (3 min): Rank by raw totals and by z totals, explain any swap, then fill in the exit ticket."
+  ],
+  "t": [
+   "Listar (3 min): Escribe las notas de cinco amigos en dos materias, inventadas o reales (con permiso), con letras A a E en vez de nombres.",
+   "Calcular (5 min): Halla la media y la desviación estándar de cada materia con la calculadora del teléfono.",
+   "Convertir (4 min): Convierte cada nota en una puntuación z: (nota − media) ÷ desviación estándar.",
+   "Ordenar (3 min): Ordena según los totales en bruto y según los totales z, explica cualquier intercambio y luego completa el boleto de salida."
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why can the higher percentage be the weaker result?",
+   "Why did Mona and Omar swap places?",
+   "Which features in an app would need standardising?"
+  ],
+  "t": [
+   "¿Por qué el porcentaje más alto puede ser el resultado más débil?",
+   "¿Por qué se intercambiaron Mona y Omar?",
+   "¿Qué características de una aplicación necesitarían estandarizarse?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "Physics: 70 (class mean 60, standard deviation 5). What is the z-score?"
+  ],
+  "t": [
+   "Física: 70 (media de la clase 60, desviación estándar 5). ¿Cuál es la puntuación z?"
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Count in standard deviations, not in marks.",
+  "t": "Cuenta en desviaciones estándar, no en puntos."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Normal, spread and fair scales",
+  "t": "Diapositivas para repasar: Normal, dispersión y escalas justas"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Activity sheet: Normal, spread and fair scales",
+  "t": "Hoja de actividades: Normal, dispersión y escalas justas"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.3.title": {
+  "en": "Is it really better?",
+  "t": "¿De verdad es mejor?"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Toss a coin 20 times, three times over, and see how much the number of heads wobbles.",
+  "t": "Lanza una moneda 20 veces, tres veces, y mira cuánto oscila el número de caras."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "Coins",
+   "Paper and a pencil",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Monedas",
+   "Papel y un lápiz",
+   "Un teléfono o una tableta con Darsi, para el lab"
+  ]
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Is it really better?",
+  "t": "¿De verdad es mejor?"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Does ninety percent win?",
+  "t": "¿Gana el noventa por ciento?"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "100 tests of 20 texts",
+  "t": "100 pruebas de 20 textos"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Margin of error",
+  "t": "Margen de error"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "A fair test",
+  "t": "Una prueba justa"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Recuerda y pruébalo"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "App A was tested on 30 texts and scored 80%. App B was tested on 300 texts and scored 75%. Which is better?",
+  "t": "La aplicación A se probó con 30 textos y obtuvo un 80%. La aplicación B se probó con 300 textos y obtuvo un 75%. ¿Cuál es mejor?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "Can’t tell yet: A could be 65% to 95%",
+  "t": "Todavía no se puede decir: A podría estar entre 65% y 95%"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "A: eighty percent beats seventy-five",
+  "t": "A: ochenta por ciento gana a setenta y cinco"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "B: it was tested on more texts",
+  "t": "B: se probó con más textos"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "Can’t tell. A’s 80% could really be anywhere from about 65% to 95%; B’s is about 70% to 80%. A bigger score on a small test proves little.",
+  "t": "No se puede decir. El 80% de A podría ser de verdad cualquier valor entre unos 65% y 95%; el de B es unos 70% a 80%. Una puntuación más alta en una prueba pequeña prueba poco."
+ },
+ "lessons.3.steps.0.transcript": {
+  "en": "Your spam filter got eighteen of twenty test texts right. Your friend’s got eighty-five of a hundred. You say yours wins: ninety percent beats eighty-five. Does it? Today: say how much a test score could be off, and when one model really wins. Small tests wobble. Compare models on the same, big enough test. Take a filter that is truly 85% right, and test it 100 times on 20 texts each. The scores jump around, from about 14 to 19. And 18 or more comes up about 4 times in 10. That wobble is sampling variation. A small test can look like 90% even when the filter is truly 85% right. Your 18 of 20 could easily be luck. The margin of error is about 2 × √(p(1 − p) ÷ n). For 18 of 20, that’s plus or minus 13 points: 77% to 100%. That interval is very wide. For 85 of 100, the margin is plus or minus 7: 78% to 92%. The ranges overlap. So it is not shown that yours is really better. Four times the texts, half the margin. A fair test is big enough for the wobble to shrink. And test both filters on the same texts. Quick check! App A was tested on 30 texts and scored 80%. App B was tested on 300 texts and scored 75%. Which is better? Can’t tell yet. A’s 80% could really be anywhere from about 65% to 95%. B’s is about 70% to 80%. A bigger score on a small test proves little. Small tests wobble. The margin of error is about 2 × √(p(1 − p) ÷ n). Compare models on the same, big enough test. Remember: a bigger score on a small test proves little. Try it yourself. Toss a coin 20 times, three times over, and see how much the number of heads wobbles.",
+  "t": "Tu filtro de spam acertó dieciocho de veinte textos de prueba. El de tu amigo acertó ochenta y cinco de cien. Dices que el tuyo gana: noventa por ciento gana a ochenta y cinco. ¿De verdad? Hoy: di cuánto puede desviarse una puntuación de prueba, y cuándo un modelo gana de verdad. Las pruebas pequeñas oscilan. Compara los modelos en la misma prueba, lo bastante grande. Toma un filtro que acierta de verdad el 85%, y pruébalo 100 veces con 20 textos cada vez. Las puntuaciones saltan, de unos 14 a 19. Y 18 o más sale unas 4 veces de cada 10. Esa oscilación es variación muestral. Una prueba pequeña puede parecer un 90% aunque el filtro acierte de verdad el 85%. Tus 18 de 20 podrían ser fácilmente suerte. El margen de error es unos 2 × √(p(1 − p) ÷ n). Para 18 de 20, eso es más o menos 13 puntos: 77% a 100%. Ese intervalo es muy ancho. Para 85 de 100, el margen es más o menos 7: 78% a 92%. Los intervalos se solapan. Así que no está demostrado que el tuyo sea de verdad mejor. Cuatro veces los textos, la mitad del margen. Una prueba justa es lo bastante grande para que la oscilación se reduzca. Y prueba los dos filtros con los mismos textos. ¡Pregunta rápida! La aplicación A se probó con 30 textos y obtuvo un 80%. La aplicación B se probó con 300 textos y obtuvo un 75%. ¿Cuál es mejor? Todavía no se puede decir. El 80% de A podría ser de verdad cualquier valor entre unos 65% y 95%. El de B es unos 70% a 80%. Una puntuación más alta en una prueba pequeña prueba poco. Las pruebas pequeñas oscilan. El margen de error es unos 2 × √(p(1 − p) ÷ n). Compara los modelos en la misma prueba, lo bastante grande. Recuerda: una puntuación más alta en una prueba pequeña prueba poco. Pruébalo tú mismo. Lanza una moneda 20 veces, tres veces, y mira cuánto oscila el número de caras."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "A small test can’t prove a small gap",
+  "t": "Una prueba pequeña no puede demostrar una diferencia pequeña"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "A test score is a sample. Test the same filter on another 20 texts and its score changes, just by chance: that is sampling variation. A filter that is truly 85% right scores 18 or more of 20 about 4 times in 10 (exactly 0.40), so one good-looking score on a small test proves little.\n\nThe margin of error says about how far a score could be from the model’s true accuracy. For an accuracy p on n test cases it is about 2 × √(p(1 − p) ÷ n). The 2 comes from the normal curve of lesson 3: about 95 in 100 values lie within two standard deviations. For 18 of 20, p = 0.9 and 2 × √(0.9 × 0.1 ÷ 20) ≈ 0.13, so ±13 points: 77% to 100%. For 85 of 100 it is ±7: 78% to 92%. The ranges overlap, so the test doesn’t show that yours is better.\n\nThe margin shrinks with the square root of the test size: four times the texts, half the margin. For ±5 points near 90% you need about 144 test texts. With 18 of 20 there are only two mistakes, so the ±13 is rough; the lab’s simulation shows the real spread.\n\nA fair comparison uses the same test texts for both models, and enough of them; then count the texts where they disagree. A bigger test doesn’t fix a biased one: 500 texts all from one phone or one sender still say nothing about other phones. When an advert says “97% accurate!”, ask: tested on how many, and on what?\n\nIn Python, a function can return two values at once: return low, high gives a pair, and print shows it in brackets, like (77, 100).",
+  "t": "Una puntuación de prueba es una muestra. Prueba el mismo filtro con otros 20 textos y su puntuación cambia, solo por azar: eso es la variación muestral. Un filtro que de verdad acierta el 85% obtiene 18 o más de 20 unas 4 veces de cada 10 (exactamente 0.40), así que una puntuación que se ve bien en una prueba pequeña prueba poco.\n\nEl margen de error dice más o menos cuánto podría alejarse una puntuación de la exactitud verdadera del modelo. Para una exactitud p en n casos de prueba es unos 2 × √(p(1 − p) ÷ n). El 2 viene de la curva normal de la lección 3: unos 95 de cada 100 valores quedan a dos desviaciones estándar. Para 18 de 20, p = 0.9 y 2 × √(0.9 × 0.1 ÷ 20) ≈ 0.13, así que ±13 puntos: 77% a 100%. Para 85 de 100 es ±7: 78% a 92%. Los intervalos se solapan, así que la prueba no muestra que el tuyo sea mejor.\n\nEl margen se reduce con la raíz cuadrada del tamaño de la prueba: cuatro veces los textos, la mitad del margen. Para ±5 puntos cerca del 90% necesitas unos 144 textos de prueba. Con 18 de 20 solo hay dos errores, así que el ±13 es aproximado; la simulación del lab muestra la dispersión real.\n\nUna comparación justa usa los mismos textos de prueba para los dos modelos, y suficientes; luego cuenta los textos en los que no coinciden. Una prueba más grande no corrige una sesgada: 500 textos todos de un solo teléfono o de un solo remitente no dicen nada sobre otros teléfonos. Cuando un anuncio dice «¡97% de exactitud!», pregunta: ¿probado con cuántos, y con qué?\n\nEn Python, una función puede devolver dos valores a la vez: return low, high da un par, y print lo muestra entre paréntesis, como (77, 100)."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Sampling variation",
+  "t": "Variación muestral"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "How much a score changes from one test set to another just by chance.",
+  "t": "Cuánto cambia una puntuación de un conjunto de prueba a otro, solo por azar."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Margin of error",
+  "t": "Margen de error"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "About how far a score could be from the model’s true accuracy; for an accuracy p on n test cases, about 2 × √(p(1 − p) ÷ n).",
+  "t": "Más o menos cuánto podría alejarse una puntuación de la exactitud verdadera del modelo; para una exactitud p en n casos de prueba, unos 2 × √(p(1 − p) ÷ n)."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "Your spam filter got 18 of 20 test texts right; your friend’s got 85 of 100. Does your 18 of 20 beat your friend’s 85 of 100?",
+  "t": "Tu filtro antispam acertó 18 de 20 textos de prueba; el de tu amigo acertó 85 de 100. ¿Tus 18 de 20 superan los 85 de 100 de tu amigo?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "Not shown: with 20 texts, 90% could really be 77%",
+  "t": "No está demostrado: con 20 textos, el 90% podría ser de verdad 77%"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "Yes: ninety percent is higher than eighty-five",
+  "t": "Sí: noventa por ciento es más alto que ochenta y cinco"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "No: your friend’s filter is clearly better",
+  "t": "No: el filtro de tu amigo es claramente mejor"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Not shown: 90% ± 13 (77% to 100%) and 85% ± 7 (78% to 92%) overlap, so your score could easily be luck.",
+  "t": "No está demostrado: 90% ± 13 (77% a 100%) y 85% ± 7 (78% a 92%) se solapan, así que tu puntuación podría ser fácilmente suerte."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "A filter gets 225 of 300 test texts right.",
+  "t": "Un filtro acierta 225 de 300 textos de prueba."
+ },
+ "lessons.3.steps.3.sentence": {
+  "en": [
+   "Its accuracy is ",
+   {
+    "blank": 0
+   },
+   "%, with a margin of about ±",
+   {
+    "blank": 1
+   },
+   " points."
+  ],
+  "t": [
+   "Su exactitud es del ",
+   {
+    "blank": 0
+   },
+   "%, con un margen de unos ±",
+   {
+    "blank": 1
+   },
+   " puntos."
+  ]
+ },
+ "lessons.3.steps.3.bank": {
+  "en": [
+   "75",
+   "5",
+   "80",
+   "13"
+  ],
+  "t": [
+   "75",
+   "5",
+   "80",
+   "13"
+  ]
+ },
+ "lessons.3.steps.3.answers": {
+  "en": [
+   "75",
+   "5"
+  ],
+  "t": [
+   "75",
+   "5"
+  ]
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "225 ÷ 300 = 0.75, and 2 × √(0.75 × 0.25 ÷ 300) = 2 × 0.025 = 0.05: ±5 points, so 70% to 80%.",
+  "t": "225 ÷ 300 = 0.75, y 2 × √(0.75 × 0.25 ÷ 300) = 2 × 0.025 = 0.05: ±5 puntos, así que 70% a 80%."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "Finish margin(correct, n): the accuracy p, then 2 × √(p(1 − p) ÷ n), and return the low and high ends as whole percentages (not below 0 or above 100). Print them for 18 of 20 and 85 of 100.",
+  "t": "Termina margin(correct, n): la exactitud p, luego 2 × √(p(1 − p) ÷ n), y devuelve los extremos bajo y alto como porcentajes enteros (no por debajo de 0 ni por encima de 100). Imprímelos para 18 de 20 y 85 de 100."
+ },
+ "lessons.3.steps.4.tests.0.hint": {
+  "en": "m = 2 * math.sqrt(p * (1 - p) / n)",
+  "t": "m = 2 * math.sqrt(p * (1 - p) / n)"
+ },
+ "lessons.3.steps.4.hints.0": {
+  "en": "math.sqrt(x) is the square root of x.",
+  "t": "math.sqrt(x) es la raíz cuadrada de x."
+ },
+ "lessons.3.steps.4.hints.1": {
+  "en": "m = 2 * math.sqrt(p * (1 - p) / n)",
+  "t": "m = 2 * math.sqrt(p * (1 - p) / n)"
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "18 of 20: p = 0.9 and m ≈ 0.134, so 77% to 100% (capped at 100). 85 of 100: m ≈ 0.071, so 78% to 92%. The ranges overlap, so this test can’t pick a winner.",
+  "t": "18 de 20: p = 0.9 y m ≈ 0.134, así que 77% a 100% (limitado a 100). 85 de 100: m ≈ 0.071, así que 78% a 92%. Los intervalos se solapan, así que esta prueba no puede elegir un ganador."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "A filter that scores 90% on 20 texts is better than one that scores 85% on 100 texts.",
+  "t": "Un filtro que obtiene un 90% en 20 textos es mejor que uno que obtiene un 85% en 100 textos."
+ },
+ "lessons.3.steps.5.explain": {
+  "en": "False. The small test’s margin is about ±13 points, so its 90% could really be 77%: the test doesn’t show which is better.",
+  "t": "Falso. El margen de la prueba pequeña es de unos ±13 puntos, así que su 90% podría ser de verdad 77%: la prueba no muestra cuál es mejor."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Try it: in the Test size lab (preset “Your 18 of 20”), mode “One model”, keep the true accuracy at 85% and the test size at 20, press “Run 100 tests” and read “18 or more”. Set the test size to 200 and run again: watch the dots crowd together. Then open mode “Two models” with “Same 20 texts”. Find the smallest test size at which an 85% filter scores 90% or more in fewer than 1 run in 20.",
+  "t": "Pruébalo: en el lab Tamaño de la prueba (preajuste «Tus 18 de 20»), modo «Un modelo», deja la exactitud verdadera en 85% y el tamaño de la prueba en 20, pulsa «Ejecutar 100 pruebas» y lee «18 o más». Pon el tamaño de la prueba en 200 y vuelve a ejecutar: observa cómo se agrupan los puntos. Luego abre el modo «Dos modelos» con «Los mismos 20 textos». Encuentra el tamaño de prueba más pequeño con el que un filtro del 85% obtiene 90% o más en menos de 1 ejecución de cada 20."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "Your class in Mansoura compares two spam filters. Filter A got 18 of 20 on Amr’s texts; filter B got 85 of 100 on Dina’s texts. What is the fairest next step?",
+  "t": "Tu clase en Mansura compara dos filtros antispam. El filtro A obtuvo 18 de 20 en los textos de Amr; el filtro B obtuvo 85 de 100 en los de Dina. ¿Cuál es el siguiente paso más justo?"
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "Test both filters on the same 200 texts",
+  "t": "Probar los dos filtros con los mismos 200 textos"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Pick A: ninety percent beats eighty-five",
+  "t": "Elegir A: noventa por ciento gana a ochenta y cinco"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Pick B: it was tested on more texts",
+  "t": "Elegir B: se probó con más textos"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "The same texts make the comparison fair, and 200 of them make the margins small enough to show a real difference.",
+  "t": "Los mismos textos hacen justa la comparación, y 200 de ellos hacen los márgenes lo bastante pequeños para mostrar una diferencia real."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Where have you seen a claim based on a small test (an advert, “it always works for me”, a quick quiz)? What would you ask?",
+  "t": "¿Dónde has visto una afirmación basada en una prueba pequeña (un anuncio, «a mí siempre me funciona», un cuestionario rápido)? ¿Qué preguntarías?"
+ },
+ "lessons.3.steps.8.placeholder": {
+  "en": "For example: “An advert said 9 in 10 users got better marks. I’d ask: 9 out of how many, and compared with whom?”",
+  "t": "Por ejemplo: «Un anuncio dijo que 9 de cada 10 usuarios mejoraron las notas. Yo preguntaría: ¿9 de cuántos, y comparados con quién?»"
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "Project: The honest test",
+  "t": "Proyecto: La prueba honesta"
+ },
+ "lessons.3.steps.9.task": {
+  "en": "Milestone 4 of your final project. Open the sealed list of 30 or more test texts from lesson 1. Run your final filter on them (clue words with Bayes’ rule from lesson 2, plus the standardised clues from lesson 3 if they helped) and compute its accuracy with the margin of error. Run a simple rule (“spam if it has a link”) on the same texts. Tally the texts where the two disagree, and say honestly whether your filter is really better.",
+  "t": "Hito 4 de tu proyecto final. Abre la lista sellada de 30 o más textos de prueba de la lección 1. Ejecuta tu filtro final con ellos (palabras pista con la regla de Bayes de la lección 2, más las pistas estandarizadas de la lección 3 si ayudaron) y calcula su exactitud con el margen de error. Ejecuta una regla sencilla («spam si tiene un enlace») con los mismos textos. Cuenta los textos en los que los dos no coinciden, y di con honestidad si tu filtro es de verdad mejor."
+ },
+ "lessons.3.steps.9.deliverable": {
+  "en": "Your anonymised test table, both accuracies with their margins, the disagreement tally, and one honest sentence.",
+  "t": "Tu tabla de prueba anonimizada, las dos exactitudes con sus márgenes, el conteo de desacuerdos, y una oración honesta."
+ },
+ "lessons.3.steps.9.rubric.0.criterion": {
+  "en": "I can: compute an accuracy and its margin of error.",
+  "t": "Puedo: calcular una exactitud y su margen de error."
+ },
+ "lessons.3.steps.9.rubric.1.criterion": {
+  "en": "I can: compare two filters fairly on the same texts.",
+  "t": "Puedo: comparar dos filtros con justicia en los mismos textos."
+ },
+ "lessons.3.steps.9.rubric.2.criterion": {
+  "en": "I can: say whether a difference is bigger than chance.",
+  "t": "Puedo: decir si una diferencia es mayor que el azar."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Is it really better?",
+  "t": "¿De verdad es mejor?"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "AI · Level 3 · Lesson 4",
+  "t": "IA · Nivel 3 · Lección 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "18 of 20 against 85 of 100: does ninety percent win?",
+  "t": "18 de 20 frente a 85 de 100: ¿gana el noventa por ciento?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Give an accuracy its margin of error.",
+   "Judge whether a gap is bigger than chance.",
+   "Plan a fair test of two models."
+  ],
+  "t": [
+   "Dar a una exactitud su margen de error.",
+   "Juzgar si una diferencia es mayor que el azar.",
+   "Planear una prueba justa de dos modelos."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Small tests wobble: sampling variation.",
+   "Margin ≈ 2 × √(p(1 − p) ÷ n).",
+   "The same texts, and enough of them."
+  ],
+  "t": [
+   "Las pruebas pequeñas oscilan: variación muestral.",
+   "Margen ≈ 2 × √(p(1 − p) ÷ n).",
+   "Los mismos textos, y suficientes."
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Coin-flip tests",
+  "t": "Pruebas de cara o cruz"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Predict (3 min): Heads in 20 tosses.",
+   "Toss (6 min): 20 tosses, three times.",
+   "Plot (3 min): One dot strip.",
+   "Pool (3 min): Tests of 200."
+  ],
+  "t": [
+   "Predecir (3 min): Caras en 20 lanzamientos.",
+   "Lanzar (6 min): 20 lanzamientos, tres veces.",
+   "Trazar (3 min): Una tira de puntos.",
+   "Juntar (3 min): Pruebas de 200."
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Predict (3 min): Everyone writes how many heads they expect in 20 tosses of a coin.",
+   "Toss (6 min): In pairs, toss a coin 20 times, three times over, and write the heads each time.",
+   "Plot (3 min): Put everyone’s results on one dot strip on the board and look at the spread.",
+   "Pool (3 min): Pool ten pairs’ tosses into tests of 200, compare the spread, then fill in the exit ticket."
+  ],
+  "t": [
+   "Predecir (3 min): Todos escriben cuántas caras esperan en 20 lanzamientos de una moneda.",
+   "Lanzar (6 min): En parejas, lancen una moneda 20 veces, tres veces, y anoten las caras cada vez.",
+   "Trazar (3 min): Pongan los resultados de todos en una tira de puntos en la pizarra y miren la dispersión.",
+   "Juntar (3 min): Junten los lanzamientos de diez parejas en pruebas de 200, comparen la dispersión y luego completen el boleto de salida."
+  ]
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Why did your heads change from one go to the next?",
+   "What would you ask an advert that says “97% accurate”?",
+   "How many texts would make your test fair?"
+  ],
+  "t": [
+   "¿Por qué cambiaron tus caras de una vez a la siguiente?",
+   "¿Qué le preguntarías a un anuncio que dice «97% de exactitud»?",
+   "¿Cuántos textos harían justa tu prueba?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "A filter gets 90 of 100 right. About how big is its margin of error?"
+  ],
+  "t": [
+   "Un filtro acierta 90 de 100. ¿Más o menos de qué tamaño es su margen de error?"
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "Small tests wobble; fair tests decide.",
+  "t": "Las pruebas pequeñas oscilan; las pruebas justas deciden."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Is it really better?",
+  "t": "Diapositivas para repasar: ¿De verdad es mejor?"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Activity sheet: Is it really better?",
+  "t": "Hoja de actividades: ¿De verdad es mejor?"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.4.title": {
+  "en": "Chance and data in AI: unit check",
+  "t": "Azar y datos en la IA: control de la unidad"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Find one percentage or test result in your week and check it: is it a chance or an amount, how common is the thing, and how big was the test?",
+  "t": "Encuentra un porcentaje o un resultado de prueba de tu semana y compruébalo: ¿es una probabilidad o una cantidad, qué tan común es aquello, y de qué tamaño fue la prueba?"
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A sorter gives three answers the scores 2, 2 and 0. What does softmax give the first two?",
+  "t": "Un clasificador da a tres respuestas las puntuaciones 2, 2 y 0. ¿Qué les da softmax a las dos primeras?"
+ },
+ "lessons.4.steps.0.options.0.text": {
+  "en": "Equal shares, about 47% each",
+  "t": "Partes iguales, unos 47% cada una"
+ },
+ "lessons.4.steps.0.options.1.text": {
+  "en": "All 100% to the first answer",
+  "t": "Todo el 100% a la primera respuesta"
+ },
+ "lessons.4.steps.0.options.2.text": {
+  "en": "A third each, about 33%",
+  "t": "Un tercio a cada una, unos 33%"
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "Equal scores get equal shares: e^2 ≈ 7.39 twice, plus e^0 = 1, makes 15.78, so each gets about 47% and the third answer about 6%. Revisit lesson 1, “How sure is it?”.",
+  "t": "Las puntuaciones iguales obtienen partes iguales: e^2 ≈ 7.39 dos veces, más e^0 = 1, suman 15.78, así que cada una obtiene unos 47% y la tercera respuesta unos 6%. Vuelve a la lección 1, «¿Qué tan seguro está?»."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "Raising the temperature flattens a model’s percentages, so it sounds less sure.",
+  "t": "Subir la temperatura aplana los porcentajes de un modelo, así que suena menos seguro."
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "True: dividing the scores by a bigger number brings the percentages closer together, and the order stays the same. Revisit lesson 1, “How sure is it?”.",
+  "t": "Verdadero: dividir las puntuaciones entre un número más grande acerca los porcentajes, y el orden se queda igual. Vuelve a la lección 1, «¿Qué tan seguro está?»."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "At a school in Tanta, 1,000 texts reach the office phone and 200 of them are spam. Its filter catches 9 in 10 spam texts and wrongly flags 1 in 10 normal ones.",
+  "t": "En una escuela de Tanta, 1,000 textos llegan al teléfono de la oficina y 200 de ellos son spam. Su filtro detecta 9 de cada 10 textos de spam y marca por error 1 de cada 10 normales."
+ },
+ "lessons.4.steps.2.sentence": {
+  "en": [
+   "The filter flags ",
+   {
+    "blank": 0
+   },
+   " texts, and ",
+   {
+    "blank": 1
+   },
+   "% of them are spam."
+  ],
+  "t": [
+   "El filtro marca ",
+   {
+    "blank": 0
+   },
+   " textos, y el ",
+   {
+    "blank": 1
+   },
+   "% de ellos son spam."
+  ]
+ },
+ "lessons.4.steps.2.bank": {
+  "en": [
+   "260",
+   "69",
+   "180",
+   "90"
+  ],
+  "t": [
+   "260",
+   "69",
+   "180",
+   "90"
+  ]
+ },
+ "lessons.4.steps.2.answers": {
+  "en": [
+   "260",
+   "69"
+  ],
+  "t": [
+   "260",
+   "69"
+  ]
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "180 spam texts are caught and 80 of the 800 normal ones are flagged: 260 flags, and 180 ÷ 260 ≈ 69% of them are spam. Revisit lesson 2, “Clues and base rates”.",
+  "t": "Se detectan 180 textos de spam y quedan marcados 80 de los 800 normales: 260 marcas, y 180 ÷ 260 ≈ 69% de ellas son spam. Vuelve a la lección 2, «Pistas y tasas base»."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "A school’s essay checker flags “AI-written” essays. It catches 9 in 10 AI-written essays and wrongly flags 1 in 10 honest ones, and about 1 essay in 20 is AI-written. A pupil’s essay is flagged. What is the best response?",
+  "t": "El revisor de ensayos de una escuela marca ensayos «escritos por IA». Detecta 9 de cada 10 ensayos escritos por IA y marca por error 1 de cada 10 honestos, y unos 1 de cada 20 ensayos está escrito por IA. El ensayo de un alumno queda marcado. ¿Cuál es la mejor respuesta?"
+ },
+ "lessons.4.steps.3.options.0.text": {
+  "en": "Most flags are honest: just start a conversation",
+  "t": "La mayoría de las marcas son honestas: basta con empezar una conversación"
+ },
+ "lessons.4.steps.3.options.1.text": {
+  "en": "Give it a zero: it is 90% likely AI-written",
+  "t": "Ponerle un cero: tiene un 90% de probabilidad de estar escrito por IA"
+ },
+ "lessons.4.steps.3.options.2.text": {
+  "en": "Ignore the checker: its flags mean nothing",
+  "t": "Ignorar el revisor: sus marcas no significan nada"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Of 1,000 essays, 50 are AI-written and 45 are caught, but 95 of the 950 honest essays are flagged too: 95 of the 140 flags are honest essays. A flag can only start a conversation. Revisit lesson 2, “Clues and base rates”.",
+  "t": "De 1,000 ensayos, 50 están escritos por IA y se detectan 45, pero también quedan marcados 95 de los 950 ensayos honestos: 95 de las 140 marcas son ensayos honestos. Una marca solo puede empezar una conversación. Vuelve a la lección 2, «Pistas y tasas base»."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "Match each value to its meaning.",
+  "t": "Empareja cada valor con su significado."
+ },
+ "lessons.4.steps.4.pairs.0.left": {
+  "en": "z = 0",
+  "t": "z = 0"
+ },
+ "lessons.4.steps.4.pairs.0.right": {
+  "en": "Exactly average",
+  "t": "Exactamente el promedio"
+ },
+ "lessons.4.steps.4.pairs.1.left": {
+  "en": "z = 2",
+  "t": "z = 2"
+ },
+ "lessons.4.steps.4.pairs.1.right": {
+  "en": "Above about 98 in 100 on a normal curve",
+  "t": "Por encima de unos 98 de cada 100 en una curva normal"
+ },
+ "lessons.4.steps.4.pairs.2.left": {
+  "en": "z = −1",
+  "t": "z = −1"
+ },
+ "lessons.4.steps.4.pairs.2.right": {
+  "en": "One standard deviation below the mean",
+  "t": "Una desviación estándar por debajo de la media"
+ },
+ "lessons.4.steps.4.pairs.3.left": {
+  "en": "A standardised feature",
+  "t": "Una característica estandarizada"
+ },
+ "lessons.4.steps.4.pairs.3.right": {
+  "en": "Mean 0 and standard deviation 1",
+  "t": "Media 0 y desviación estándar 1"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "A z-score counts standard deviations from the mean, and standardising turns every value of a feature into one. Revisit lesson 3, “Normal, spread and fair scales”.",
+  "t": "Una puntuación z cuenta desviaciones estándar desde la media, y estandarizar convierte cada valor de una característica en una. Vuelve a la lección 3, «Normal, dispersión y escalas justas»."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "At a school in Aswan, you scored 45 of 60 in physics (class mean 40, standard deviation 10) and 30 of 40 in chemistry (mean 27, standard deviation 2). Which result stands out more?",
+  "t": "En una escuela de Asuán, sacaste 45 de 60 en física (media de la clase 40, desviación estándar 10) y 30 de 40 en química (media 27, desviación estándar 2). ¿Qué resultado destaca más?"
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "Chemistry: its class was tightly packed",
+  "t": "Química: su clase estaba muy agrupada"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "Physics: 45 marks is more than 30",
+  "t": "Física: 45 puntos es más que 30"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "Neither: both results are 75%",
+  "t": "Ninguno: los dos resultados son 75%"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "Chemistry is (30 − 27) ÷ 2 = 1.5 standard deviations above its mean; physics is only (45 − 40) ÷ 10 = 0.5. Revisit lesson 3, “Normal, spread and fair scales”.",
+  "t": "Química está (30 − 27) ÷ 2 = 1.5 desviaciones estándar por encima de su media; física está solo (45 − 40) ÷ 10 = 0.5. Vuelve a la lección 3, «Normal, dispersión y escalas justas»."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Why do we standardise features before using nearest neighbours? Choose all that apply.",
+  "t": "¿Por qué estandarizamos las características antes de usar vecinos más cercanos? Elige todas las que correspondan."
+ },
+ "lessons.4.steps.6.options.0.text": {
+  "en": "So a big-number feature can’t decide everything",
+  "t": "Para que una característica de números grandes no lo decida todo"
+ },
+ "lessons.4.steps.6.options.1.text": {
+  "en": "So each feature counts in standard deviations",
+  "t": "Para que cada característica cuente en desviaciones estándar"
+ },
+ "lessons.4.steps.6.options.2.text": {
+  "en": "So distances compare like with like",
+  "t": "Para que las distancias comparen lo semejante con lo semejante"
+ },
+ "lessons.4.steps.6.options.3.text": {
+  "en": "So the model needs fewer examples",
+  "t": "Para que el modelo necesite menos ejemplos"
+ },
+ "lessons.4.steps.6.options.4.text": {
+  "en": "To change which texts are spam",
+  "t": "Para cambiar qué textos son spam"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Standardising puts every feature on one scale, so distances are fair; it doesn’t reduce the examples a model needs or change the texts’ labels. Revisit lesson 3, “Normal, spread and fair scales”.",
+  "t": "Estandarizar pone cada característica en una sola escala, así que las distancias son justas; no reduce los ejemplos que necesita un modelo ni cambia las etiquetas de los textos. Vuelve a la lección 3, «Normal, dispersión y escalas justas»."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "Put a fair test of your spam filter in order.",
+  "t": "Pon en orden una prueba justa de tu filtro antispam."
+ },
+ "lessons.4.steps.7.steps.0": {
+  "en": "Seal the test texts before building",
+  "t": "Sella los textos de prueba antes de construir"
+ },
+ "lessons.4.steps.7.steps.1": {
+  "en": "Build the filter",
+  "t": "Construye el filtro"
+ },
+ "lessons.4.steps.7.steps.2": {
+  "en": "Run it once on the sealed texts",
+  "t": "Ejecútalo una vez con los textos sellados"
+ },
+ "lessons.4.steps.7.steps.3": {
+  "en": "Compute the accuracy and its margin",
+  "t": "Calcula la exactitud y su margen"
+ },
+ "lessons.4.steps.7.steps.4": {
+  "en": "Compare with the other model on the same texts",
+  "t": "Compara con el otro modelo en los mismos textos"
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Seal first so the test stays honest, and compare on the same texts so the comparison is fair. Revisit lesson 4, “Is it really better?”.",
+  "t": "Sella primero para que la prueba se quede honesta, y compara en los mismos textos para que la comparación sea justa. Vuelve a la lección 4, «¿De verdad es mejor?»."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "Your school’s weather club in Damietta found that a weather app said 70% rain on 20 days, and it rained on 14 of them. A friend says this proves the app is perfectly calibrated. What do you say?",
+  "t": "El club meteorológico de tu escuela en Damieta encontró que una aplicación del tiempo dijo un 70% de lluvia en 20 días, y llovió en 14 de ellos. Un amigo dice que esto demuestra que la aplicación está perfectamente calibrada. ¿Qué dices?"
+ },
+ "lessons.4.steps.8.options.0.text": {
+  "en": "It fits 70%, but the true rate could be 50% to 90%",
+  "t": "Encaja con el 70%, pero la tasa verdadera podría ser del 50% al 90%"
+ },
+ "lessons.4.steps.8.options.1.text": {
+  "en": "Yes: 14 of 20 is exactly 70%, so it is proven",
+  "t": "Sí: 14 de 20 es exactamente 70%, así que está demostrado"
+ },
+ "lessons.4.steps.8.options.2.text": {
+  "en": "No: it should have rained on all 20 days",
+  "t": "No: debería haber llovido en los 20 días"
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "14 of 20 fits 70%, but 20 days is a small test: 2 × √(0.7 × 0.3 ÷ 20) ≈ 0.2, so the true rate could be anywhere from about 50% to 90%. Revisit lessons 1 and 4, “How sure is it?” and “Is it really better?”.",
+  "t": "14 de 20 encaja con el 70%, pero 20 días es una prueba pequeña: 2 × √(0.7 × 0.3 ÷ 20) ≈ 0.2, así que la tasa verdadera podría estar en cualquier punto entre unos 50% y 90%. Vuelve a las lecciones 1 y 4, «¿Qué tan seguro está?» y «¿De verdad es mejor?»."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "A test of 20 examples is enough to show that a 90% model beats an 85% one.",
+  "t": "Una prueba de 20 ejemplos basta para mostrar que un modelo del 90% supera a uno del 85%."
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "False: with 20 examples the margin is about ±13 points, far bigger than a 5-point gap. Revisit lesson 4, “Is it really better?”.",
+  "t": "Falso: con 20 ejemplos el margen es de unos ±13 puntos, mucho mayor que una diferencia de 5 puntos. Vuelve a la lección 4, «¿De verdad es mejor?»."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Chance and data in AI: review",
+  "t": "Azar y datos en la IA: revisión"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "AI · Level 3 · Unit check",
+  "t": "IA · Nivel 3 · Control de la unidad"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Let’s look back at the whole unit and see what stuck.",
+  "t": "Miremos atrás toda la unidad y veamos qué se quedó."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this unit",
+  "t": "En esta unidad"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "How sure a model is",
+   "Clues and base rates",
+   "Fair scales",
+   "Fair tests"
+  ],
+  "t": [
+   "Qué tan seguro está un modelo",
+   "Pistas y tasas base",
+   "Escalas justas",
+   "Pruebas justas"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Las grandes ideas"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "Softmax shares; counting checks",
+   "Start from the base rate",
+   "Count in standard deviations",
+   "Small tests wobble"
+  ],
+  "t": [
+   "Softmax reparte; contar comprueba",
+   "Empieza por la tasa base",
+   "Cuenta en desviaciones estándar",
+   "Las pruebas pequeñas oscilan"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Revise in pairs",
+  "t": "Repasar en parejas"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Pairs (2 min): Find a partner.",
+   "Quiz (15 min): Answer together.",
+   "Check (8 min): Compare with the answers."
+  ],
+  "t": [
+   "Parejas (2 min): Encuentra un compañero o una compañera.",
+   "Cuestionario (15 min): Respondan juntos.",
+   "Comprobar (8 min): Comparen con las respuestas."
+  ]
+ },
+ "lessons.4.slides.3.details": {
+  "en": [
+   "Pairs (2 min): Work with a partner and share one sheet for your answers.",
+   "Quiz (15 min): Read each question, agree on an answer and say why, with a number in your reason.",
+   "Check (8 min): Compare with the answers and redo the ones you got wrong, using the lesson each answer names."
+  ],
+  "t": [
+   "Parejas (2 min): Trabaja con un compañero o una compañera y compartan una hoja para las respuestas.",
+   "Cuestionario (15 min): Lean cada pregunta, pónganse de acuerdo en una respuesta y digan por qué, con un número en su razón.",
+   "Comprobar (8 min): Comparen con las respuestas y rehagan las que hayan fallado, usando la lección que nombra cada respuesta."
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Which idea will you use first?",
+   "Which percentage in your life would you check?",
+   "Which test would you make bigger?"
+  ],
+  "t": [
+   "¿Qué idea usarás primero?",
+   "¿Qué porcentaje de tu vida comprobarías?",
+   "¿Qué prueba harías más grande?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One claim with a percentage that I will check this week, and how."
+  ],
+  "t": [
+   "Una afirmación con un porcentaje que comprobaré esta semana, y cómo."
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Chance and data in AI: unit check",
+  "t": "Diapositivas para repasar: Azar y datos en la IA: control de la unidad"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Activity sheet: Chance and data in AI: unit check",
+  "t": "Hoja de actividades: Azar y datos en la IA: control de la unidad"
+ }
+}
