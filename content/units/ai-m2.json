@@ -1,0 +1,3387 @@
+{
+  "id": "ai-m2",
+  "track": "ai",
+  "level": 4,
+  "audience": "students",
+  "title": {
+    "en": "Calculus and optimisation for AI",
+    "ar": "التفاضل والتحسين للذكاء الاصطناعي"
+  },
+  "summary": {
+    "en": "Tell a chord from the slope at a point and measure a derivative with a finite difference, then use partial derivatives and the gradient to step downhill on a loss with two weights. Find a neuron’s gradient with the chain rule and check it numerically, and make descent work with a good learning rate, standardised features, mini-batches and momentum, all with short Python programs on your phone. Before this: “Linear algebra for AI” (AI, university).",
+    "ar": "فرّق بين الوتر والميل عند نقطة، وقِس المشتقة بفرق محدود، ثم استعمل المشتقات الجزئية والتدرّج لتنزل على خسارة لها وزنان. وجِد تدرّج خلية عصبية بقاعدة السلسلة وافحصه عدديًّا، وأنجِح النزول بمعدّل تعلّم مناسب وسمات موحّدة المقياس ودفعات صغيرة وزخم، كل ذلك ببرامج Python قصيرة على هاتفك. قبل هذا: «الجبر الخطي للذكاء الاصطناعي» (الذكاء الاصطناعي، الجامعة)."
+  },
+  "lessons": [
+    {
+      "id": "ai-m2-1",
+      "title": {
+        "en": "Derivatives: how fast the loss changes",
+        "ar": "المشتقات: ما سرعة تغيّر الخسارة"
+      },
+      "minutes": 16,
+      "tryTomorrow": {
+        "en": "Note your phone’s battery at two times an hour apart, then at two times a minute apart during a video. Compare the two slopes.",
+        "ar": "سجّل بطارية هاتفك في وقتين بينهما ساعة، ثم في وقتين بينهما دقيقة أثناء فيديو. قارن الميلين."
+      },
+      "materials": {
+        "en": [
+          "Squared paper and a pencil",
+          "A ruler",
+          "The activity sheet",
+          "A phone or tablet with Darsi, for the lab"
+        ],
+        "ar": [
+          "ورق مربعات وقلم رصاص",
+          "مسطرة",
+          "ورقة النشاط",
+          "هاتف أو جهاز لوحي فيه «درسي»، للمختبر"
+        ]
+      },
+      "steps": [
+        {
+          "type": "video",
+          "id": "video",
+          "prompt": {
+            "en": "Watch",
+            "ar": "شاهد"
+          },
+          "title": {
+            "en": "Derivatives: how fast the loss changes",
+            "ar": "المشتقات: ما سرعة تغيّر الخسارة"
+          },
+          "src": null,
+          "duration": 201,
+          "sizeMB": 1.1,
+          "chapters": [
+            {
+              "at": 0,
+              "atBy": {
+                "en": 0,
+                "ar": 0,
+                "fr": 0,
+                "es": 0,
+                "de": 0,
+                "pt": 0
+              },
+              "label": {
+                "en": "Which way is downhill?",
+                "ar": "أين اتجاه النزول؟"
+              }
+            },
+            {
+              "at": 31.7,
+              "atBy": {
+                "en": 31.7,
+                "ar": 29.7,
+                "fr": 32.7,
+                "es": 33.8,
+                "de": 33.4,
+                "pt": 31.8
+              },
+              "label": {
+                "en": "Rise over run",
+                "ar": "الارتفاع على المسافة"
+              }
+            },
+            {
+              "at": 47.9,
+              "atBy": {
+                "en": 47.9,
+                "ar": 45,
+                "fr": 48.4,
+                "es": 49.5,
+                "de": 49.9,
+                "pt": 47
+              },
+              "label": {
+                "en": "Shrinking the chord",
+                "ar": "تقصير الوتر"
+              }
+            },
+            {
+              "at": 68,
+              "atBy": {
+                "en": 68,
+                "ar": 65.1,
+                "fr": 69.7,
+                "es": 73,
+                "de": 70.2,
+                "pt": 68.1
+              },
+              "label": {
+                "en": "The slope as a formula",
+                "ar": "الميل قانونًا"
+              }
+            },
+            {
+              "at": 155.3,
+              "atBy": {
+                "en": 155.3,
+                "ar": 146.2,
+                "fr": 156.7,
+                "es": 163.8,
+                "de": 156.8,
+                "pt": 158
+              },
+              "label": {
+                "en": "Remember and try it",
+                "ar": "تذكّر وجرّب"
+              }
+            }
+          ],
+          "checkpoint": {
+            "at": 122.51,
+            "question": {
+              "type": "choice",
+              "id": "cp",
+              "prompt": {
+                "en": "Between w = 0 and w = 0.1 the loss falls from 10.5 to 9.525. What is the slope of that short chord?",
+                "ar": "بين ⁦w = 0⁩ و⁦w = 0.1⁩ تنخفض الخسارة من ١٠٫٥ إلى ٩٫٥٢٥. ما ميل هذا الوتر القصير؟"
+              },
+              "options": [
+                {
+                  "id": "a",
+                  "text": {
+                    "en": "−9.75",
+                    "ar": "⁦−٩٫٧٥⁩"
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": {
+                    "en": "−0.975",
+                    "ar": "⁦−٠٫٩٧٥⁩"
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": {
+                    "en": "−5, the same as from 0 to 2",
+                    "ar": "⁦−٥⁩، مثل الميل من ٠ إلى ٢"
+                  }
+                }
+              ],
+              "answer": "a",
+              "explain": {
+                "en": "The rise is 9.525 − 10.5 = −0.975 over a run of 0.1, so the slope is −9.75. It is much closer to the slope at w = 0, −10, than the long chord’s −5.",
+                "ar": "الارتفاع ٩٫٥٢٥ − ١٠٫٥ = −٠٫٩٧٥ على مسافة ٠٫١، فالميل −٩٫٧٥. وهو أقرب كثيرًا إلى الميل عند ⁦w = 0⁩، أي −١٠، من ميل الوتر الطويل −٥."
+              }
+            },
+            "atBy": {
+              "en": 122.51,
+              "ar": 116.02,
+              "fr": 123.83,
+              "es": 129.04,
+              "de": 124.57,
+              "pt": 123.45
+            }
+          },
+          "transcript": {
+            "en": "A model’s weight sits at w = 0, where the loss is 10.5. Nour sees the loss is 0.5 at w = 2, so she says the slope is minus 5. Is that the slope right here? Today: measure how fast a loss is changing at one point, and use it to step downhill. We will shrink a chord, read the formula, and take one step. A chord is an average; the derivative is here and now. From w = 0 to w = 2, the loss falls by 10 over a run of 2. That straight line, a chord, has slope minus 5. It is an average over the whole stretch, not the slope at the start. Shrink the run. From 0 to 0.1 the chord’s slope is minus 9.75, and from 0 to 0.01 it is minus 9.975. The chords settle on minus 10: the slope of the tangent, the derivative at w = 0. For this bowl, the rules from school give the derivative 5w minus 10. It is minus 10 at w = 0, minus 5 at w = 1, and 0 at the bottom, w = 2. The sign says which way is downhill; the size says how steep. A computer can measure the slope without the formula. Work out the loss just either side of w, and divide the rise by the run, with h = 0.001. At w = 0 it gives minus 10, just like the formula. Quick check! Between w = 0 and w = 0.1 the loss falls from 10.5 to 9.525. What is the slope of that short chord? Minus 9.75. The rise is minus 0.975 over a run of 0.1. That is much closer to minus 10 than the long chord’s minus 5. Now take a step: new w equals w minus the rate times the slope. With rate 0.1 at w = 0, that is 0 minus 0.1 times minus 10, which is 1. The loss falls from 10.5 to 3. Rise over run between two points is a chord, an average. Shrink the run, and the chords settle on the derivative, the slope right here. Step against it to go downhill. Remember: a chord is an average; the derivative is here and now. Tomorrow, note your phone’s battery at two times an hour apart. Then note it at two times a minute apart, during a video. Compare the two slopes: which one tells you how fast it is draining right now?",
+            "ar": "وزن النموذج واقف عند w تساوي صفر، والخسارة هناك 10٫5. نور شافت إن الخسارة 0٫5 عند w تساوي 2، فقالت إن الميل سالب 5. هو ده الميل هنا بالظبط؟ النهارده: هتقيس الخسارة بتتغيّر بسرعة قد إيه عند نقطة واحدة، وتستخدم ده عشان تنزل. هنقصّر وتر، ونقرا القانون، وناخد خطوة. الوتر متوسط، والمشتقة هنا ودلوقتي. من w تساوي صفر لحد 2، الخسارة بتنزل 10 على مسافة 2. الخط المستقيم ده اسمه وتر، وميله سالب 5. ده متوسط على المسافة كلها، مش الميل عند البداية. قصّر المسافة. من صفر لـ0٫1 ميل الوتر سالب 9٫75، ومن صفر لـ0٫01 سالب 9٫975. الأوتار بتستقر عند سالب 10: ده ميل المماس، يعني المشتقة عند w تساوي صفر. للوعاء ده، قواعد المدرسة بتدّينا المشتقة 5w ناقص 10. هي سالب 10 عند صفر، وسالب 5 عند 1، وصفر عند القاع، عند 2. الإشارة بتقول النزول منين، والحجم بيقول الانحدار قد إيه. الكمبيوتر يقدر يقيس الميل من غير القانون. احسب الخسارة على جنبين w على طول، واقسم الارتفاع على المسافة، و h تساوي 0٫001. عند صفر بيطلع سالب 10، زي القانون بالظبط. سؤال سريع! بين w تساوي صفر و0٫1 الخسارة بتنزل من 10٫5 لـ9٫525. ميل الوتر القصير ده كام؟ سالب 9٫75. الارتفاع سالب 0٫975 على مسافة 0٫1. وده أقرب بكتير لسالب 10 من سالب 5 بتاع الوتر الطويل. دلوقتي خُد خطوة: w الجديدة تساوي w ناقص المعدّل في الميل. بمعدّل 0٫1 عند صفر، يبقى صفر ناقص 0٫1 في سالب 10، يعني 1. والخسارة بتنزل من 10٫5 لـ3. الارتفاع على المسافة بين نقطتين ده وتر، يعني متوسط. قصّر المسافة، والأوتار هتستقر على المشتقة، الميل هنا بالظبط. اخطي عكسه عشان تنزل. افتكر: الوتر متوسط، والمشتقة هنا ودلوقتي. بكرة، سجّل بطارية موبايلك في وقتين بينهم ساعة. وبعدين سجّلها في وقتين بينهم دقيقة، وإنت بتتفرج على فيديو. قارن الميلين: مين فيهم بيقولك هي بتخلص بسرعة قد إيه دلوقتي؟",
+            "fr": "Le poids d’un modèle est à w = 0, où la perte vaut 10,5. Nour voit que la perte vaut 0,5 à w = 2, alors elle dit que la pente est moins 5. Est-ce la pente juste ici ? Aujourd’hui : mesurer à quelle vitesse une perte change en un point, et s’en servir pour descendre. Nous allons raccourcir une corde, lire la formule et faire un pas. Une corde est une moyenne ; la dérivée, c’est ici et maintenant. De w = 0 à w = 2, la perte baisse de 10 sur un écart de 2. Cette droite, une corde, a une pente de moins 5. C’est une moyenne sur tout l’intervalle, pas la pente au départ. Raccourcissez l’écart. De 0 à 0,1, la pente de la corde vaut moins 9,75, et de 0 à 0,01 elle vaut moins 9,975. Les cordes se stabilisent à moins 10 : la pente de la tangente, la dérivée en w = 0. Pour cette cuvette, les règles du lycée donnent la dérivée 5w moins 10. Elle vaut moins 10 en w = 0, moins 5 en w = 1, et 0 au fond, en w = 2. Le signe indique où est la descente ; la taille, à quel point elle est raide. Un ordinateur peut mesurer la pente sans la formule. Calculez la perte juste de part et d’autre de w, et divisez la variation par l’écart, avec h = 0,001. En w = 0, on obtient moins 10, comme la formule. Petite question ! Entre w = 0 et w = 0,1, la perte baisse de 10,5 à 9,525. Quelle est la pente de cette petite corde ? Moins 9,75. La variation est de moins 0,975 sur un écart de 0,1. C’est bien plus proche de moins 10 que le moins 5 de la longue corde. Faites maintenant un pas : le nouveau w vaut w moins le taux fois la pente. Avec un taux de 0,1 en w = 0, cela fait 0 moins 0,1 fois moins 10, soit 1. La perte passe de 10,5 à 3. La variation sur l’écart entre deux points est une corde, une moyenne. Raccourcissez l’écart, et les cordes se stabilisent sur la dérivée, la pente juste ici. Avancez à l’opposé pour descendre. À retenir : une corde est une moyenne ; la dérivée, c’est ici et maintenant. Demain, notez la batterie de votre téléphone à deux moments séparés d’une heure. Puis notez-la à deux moments séparés d’une minute, pendant une vidéo. Comparez les deux pentes : laquelle vous dit à quelle vitesse elle se vide en ce moment ?",
+            "es": "El peso de un modelo está en w = 0, donde la pérdida es 10,5. Nour ve que la pérdida es 0,5 en w = 2, así que dice que la pendiente es menos 5. ¿Es esa la pendiente justo aquí? Hoy: medir qué tan rápido cambia una pérdida en un punto, y usarlo para bajar. Vamos a acortar una cuerda, leer la fórmula y dar un paso. Una cuerda es un promedio; la derivada es aquí y ahora. De w = 0 a w = 2, la pérdida baja 10 en un recorrido de 2. Esa recta, una cuerda, tiene pendiente menos 5. Es un promedio sobre todo el tramo, no la pendiente al inicio. Acorta el recorrido. De 0 a 0,1 la pendiente de la cuerda es menos 9,75, y de 0 a 0,01 es menos 9,975. Las cuerdas se asientan en menos 10: la pendiente de la tangente, la derivada en w = 0. Para este cuenco, las reglas del colegio dan la derivada 5w menos 10. Vale menos 10 en w = 0, menos 5 en w = 1, y 0 en el fondo, en w = 2. El signo dice hacia dónde se baja; el tamaño, qué tan empinado es. Una computadora puede medir la pendiente sin la fórmula. Calcula la pérdida justo a cada lado de w y divide la subida entre el recorrido, con h = 0,001. En w = 0 da menos 10, igual que la fórmula. ¡Pregunta rápida! Entre w = 0 y w = 0,1 la pérdida baja de 10,5 a 9,525. ¿Cuál es la pendiente de esa cuerda corta? Menos 9,75. La subida es menos 0,975 en un recorrido de 0,1. Eso está mucho más cerca de menos 10 que el menos 5 de la cuerda larga. Ahora da un paso: el nuevo w es w menos la tasa por la pendiente. Con tasa 0,1 en w = 0, eso es 0 menos 0,1 por menos 10, que es 1. La pérdida baja de 10,5 a 3. La subida sobre el recorrido entre dos puntos es una cuerda, un promedio. Acorta el recorrido y las cuerdas se asientan en la derivada, la pendiente justo aquí. Avanza en sentido contrario para bajar. Recuerda: una cuerda es un promedio; la derivada es aquí y ahora. Mañana, anota la batería de tu teléfono en dos momentos separados por una hora. Luego anótala en dos momentos separados por un minuto, durante un video. Compara las dos pendientes: ¿cuál te dice qué tan rápido se descarga ahora mismo?",
+            "de": "Das Gewicht eines Modells steht bei w = 0, wo der Verlust 10,5 beträgt. Nour sieht, dass der Verlust bei w = 2 nur 0,5 ist, also sagt sie, die Steigung sei minus 5. Ist das die Steigung genau hier? Heute: messen, wie schnell sich ein Verlust an einer Stelle ändert, und damit bergab gehen. Wir verkürzen eine Sehne, lesen die Formel und machen einen Schritt. Eine Sehne ist ein Durchschnitt; die Ableitung gilt hier und jetzt. Von w = 0 bis w = 2 fällt der Verlust um 10 auf einer Strecke von 2. Diese Gerade, eine Sehne, hat die Steigung minus 5. Das ist ein Durchschnitt über die ganze Strecke, nicht die Steigung am Anfang. Verkürze die Strecke. Von 0 bis 0,1 ist die Sehnensteigung minus 9,75, und von 0 bis 0,01 minus 9,975. Die Sehnen pendeln sich bei minus 10 ein: die Steigung der Tangente, die Ableitung bei w = 0. Für diese Schale liefern die Schulregeln die Ableitung 5w minus 10. Sie ist minus 10 bei w = 0, minus 5 bei w = 1 und 0 am Boden, bei w = 2. Das Vorzeichen sagt, wo es bergab geht; die Größe, wie steil. Ein Computer kann die Steigung ohne Formel messen. Berechne den Verlust knapp links und rechts von w und teile den Anstieg durch die Strecke, mit h = 0,001. Bei w = 0 ergibt das minus 10, genau wie die Formel. Kurze Frage! Zwischen w = 0 und w = 0,1 fällt der Verlust von 10,5 auf 9,525. Welche Steigung hat diese kurze Sehne? Minus 9,75. Der Anstieg ist minus 0,975 auf einer Strecke von 0,1. Das liegt viel näher an minus 10 als die minus 5 der langen Sehne. Jetzt ein Schritt: Das neue w ist w minus Rate mal Steigung. Mit Rate 0,1 bei w = 0 ist das 0 minus 0,1 mal minus 10, also 1. Der Verlust fällt von 10,5 auf 3. Anstieg durch Strecke zwischen zwei Punkten ist eine Sehne, ein Durchschnitt. Verkürze die Strecke, und die Sehnen pendeln sich auf die Ableitung ein, die Steigung genau hier. Geh gegen sie, um bergab zu kommen. Merke: Eine Sehne ist ein Durchschnitt; die Ableitung gilt hier und jetzt. Notiere morgen den Akku deines Handys zu zwei Zeitpunkten mit einer Stunde Abstand. Dann notiere ihn zu zwei Zeitpunkten mit einer Minute Abstand, während eines Videos. Vergleiche die beiden Steigungen: Welche sagt dir, wie schnell er gerade leer wird?",
+            "pt": "O peso de um modelo está em w = 0, onde a perda é 10,5. Nour vê que a perda é 0,5 em w = 2, então diz que a inclinação é menos 5. Essa é a inclinação bem aqui? Hoje: medir com que rapidez uma perda muda num ponto, e usar isso para descer. Vamos encurtar uma corda, ler a fórmula e dar um passo. Uma corda é uma média; a derivada é aqui e agora. De w = 0 a w = 2, a perda cai 10 numa distância de 2. Essa reta, uma corda, tem inclinação menos 5. É uma média sobre todo o trecho, não a inclinação no começo. Encurte a distância. De 0 a 0,1 a inclinação da corda é menos 9,75, e de 0 a 0,01 é menos 9,975. As cordas se acomodam em menos 10: a inclinação da tangente, a derivada em w = 0. Para esta tigela, as regras da escola dão a derivada 5w menos 10. Ela vale menos 10 em w = 0, menos 5 em w = 1, e 0 no fundo, em w = 2. O sinal diz para que lado é a descida; o tamanho, quão íngreme é. Um computador pode medir a inclinação sem a fórmula. Calcule a perda logo de cada lado de w e divida a variação pela distância, com h = 0,001. Em w = 0 dá menos 10, igual à fórmula. Pergunta rápida! Entre w = 0 e w = 0,1 a perda cai de 10,5 para 9,525. Qual é a inclinação dessa corda curta? Menos 9,75. A variação é menos 0,975 numa distância de 0,1. Isso está muito mais perto de menos 10 do que o menos 5 da corda longa. Agora dê um passo: o novo w é w menos a taxa vezes a inclinação. Com taxa 0,1 em w = 0, isso é 0 menos 0,1 vezes menos 10, que dá 1. A perda cai de 10,5 para 3. A variação sobre a distância entre dois pontos é uma corda, uma média. Encurte a distância, e as cordas se acomodam na derivada, a inclinação bem aqui. Ande no sentido contrário para descer. Lembre: uma corda é uma média; a derivada é aqui e agora. Amanhã, anote a bateria do seu celular em dois momentos com uma hora de diferença. Depois anote em dois momentos com um minuto de diferença, durante um vídeo. Compare as duas inclinações: qual diz com que rapidez ela está descarregando agora?"
+          },
+          "sources": {
+            "en": "/media/ai-m2-1/video-en.mp4",
+            "ar": "/media/ai-m2-1/video-ar.mp4",
+            "fr": "/media/ai-m2-1/video-fr.mp4",
+            "es": "/media/ai-m2-1/video-es.mp4",
+            "de": "/media/ai-m2-1/video-de.mp4",
+            "pt": "/media/ai-m2-1/video-pt.mp4"
+          },
+          "captions": {
+            "en": "/media/ai-m2-1/captions-en.vtt",
+            "ar": "/media/ai-m2-1/captions-ar.vtt",
+            "fr": "/media/ai-m2-1/captions-fr.vtt",
+            "es": "/media/ai-m2-1/captions-es.vtt",
+            "de": "/media/ai-m2-1/captions-de.vtt",
+            "pt": "/media/ai-m2-1/captions-pt.vtt"
+          },
+          "light": {
+            "files": {
+              "audio/ar-EG.m4a": "/media/ai-m2-1/light/audio/ar-EG.m4a",
+              "audio/ar-EG.opus": "/media/ai-m2-1/light/audio/ar-EG.opus",
+              "audio/de.m4a": "/media/ai-m2-1/light/audio/de.m4a",
+              "audio/de.opus": "/media/ai-m2-1/light/audio/de.opus",
+              "audio/en.m4a": "/media/ai-m2-1/light/audio/en.m4a",
+              "audio/en.opus": "/media/ai-m2-1/light/audio/en.opus",
+              "audio/es.m4a": "/media/ai-m2-1/light/audio/es.m4a",
+              "audio/es.opus": "/media/ai-m2-1/light/audio/es.opus",
+              "audio/fr.m4a": "/media/ai-m2-1/light/audio/fr.m4a",
+              "audio/fr.opus": "/media/ai-m2-1/light/audio/fr.opus",
+              "audio/pt-BR.m4a": "/media/ai-m2-1/light/audio/pt-BR.m4a",
+              "audio/pt-BR.opus": "/media/ai-m2-1/light/audio/pt-BR.opus",
+              "manifest.json": "/media/ai-m2-1/light/manifest.json",
+              "scenes.json": "/media/ai-m2-1/light/scenes.json",
+              "timing/ar-EG.json": "/media/ai-m2-1/light/timing/ar-EG.json",
+              "timing/de.json": "/media/ai-m2-1/light/timing/de.json",
+              "timing/en.json": "/media/ai-m2-1/light/timing/en.json",
+              "timing/es.json": "/media/ai-m2-1/light/timing/es.json",
+              "timing/fr.json": "/media/ai-m2-1/light/timing/fr.json",
+              "timing/pt-BR.json": "/media/ai-m2-1/light/timing/pt-BR.json"
+            },
+            "langs": {
+              "en": "en",
+              "ar": "ar-EG",
+              "fr": "fr",
+              "es": "es",
+              "de": "de",
+              "pt": "pt-BR"
+            },
+            "sizeKB": {
+              "en": 445,
+              "ar": 422,
+              "fr": 448,
+              "es": 468,
+              "de": 456,
+              "pt": 456
+            }
+          }
+        },
+        {
+          "type": "read",
+          "id": "read",
+          "prompt": {
+            "en": "Read",
+            "ar": "اقرأ"
+          },
+          "title": {
+            "en": "A chord is an average; the derivative is the slope at one point",
+            "ar": "الوتر متوسط، والمشتقة ميل عند نقطة واحدة"
+          },
+          "body": {
+            "en": "A model learns by changing its weights to make its loss smaller. Take one weight w and the loss bowl L(w) = 2.5w² − 10w + 10.5. At w = 0 the loss is 10.5; at w = 2 it is 0.5, the bottom. To move downhill, the model needs one number at the point where it stands: how fast the loss changes when w changes a little. That number is the derivative, the slope of the loss at that point.\n\nRise over run between two points gives the slope of the straight line, the chord, that joins them. From w = 0 to w = 2 the loss falls by 10 over a run of 2, so the chord’s slope is −5. That is an average over the whole stretch, not the slope at w = 0. Shrink the run: from 0 to 0.1 the chord’s slope is −9.75, and from 0 to 0.01 it is −9.975. The chords settle on −10. The line with that slope, touching the curve at w = 0, is the tangent, and −10 is the derivative there.\n\nThe derivative is also a function. For this bowl the rules from school give L′(w) = 5w − 10: the derivative of 2.5w² is 5w, of −10w is −10, and a constant adds nothing. So the slope is −10 at w = 0, −5 at w = 1, −2.5 at w = 1.5 and 0 at the bottom, w = 2. The sign says which way is downhill; the size says how steep it is.\n\nA computer can measure a slope without the formula, by a finite difference: work out the loss just either side of w and divide the rise by the run, (L(w + h) − L(w − h)) ÷ 2h, with a small h such as 0.001. Shrink h and check that the answer settles. Too big an h measures a chord; too tiny an h loses digits to rounding.\n\nGradient descent uses the slope to take a step: new w = w − rate × slope. With rate 0.1 at w = 0, the step is 0 − 0.1 × (−10) = 1, and the loss falls from 10.5 to 3. A negative slope moves w up; a positive one moves it down.",
+            "ar": "يتعلّم النموذج بتغيير أوزانه حتى تصغر خسارته. خذ وزنًا واحدًا ⁦w⁩ ووعاء الخسارة ⁦L(w) = 2.5w² − 10w + 10.5⁩. عند ⁦w = 0⁩ تكون الخسارة ١٠٫٥، وعند ⁦w = 2⁩ تكون ٠٫٥، وهي القاع. ولكي ينزل النموذج يحتاج إلى رقم واحد عند النقطة التي يقف عندها: ما سرعة تغيّر الخسارة حين يتغيّر ⁦w⁩ قليلًا. هذا الرقم هو المشتقة، أي ميل الخسارة عند تلك النقطة.\n\nيعطي الارتفاع على المسافة بين نقطتين ميلَ الخط المستقيم الذي يصل بينهما، أي الوتر. من ⁦w = 0⁩ إلى ⁦w = 2⁩ تنخفض الخسارة ١٠ على مسافة ٢، فميل الوتر −٥. هذا متوسط على المقطع كله، وليس الميل عند ⁦w = 0⁩. صغّر المسافة: من ٠ إلى ٠٫١ يكون ميل الوتر −٩٫٧٥، ومن ٠ إلى ٠٫٠١ يكون −٩٫٩٧٥. تستقر الأوتار عند −١٠. والخط الذي له هذا الميل ويمسّ المنحنى عند ⁦w = 0⁩ هو المماس، و−١٠ هي المشتقة هناك.\n\nوالمشتقة دالة أيضًا. لهذا الوعاء تعطي قواعد المدرسة ⁦L′(w) = 5w − 10⁩: مشتقة ⁦2.5w²⁩ هي ⁦5w⁩، ومشتقة ⁦−10w⁩ هي −١٠، والثابت لا يضيف شيئًا. فالميل −١٠ عند ⁦w = 0⁩، و−٥ عند ⁦w = 1⁩، و−٢٫٥ عند ⁦w = 1.5⁩، و٠ عند القاع ⁦w = 2⁩. الإشارة تقول أين اتجاه النزول، والمقدار يقول ما مدى الانحدار.\n\nويستطيع الحاسوب أن يقيس الميل دون القانون، بالفرق المحدود: احسب الخسارة على جانبَي ⁦w⁩ مباشرة واقسم الارتفاع على المسافة، ⁦(L(w + h) − L(w − h)) ÷ 2h⁩، مع ⁦h⁩ صغير مثل ٠٫٠٠١. صغّر ⁦h⁩ وتحقّق من أن الجواب يستقر. فالـ⁦h⁩ الكبير جدًا يقيس وترًا، والصغير جدًا يضيّع أرقامًا في التقريب.\n\nويستعمل الانحدار التدريجي الميل ليخطو خطوة: ⁦new w = w − rate × slope⁩. بمعدّل ٠٫١ عند ⁦w = 0⁩ تكون الخطوة ⁦0 − 0.1 × (−10) = 1⁩، وتنخفض الخسارة من ١٠٫٥ إلى ٣. الميل السالب يرفع ⁦w⁩، والموجب يخفضه."
+          },
+          "keyTerms": [
+            {
+              "term": {
+                "en": "Loss",
+                "ar": "الخسارة"
+              },
+              "def": {
+                "en": "One number that says how wrong a model is; training makes it smaller.",
+                "ar": "رقم واحد يقول ما مدى خطأ النموذج، والتدريب يصغّره."
+              }
+            },
+            {
+              "term": {
+                "en": "Derivative",
+                "ar": "المشتقة"
+              },
+              "def": {
+                "en": "The slope of a function at one point: how fast it changes there when its input changes a little.",
+                "ar": "ميل الدالة عند نقطة واحدة: ما سرعة تغيّرها هناك حين يتغيّر مُدخلها قليلًا."
+              }
+            },
+            {
+              "term": {
+                "en": "Tangent",
+                "ar": "المماس"
+              },
+              "def": {
+                "en": "The straight line that touches a curve at one point with the curve’s slope there.",
+                "ar": "الخط المستقيم الذي يمسّ المنحنى عند نقطة واحدة وله ميل المنحنى هناك."
+              }
+            },
+            {
+              "term": {
+                "en": "Finite difference",
+                "ar": "الفرق المحدود"
+              },
+              "def": {
+                "en": "A measured slope: the change in the function over a small step, divided by the step.",
+                "ar": "ميل مَقيس: تغيّر الدالة على خطوة صغيرة مقسومًا على الخطوة."
+              }
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "id": "p1",
+          "prompt": {
+            "en": "Nour divides the loss’s fall from w = 0 to w = 2 by the run, 2, and gets −5. What has she measured?",
+            "ar": "تقسم نور انخفاض الخسارة من ⁦w = 0⁩ إلى ⁦w = 2⁩ على المسافة ٢، فتحصل على −٥. ماذا قاست؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The average slope over the stretch from 0 to 2",
+                "ar": "متوسط الميل على المقطع من ٠ إلى ٢"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The slope of the loss at w = 0",
+                "ar": "ميل الخسارة عند ⁦w = 0⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The slope of the loss at w = 2",
+                "ar": "ميل الخسارة عند ⁦w = 2⁩"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "Rise over run between two points is a chord’s slope, an average over the stretch. The slope at w = 0 is −10, and at w = 2 it is 0; the average, −5, is neither.",
+            "ar": "الارتفاع على المسافة بين نقطتين هو ميل وتر، أي متوسط على المقطع. الميل عند ⁦w = 0⁩ هو −١٠، وعند ⁦w = 2⁩ هو ٠، والمتوسط −٥ ليس أيًّا منهما."
+          }
+        },
+        {
+          "type": "fill",
+          "id": "p2",
+          "prompt": {
+            "en": "Use the bowl L(w) = 2.5w² − 10w + 10.5 and its slope 5w − 10.",
+            "ar": "استعمل الوعاء ⁦L(w) = 2.5w² − 10w + 10.5⁩ وميله ⁦5w − 10⁩."
+          },
+          "sentence": {
+            "en": [
+              "At w = 1.5 the slope is ",
+              {
+                "blank": 0
+              },
+              ", so one step with rate 0.1 moves w to ",
+              {
+                "blank": 1
+              },
+              "."
+            ],
+            "ar": [
+              "عند ⁦w = 1.5⁩ يكون الميل ",
+              {
+                "blank": 0
+              },
+              "، فتنقل خطوة واحدة بمعدّل ٠٫١ الوزن ⁦w⁩ إلى ",
+              {
+                "blank": 1
+              },
+              "."
+            ]
+          },
+          "bank": {
+            "en": [
+              "−2.5",
+              "1.75",
+              "2.5",
+              "1.25"
+            ],
+            "ar": [
+              "−٢٫٥",
+              "١٫٧٥",
+              "٢٫٥",
+              "١٫٢٥"
+            ]
+          },
+          "answers": {
+            "en": [
+              "−2.5",
+              "1.75"
+            ],
+            "ar": [
+              "−٢٫٥",
+              "١٫٧٥"
+            ]
+          },
+          "explain": {
+            "en": "5 × 1.5 − 10 = −2.5. The step is 1.5 − 0.1 × (−2.5) = 1.5 + 0.25 = 1.75: a negative slope moves w up, towards the bottom at 2.",
+            "ar": "٥ × ١٫٥ − ١٠ = −٢٫٥. والخطوة ١٫٥ − ٠٫١ × (−٢٫٥) = ١٫٥ + ٠٫٢٥ = ١٫٧٥: الميل السالب يرفع ⁦w⁩ نحو القاع عند ٢."
+          }
+        },
+        {
+          "type": "code",
+          "id": "p3",
+          "lang": "python",
+          "prompt": {
+            "en": "Finish slope(w) as a finite difference from w − h to w + h, print the measured slope beside the formula 5w − 10 at w = 0, 1 and 1.5, then take two steps from w = 0 with rate 0.1.",
+            "ar": "أكمل ⁦slope(w)⁩ فرقًا محدودًا من ⁦w − h⁩ إلى ⁦w + h⁩، واطبع الميل المقيس بجانب القانون ⁦5w − 10⁩ عند ⁦w = 0⁩ و١ و١٫٥، ثم خُذ خطوتين من ⁦w = 0⁩ بمعدّل ٠٫١."
+          },
+          "starter": "def loss(w):\n    return 2.5 * w * w - 10 * w + 10.5\n\ndef slope(w, h=0.001):\n    return 0  # rise from w - h to w + h, over 2h\n\nfor w in [0, 1, 1.5]:\n    s = slope(w)\n    print(f\"w {w}: {s:.2f} vs {5 * w - 10:.2f}\")\n",
+          "solution": "def loss(w):\n    return 2.5 * w * w - 10 * w + 10.5\n\ndef slope(w, h=0.001):\n    rise = loss(w + h) - loss(w - h)\n    return rise / (2 * h)\n\nfor w in [0, 1, 1.5]:\n    s = slope(w)\n    print(f\"w {w}: {s:.2f} vs {5 * w - 10:.2f}\")\nw = 0\nfor i in range(2):\n    w = w - 0.1 * slope(w)\n    print(f\"step {i + 1}: w {w:.2f}\")\n",
+          "tests": [
+            {
+              "output": "w 0: -10.00 vs -10.00\nw 1: -5.00 vs -5.00\nw 1.5: -2.50 vs -2.50\nstep 1: w 1.00\nstep 2: w 1.50",
+              "hint": {
+                "en": "Three slope lines, then two step lines: w 1.00, then w 1.50.",
+                "ar": "ثلاثة أسطر للميل، ثم سطران للخطوات: ⁦w 1.00⁩ ثم ⁦w 1.50⁩."
+              }
+            }
+          ],
+          "hints": [
+            {
+              "en": "slope is (loss(w + h) - loss(w - h)) / (2 * h).",
+              "ar": "الميل هو ⁦(loss(w + h) - loss(w - h)) / (2 * h)⁩."
+            },
+            {
+              "en": "After the first loop, set w = 0 and repeat twice: w = w - 0.1 * slope(w), then print it with :.2f.",
+              "ar": "بعد الحلقة الأولى ضع ⁦w = 0⁩ وكرّر مرتين: ⁦w = w - 0.1 * slope(w)⁩، ثم اطبعه بـ⁦:.2f⁩."
+            }
+          ],
+          "explain": {
+            "en": "The measured slope matches 5w − 10 at every point, so you can trust a finite difference when there is no formula. The steps go 0 → 1 → 1.5, as in the lab.",
+            "ar": "الميل المقيس يطابق ⁦5w − 10⁩ عند كل نقطة، فيمكنك أن تثق بالفرق المحدود حين لا يوجد قانون. والخطوات تسير ٠ ← ١ ← ١٫٥، كما في المختبر."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "p4",
+          "prompt": {
+            "en": "The loss is 3 at w = 1 and also 3 at w = 3, so the slope of the loss at w = 1 is 0.",
+            "ar": "الخسارة ٣ عند ⁦w = 1⁩ و٣ أيضًا عند ⁦w = 3⁩، إذن ميل الخسارة عند ⁦w = 1⁩ يساوي ٠."
+          },
+          "answer": false,
+          "explain": {
+            "en": "The flat chord from 1 to 3 has slope 0, but it jumps over the bottom at w = 2. At w = 1 the slope is 5 × 1 − 10 = −5: the loss is still falling there.",
+            "ar": "الوتر الأفقي من ١ إلى ٣ ميله ٠، لكنه يقفز فوق القاع عند ⁦w = 2⁩. أما عند ⁦w = 1⁩ فالميل ٥ × ١ − ١٠ = −٥: الخسارة ما زالت تنخفض هناك."
+          }
+        },
+        {
+          "type": "lab",
+          "id": "lab",
+          "prompt": {
+            "en": "Try it: with the learning rate on Good (0.1), tick Show the formula and compare the measured slope with 5w − 10 at w = 0 (both −10). Press One step four times: w goes 1, 1.5, 1.75, 1.875 while the slope shrinks towards 0 (−5, −2.5, −1.25 …). Then choose One step (0.2), which starts again at w = 0, and press One step once: w lands on the bottom, 2, where the slope is 0.",
+            "ar": "جرّب: مع معدّل التعلّم على «جيد (0.1)»، فعّل «أظهر القانون» وقارن الميل المقيس بـ⁦5w − 10⁩ عند ⁦w = 0⁩ (كلاهما −١٠). اضغط «خطوة واحدة» أربع مرات: يصير ⁦w⁩ ١ ثم ١٫٥ ثم ١٫٧٥ ثم ١٫٨٧٥، بينما يصغر الميل نحو ٠ (−٥ ثم −٢٫٥ ثم −١٫٢٥ …). ثم اختر «خطوة واحدة (0.2)»، فيبدأ من جديد عند ⁦w = 0⁩، واضغط «خطوة واحدة» مرة: ينزل ⁦w⁩ إلى القاع ٢، حيث الميل ٠."
+          },
+          "tool": "slope"
+        },
+        {
+          "type": "choice",
+          "id": "p5",
+          "prompt": {
+            "en": "Your faculty’s timetabling app in Alexandria tunes one setting w to cut clashes. It has no formula for its loss; it can only compute the loss for a given w. Mr Joseph, your TA, proposes measuring the slope at w = 3 as L(4) − L(3). What do you do?",
+            "ar": "يضبط تطبيق الجداول في كليتك بالإسكندرية إعدادًا واحدًا ⁦w⁩ ليقلّل التعارضات. ليس لخسارته قانون، ويستطيع فقط حساب الخسارة لقيمة معيّنة من ⁦w⁩. يقترح أ. جوزيف، المعيد، قياس الميل عند ⁦w = 3⁩ بـ⁦L(4) − L(3)⁩. ماذا تفعل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Use a small step on both sides, (L(3 + h) − L(3 − h)) ÷ 2h, and check the answer settles as h shrinks",
+                "ar": "تستعمل خطوة صغيرة على الجانبين، ⁦(L(3 + h) − L(3 − h)) ÷ 2h⁩، وتتحقّق من أن الجواب يستقر كلما صغر ⁦h⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Keep his chord: a run of 1 is a whole unit, so it is exact",
+                "ar": "تُبقي وتره: المسافة ١ وحدة كاملة، فهو دقيق"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Give up: without a formula there is no derivative",
+                "ar": "تستسلم: لا مشتقة دون قانون"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "A run of 1 measures a chord, an average that can hide a bend, as the flat chord from 1 to 3 did. A small two-sided step measures the slope at 3, and shrinking h shows when it has settled. Don’t make h absurdly tiny: rounding then eats the digits.",
+            "ar": "المسافة ١ تقيس وترًا، أي متوسطًا قد يخفي انحناءً، كما فعل الوتر الأفقي من ١ إلى ٣. أما الخطوة الصغيرة على الجانبين فتقيس الميل عند ٣، وتقصير ⁦h⁩ يبيّن متى استقر. ولا تجعل ⁦h⁩ ضئيلًا بلا معنى: فالتقريب حينها يأكل الأرقام."
+          }
+        },
+        {
+          "type": "reflect",
+          "id": "reflect",
+          "prompt": {
+            "en": "Think of a number in your life that changes over time, such as your phone’s battery. Where would a chord over a whole day mislead you about how fast it is changing right now?",
+            "ar": "فكّر في رقم في حياتك يتغيّر مع الوقت، مثل بطارية هاتفك. متى يضلّلك وتر على يوم كامل عن سرعة تغيّره الآن؟"
+          },
+          "placeholder": {
+            "en": "For example: “My battery falls 60% in a day, 2.5% an hour, but during a video call it falls 15% an hour.”",
+            "ar": "مثلًا: «تنخفض بطاريتي ٦٠٪ في اليوم، أي ٢٫٥٪ في الساعة، لكنها أثناء مكالمة فيديو تنخفض ١٥٪ في الساعة.»"
+          }
+        },
+        {
+          "type": "project",
+          "id": "project",
+          "prompt": {
+            "en": "Project: Fit your own line by descent (1 of 4): one weight and its slope",
+            "ar": "مشروع: طابق خطّك بالنزول (١ من ٤): وزن واحد وميله"
+          },
+          "task": {
+            "en": "Choose a public dataset of 8 to 12 pairs (x, y), such as a city’s monthly temperature and electricity use, with its source. Fit y ≈ w × x: write the mean squared error as a function of w, and measure its slope with a finite difference at three values of w.",
+            "ar": "اختر مجموعة بيانات عامة من ٨ إلى ١٢ زوجًا ⁦(x, y)⁩، مثل درجة الحرارة الشهرية في مدينة واستهلاك الكهرباء، مع مصدرها. طابق ⁦y ≈ w × x⁩: اكتب متوسط مربّع الخطأ دالةً في ⁦w⁩، وقِس ميله بفرق محدود عند ثلاث قيم لـ⁦w⁩."
+          },
+          "deliverable": {
+            "en": "Your data with its source, your loss function in Python, a table of three w values with the loss and the measured slope (with h = 0.01 and h = 0.001), and one sentence on which way w should move. No personal data.",
+            "ar": "بياناتك مع مصدرها، ودالة الخسارة بلغة Python، وجدول لثلاث قيم من ⁦w⁩ مع الخسارة والميل المقيس (عند ⁦h = 0.01⁩ و⁦h = 0.001⁩)، وجملة واحدة عن الاتجاه الذي يجب أن يتحرك فيه ⁦w⁩. بلا بيانات شخصية."
+          },
+          "rubric": [
+            {
+              "criterion": {
+                "en": "I can: write a loss as a function of one weight.",
+                "ar": "أستطيع: كتابة خسارة دالةً في وزن واحد."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: measure a slope with a two-sided finite difference and check it settles.",
+                "ar": "أستطيع: قياس ميل بفرق محدود على الجانبين والتحقّق من استقراره."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: read the sign of the slope as a direction to move.",
+                "ar": "أستطيع: قراءة إشارة الميل اتجاهًا للحركة."
+              }
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "layout": "title",
+          "title": {
+            "en": "Derivatives: how fast the loss changes",
+            "ar": "المشتقات: ما سرعة تغيّر الخسارة"
+          },
+          "note": {
+            "en": "AI · Level 4 · Lesson 1",
+            "ar": "الذكاء الاصطناعي، المستوى ٤، الدرس ١"
+          },
+          "narration": {
+            "en": "At w = 0 the loss is 10.5. Which way should the weight move, and how fast is the loss changing right here?",
+            "ar": "عند ⁦w = 0⁩ تكون الخسارة ١٠٫٥. في أي اتجاه يجب أن يتحرك الوزن، وما سرعة تغيّر الخسارة هنا بالضبط؟"
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "In this lesson you will",
+            "ar": "في هذا الدرس سوف"
+          },
+          "bullets": {
+            "en": [
+              "Tell a chord’s slope from the slope at a point.",
+              "Find a derivative with a formula and by a finite difference.",
+              "Use the slope to take one step of gradient descent."
+            ],
+            "ar": [
+              "تفرّق بين ميل الوتر والميل عند نقطة.",
+              "تجد المشتقة بالقانون وبالفرق المحدود.",
+              "تستعمل الميل لتخطو خطوة من الانحدار التدريجي."
+            ]
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "Key ideas",
+            "ar": "الأفكار الأساسية"
+          },
+          "bullets": {
+            "en": [
+              "Rise over run between two points is an average: a chord.",
+              "Shrink the run and the chords settle on the derivative.",
+              "new w = w − rate × slope: downhill, step by step."
+            ],
+            "ar": [
+              "الارتفاع على المسافة بين نقطتين متوسط: وتر.",
+              "قصّر المسافة فتستقر الأوتار على المشتقة.",
+              "⁦new w = w − rate × slope⁩: نزولًا، خطوة بخطوة."
+            ]
+          }
+        },
+        {
+          "layout": "activity",
+          "title": {
+            "en": "Chords on a loss bowl",
+            "ar": "أوتار على وعاء خسارة"
+          },
+          "bullets": {
+            "en": [
+              "Warm-up (2 min): Which way is downhill?",
+              "Draw (5 min): The bowl and three chords.",
+              "Compute (6 min): Slopes and one step.",
+              "Exit (2 min): Chord or tangent?"
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): أين اتجاه النزول؟",
+              "الرسم (٥ دقائق): الوعاء وثلاثة أوتار.",
+              "الحساب (٦ دقائق): الميول وخطوة واحدة.",
+              "الختام (دقيقتان): وتر أم مماس؟"
+            ]
+          },
+          "details": {
+            "en": [
+              "Warm-up (2 min): Read the hook and guess the slope at w = 0 from the numbers 10.5 at w = 0 and 0.5 at w = 2.",
+              "Draw (5 min): Plot L(w) = 2.5w² − 10w + 10.5 for w = 0 to 4, then draw the chords from w = 0 to 2, to 1 and to 0.1.",
+              "Compute (6 min): Work out the three chord slopes (−5, −7.5, −9.75), check the formula 5w − 10 gives −10 at w = 0, and take one step with rate 0.1 (w = 1, loss 3).",
+              "Exit (2 min): Write one sentence on why −5 is not the slope at w = 0."
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): اقرأ مشكلة البداية وخمّن الميل عند ⁦w = 0⁩ من الرقمين ١٠٫٥ عند ⁦w = 0⁩ و٠٫٥ عند ⁦w = 2⁩.",
+              "الرسم (٥ دقائق): ارسم ⁦L(w) = 2.5w² − 10w + 10.5⁩ من ⁦w = 0⁩ إلى ٤، ثم ارسم الأوتار من ⁦w = 0⁩ إلى ٢ وإلى ١ وإلى ٠٫١.",
+              "الحساب (٦ دقائق): احسب ميول الأوتار الثلاثة (−٥ و−٧٫٥ و−٩٫٧٥)، وتحقّق من أن القانون ⁦5w − 10⁩ يعطي −١٠ عند ⁦w = 0⁩، وخُذ خطوة بمعدّل ٠٫١ (⁦w = 1⁩، والخسارة ٣).",
+              "الختام (دقيقتان): اكتب جملة واحدة عن سبب أن −٥ ليس الميل عند ⁦w = 0⁩."
+            ]
+          }
+        },
+        {
+          "layout": "questions",
+          "title": {
+            "en": "Let’s discuss",
+            "ar": "لنتناقش"
+          },
+          "bullets": {
+            "en": [
+              "Why did the long chord say −5?",
+              "When can a chord hide a bend?",
+              "Where would you need a slope with no formula?"
+            ],
+            "ar": [
+              "لماذا قال الوتر الطويل −٥؟",
+              "متى يخفي الوتر انحناءً؟",
+              "أين تحتاج إلى ميل بلا قانون؟"
+            ]
+          }
+        },
+        {
+          "layout": "exit",
+          "title": {
+            "en": "Exit ticket",
+            "ar": "بطاقة الخروج"
+          },
+          "bullets": {
+            "en": [
+              "At w = 1, the slope of L(w) = 2.5w² − 10w + 10.5 is −5. Where does one step with rate 0.1 take w?"
+            ],
+            "ar": [
+              "عند ⁦w = 1⁩ يكون ميل ⁦L(w) = 2.5w² − 10w + 10.5⁩ هو −٥. إلى أين تأخذ خطوة واحدة بمعدّل ٠٫١ الوزن ⁦w⁩؟"
+            ]
+          },
+          "narration": {
+            "en": "A chord is an average; the derivative is here and now.",
+            "ar": "الوتر متوسط، والمشتقة هنا والآن."
+          }
+        }
+      ],
+      "kit": [
+        {
+          "kind": "slides",
+          "title": {
+            "en": "Slides to revise: Derivatives: how fast the loss changes",
+            "ar": "شرائح للمراجعة: المشتقات: ما سرعة تغيّر الخسارة"
+          },
+          "pages": 6,
+          "base": "ai-m2-1/slides",
+          "formats": [
+            "pdf",
+            "pptx"
+          ]
+        },
+        {
+          "kind": "worksheet",
+          "title": {
+            "en": "Activity sheet: Derivatives: how fast the loss changes",
+            "ar": "ورقة النشاط: المشتقات: ما سرعة تغيّر الخسارة"
+          },
+          "pages": 3,
+          "base": "ai-m2-1/lesson-plan",
+          "formats": [
+            "pdf"
+          ]
+        },
+        {
+          "kind": "video",
+          "title": {
+            "en": "The lesson video (240p, to watch again or share)",
+            "ar": "فيديو الدرس (بدقة 240p، لتشاهده مجددًا أو تشاركه)"
+          },
+          "pages": 0,
+          "formats": [
+            "mp4"
+          ],
+          "path": "/media/ai-m2-1/video-{lang}"
+        }
+      ],
+      "competencies": [
+        "S.TA.A",
+        "S.TA.C",
+        "DS.3",
+        "CODE.2"
+      ]
+    },
+    {
+      "id": "ai-m2-2",
+      "title": {
+        "en": "Partial derivatives and the gradient",
+        "ar": "المشتقات الجزئية والتدرّج"
+      },
+      "minutes": 16,
+      "tryTomorrow": {
+        "en": "On a map app, find two places at the same height on a hill. Which way would water run from each, and does it run straight to the lowest point?",
+        "ar": "على تطبيق خرائط، جِد مكانين بالارتفاع نفسه على تلّ. في أي اتجاه سيجري الماء من كل منهما؟ وهل يجري مباشرة إلى أخفض نقطة؟"
+      },
+      "materials": {
+        "en": [
+          "Squared paper and a pencil",
+          "A ruler and a protractor",
+          "The activity sheet",
+          "A phone or tablet with Darsi, for the lab"
+        ],
+        "ar": [
+          "ورق مربعات وقلم رصاص",
+          "مسطرة ومنقلة",
+          "ورقة النشاط",
+          "هاتف أو جهاز لوحي فيه «درسي»، للمختبر"
+        ]
+      },
+      "steps": [
+        {
+          "type": "video",
+          "id": "video",
+          "prompt": {
+            "en": "Watch",
+            "ar": "شاهد"
+          },
+          "title": {
+            "en": "Partial derivatives and the gradient",
+            "ar": "المشتقات الجزئية والتدرّج"
+          },
+          "src": null,
+          "duration": 178,
+          "sizeMB": 1,
+          "chapters": [
+            {
+              "at": 0,
+              "atBy": {
+                "en": 0,
+                "ar": 0,
+                "fr": 0,
+                "es": 0,
+                "de": 0,
+                "pt": 0
+              },
+              "label": {
+                "en": "Two weights, one loss",
+                "ar": "وزنان وخسارة واحدة"
+              }
+            },
+            {
+              "at": 27.8,
+              "atBy": {
+                "en": 27.8,
+                "ar": 25.9,
+                "fr": 27.4,
+                "es": 28.6,
+                "de": 28.8,
+                "pt": 29
+              },
+              "label": {
+                "en": "One weight at a time",
+                "ar": "وزن واحد في كل مرة"
+              }
+            },
+            {
+              "at": 43.5,
+              "atBy": {
+                "en": 43.5,
+                "ar": 41.6,
+                "fr": 44.1,
+                "es": 46,
+                "de": 45.6,
+                "pt": 47.5
+              },
+              "label": {
+                "en": "The gradient arrow",
+                "ar": "سهم التدرّج"
+              }
+            },
+            {
+              "at": 59.1,
+              "atBy": {
+                "en": 59.1,
+                "ar": 58.5,
+                "fr": 60.5,
+                "es": 63.7,
+                "de": 63.8,
+                "pt": 64.7
+              },
+              "label": {
+                "en": "Contours and the step",
+                "ar": "الكنتور والخطوة"
+              }
+            },
+            {
+              "at": 138.8,
+              "atBy": {
+                "en": 138.8,
+                "ar": 134.6,
+                "fr": 134.6,
+                "es": 142.3,
+                "de": 142.1,
+                "pt": 143.1
+              },
+              "label": {
+                "en": "Remember and try it",
+                "ar": "تذكّر وجرّب"
+              }
+            }
+          ],
+          "checkpoint": {
+            "at": 103.66,
+            "question": {
+              "type": "choice",
+              "id": "cp",
+              "prompt": {
+                "en": "At (2, 1) the loss a² + 4b² is 8. Which point is on the same contour line?",
+                "ar": "عند ⁦(2, 1)⁩ تكون الخسارة ⁦a² + 4b²⁩ مساوية ٨. أيّ نقطة على خط الكنتور نفسه؟"
+              },
+              "options": [
+                {
+                  "id": "a",
+                  "text": {
+                    "en": "(0, 1.41)",
+                    "ar": "⁦(0, 1.41)⁩"
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": {
+                    "en": "(1, 2)",
+                    "ar": "⁦(1, 2)⁩"
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": {
+                    "en": "(2.5, 0)",
+                    "ar": "⁦(2.5, 0)⁩"
+                  }
+                }
+              ],
+              "answer": "a",
+              "explain": {
+                "en": "0 + 4 × 1.41² ≈ 8, the same loss. (1, 2) gives 1 + 16 = 17, and (2.5, 0) gives 6.25.",
+                "ar": "٠ + ٤ × ١٫٤١² ≈ ٨، الخسارة نفسها. أما ⁦(1, 2)⁩ فتعطي ١ + ١٦ = ١٧، و⁦(2.5, 0)⁩ تعطي ٦٫٢٥."
+              }
+            },
+            "atBy": {
+              "en": 103.66,
+              "ar": 105.63,
+              "fr": 106.34,
+              "es": 112.01,
+              "de": 111.78,
+              "pt": 112.41
+            }
+          },
+          "transcript": {
+            "en": "This model has two weights, a and b, and at (2, 1) its loss is 8. The bottom is at (0, 0). Should the first step head straight for it? Today: find the slope of a loss with many weights, and take one step downhill. We will hold one weight still, build the gradient, and read a contour map. Feel the slope where you stand, then step. Hold b at 1 and change only a: the slope is 2a, which is 4. Hold a at 2 and change only b: the slope is 8b, which is 8. Each of these is a partial derivative. Put the partials in a list and you have the gradient: (4, 8). It is an arrow on the map, pointing uphill, where the loss rises fastest. Its length, about 8.94, says how steep that is. A contour line joins points with the same loss, like the height lines on a map of Mount Sinai. The gradient always crosses a contour at a right angle. So the step goes along minus 4, minus 8, not straight at the bottom, minus 2, minus 1. A step moves every weight at once, each against its own partial. With rate 0.1, a becomes 1.6 and b becomes 0.2. The loss falls from 8 to 2.72. Quick check! At (2, 1) the loss is 8. Which point is on the same contour line? (0, 1.41). Four times 1.41 squared is about 8, the same loss. The point (1, 2) gives 17, and (2.5, 0) gives 6.25. Fitting a line, y equals m x plus c, is the same picture. The error is a bowl over the map of m and c. Each step moves both together, against the gradient. A partial derivative is the slope along one weight, with the others held still. The gradient lists them all and points uphill, across the contours. A model never knows where its bottom is. Remember: feel the slope where you stand, then step. Tomorrow, open a map app and find two places at the same height on a hill. Which way would water run from each? Does it run straight to the lowest point, or across the height lines?",
+            "ar": "النموذج ده ليه وزنين، a و b، وعند (2، 1) خسارته 8. القاع عند (صفر، صفر). هل أول خطوة المفروض تروح له على طول؟ النهارده: هتلاقي ميل خسارة ليها أوزان كتير، وتاخد خطوة لتحت. هنثبّت وزن، ونبني التدرّج، ونقرا خريطة كنتور. حس بالميل مكان ما إنت واقف، وبعدين اخطي. ثبّت b عند 1 وغيّر a بس: الميل 2a، يعني 4. ثبّت a عند 2 وغيّر b بس: الميل 8b، يعني 8. كل واحد من دول اسمه مشتقة جزئية. حط المشتقات الجزئية في قايمة، يبقى عندك التدرّج: (4، 8). ده سهم على الخريطة بيشاور لفوق، مكان ما الخسارة بتطلع أسرع. وطوله، حوالي 8٫94، بيقول الطلعة دي حادة قد إيه. خط الكنتور بيوصّل النقط اللي ليها نفس الخسارة، زي خطوط الارتفاع على خريطة جبل سينا. التدرّج دايمًا بيقطع الكنتور بزاوية قايمة. علشان كده الخطوة بتمشي على سالب 4، سالب 8، مش على القاع على طول، سالب 2، سالب 1. الخطوة بتحرّك كل الأوزان مع بعض، كل واحد عكس مشتقته الجزئية. بمعدّل 0٫1، a بتبقى 1٫6 و b بتبقى 0٫2. والخسارة بتنزل من 8 لـ2٫72. سؤال سريع! عند (2، 1) الخسارة 8. أنهي نقطة على نفس خط الكنتور؟ (صفر، 1٫41). أربعة في 1٫41 تربيع تقريبًا 8، نفس الخسارة. النقطة (1، 2) بتدّي 17، و(2٫5، صفر) بتدّي 6٫25. مطابقة خط، y تساوي m x زائد c، هي نفس الصورة. الخطأ وعاء فوق خريطة m و c. وكل خطوة بتحرّك الاتنين مع بعض، عكس التدرّج. المشتقة الجزئية هي الميل على وزن واحد، والباقي ثابت. التدرّج بيجمعهم كلهم وبيشاور لفوق، عمودي على الكنتور. النموذج عمره ما بيعرف قاعه فين. افتكر: حس بالميل مكان ما إنت واقف، وبعدين اخطي. بكرة، افتح تطبيق خرايط ودوّر على مكانين بنفس الارتفاع على تل. الميّة هتجري منين من كل واحد؟ هتجري على أوطى نقطة على طول، ولا عمودي على خطوط الارتفاع؟",
+            "fr": "Ce modèle a deux poids, a et b, et en (2, 1) sa perte vaut 8. Le fond est en (0, 0). Le premier pas doit-il aller droit vers lui ? Aujourd’hui : trouver la pente d’une perte à plusieurs poids, et faire un pas vers le bas. Nous allons fixer un poids, construire le gradient et lire une carte de niveaux. Sentez la pente là où vous êtes, puis avancez. Fixez b à 1 et ne changez que a : la pente vaut 2a, soit 4. Fixez a à 2 et ne changez que b : la pente vaut 8b, soit 8. Chacune est une dérivée partielle. Mettez les dérivées partielles dans une liste et vous avez le gradient : (4, 8). C’est une flèche sur la carte, qui monte, là où la perte augmente le plus vite. Sa longueur, environ 8,94, dit à quel point c’est raide. Une courbe de niveau relie les points de même perte, comme les lignes d’altitude sur une carte du mont Sinaï. Le gradient coupe toujours une courbe de niveau à angle droit. Le pas va donc selon moins 4, moins 8, et non droit vers le fond, moins 2, moins 1. Un pas déplace tous les poids à la fois, chacun à l’opposé de sa dérivée partielle. Avec un taux de 0,1, a devient 1,6 et b devient 0,2. La perte passe de 8 à 2,72. Petite question ! En (2, 1), la perte vaut 8. Quel point est sur la même courbe de niveau ? (0, 1,41). Quatre fois 1,41 au carré fait environ 8, la même perte. Le point (1, 2) donne 17, et (2,5, 0) donne 6,25. Ajuster une droite, y égale m x plus c, c’est la même image. L’erreur est une cuvette au-dessus de la carte de m et c. Chaque pas déplace les deux ensemble, à l’opposé du gradient. Une dérivée partielle est la pente selon un poids, les autres restant fixes. Le gradient les rassemble toutes et monte, à travers les courbes de niveau. Un modèle ne sait jamais où est son fond. À retenir : sentez la pente là où vous êtes, puis avancez. Demain, ouvrez une application de cartes et trouvez deux endroits à la même altitude sur une colline. Dans quel sens l’eau coulerait-elle depuis chacun ? Coule-t-elle droit vers le point le plus bas, ou à travers les lignes de niveau ?",
+            "es": "Este modelo tiene dos pesos, a y b, y en (2, 1) su pérdida es 8. El fondo está en (0, 0). ¿Debe el primer paso ir directo hacia él? Hoy: encontrar la pendiente de una pérdida con muchos pesos y dar un paso hacia abajo. Vamos a fijar un peso, construir el gradiente y leer un mapa de curvas de nivel. Siente la pendiente donde estás y luego avanza. Fija b en 1 y cambia solo a: la pendiente es 2a, o sea 4. Fija a en 2 y cambia solo b: la pendiente es 8b, o sea 8. Cada una es una derivada parcial. Pon las parciales en una lista y tienes el gradiente: (4, 8). Es una flecha en el mapa que apunta cuesta arriba, hacia donde la pérdida sube más rápido. Su longitud, unos 8,94, dice qué tan empinado es. Una curva de nivel une los puntos con la misma pérdida, como las líneas de altura en un mapa del monte Sinaí. El gradiente siempre corta una curva de nivel en ángulo recto. Así que el paso va por menos 4, menos 8, no directo al fondo, menos 2, menos 1. Un paso mueve todos los pesos a la vez, cada uno contra su propia parcial. Con tasa 0,1, a pasa a 1,6 y b pasa a 0,2. La pérdida baja de 8 a 2,72. ¡Pregunta rápida! En (2, 1) la pérdida es 8. ¿Qué punto está en la misma curva de nivel? (0, 1,41). Cuatro por 1,41 al cuadrado da unos 8, la misma pérdida. El punto (1, 2) da 17, y (2,5, 0) da 6,25. Ajustar una recta, y igual a m x más c, es la misma imagen. El error es un cuenco sobre el mapa de m y c. Cada paso mueve los dos juntos, contra el gradiente. Una derivada parcial es la pendiente a lo largo de un peso, con los demás fijos. El gradiente las reúne todas y apunta cuesta arriba, cruzando las curvas de nivel. Un modelo nunca sabe dónde está su fondo. Recuerda: siente la pendiente donde estás y luego avanza. Mañana, abre una app de mapas y busca dos lugares a la misma altura en una colina. ¿Hacia dónde correría el agua desde cada uno? ¿Corre directo al punto más bajo, o cruzando las curvas de nivel?",
+            "de": "Dieses Modell hat zwei Gewichte, a und b, und bei (2, 1) ist sein Verlust 8. Der Boden liegt bei (0, 0). Soll der erste Schritt direkt darauf zugehen? Heute: die Steigung eines Verlusts mit vielen Gewichten finden und einen Schritt bergab machen. Wir halten ein Gewicht fest, bauen den Gradienten und lesen eine Höhenkarte. Spür die Steigung, wo du stehst, dann geh einen Schritt. Halte b bei 1 fest und ändere nur a: Die Steigung ist 2a, also 4. Halte a bei 2 fest und ändere nur b: Die Steigung ist 8b, also 8. Jede davon ist eine partielle Ableitung. Schreib die partiellen Ableitungen in eine Liste, und du hast den Gradienten: (4, 8). Er ist ein Pfeil auf der Karte, der bergauf zeigt, dorthin, wo der Verlust am schnellsten steigt. Seine Länge, etwa 8,94, sagt, wie steil das ist. Eine Höhenlinie verbindet Punkte mit gleichem Verlust, wie die Höhenlinien auf einer Karte des Sinai. Der Gradient schneidet eine Höhenlinie immer im rechten Winkel. Deshalb geht der Schritt entlang minus 4, minus 8, nicht direkt zum Boden, minus 2, minus 1. Ein Schritt bewegt alle Gewichte gleichzeitig, jedes gegen seine eigene partielle Ableitung. Mit Rate 0,1 wird a zu 1,6 und b zu 0,2. Der Verlust fällt von 8 auf 2,72. Kurze Frage! Bei (2, 1) ist der Verlust 8. Welcher Punkt liegt auf derselben Höhenlinie? (0, 1,41). Vier mal 1,41 zum Quadrat ist etwa 8, derselbe Verlust. Der Punkt (1, 2) ergibt 17, und (2,5, 0) ergibt 6,25. Eine Gerade anpassen, y gleich m x plus c, ist dasselbe Bild. Der Fehler ist eine Schale über der Karte von m und c. Jeder Schritt bewegt beide zusammen, gegen den Gradienten. Eine partielle Ableitung ist die Steigung entlang eines Gewichts, während die anderen fest bleiben. Der Gradient fasst sie alle zusammen und zeigt bergauf, quer zu den Höhenlinien. Ein Modell weiß nie, wo sein Boden ist. Merke: Spür die Steigung, wo du stehst, dann geh einen Schritt. Öffne morgen eine Karten-App und such zwei Orte auf gleicher Höhe an einem Hügel. In welche Richtung würde Wasser von jedem fließen? Fließt es direkt zum tiefsten Punkt oder quer zu den Höhenlinien?",
+            "pt": "Este modelo tem dois pesos, a e b, e em (2, 1) a perda é 8. O fundo está em (0, 0). O primeiro passo deve ir direto para lá? Hoje: achar a inclinação de uma perda com muitos pesos e dar um passo para baixo. Vamos fixar um peso, montar o gradiente e ler um mapa de curvas de nível. Sinta a inclinação onde você está e depois avance. Fixe b em 1 e mude só a: a inclinação é 2a, ou seja, 4. Fixe a em 2 e mude só b: a inclinação é 8b, ou seja, 8. Cada uma é uma derivada parcial. Coloque as parciais numa lista e você tem o gradiente: (4, 8). É uma seta no mapa, apontando para cima, onde a perda sobe mais rápido. O comprimento, cerca de 8,94, diz quão íngreme é. Uma curva de nível liga pontos com a mesma perda, como as linhas de altitude num mapa do monte Sinai. O gradiente sempre corta uma curva de nível em ângulo reto. Por isso o passo vai por menos 4, menos 8, e não direto ao fundo, menos 2, menos 1. Um passo move todos os pesos de uma vez, cada um contra a sua parcial. Com taxa 0,1, a vira 1,6 e b vira 0,2. A perda cai de 8 para 2,72. Pergunta rápida! Em (2, 1) a perda é 8. Qual ponto está na mesma curva de nível? (0, 1,41). Quatro vezes 1,41 ao quadrado dá cerca de 8, a mesma perda. O ponto (1, 2) dá 17, e (2,5, 0) dá 6,25. Ajustar uma reta, y igual a m x mais c, é a mesma imagem. O erro é uma tigela sobre o mapa de m e c. Cada passo move os dois juntos, contra o gradiente. Uma derivada parcial é a inclinação ao longo de um peso, com os outros fixos. O gradiente junta todas e aponta para cima, atravessando as curvas de nível. Um modelo nunca sabe onde está o seu fundo. Lembre: sinta a inclinação onde você está e depois avance. Amanhã, abra um app de mapas e encontre dois lugares na mesma altura numa colina. Para que lado a água correria de cada um? Ela corre direto para o ponto mais baixo, ou atravessando as curvas de nível?"
+          },
+          "sources": {
+            "en": "/media/ai-m2-2/video-en.mp4",
+            "ar": "/media/ai-m2-2/video-ar.mp4",
+            "fr": "/media/ai-m2-2/video-fr.mp4",
+            "es": "/media/ai-m2-2/video-es.mp4",
+            "de": "/media/ai-m2-2/video-de.mp4",
+            "pt": "/media/ai-m2-2/video-pt.mp4"
+          },
+          "captions": {
+            "en": "/media/ai-m2-2/captions-en.vtt",
+            "ar": "/media/ai-m2-2/captions-ar.vtt",
+            "fr": "/media/ai-m2-2/captions-fr.vtt",
+            "es": "/media/ai-m2-2/captions-es.vtt",
+            "de": "/media/ai-m2-2/captions-de.vtt",
+            "pt": "/media/ai-m2-2/captions-pt.vtt"
+          },
+          "light": {
+            "files": {
+              "audio/ar-EG.m4a": "/media/ai-m2-2/light/audio/ar-EG.m4a",
+              "audio/ar-EG.opus": "/media/ai-m2-2/light/audio/ar-EG.opus",
+              "audio/de.m4a": "/media/ai-m2-2/light/audio/de.m4a",
+              "audio/de.opus": "/media/ai-m2-2/light/audio/de.opus",
+              "audio/en.m4a": "/media/ai-m2-2/light/audio/en.m4a",
+              "audio/en.opus": "/media/ai-m2-2/light/audio/en.opus",
+              "audio/es.m4a": "/media/ai-m2-2/light/audio/es.m4a",
+              "audio/es.opus": "/media/ai-m2-2/light/audio/es.opus",
+              "audio/fr.m4a": "/media/ai-m2-2/light/audio/fr.m4a",
+              "audio/fr.opus": "/media/ai-m2-2/light/audio/fr.opus",
+              "audio/pt-BR.m4a": "/media/ai-m2-2/light/audio/pt-BR.m4a",
+              "audio/pt-BR.opus": "/media/ai-m2-2/light/audio/pt-BR.opus",
+              "manifest.json": "/media/ai-m2-2/light/manifest.json",
+              "scenes.json": "/media/ai-m2-2/light/scenes.json",
+              "timing/ar-EG.json": "/media/ai-m2-2/light/timing/ar-EG.json",
+              "timing/de.json": "/media/ai-m2-2/light/timing/de.json",
+              "timing/en.json": "/media/ai-m2-2/light/timing/en.json",
+              "timing/es.json": "/media/ai-m2-2/light/timing/es.json",
+              "timing/fr.json": "/media/ai-m2-2/light/timing/fr.json",
+              "timing/pt-BR.json": "/media/ai-m2-2/light/timing/pt-BR.json"
+            },
+            "langs": {
+              "en": "en",
+              "ar": "ar-EG",
+              "fr": "fr",
+              "es": "es",
+              "de": "de",
+              "pt": "pt-BR"
+            },
+            "sizeKB": {
+              "en": 400,
+              "ar": 392,
+              "fr": 393,
+              "es": 411,
+              "de": 412,
+              "pt": 414
+            }
+          }
+        },
+        {
+          "type": "read",
+          "id": "read",
+          "prompt": {
+            "en": "Read",
+            "ar": "اقرأ"
+          },
+          "title": {
+            "en": "The gradient points uphill, not at the bottom",
+            "ar": "التدرّج يشير إلى الأعلى، لا إلى القاع"
+          },
+          "body": {
+            "en": "A real model has many weights, so its loss depends on all of them at once. Start with two, a and b, and the loss L(a, b) = a² + 4b². Its graph is a bowl over a flat map of (a, b), with the bottom at (0, 0). At the point (2, 1) the loss is 4 + 4 = 8.\n\nA partial derivative asks the one-weight question while the others stay still. Hold b at 1 and change only a: the loss behaves like a² + 4, whose slope is 2a, so ∂L/∂a = 4 at (2, 1). Hold a at 2 and change only b: the loss behaves like 4 + 4b², whose slope is 8b, so ∂L/∂b = 8. A finite difference works the same way: nudge one weight by a small h on both sides, leave the rest alone.\n\nThe gradient is the list of all the partial derivatives: at (2, 1) it is (4, 8). It is a vector, an arrow on the map, and it points uphill, the way the loss rises fastest. Its length, √(16 + 64) ≈ 8.94, is how steep that rise is. A step of gradient descent moves every weight at once against its own partial: with rate 0.1, a becomes 2 − 0.1 × 4 = 1.6 and b becomes 1 − 0.1 × 8 = 0.2, and the loss falls from 8 to 2.72.\n\nA contour line joins the points of the map with the same loss, like the height lines on a map of Mount Sinai. The contour for 8 is an oval through (2, 1), (2.83, 0) and (0, 1.41). The gradient always crosses a contour at a right angle. That is why it does not point at the bottom: from (2, 1) the bottom lies in direction (−2, −1), but the step goes along (−4, −8), more steeply in b, because the bowl is four times steeper that way. A model never knows where its bottom is; it only feels the slope where it stands.\n\nFitting a line y = m × x + c is the same picture: the mean squared error is a bowl over the map of (m, c), and each step moves m and c together against the gradient.",
+            "ar": "للنموذج الحقيقي أوزان كثيرة، فخسارته تعتمد عليها كلها معًا. ابدأ بوزنين ⁦a⁩ و⁦b⁩، والخسارة ⁦L(a, b) = a² + 4b²⁩. رسمها البياني وعاء فوق خريطة مستوية لـ⁦(a, b)⁩، قاعه عند ⁦(0, 0)⁩. وعند النقطة ⁦(2, 1)⁩ تكون الخسارة ٤ + ٤ = ٨.\n\nتطرح المشتقة الجزئية سؤال الوزن الواحد بينما تبقى الأوزان الأخرى ثابتة. ثبّت ⁦b⁩ عند ١ وغيّر ⁦a⁩ وحده: تتصرّف الخسارة مثل ⁦a² + 4⁩، وميلها ⁦2a⁩، إذن ⁦∂L/∂a = 4⁩ عند ⁦(2, 1)⁩. وثبّت ⁦a⁩ عند ٢ وغيّر ⁦b⁩ وحده: تتصرّف الخسارة مثل ⁦4 + 4b²⁩، وميلها ⁦8b⁩، إذن ⁦∂L/∂b = 8⁩. والفرق المحدود يعمل بالطريقة نفسها: حرّك وزنًا واحدًا بمقدار ⁦h⁩ صغير على الجانبين، واترك الباقي كما هو.\n\nالتدرّج قائمة كل المشتقات الجزئية: عند ⁦(2, 1)⁩ هو ⁦(4, 8)⁩. إنه متجه، سهم على الخريطة، يشير إلى الأعلى، أي الاتجاه الذي ترتفع فيه الخسارة أسرع. وطوله ⁦√(16 + 64) ≈ 8.94⁩ هو مدى انحدار هذا الارتفاع. وخطوة الانحدار التدريجي تحرّك كل الأوزان معًا عكس مشتقة كل منها: بمعدّل ٠٫١ يصير ⁦a 2 − 0.1 × 4 = 1.6⁩ ويصير ⁦b 1 − 0.1 × 8 = 0.2⁩، وتنخفض الخسارة من ٨ إلى ٢٫٧٢.\n\nوخط الكنتور يصل نقاط الخريطة التي لها الخسارة نفسها، مثل خطوط الارتفاع على خريطة جبل سيناء. كنتور ٨ شكل بيضاوي يمرّ بـ⁦(2, 1)⁩ و⁦(2.83, 0)⁩ و⁦(0, 1.41)⁩. والتدرّج يقطع الكنتور دائمًا بزاوية قائمة. لهذا لا يشير إلى القاع: من ⁦(2, 1)⁩ يقع القاع في الاتجاه ⁦(−2, −1)⁩، لكن الخطوة تسير على ⁦(−4, −8)⁩، أشد انحدارًا في ⁦b⁩، لأن الوعاء أشد انحدارًا في ذلك الاتجاه أربع مرات. النموذج لا يعرف أين قاعه أبدًا، وإنما يحس بالميل حيث يقف.\n\nومطابقة خط ⁦y = m × x + c⁩ هي الصورة نفسها: متوسط مربّع الخطأ وعاء فوق خريطة ⁦(m, c)⁩، وكل خطوة تحرّك ⁦m⁩ و⁦c⁩ معًا عكس التدرّج."
+          },
+          "keyTerms": [
+            {
+              "term": {
+                "en": "Partial derivative",
+                "ar": "المشتقة الجزئية"
+              },
+              "def": {
+                "en": "The slope of a many-input function along one input, with the others held still.",
+                "ar": "ميل دالة متعددة المُدخلات على مُدخل واحد، مع تثبيت الباقي."
+              }
+            },
+            {
+              "term": {
+                "en": "Gradient",
+                "ar": "التدرّج"
+              },
+              "def": {
+                "en": "The vector of all the partial derivatives; it points the way the function rises fastest.",
+                "ar": "متجه كل المشتقات الجزئية، ويشير إلى الاتجاه الذي ترتفع فيه الدالة أسرع."
+              }
+            },
+            {
+              "term": {
+                "en": "Contour line",
+                "ar": "خط الكنتور"
+              },
+              "def": {
+                "en": "A line on the map of inputs joining points with the same value; the gradient crosses it at a right angle.",
+                "ar": "خط على خريطة المُدخلات يصل النقاط ذات القيمة نفسها، ويقطعه التدرّج بزاوية قائمة."
+              }
+            },
+            {
+              "term": {
+                "en": "Gradient descent step",
+                "ar": "خطوة الانحدار التدريجي"
+              },
+              "def": {
+                "en": "Every weight moves against its own partial derivative, times the learning rate.",
+                "ar": "يتحرك كل وزن عكس مشتقته الجزئية، مضروبة في معدّل التعلّم."
+              }
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "id": "p1",
+          "prompt": {
+            "en": "Hold b at 1 and nudge a from 2 to 2.001: the loss a² + 4b² rises by about 0.004. What is ∂L/∂a at (2, 1)?",
+            "ar": "ثبّت ⁦b⁩ عند ١ وحرّك ⁦a⁩ من ٢ إلى ٢٫٠٠١: ترتفع الخسارة ⁦a² + 4b²⁩ بنحو ٠٫٠٠٤. ما ⁦∂L/∂a⁩ عند ⁦(2, 1)⁩؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "4",
+                "ar": "٤"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "0.004",
+                "ar": "٠٫٠٠٤"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "8, the size of the whole gradient",
+                "ar": "٨، حجم التدرّج كله"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "Rise over run: 0.004 ÷ 0.001 = 4, which matches 2a at a = 2. The 8 is the other partial, ∂L/∂b.",
+            "ar": "الارتفاع على المسافة: ٠٫٠٠٤ ÷ ٠٫٠٠١ = ٤، ويطابق ⁦2a⁩ عند ⁦a = 2⁩. أما ٨ فهي المشتقة الجزئية الأخرى ⁦∂L/∂b⁩."
+          }
+        },
+        {
+          "type": "fill",
+          "id": "p2",
+          "prompt": {
+            "en": "Use L(a, b) = a² + 4b², with ∂L/∂a = 2a and ∂L/∂b = 8b.",
+            "ar": "استعمل ⁦L(a, b) = a² + 4b²⁩، مع ⁦∂L/∂a = 2a⁩ و⁦∂L/∂b = 8b⁩."
+          },
+          "sentence": {
+            "en": [
+              "At (1, 0.5) the gradient is (",
+              {
+                "blank": 0
+              },
+              ", ",
+              {
+                "blank": 1
+              },
+              ")."
+            ],
+            "ar": [
+              "عند ⁦(1, 0.5)⁩ يكون التدرّج (",
+              {
+                "blank": 0
+              },
+              "، ",
+              {
+                "blank": 1
+              },
+              ")."
+            ]
+          },
+          "bank": {
+            "en": [
+              "2",
+              "4",
+              "1",
+              "8"
+            ],
+            "ar": [
+              "٢",
+              "٤",
+              "١",
+              "٨"
+            ]
+          },
+          "answers": {
+            "en": [
+              "2",
+              "4"
+            ],
+            "ar": [
+              "٢",
+              "٤"
+            ]
+          },
+          "explain": {
+            "en": "2 × 1 = 2 and 8 × 0.5 = 4, so the gradient is (2, 4): the loss still rises faster along b.",
+            "ar": "٢ × ١ = ٢ و٨ × ٠٫٥ = ٤، فالتدرّج ⁦(2, 4)⁩: الخسارة ما زالت ترتفع أسرع على ⁦b⁩."
+          }
+        },
+        {
+          "type": "code",
+          "id": "p3",
+          "lang": "python",
+          "prompt": {
+            "en": "Finish grad(a, b) with a two-sided finite difference for each weight, print the gradient at (2, 1), then take three steps from (2, 1) with rate 0.1, printing a, b and the loss.",
+            "ar": "أكمل ⁦grad(a, b)⁩ بفرق محدود على الجانبين لكل وزن، واطبع التدرّج عند ⁦(2, 1)⁩، ثم خُذ ثلاث خطوات من ⁦(2, 1)⁩ بمعدّل ٠٫١، واطبع ⁦a⁩ و⁦b⁩ والخسارة."
+          },
+          "starter": "def loss(a, b):\n    return a * a + 4 * b * b\n\ndef grad(a, b, h=0.001):\n    da = 0  # nudge a only, on both sides\n    db = 0  # nudge b only, on both sides\n    return da, db\n\nda, db = grad(2, 1)\nprint(f\"gradient {da:.2f} {db:.2f}\")\n",
+          "solution": "def loss(a, b):\n    return a * a + 4 * b * b\n\ndef grad(a, b, h=0.001):\n    da = (loss(a + h, b) - loss(a - h, b)) / (2 * h)\n    db = (loss(a, b + h) - loss(a, b - h)) / (2 * h)\n    return da, db\n\nda, db = grad(2, 1)\nprint(f\"gradient {da:.2f} {db:.2f}\")\na, b = 2, 1\nfor i in range(3):\n    da, db = grad(a, b)\n    a = a - 0.1 * da\n    b = b - 0.1 * db\n    print(f\"{a:.2f} {b:.2f} loss {loss(a, b):.2f}\")\n",
+          "tests": [
+            {
+              "output": "gradient 4.00 8.00\n1.60 0.20 loss 2.72\n1.28 0.04 loss 1.64\n1.02 0.01 loss 1.05",
+              "hint": {
+                "en": "First the gradient, 4.00 8.00, then one line per step: a, b, then the loss.",
+                "ar": "أولًا التدرّج ⁦4.00 8.00⁩، ثم سطر لكل خطوة: ⁦a⁩ ثم ⁦b⁩ ثم الخسارة."
+              }
+            }
+          ],
+          "hints": [
+            {
+              "en": "da is (loss(a + h, b) - loss(a - h, b)) / (2 * h); db nudges b the same way.",
+              "ar": "⁦da⁩ هو ⁦(loss(a + h, b) - loss(a - h, b)) / (2 * h)⁩، و⁦db⁩ يحرّك ⁦b⁩ بالطريقة نفسها."
+            },
+            {
+              "en": "In the loop, work out both partials first, then update a and b, then print with :.2f.",
+              "ar": "في الحلقة احسب المشتقتين أولًا، ثم حدّث ⁦a⁩ و⁦b⁩، ثم اطبع بـ⁦:.2f⁩."
+            }
+          ],
+          "explain": {
+            "en": "b shrinks five times per step (1, 0.2, 0.04 …) while a shrinks only to 0.8 of itself: the steep direction is fixed first, and the loss falls 8 → 2.72 → 1.64 → 1.05.",
+            "ar": "يصغر ⁦b⁩ خمس مرات في كل خطوة (١ ثم ٠٫٢ ثم ٠٫٠٤ …) بينما يصغر ⁦a⁩ إلى ٠٫٨ منه فقط: يُصلَح الاتجاه شديد الانحدار أولًا، وتنخفض الخسارة ٨ ← ٢٫٧٢ ← ١٫٦٤ ← ١٫٠٥."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "p4",
+          "prompt": {
+            "en": "On the bowl a² + 4b², the step against the gradient from (2, 1) heads straight for the bottom, (0, 0).",
+            "ar": "على الوعاء ⁦a² + 4b²⁩، تتجه الخطوة عكس التدرّج من ⁦(2, 1)⁩ مباشرة إلى القاع ⁦(0, 0)⁩."
+          },
+          "answer": false,
+          "explain": {
+            "en": "The bottom is in direction (−2, −1), but the step goes along (−4, −8): at right angles to the contour, and more steeply in b. On a round bowl the two would agree; on an oval one they don’t.",
+            "ar": "القاع في الاتجاه ⁦(−2, −1)⁩، لكن الخطوة تسير على ⁦(−4, −8)⁩: عموديًّا على الكنتور، وأشد انحدارًا في ⁦b⁩. في وعاء دائري يتّفق الاتجاهان، أما في البيضاوي فلا."
+          }
+        },
+        {
+          "type": "lab",
+          "id": "lab",
+          "prompt": {
+            "en": "Try it: leave the step size on Good and press Run. The line has two weights, its slope and where it crosses the axis, and every step moves both against the gradient, so the line settles on the dashed best line in under 100 steps while the error falls. Then pick Too big and press Run: the error climbs. Pick Tiny: after 200 steps the line still hasn’t arrived.",
+            "ar": "جرّب: اترك حجم الخطوة على «مناسبة» واضغط «شغّل». للخط وزنان، ميله ونقطة تقاطعه مع المحور، وكل خطوة تحرّك الاثنين عكس التدرّج، فيستقر الخط على الخط المتقطع الأفضل في أقل من ١٠٠ خطوة بينما ينخفض الخطأ. ثم اختر «كبيرة جدًا» واضغط «شغّل»: يرتفع الخطأ. واختر «صغيرة جدًا»: بعد ٢٠٠ خطوة لم يصل الخط بعد."
+          },
+          "tool": "gradient"
+        },
+        {
+          "type": "choice",
+          "id": "p5",
+          "prompt": {
+            "en": "Your study group in Cairo trains a model with thousands of weights. Mariam says: “Why step against the gradient? Just jump straight to the bottom, it’s shorter.” What is the best answer?",
+            "ar": "تدرّب مجموعة المذاكرة في القاهرة نموذجًا بآلاف الأوزان. تقول مريم: «لماذا نخطو عكس التدرّج؟ لنقفز مباشرة إلى القاع، فهو أقصر.» ما أفضل جواب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Nobody knows where the bottom is; the gradient is what we can measure where we stand, so we step against it and measure again",
+                "ar": "لا أحد يعرف أين القاع، والتدرّج هو ما نستطيع قياسه حيث نقف، فنخطو عكسه ثم نقيس من جديد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "She is right: point every step at the bottom",
+                "ar": "معها حق: وجّه كل خطوة نحو القاع"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Step along the gradient instead, to reach the bottom faster",
+                "ar": "اخطُ مع التدرّج بدلًا من ذلك لتصل إلى القاع أسرع"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "With two weights we could draw the bowl; with thousands nobody can. The gradient is local information, measured at one point, and stepping against it is the steepest way down from there. Stepping along it climbs.",
+            "ar": "مع وزنين نستطيع رسم الوعاء، أما مع الآلاف فلا يستطيع أحد. التدرّج معلومة محلية تُقاس عند نقطة واحدة، والخطوة عكسه أشد طريق للنزول من هناك. أما الخطوة معه فتصعد."
+          }
+        },
+        {
+          "type": "reflect",
+          "id": "reflect",
+          "prompt": {
+            "en": "Think of a choice you tune with two settings at once, such as a recipe’s salt and lemon. Did you change one at a time, or both together? Which works better, and why?",
+            "ar": "فكّر في اختيار تضبطه بإعدادين معًا، مثل الملح والليمون في وصفة. هل غيّرت واحدًا في كل مرة أم الاثنين معًا؟ أيهما أفضل، ولماذا؟"
+          },
+          "placeholder": {
+            "en": "For example: “Volume and bass on my speaker: I fixed the bass first, because it changed the sound most.”",
+            "ar": "مثلًا: «الصوت والجهير في السمّاعة: ضبطت الجهير أولًا لأنه غيّر الصوت أكثر.»"
+          }
+        },
+        {
+          "type": "project",
+          "id": "project",
+          "prompt": {
+            "en": "Project: Fit your own line by descent (2 of 4): two weights and the gradient",
+            "ar": "مشروع: طابق خطّك بالنزول (٢ من ٤): وزنان والتدرّج"
+          },
+          "task": {
+            "en": "Extend your fit to y ≈ m × x + c. Write the mean squared error as a function of (m, c), compute both partial derivatives by finite differences, and run 20 steps of gradient descent from (0, 0).",
+            "ar": "وسّع مطابقتك إلى ⁦y ≈ m × x + c⁩. اكتب متوسط مربّع الخطأ دالةً في ⁦(m, c)⁩، واحسب المشتقتين الجزئيتين بالفرق المحدود، وشغّل ٢٠ خطوة من الانحدار التدريجي بدءًا من ⁦(0, 0)⁩."
+          },
+          "deliverable": {
+            "en": "Your code, a table of the loss after every 5 steps, the final m and c, and one sentence on which weight moved faster at first and why.",
+            "ar": "الكود، وجدول للخسارة بعد كل ٥ خطوات، وقيمتا ⁦m⁩ و⁦c⁩ النهائيتان، وجملة واحدة عن الوزن الذي تحرّك أسرع في البداية ولماذا."
+          },
+          "rubric": [
+            {
+              "criterion": {
+                "en": "I can: compute a partial derivative by holding the other weights still.",
+                "ar": "أستطيع: حساب مشتقة جزئية بتثبيت الأوزان الأخرى."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: update all weights together against the gradient.",
+                "ar": "أستطيع: تحديث كل الأوزان معًا عكس التدرّج."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: explain why the step does not aim at the bottom.",
+                "ar": "أستطيع: شرح لماذا لا تتّجه الخطوة نحو القاع."
+              }
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "layout": "title",
+          "title": {
+            "en": "Partial derivatives and the gradient",
+            "ar": "المشتقات الجزئية والتدرّج"
+          },
+          "note": {
+            "en": "AI · Level 4 · Lesson 2",
+            "ar": "الذكاء الاصطناعي، المستوى ٤، الدرس ٢"
+          },
+          "narration": {
+            "en": "Two weights, one loss of 8 at (2, 1). Which way down, and why not straight at the bottom?",
+            "ar": "وزنان، وخسارة ٨ عند ⁦(2, 1)⁩. أين طريق النزول، ولماذا ليس مباشرة نحو القاع؟"
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "In this lesson you will",
+            "ar": "في هذا الدرس سوف"
+          },
+          "bullets": {
+            "en": [
+              "Compute partial derivatives by holding the other weights still.",
+              "Write the gradient as a vector and take one step against it.",
+              "Read contour lines and the gradient’s right angle."
+            ],
+            "ar": [
+              "تحسب المشتقات الجزئية بتثبيت الأوزان الأخرى.",
+              "تكتب التدرّج متجهًا وتخطو خطوة عكسه.",
+              "تقرأ خطوط الكنتور والزاوية القائمة للتدرّج."
+            ]
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "Key ideas",
+            "ar": "الأفكار الأساسية"
+          },
+          "bullets": {
+            "en": [
+              "A partial derivative is a slope along one weight.",
+              "The gradient points uphill, across the contours.",
+              "Each step moves every weight against its own partial."
+            ],
+            "ar": [
+              "المشتقة الجزئية ميل على وزن واحد.",
+              "التدرّج يشير إلى الأعلى، عموديًّا على الكنتور.",
+              "كل خطوة تحرّك كل وزن عكس مشتقته الجزئية."
+            ]
+          }
+        },
+        {
+          "layout": "activity",
+          "title": {
+            "en": "Contours on squared paper",
+            "ar": "الكنتور على ورق المربعات"
+          },
+          "bullets": {
+            "en": [
+              "Warm-up (2 min): Which way down?",
+              "Draw (5 min): The contour for 8 and the arrow.",
+              "Compute (6 min): The gradient and one step.",
+              "Exit (2 min): Why not straight down?"
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): أين طريق النزول؟",
+              "الرسم (٥ دقائق): كنتور ٨ والسهم.",
+              "الحساب (٦ دقائق): التدرّج وخطوة واحدة.",
+              "الختام (دقيقتان): لماذا ليس مباشرة إلى الأسفل؟"
+            ]
+          },
+          "details": {
+            "en": [
+              "Warm-up (2 min): Read the hook and guess the direction of the first step from (2, 1).",
+              "Draw (5 min): Plot the oval a² + 4b² = 8 through (2, 1), (2.83, 0) and (0, 1.41), and draw the arrow (4, 8) from (2, 1).",
+              "Compute (6 min): Work out the gradient (4, 8), one step with rate 0.1 to (1.6, 0.2), and the new loss 2.72; check the arrow meets the oval at a right angle.",
+              "Exit (2 min): Write one sentence on why the step does not aim at (0, 0)."
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): اقرأ مشكلة البداية وخمّن اتجاه الخطوة الأولى من ⁦(2, 1)⁩.",
+              "الرسم (٥ دقائق): ارسم البيضاوي ⁦a² + 4b² = 8⁩ عبر ⁦(2, 1)⁩ و⁦(2.83, 0)⁩ و⁦(0, 1.41)⁩، وارسم السهم ⁦(4, 8)⁩ من ⁦(2, 1)⁩.",
+              "الحساب (٦ دقائق): احسب التدرّج ⁦(4, 8)⁩، وخطوة بمعدّل ٠٫١ إلى ⁦(1.6, 0.2)⁩، والخسارة الجديدة ٢٫٧٢، وتحقّق من أن السهم يلاقي البيضاوي بزاوية قائمة.",
+              "الختام (دقيقتان): اكتب جملة واحدة عن سبب أن الخطوة لا تتّجه نحو ⁦(0, 0)⁩."
+            ]
+          }
+        },
+        {
+          "layout": "questions",
+          "title": {
+            "en": "Let’s discuss",
+            "ar": "لنتناقش"
+          },
+          "bullets": {
+            "en": [
+              "Why did b shrink faster than a?",
+              "What does a contour line tell you?",
+              "Where else do you follow a slope without seeing the bottom?"
+            ],
+            "ar": [
+              "لماذا صغر ⁦b⁩ أسرع من ⁦a⁩؟",
+              "ماذا يخبرك خط الكنتور؟",
+              "أين تتبع ميلًا آخر دون أن ترى القاع؟"
+            ]
+          }
+        },
+        {
+          "layout": "exit",
+          "title": {
+            "en": "Exit ticket",
+            "ar": "بطاقة الخروج"
+          },
+          "bullets": {
+            "en": [
+              "At (1, 1), what is the gradient of a² + 4b², and where does one step with rate 0.1 go?"
+            ],
+            "ar": [
+              "عند ⁦(1, 1)⁩، ما تدرّج ⁦a² + 4b²⁩؟ وإلى أين تذهب خطوة واحدة بمعدّل ٠٫١؟"
+            ]
+          },
+          "narration": {
+            "en": "Feel the slope where you stand, then step.",
+            "ar": "أحسّ بالميل حيث تقف، ثم اخطُ."
+          }
+        }
+      ],
+      "kit": [
+        {
+          "kind": "slides",
+          "title": {
+            "en": "Slides to revise: Partial derivatives and the gradient",
+            "ar": "شرائح للمراجعة: المشتقات الجزئية والتدرّج"
+          },
+          "pages": 6,
+          "base": "ai-m2-2/slides",
+          "formats": [
+            "pdf",
+            "pptx"
+          ]
+        },
+        {
+          "kind": "worksheet",
+          "title": {
+            "en": "Activity sheet: Partial derivatives and the gradient",
+            "ar": "ورقة النشاط: المشتقات الجزئية والتدرّج"
+          },
+          "pages": 3,
+          "base": "ai-m2-2/lesson-plan",
+          "formats": [
+            "pdf"
+          ]
+        },
+        {
+          "kind": "video",
+          "title": {
+            "en": "The lesson video (240p, to watch again or share)",
+            "ar": "فيديو الدرس (بدقة 240p، لتشاهده مجددًا أو تشاركه)"
+          },
+          "pages": 0,
+          "formats": [
+            "mp4"
+          ],
+          "path": "/media/ai-m2-2/video-{lang}"
+        }
+      ],
+      "competencies": [
+        "S.TA.A",
+        "S.TA.C",
+        "DS.3",
+        "CODE.2"
+      ]
+    },
+    {
+      "id": "ai-m2-3",
+      "title": {
+        "en": "The chain rule and backpropagation",
+        "ar": "قاعدة السلسلة والانتشار العكسي"
+      },
+      "minutes": 17,
+      "tryTomorrow": {
+        "en": "Pick one price chain from the news and multiply its rates to estimate the effect on your own spending.",
+        "ar": "اختر سلسلة أسعار واحدة من الأخبار واضرب معدّلاتها لتقدّر أثرها على إنفاقك."
+      },
+      "materials": {
+        "en": [
+          "Paper and a pencil",
+          "A calculator or a phone",
+          "The activity sheet",
+          "A phone or tablet with Darsi, for the lab"
+        ],
+        "ar": [
+          "ورق وقلم رصاص",
+          "آلة حاسبة أو هاتف",
+          "ورقة النشاط",
+          "هاتف أو جهاز لوحي فيه «درسي»، للمختبر"
+        ]
+      },
+      "steps": [
+        {
+          "type": "video",
+          "id": "video",
+          "prompt": {
+            "en": "Watch",
+            "ar": "شاهد"
+          },
+          "title": {
+            "en": "The chain rule and backpropagation",
+            "ar": "قاعدة السلسلة والانتشار العكسي"
+          },
+          "src": null,
+          "duration": 205,
+          "sizeMB": 1.1,
+          "chapters": [
+            {
+              "at": 0,
+              "atBy": {
+                "en": 0,
+                "ar": 0,
+                "fr": 0,
+                "es": 0,
+                "de": 0,
+                "pt": 0
+              },
+              "label": {
+                "en": "Which weight is to blame?",
+                "ar": "أي وزن هو المسؤول؟"
+              }
+            },
+            {
+              "at": 28.8,
+              "atBy": {
+                "en": 28.8,
+                "ar": 28,
+                "fr": 31.2,
+                "es": 31.2,
+                "de": 33.2,
+                "pt": 31.2
+              },
+              "label": {
+                "en": "A chain of rates",
+                "ar": "سلسلة من المعدّلات"
+              }
+            },
+            {
+              "at": 43.7,
+              "atBy": {
+                "en": 43.7,
+                "ar": 44,
+                "fr": 47.5,
+                "es": 48.8,
+                "de": 48.7,
+                "pt": 49.2
+              },
+              "label": {
+                "en": "Local derivatives",
+                "ar": "المشتقات المحلية"
+              }
+            },
+            {
+              "at": 86.7,
+              "atBy": {
+                "en": 86.7,
+                "ar": 92.2,
+                "fr": 95,
+                "es": 97.6,
+                "de": 94.8,
+                "pt": 97.6
+              },
+              "label": {
+                "en": "Backwards through a network",
+                "ar": "إلى الخلف عبر الشبكة"
+              }
+            },
+            {
+              "at": 154,
+              "atBy": {
+                "en": 154,
+                "ar": 159.3,
+                "fr": 166.2,
+                "es": 169.4,
+                "de": 162.4,
+                "pt": 171.5
+              },
+              "label": {
+                "en": "Remember and try it",
+                "ar": "تذكّر وجرّب"
+              }
+            }
+          ],
+          "checkpoint": {
+            "at": 123.71,
+            "question": {
+              "type": "choice",
+              "id": "cp",
+              "prompt": {
+                "en": "z rises 2 for each unit of w, y rises 0.2 for each unit of z, and E falls 0.3 for each unit of y. How does E change for each unit of w?",
+                "ar": "يرتفع ⁦z⁩ بمقدار ٢ لكل وحدة من ⁦w⁩، ويرتفع ⁦y⁩ بمقدار ٠٫٢ لكل وحدة من ⁦z⁩، وينخفض ⁦E⁩ بمقدار ٠٫٣ لكل وحدة من ⁦y⁩. كيف يتغيّر ⁦E⁩ لكل وحدة من ⁦w⁩؟"
+              },
+              "options": [
+                {
+                  "id": "a",
+                  "text": {
+                    "en": "It falls 0.12",
+                    "ar": "ينخفض ٠٫١٢"
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": {
+                    "en": "It rises 1.9, the sum",
+                    "ar": "يرتفع ١٫٩، أي المجموع"
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": {
+                    "en": "It falls 0.3, the last link",
+                    "ar": "ينخفض ٠٫٣، أي الحلقة الأخيرة"
+                  }
+                }
+              ],
+              "answer": "a",
+              "explain": {
+                "en": "Rates along a chain multiply: 2 × 0.2 × (−0.3) = −0.12. Adding them, or keeping only the last link, ignores how each step scales the next.",
+                "ar": "المعدّلات على طول السلسلة تُضرب: ٢ × ٠٫٢ × (−٠٫٣) = −٠٫١٢. أما جمعها، أو الاكتفاء بالحلقة الأخيرة، فيتجاهل كيف تكبّر كل خطوة ما بعدها أو تصغّره."
+              }
+            },
+            "atBy": {
+              "en": 123.71,
+              "ar": 129.44,
+              "fr": 134.86,
+              "es": 137.33,
+              "de": 130.92,
+              "pt": 139.79
+            }
+          },
+          "transcript": {
+            "en": "A neuron answers 0.73, but the target is 1. Its weight w is several steps away from the error. How much is w to blame, and which way should it move? Today: find how a weight deep inside a model changes the error, and check the answer. We will multiply rates along a chain, run it backwards, and test it with a finite difference. Multiply the links, then check. If z rises 2 for each unit of w, and E rises 3 for each unit of z, then E rises 6 for each unit of w. Rates along a chain multiply. That is the chain rule. Our neuron: z is w times x, which is 1; the sigmoid bend gives y, about 0.731; and the error is half of y minus 1, squared. Each link has its own slope. z over w is 2, the sigmoid’s slope is about 0.197, and E over y is about minus 0.269. Multiply the three links: about minus 0.106. The sign is negative, so a step makes w bigger, about 0.606 at rate 1. Leave out the 2 inside the sigmoid, and you get half the right answer. Backpropagation is the chain rule run backwards through a whole network. The forward pass keeps every value. The backward pass multiplies local slopes from the error towards the inputs, and shares each product with every weight behind it. Quick check! z rises 2 for each unit of w, y rises 0.2 for each unit of z, and E falls 0.3 for each unit of y. How does E change for each unit of w? It falls 0.12, because 2 times 0.2 times minus 0.3 is minus 0.12. Adding the rates, or keeping only the last one, ignores how each step scales the next. How do you know the chain is right? Nudge w by 0.001 on both sides, and measure the error’s slope with a finite difference. It gives minus 0.106 too, so no link is missing. Rates along a chain multiply. Backpropagation runs that chain from the error back to every weight. A gradient check with a finite difference catches a missing link. Remember: multiply the links, then check. Tomorrow, pick one price chain from the news, such as fuel, then fares, then your weekly budget. Multiply its rates to estimate the effect on your own spending. Which link matters most?",
+            "ar": "خلية عصبية جاوبت 0٫73، والهدف 1. الوزن w بعيد عن الخطأ بكذا خطوة. w مسؤول قد إيه، والمفروض يتحرك في أنهي اتجاه؟ النهارده: هتعرف وزن جوّه النموذج بيغيّر الخطأ إزاي، وتتأكد من الإجابة. هنضرب المعدّلات على طول السلسلة، ونمشيها بالعكس، ونختبرها بفرق محدود. اضرب الحلقات، وبعدين افحص. لو z بيزيد 2 مع كل وحدة من w، و E بيزيد 3 مع كل وحدة من z، يبقى E بيزيد 6 مع كل وحدة من w. المعدّلات على طول السلسلة بتتضرب. ودي قاعدة السلسلة. الخلية بتاعتنا: z هي w في x، يعني 1، وانحناء السيجمويد بيدّي y، حوالي 0٫731، والخطأ نص مربع y ناقص 1. كل حلقة ليها ميلها. z على w يساوي 2، وميل السيجمويد حوالي 0٫197، و E على y حوالي سالب 0٫269. اضرب الحلقات التلاتة: حوالي سالب 0٫106. الإشارة سالبة، يعني الخطوة بتكبّر w، لحوالي 0٫606 بمعدّل 1. ولو نسيت الـ2 اللي جوّه السيجمويد، هتطلع نص الإجابة الصح. الانتشار العكسي هو قاعدة السلسلة ماشية بالعكس في الشبكة كلها. التمرير الأمامي بيحتفظ بكل قيمة. والتمرير العكسي بيضرب الميول المحلية من الخطأ ناحية المدخلات، وبيشارك كل حاصل ضرب مع كل وزن وراه. سؤال سريع! z بيزيد 2 مع كل وحدة من w، و y بيزيد 0٫2 مع كل وحدة من z، و E بيقل 0٫3 مع كل وحدة من y. E بيتغيّر إزاي مع كل وحدة من w؟ بيقل 0٫12، لأن 2 في 0٫2 في سالب 0٫3 يساوي سالب 0٫12. جمع المعدّلات، أو إنك تاخد آخر واحد بس، بيتجاهل إن كل خطوة بتكبّر أو بتصغّر اللي بعدها. تعرف منين إن السلسلة صح؟ حرّك w بـ0٫001 على الجنبين، وقيس ميل الخطأ بفرق محدود. بيطلع برضه سالب 0٫106، يعني مفيش حلقة ناقصة. المعدّلات على طول السلسلة بتتضرب. الانتشار العكسي بيمشي السلسلة دي من الخطأ لحد كل وزن. وفحص التدرّج بفرق محدود بيمسك الحلقة الناقصة. افتكر: اضرب الحلقات، وبعدين افحص. بكرة، اختار سلسلة أسعار من الأخبار، زي البنزين، وبعدين الأجرة، وبعدين ميزانيتك الأسبوعية. اضرب معدّلاتها عشان تقدّر تأثيرها على مصروفك. أنهي حلقة أهم؟",
+            "fr": "Un neurone répond 0,73, mais la cible est 1. Son poids w est à plusieurs étapes de l’erreur. Dans quelle mesure w est-il responsable, et dans quel sens doit-il bouger ? Aujourd’hui : trouver comment un poids au fond d’un modèle change l’erreur, et vérifier la réponse. Nous allons multiplier des taux le long d’une chaîne, la parcourir à rebours et la tester par une différence finie. Multipliez les maillons, puis vérifiez. Si z augmente de 2 pour chaque unité de w, et E de 3 pour chaque unité de z, alors E augmente de 6 pour chaque unité de w. Les taux le long d’une chaîne se multiplient. C’est la règle de dérivation en chaîne. Notre neurone : z vaut w fois x, soit 1 ; le coude sigmoïde donne y, environ 0,731 ; et l’erreur est la moitié de y moins 1, au carré. Chaque maillon a sa propre pente. z sur w vaut 2, la pente de la sigmoïde environ 0,197, et E sur y environ moins 0,269. Multipliez les trois maillons : environ moins 0,106. Le signe est négatif, donc un pas agrandit w, à environ 0,606 avec un taux de 1. Oubliez le 2 à l’intérieur de la sigmoïde, et vous obtenez la moitié de la bonne réponse. La rétropropagation, c’est la règle en chaîne parcourue à rebours dans tout un réseau. La passe avant garde chaque valeur. La passe arrière multiplie les pentes locales de l’erreur vers les entrées, et partage chaque produit avec tous les poids situés derrière. Petite question ! z augmente de 2 pour chaque unité de w, y de 0,2 pour chaque unité de z, et E baisse de 0,3 pour chaque unité de y. Comment E change-t-il pour chaque unité de w ? Elle baisse de 0,12, car 2 fois 0,2 fois moins 0,3 font moins 0,12. Additionner les taux, ou ne garder que le dernier, oublie comment chaque étape agrandit la suivante. Comment savoir si la chaîne est juste ? Décalez w de 0,001 de chaque côté, et mesurez la pente de l’erreur par une différence finie. On trouve aussi moins 0,106, donc aucun maillon ne manque. Les taux le long d’une chaîne se multiplient. La rétropropagation parcourt cette chaîne de l’erreur jusqu’à chaque poids. Une vérification par différence finie repère un maillon manquant. À retenir : multipliez les maillons, puis vérifiez. Demain, choisissez une chaîne de prix dans l’actualité, comme le carburant, puis les tarifs, puis votre budget de la semaine. Multipliez ses taux pour estimer l’effet sur vos propres dépenses. Quel maillon compte le plus ?",
+            "es": "Una neurona responde 0,73, pero el objetivo es 1. Su peso w está a varios pasos del error. ¿Cuánta culpa tiene w y hacia dónde debe moverse? Hoy: averiguar cómo un peso dentro de un modelo cambia el error, y comprobar la respuesta. Vamos a multiplicar tasas a lo largo de una cadena, recorrerla hacia atrás y probarla con una diferencia finita. Multiplica los eslabones y luego comprueba. Si z sube 2 por cada unidad de w, y E sube 3 por cada unidad de z, entonces E sube 6 por cada unidad de w. Las tasas a lo largo de una cadena se multiplican. Esa es la regla de la cadena. Nuestra neurona: z es w por x, o sea 1; la curva sigmoide da y, unos 0,731; y el error es la mitad de y menos 1, al cuadrado. Cada eslabón tiene su propia pendiente. z sobre w es 2, la pendiente de la sigmoide unos 0,197, y E sobre y unos menos 0,269. Multiplica los tres eslabones: unos menos 0,106. El signo es negativo, así que un paso hace w más grande, unos 0,606 con tasa 1. Olvida el 2 dentro de la sigmoide y obtienes la mitad de la respuesta correcta. La retropropagación es la regla de la cadena recorrida hacia atrás por toda una red. La pasada hacia adelante guarda cada valor. La pasada hacia atrás multiplica las pendientes locales desde el error hacia las entradas y comparte cada producto con todos los pesos que hay detrás. ¡Pregunta rápida! z sube 2 por cada unidad de w, y sube 0,2 por cada unidad de z, y E baja 0,3 por cada unidad de y. ¿Cómo cambia E por cada unidad de w? Baja 0,12, porque 2 por 0,2 por menos 0,3 es menos 0,12. Sumar las tasas, o quedarse solo con la última, ignora cómo cada paso escala el siguiente. ¿Cómo sabes que la cadena está bien? Mueve w 0,001 a cada lado y mide la pendiente del error con una diferencia finita. También da menos 0,106, así que no falta ningún eslabón. Las tasas a lo largo de una cadena se multiplican. La retropropagación recorre esa cadena desde el error hasta cada peso. Una comprobación con diferencia finita detecta un eslabón que falta. Recuerda: multiplica los eslabones y luego comprueba. Mañana, elige una cadena de precios de las noticias, como el combustible, luego los pasajes y luego tu presupuesto semanal. Multiplica sus tasas para estimar el efecto en tus propios gastos. ¿Qué eslabón importa más?",
+            "de": "Ein Neuron antwortet 0,73, aber das Ziel ist 1. Sein Gewicht w ist mehrere Schritte vom Fehler entfernt. Wie viel Schuld trägt w, und in welche Richtung soll es sich bewegen? Heute: herausfinden, wie ein Gewicht tief im Modell den Fehler ändert, und die Antwort prüfen. Wir multiplizieren Raten entlang einer Kette, gehen sie rückwärts durch und testen sie mit einer finiten Differenz. Multipliziere die Glieder, dann prüfe. Wenn z pro Einheit von w um 2 steigt und E pro Einheit von z um 3, dann steigt E pro Einheit von w um 6. Raten entlang einer Kette multiplizieren sich. Das ist die Kettenregel. Unser Neuron: z ist w mal x, also 1; der Sigmoid-Knick liefert y, etwa 0,731; und der Fehler ist die Hälfte von y minus 1 zum Quadrat. Jedes Glied hat seine eigene Steigung. z nach w ist 2, die Steigung des Sigmoids etwa 0,197 und E nach y etwa minus 0,269. Multipliziere die drei Glieder: etwa minus 0,106. Das Vorzeichen ist negativ, also macht ein Schritt w größer, auf etwa 0,606 bei Rate 1. Lass die 2 im Sigmoid weg, und du bekommst die Hälfte der richtigen Antwort. Backpropagation ist die Kettenregel, rückwärts durch ein ganzes Netz. Der Vorwärtsdurchlauf merkt sich jeden Wert. Der Rückwärtsdurchlauf multipliziert lokale Steigungen vom Fehler zu den Eingaben und teilt jedes Produkt mit allen Gewichten dahinter. Kurze Frage! z steigt pro Einheit von w um 2, y pro Einheit von z um 0,2, und E fällt pro Einheit von y um 0,3. Wie ändert sich E pro Einheit von w? Er fällt um 0,12, denn 2 mal 0,2 mal minus 0,3 ist minus 0,12. Wer die Raten addiert oder nur die letzte nimmt, übersieht, wie jeder Schritt den nächsten skaliert. Woher weißt du, dass die Kette stimmt? Verschiebe w um 0,001 nach beiden Seiten und miss die Steigung des Fehlers mit einer finiten Differenz. Auch sie ergibt minus 0,106, also fehlt kein Glied. Raten entlang einer Kette multiplizieren sich. Backpropagation geht diese Kette vom Fehler zurück zu jedem Gewicht. Eine Prüfung mit finiter Differenz findet ein fehlendes Glied. Merke: Multipliziere die Glieder, dann prüfe. Such dir morgen eine Preiskette aus den Nachrichten aus, etwa Treibstoff, dann Fahrpreise, dann dein Wochenbudget. Multipliziere ihre Raten, um die Wirkung auf deine eigenen Ausgaben zu schätzen. Welches Glied zählt am meisten?",
+            "pt": "Um neurônio responde 0,73, mas o alvo é 1. O peso w está a vários passos do erro. Quanta culpa w tem, e para que lado deve se mover? Hoje: descobrir como um peso lá dentro de um modelo muda o erro, e conferir a resposta. Vamos multiplicar taxas ao longo de uma cadeia, percorrê-la de trás para frente e testá-la com uma diferença finita. Multiplique os elos e depois confira. Se z sobe 2 para cada unidade de w, e E sobe 3 para cada unidade de z, então E sobe 6 para cada unidade de w. Taxas ao longo de uma cadeia se multiplicam. Essa é a regra da cadeia. Nosso neurônio: z é w vezes x, ou seja, 1; a curva sigmoide dá y, cerca de 0,731; e o erro é metade de y menos 1, ao quadrado. Cada elo tem a sua inclinação. z por w é 2, a inclinação da sigmoide é cerca de 0,197, e E por y é cerca de menos 0,269. Multiplique os três elos: cerca de menos 0,106. O sinal é negativo, então um passo aumenta w, para cerca de 0,606 com taxa 1. Esqueça o 2 dentro da sigmoide e você obtém metade da resposta certa. A retropropagação é a regra da cadeia percorrida de trás para frente numa rede inteira. A passagem para frente guarda cada valor. A passagem para trás multiplica as inclinações locais do erro em direção às entradas e compartilha cada produto com todos os pesos que ficam atrás. Pergunta rápida! z sobe 2 para cada unidade de w, y sobe 0,2 para cada unidade de z, e E cai 0,3 para cada unidade de y. Como E muda para cada unidade de w? Cai 0,12, porque 2 vezes 0,2 vezes menos 0,3 dá menos 0,12. Somar as taxas, ou ficar só com a última, ignora como cada passo escala o seguinte. Como saber se a cadeia está certa? Mova w 0,001 para cada lado e meça a inclinação do erro com uma diferença finita. Também dá menos 0,106, então nenhum elo está faltando. Taxas ao longo de uma cadeia se multiplicam. A retropropagação percorre essa cadeia do erro até cada peso. Uma checagem com diferença finita pega um elo faltando. Lembre: multiplique os elos e depois confira. Amanhã, escolha uma cadeia de preços do noticiário, como combustível, depois passagens, depois o seu orçamento semanal. Multiplique as taxas para estimar o efeito nos seus próprios gastos. Qual elo pesa mais?"
+          },
+          "sources": {
+            "en": "/media/ai-m2-3/video-en.mp4",
+            "ar": "/media/ai-m2-3/video-ar.mp4",
+            "fr": "/media/ai-m2-3/video-fr.mp4",
+            "es": "/media/ai-m2-3/video-es.mp4",
+            "de": "/media/ai-m2-3/video-de.mp4",
+            "pt": "/media/ai-m2-3/video-pt.mp4"
+          },
+          "captions": {
+            "en": "/media/ai-m2-3/captions-en.vtt",
+            "ar": "/media/ai-m2-3/captions-ar.vtt",
+            "fr": "/media/ai-m2-3/captions-fr.vtt",
+            "es": "/media/ai-m2-3/captions-es.vtt",
+            "de": "/media/ai-m2-3/captions-de.vtt",
+            "pt": "/media/ai-m2-3/captions-pt.vtt"
+          },
+          "light": {
+            "files": {
+              "audio/ar-EG.m4a": "/media/ai-m2-3/light/audio/ar-EG.m4a",
+              "audio/ar-EG.opus": "/media/ai-m2-3/light/audio/ar-EG.opus",
+              "audio/de.m4a": "/media/ai-m2-3/light/audio/de.m4a",
+              "audio/de.opus": "/media/ai-m2-3/light/audio/de.opus",
+              "audio/en.m4a": "/media/ai-m2-3/light/audio/en.m4a",
+              "audio/en.opus": "/media/ai-m2-3/light/audio/en.opus",
+              "audio/es.m4a": "/media/ai-m2-3/light/audio/es.m4a",
+              "audio/es.opus": "/media/ai-m2-3/light/audio/es.opus",
+              "audio/fr.m4a": "/media/ai-m2-3/light/audio/fr.m4a",
+              "audio/fr.opus": "/media/ai-m2-3/light/audio/fr.opus",
+              "audio/pt-BR.m4a": "/media/ai-m2-3/light/audio/pt-BR.m4a",
+              "audio/pt-BR.opus": "/media/ai-m2-3/light/audio/pt-BR.opus",
+              "manifest.json": "/media/ai-m2-3/light/manifest.json",
+              "scenes.json": "/media/ai-m2-3/light/scenes.json",
+              "timing/ar-EG.json": "/media/ai-m2-3/light/timing/ar-EG.json",
+              "timing/de.json": "/media/ai-m2-3/light/timing/de.json",
+              "timing/en.json": "/media/ai-m2-3/light/timing/en.json",
+              "timing/es.json": "/media/ai-m2-3/light/timing/es.json",
+              "timing/fr.json": "/media/ai-m2-3/light/timing/fr.json",
+              "timing/pt-BR.json": "/media/ai-m2-3/light/timing/pt-BR.json"
+            },
+            "langs": {
+              "en": "en",
+              "ar": "ar-EG",
+              "fr": "fr",
+              "es": "es",
+              "de": "de",
+              "pt": "pt-BR"
+            },
+            "sizeKB": {
+              "en": 436,
+              "ar": 449,
+              "fr": 463,
+              "es": 480,
+              "de": 459,
+              "pt": 478
+            }
+          }
+        },
+        {
+          "type": "read",
+          "id": "read",
+          "prompt": {
+            "en": "Read",
+            "ar": "اقرأ"
+          },
+          "title": {
+            "en": "Multiply the local slopes, link by link",
+            "ar": "اضرب الميول المحلية، حلقة بعد حلقة"
+          },
+          "body": {
+            "en": "A neuron is a chain of small steps. Take one input x = 2, one weight w = 0.5 and no bias. First the weighted sum z = w × x = 1. Then the sigmoid, a bend that squeezes any number into 0 to 1: y = 1 ÷ (1 + e^(−z)) ≈ 0.731. Then the error against the target t = 1: E = ½(y − t)² ≈ 0.036. To learn, the neuron needs dE/dw: how fast the error changes when the weight changes.\n\nThe chain rule says rates along a chain multiply. If z rises 2 for each unit of w, and E rises 3 for each unit of z, then E rises 2 × 3 = 6 for each unit of w. So find the local derivative of each link, the rate of one step on its own, and multiply them along the path from w to E.\n\nHere the links are: dz/dw = x = 2; dy/dz = y(1 − y) ≈ 0.197, the sigmoid’s own slope; and dE/dy = y − t ≈ −0.269. Their product is dE/dw ≈ −0.269 × 0.197 × 2 ≈ −0.106. The sign is negative, so a step with rate 1 raises w to about 0.606 and the answer moves towards 1. Leave out a link, such as the x = 2 inside σ(w × x), and the answer is wrong by that factor: the chain rule only works if you can see every link of the composition.\n\nBackpropagation is the chain rule run backwards through a whole network. A forward pass computes and keeps every z and y. A backward pass starts at the error and multiplies local derivatives link by link towards the inputs. Weights that share a path share its product, so the blame at the output is worked out once and handed back to every weight behind it. That is why one backward pass costs about as much as one forward pass, even with millions of weights.\n\nHow do you know your derivatives are right? A gradient check: nudge one weight by a small h on both sides and measure the error’s slope with a finite difference. Here it gives −0.106, the same as the chain. Libraries do backprop for you, but a check on a tiny case catches a missing link.\n\nIn Python, import math gives math.exp(z), the number e raised to z, for the sigmoid.",
+            "ar": "الخلية العصبية سلسلة من خطوات صغيرة. خذ مُدخلًا واحدًا ⁦x = 2⁩ ووزنًا واحدًا ⁦w = 0.5⁩ بلا انحياز. أولًا المجموع الموزون ⁦z = w × x = 1⁩. ثم دالة السيجمويد، وهي انحناء يضغط أي رقم بين ٠ و١: ⁦y = 1 ÷ (1 + e^(−z)) ≈ 0.731⁩. ثم الخطأ مقارنةً بالهدف ⁦t = 1: E⁩ = ½⁦(y − t)² ≈ 0.036⁩. ولكي تتعلّم الخلية تحتاج إلى ⁦dE/dw⁩: ما سرعة تغيّر الخطأ حين يتغيّر الوزن.\n\nتقول قاعدة السلسلة إن المعدّلات على طول السلسلة تُضرب. إذا ارتفع ⁦z⁩ بمقدار ٢ لكل وحدة من ⁦w⁩، وارتفع ⁦E⁩ بمقدار ٣ لكل وحدة من ⁦z⁩، فإن ⁦E⁩ يرتفع ٢ × ٣ = ٦ لكل وحدة من ⁦w⁩. فجِد المشتقة المحلية لكل حلقة، أي معدّل خطوة واحدة وحدها، واضربها على طول الطريق من ⁦w⁩ إلى ⁦E⁩.\n\nوالحلقات هنا: ⁦dz/dw = x = 2⁩، و⁦dy/dz = y(1 − y) ≈ 0.197⁩، وهو ميل السيجمويد نفسه، و⁦dE/dy = y − t ≈ −0.269⁩. وحاصل ضربها ⁦dE/dw ≈ −0.269 × 0.197 × 2 ≈ −0.106⁩. الإشارة سالبة، فخطوة بمعدّل ١ ترفع ⁦w⁩ إلى نحو ٠٫٦٠٦ وتتحرك الإجابة نحو ١. وإذا أسقطت حلقة، مثل ⁦x = 2⁩ داخل ⁦σ(w × x)⁩، كان الجواب خاطئًا بذلك المعامل: قاعدة السلسلة لا تنجح إلا إذا رأيت كل حلقة في التركيب.\n\nوالانتشار العكسي هو قاعدة السلسلة مطبّقة إلى الخلف عبر الشبكة كلها. يحسب التمرير الأمامي كل ⁦z⁩ و⁦y⁩ ويحتفظ بها. ويبدأ التمرير العكسي من الخطأ ويضرب المشتقات المحلية حلقة بعد حلقة نحو المُدخلات. والأوزان التي تتشارك طريقًا تتشارك حاصل ضربه، فتُحسب المسؤولية عند المخرج مرة واحدة وتُمرَّر إلى كل وزن خلفه. لهذا يكلّف التمرير العكسي الواحد تقريبًا ما يكلّفه التمرير الأمامي الواحد، حتى مع ملايين الأوزان.\n\nكيف تعرف أن مشتقاتك صحيحة؟ بفحص التدرّج: حرّك وزنًا واحدًا بمقدار ⁦h⁩ صغير على الجانبين وقِس ميل الخطأ بفرق محدود. هنا يعطي −٠٫١٠٦، مثل السلسلة تمامًا. المكتبات تقوم بالانتشار العكسي عنك، لكن فحصًا على حالة صغيرة يكشف الحلقة المفقودة.\n\nوفي Python تعطيك ⁦import math⁩ الدالة ⁦math.exp(z)⁩، أي العدد ⁦e⁩ مرفوعًا إلى ⁦z⁩، من أجل السيجمويد."
+          },
+          "keyTerms": [
+            {
+              "term": {
+                "en": "Chain rule",
+                "ar": "قاعدة السلسلة"
+              },
+              "def": {
+                "en": "The rate of change along a chain of steps is the product of each step’s rate.",
+                "ar": "معدّل التغيّر على سلسلة من الخطوات هو حاصل ضرب معدّل كل خطوة."
+              }
+            },
+            {
+              "term": {
+                "en": "Local derivative",
+                "ar": "المشتقة المحلية"
+              },
+              "def": {
+                "en": "The slope of one link of the chain on its own, such as dy/dz = y(1 − y) for a sigmoid.",
+                "ar": "ميل حلقة واحدة من السلسلة وحدها، مثل ⁦dy/dz = y(1 − y)⁩ للسيجمويد."
+              }
+            },
+            {
+              "term": {
+                "en": "Backpropagation",
+                "ar": "الانتشار العكسي"
+              },
+              "def": {
+                "en": "The chain rule run from the error back to every weight, reusing shared products.",
+                "ar": "قاعدة السلسلة مطبّقة من الخطأ رجوعًا إلى كل وزن، مع إعادة استعمال حواصل الضرب المشتركة."
+              }
+            },
+            {
+              "term": {
+                "en": "Gradient check",
+                "ar": "فحص التدرّج"
+              },
+              "def": {
+                "en": "Comparing a derivative from the chain rule with a finite difference, to catch mistakes.",
+                "ar": "مقارنة مشتقة من قاعدة السلسلة بفرق محدود، لكشف الأخطاء."
+              }
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "id": "p1",
+          "prompt": {
+            "en": "For the neuron with x = 2, w = 0.5 and t = 1, the links are dE/dy ≈ −0.269, dy/dz ≈ 0.197 and dz/dw = 2. What is dE/dw?",
+            "ar": "للخلية التي فيها ⁦x = 2⁩ و⁦w = 0.5⁩ و⁦t = 1⁩، الحلقات هي ⁦dE/dy ≈ −0.269⁩ و⁦dy/dz ≈ 0.197⁩ و⁦dz/dw = 2⁩. ما ⁦dE/dw⁩؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "About −0.106",
+                "ar": "نحو −٠٫١٠٦"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "About −0.053, without the 2",
+                "ar": "نحو −٠٫٠٥٣، دون الـ٢"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "About 1.93, the sum",
+                "ar": "نحو ١٫٩٣، أي المجموع"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "−0.269 × 0.197 × 2 ≈ −0.106, and the gradient check agrees. Dropping the 2 forgets the link inside σ(w × x).",
+            "ar": "−٠٫٢٦٩ × ٠٫١٩٧ × ٢ ≈ −٠٫١٠٦، ويوافق فحص التدرّج. أما إسقاط الـ٢ فينسى الحلقة داخل ⁦σ(w × x)⁩."
+          }
+        },
+        {
+          "type": "fill",
+          "id": "p2",
+          "prompt": {
+            "en": "A sigmoid neuron answers y = 0.8 for target t = 1.",
+            "ar": "تجيب خلية سيجمويد ⁦y = 0.8⁩ والهدف ⁦t = 1⁩."
+          },
+          "sentence": {
+            "en": [
+              "Its local derivatives are dE/dy = ",
+              {
+                "blank": 0
+              },
+              " and dy/dz = ",
+              {
+                "blank": 1
+              },
+              "."
+            ],
+            "ar": [
+              "مشتقتاها المحليتان ⁦dE/dy⁩ = ",
+              {
+                "blank": 0
+              },
+              " و⁦dy/dz⁩ = ",
+              {
+                "blank": 1
+              },
+              "."
+            ]
+          },
+          "bank": {
+            "en": [
+              "−0.2",
+              "0.16",
+              "0.2",
+              "0.8"
+            ],
+            "ar": [
+              "−٠٫٢",
+              "٠٫١٦",
+              "٠٫٢",
+              "٠٫٨"
+            ]
+          },
+          "answers": {
+            "en": [
+              "−0.2",
+              "0.16"
+            ],
+            "ar": [
+              "−٠٫٢",
+              "٠٫١٦"
+            ]
+          },
+          "explain": {
+            "en": "dE/dy = y − t = 0.8 − 1 = −0.2, and dy/dz = y(1 − y) = 0.8 × 0.2 = 0.16.",
+            "ar": "⁦dE/dy = y − t⁩ = ٠٫٨ − ١ = −٠٫٢، و⁦dy/dz = y(1 − y)⁩ = ٠٫٨ × ٠٫٢ = ٠٫١٦."
+          }
+        },
+        {
+          "type": "code",
+          "id": "p3",
+          "lang": "python",
+          "prompt": {
+            "en": "Fill in the three local derivatives, print their product, then add a gradient check: a two-sided finite difference of error(w) with h = 0.001, printed to 4 places.",
+            "ar": "املأ المشتقات المحلية الثلاث، واطبع حاصل ضربها، ثم أضف فحص التدرّج: فرقًا محدودًا على الجانبين لـ⁦error(w)⁩ مع ⁦h = 0.001⁩، مطبوعًا بأربع منازل عشرية."
+          },
+          "starter": "import math\n\ndef sig(z):\n    return 1 / (1 + math.exp(-z))\n\ndef error(w, x=2, t=1):\n    y = sig(w * x)\n    return 0.5 * (y - t) ** 2\n\nw, x, t = 0.5, 2, 1\ny = sig(w * x)\nprint(f\"y {y:.3f} E {error(w):.4f}\")\ndE_dy = 0  # how E changes with y\ndy_dz = 0  # the sigmoid's slope\ndz_dw = 0  # how z changes with w\nprint(f\"chain {dE_dy * dy_dz * dz_dw:.4f}\")\n",
+          "solution": "import math\n\ndef sig(z):\n    return 1 / (1 + math.exp(-z))\n\ndef error(w, x=2, t=1):\n    y = sig(w * x)\n    return 0.5 * (y - t) ** 2\n\nw, x, t = 0.5, 2, 1\ny = sig(w * x)\nprint(f\"y {y:.3f} E {error(w):.4f}\")\ndE_dy = y - t\ndy_dz = y * (1 - y)\ndz_dw = x\nprint(f\"chain {dE_dy * dy_dz * dz_dw:.4f}\")\nh = 0.001\nfd = (error(w + h) - error(w - h)) / (2 * h)\nprint(f\"check {fd:.4f}\")\n",
+          "tests": [
+            {
+              "output": "y 0.731 E 0.0362\nchain -0.1058\ncheck -0.1058",
+              "hint": {
+                "en": "Three lines: y and E, then the chain product, then the finite difference, which should match it.",
+                "ar": "ثلاثة أسطر: ⁦y⁩ و⁦E⁩، ثم حاصل ضرب السلسلة، ثم الفرق المحدود الذي يجب أن يطابقه."
+              }
+            }
+          ],
+          "hints": [
+            {
+              "en": "dE_dy = y - t, dy_dz = y * (1 - y), dz_dw = x.",
+              "ar": "⁦dE_dy = y - t⁩ و⁦dy_dz = y * (1 - y)⁩ و⁦dz_dw = x⁩."
+            },
+            {
+              "en": "fd = (error(w + h) - error(w - h)) / (2 * h), then print(f\"check {fd:.4f}\").",
+              "ar": "⁦fd = (error(w + h) - error(w - h)) / (2 * h)⁩، ثم ⁦print(f\"check {fd:.4f}\")⁩."
+            }
+          ],
+          "explain": {
+            "en": "The chain and the check agree to 4 places, −0.1058, so every link is there. Set dz_dw to 1 and the chain gives −0.0529 while the check still says −0.1058: the check catches the missing link.",
+            "ar": "السلسلة والفحص يتّفقان إلى أربع منازل، −٠٫١٠٥٨، فكل الحلقات موجودة. اجعل ⁦dz_dw⁩ يساوي ١ فتعطي السلسلة −٠٫٠٥٢٩ بينما يبقى الفحص −٠٫١٠٥٨: الفحص يكشف الحلقة المفقودة."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "p4",
+          "prompt": {
+            "en": "The derivative of σ(2w) with respect to w is σ(2w)(1 − σ(2w)), with nothing else.",
+            "ar": "مشتقة ⁦σ(2w)⁩ بالنسبة إلى ⁦w⁩ هي ⁦σ(2w)(1 − σ(2w))⁩، ولا شيء غيرها."
+          },
+          "answer": false,
+          "explain": {
+            "en": "σ(2w) is a chain: first z = 2w, then σ(z). The sigmoid’s slope must be multiplied by dz/dw = 2, so the derivative is 2σ(2w)(1 − σ(2w)).",
+            "ar": "⁦σ(2w)⁩ سلسلة: أولًا ⁦z = 2w⁩ ثم ⁦σ(z)⁩. ويجب ضرب ميل السيجمويد في ⁦dz/dw = 2⁩، فالمشتقة ⁦2σ(2w)(1 − σ(2w))⁩."
+          }
+        },
+        {
+          "type": "lab",
+          "id": "lab",
+          "prompt": {
+            "en": "Try it: press Next through the stages. The forward pass gives the answer 0.574 for target 1, with error 0.091. At “Fix every weight”, read the Blame column: v₁ has blame −0.062, so it grows, and every blame was made by multiplying local slopes back from the output. Press Next once more to see the error fall. Then set the step size to 3 and press “Learn 100 more times”.",
+            "ar": "جرّب: اضغط «التالي» عبر المراحل. يعطي التمرير الأمامي الإجابة ٠٫٥٧٤ والهدف ١، والخطأ ٠٫٠٩١. وعند «تصحيح كل وزن» اقرأ عمود «المسؤولية»: مسؤولية ⁦v₁⁩ هي −٠٫٠٦٢، فيكبر، وكل مسؤولية صُنعت بضرب الميول المحلية رجوعًا من المخرج. اضغط «التالي» مرة أخرى لترى الخطأ ينخفض. ثم اجعل حجم الخطوة ٣ واضغط «تعلّم ١٠٠ مرة أخرى»."
+          },
+          "tool": "backprop"
+        },
+        {
+          "type": "choice",
+          "id": "p5",
+          "prompt": {
+            "en": "Your team at a Smart Village start-up writes its own backward pass for a new layer. Training runs, but the loss falls very slowly. Mr Joseph, your TA, suggests a fix. What should you do first?",
+            "ar": "يكتب فريقك في شركة ناشئة بالقرية الذكية تمريرًا عكسيًّا خاصًّا لطبقة جديدة. يعمل التدريب، لكن الخسارة تنخفض ببطء شديد. يقترح أ. جوزيف، المعيد، حلًّا. ماذا تفعل أولًا؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Run a gradient check on a tiny input: compare each weight’s derivative with a finite difference",
+                "ar": "تُجري فحص التدرّج على مُدخل صغير: تقارن مشتقة كل وزن بفرق محدود"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Raise the learning rate until the loss falls faster",
+                "ar": "ترفع معدّل التعلّم حتى تنخفض الخسارة أسرع"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Train for ten times longer",
+                "ar": "تدرّب عشر مرات أطول"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "A slow fall can mean a wrong gradient, such as a missing factor in one link. A bigger rate or a longer run would hide the bug. A gradient check on a few numbers shows which weight’s derivative is off, and by how much.",
+            "ar": "الانخفاض البطيء قد يعني تدرّجًا خاطئًا، مثل معامل مفقود في حلقة. والمعدّل الأكبر أو التدريب الأطول يخفيان الخطأ. أما فحص التدرّج على أرقام قليلة فيبيّن أي مشتقة وزن خاطئة وبكم."
+          }
+        },
+        {
+          "type": "reflect",
+          "id": "reflect",
+          "prompt": {
+            "en": "Think of a chain in daily life where one change passes through several steps, such as fuel prices, then bus fares, then your weekly budget. How would you work out the effect at the end?",
+            "ar": "فكّر في سلسلة من الحياة اليومية يمرّ فيها تغيّر واحد بعدة خطوات، مثل أسعار الوقود ثم أجرة المواصلات ثم ميزانيتك الأسبوعية. كيف تحسب الأثر في النهاية؟"
+          },
+          "placeholder": {
+            "en": "For example: “If fuel rises 10%, fares rise 5%, and fares are a third of my budget, my budget rises about 1.7%.”",
+            "ar": "مثلًا: «إذا ارتفع الوقود ١٠٪ ارتفعت الأجرة ٥٪، والأجرة ثلث ميزانيتي، فترتفع ميزانيتي نحو ١٫٧٪.»"
+          }
+        },
+        {
+          "type": "project",
+          "id": "project",
+          "prompt": {
+            "en": "Project: Fit your own line by descent (3 of 4): a bend and the chain rule",
+            "ar": "مشروع: طابق خطّك بالنزول (٣ من ٤): انحناء وقاعدة السلسلة"
+          },
+          "task": {
+            "en": "Turn your data into a yes/no question (for example, “above the median?”) and fit p = σ(m × x + c) with the squared error. Work out ∂E/∂m and ∂E/∂c by the chain rule, check both with finite differences, and run 50 steps.",
+            "ar": "حوّل بياناتك إلى سؤال بنعم أو لا (مثلًا «فوق الوسيط؟») وطابق ⁦p = σ(m × x + c)⁩ بمربّع الخطأ. احسب ⁦∂E/∂m⁩ و⁦∂E/∂c⁩ بقاعدة السلسلة، وتحقّق من كليهما بالفرق المحدود، وشغّل ٥٠ خطوة."
+          },
+          "deliverable": {
+            "en": "Your code, the chain written out link by link, a table comparing chain-rule and finite-difference derivatives at three points, and the loss before and after.",
+            "ar": "الكود، والسلسلة مكتوبة حلقة بعد حلقة، وجدول يقارن مشتقات قاعدة السلسلة بالفرق المحدود عند ثلاث نقاط، والخسارة قبل التدريب وبعده."
+          },
+          "rubric": [
+            {
+              "criterion": {
+                "en": "I can: write a model as a chain and name each local derivative.",
+                "ar": "أستطيع: كتابة نموذج سلسلةً وتسمية كل مشتقة محلية."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: multiply local derivatives to get a weight’s gradient.",
+                "ar": "أستطيع: ضرب المشتقات المحلية للحصول على تدرّج وزن."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: check a gradient with a finite difference.",
+                "ar": "أستطيع: فحص تدرّج بفرق محدود."
+              }
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "layout": "title",
+          "title": {
+            "en": "The chain rule and backpropagation",
+            "ar": "قاعدة السلسلة والانتشار العكسي"
+          },
+          "note": {
+            "en": "AI · Level 4 · Lesson 3",
+            "ar": "الذكاء الاصطناعي، المستوى ٤، الدرس ٣"
+          },
+          "narration": {
+            "en": "The answer is 0.73 and the target is 1. How much is the weight to blame, and which way should it move?",
+            "ar": "الإجابة ٠٫٧٣ والهدف ١. ما مقدار مسؤولية الوزن، وفي أي اتجاه يجب أن يتحرك؟"
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "In this lesson you will",
+            "ar": "في هذا الدرس سوف"
+          },
+          "bullets": {
+            "en": [
+              "Write a neuron as a chain of small steps.",
+              "Multiply local derivatives with the chain rule.",
+              "Check a gradient with a finite difference."
+            ],
+            "ar": [
+              "تكتب الخلية سلسلة من خطوات صغيرة.",
+              "تضرب المشتقات المحلية بقاعدة السلسلة.",
+              "تفحص التدرّج بفرق محدود."
+            ]
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "Key ideas",
+            "ar": "الأفكار الأساسية"
+          },
+          "bullets": {
+            "en": [
+              "Rates along a chain multiply.",
+              "Backprop runs the chain rule from the error back to every weight.",
+              "A gradient check catches a missing link."
+            ],
+            "ar": [
+              "المعدّلات على طول السلسلة تُضرب.",
+              "الانتشار العكسي يطبّق قاعدة السلسلة من الخطأ رجوعًا إلى كل وزن.",
+              "فحص التدرّج يكشف الحلقة المفقودة."
+            ]
+          }
+        },
+        {
+          "layout": "activity",
+          "title": {
+            "en": "A chain on paper",
+            "ar": "سلسلة على الورق"
+          },
+          "bullets": {
+            "en": [
+              "Warm-up (2 min): Who is to blame?",
+              "Draw (4 min): The neuron as a chain.",
+              "Compute (7 min): Local slopes and their product.",
+              "Exit (2 min): What did the check catch?"
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): من المسؤول؟",
+              "الرسم (٤ دقائق): الخلية سلسلةً.",
+              "الحساب (٧ دقائق): الميول المحلية وحاصل ضربها.",
+              "الختام (دقيقتان): ماذا كشف الفحص؟"
+            ]
+          },
+          "details": {
+            "en": [
+              "Warm-up (2 min): Read the hook and guess the sign of dE/dw.",
+              "Draw (4 min): Draw boxes w → z → y → E for x = 2, w = 0.5, t = 1, and write each value: z = 1, y ≈ 0.731, E ≈ 0.036.",
+              "Compute (7 min): Write each local derivative on its arrow (2, 0.197, −0.269), multiply them (−0.106), and check with E at w = 0.501 and w = 0.499.",
+              "Exit (2 min): Write one sentence on what goes wrong if you drop the 2."
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): اقرأ مشكلة البداية وخمّن إشارة ⁦dE/dw⁩.",
+              "الرسم (٤ دقائق): ارسم صناديق ⁦w → z → y → E⁩ لـ⁦x = 2⁩ و⁦w = 0.5⁩ و⁦t = 1⁩، واكتب كل قيمة: ⁦z = 1⁩ و⁦y ≈ 0.731⁩ و⁦E ≈ 0.036⁩.",
+              "الحساب (٧ دقائق): اكتب كل مشتقة محلية على سهمها (٢ و٠٫١٩٧ و−٠٫٢٦٩)، واضربها (−٠٫١٠٦)، وتحقّق بقيمة ⁦E⁩ عند ⁦w = 0.501⁩ و⁦w = 0.499⁩.",
+              "الختام (دقيقتان): اكتب جملة واحدة عمّا يخطئ إذا أسقطت الـ٢."
+            ]
+          }
+        },
+        {
+          "layout": "questions",
+          "title": {
+            "en": "Let’s discuss",
+            "ar": "لنتناقش"
+          },
+          "bullets": {
+            "en": [
+              "Why do rates multiply rather than add?",
+              "Why does backprop keep the forward values?",
+              "When would you run a gradient check?"
+            ],
+            "ar": [
+              "لماذا تُضرب المعدّلات ولا تُجمع؟",
+              "لماذا يحتفظ الانتشار العكسي بقيم التمرير الأمامي؟",
+              "متى تُجري فحص التدرّج؟"
+            ]
+          }
+        },
+        {
+          "layout": "exit",
+          "title": {
+            "en": "Exit ticket",
+            "ar": "بطاقة الخروج"
+          },
+          "bullets": {
+            "en": [
+              "A neuron has dE/dy = −0.5, dy/dz = 0.25 and x = 4. What is dE/dw, and which way should w move?"
+            ],
+            "ar": [
+              "لخلية ⁦dE/dy = −0.5⁩ و⁦dy/dz = 0.25⁩ و⁦x = 4⁩. ما ⁦dE/dw⁩؟ وفي أي اتجاه يجب أن يتحرك ⁦w⁩؟"
+            ]
+          },
+          "narration": {
+            "en": "Multiply the links, then check.",
+            "ar": "اضرب الحلقات، ثم افحص."
+          }
+        }
+      ],
+      "kit": [
+        {
+          "kind": "slides",
+          "title": {
+            "en": "Slides to revise: The chain rule and backpropagation",
+            "ar": "شرائح للمراجعة: قاعدة السلسلة والانتشار العكسي"
+          },
+          "pages": 6,
+          "base": "ai-m2-3/slides",
+          "formats": [
+            "pdf",
+            "pptx"
+          ]
+        },
+        {
+          "kind": "worksheet",
+          "title": {
+            "en": "Activity sheet: The chain rule and backpropagation",
+            "ar": "ورقة النشاط: قاعدة السلسلة والانتشار العكسي"
+          },
+          "pages": 3,
+          "base": "ai-m2-3/lesson-plan",
+          "formats": [
+            "pdf"
+          ]
+        },
+        {
+          "kind": "video",
+          "title": {
+            "en": "The lesson video (240p, to watch again or share)",
+            "ar": "فيديو الدرس (بدقة 240p، لتشاهده مجددًا أو تشاركه)"
+          },
+          "pages": 0,
+          "formats": [
+            "mp4"
+          ],
+          "path": "/media/ai-m2-3/video-{lang}"
+        }
+      ],
+      "competencies": [
+        "S.TA.A",
+        "S.TA.C",
+        "DS.3",
+        "CODE.2"
+      ]
+    },
+    {
+      "id": "ai-m2-4",
+      "title": {
+        "en": "Making descent work: rate, scale, batches and momentum",
+        "ar": "إنجاح النزول: المعدّل والمقياس والدفعات والزخم"
+      },
+      "minutes": 17,
+      "tryTomorrow": {
+        "en": "Write down two numbers you compare often, such as prices in pounds and distances in kilometres. Turn each into a z-score against a week of values, and compare again.",
+        "ar": "اكتب رقمين تقارن بينهما كثيرًا، مثل الأسعار بالجنيه والمسافات بالكيلومتر. حوّل كلًّا منهما إلى درجة معيارية مقارنةً بقيم أسبوع، ثم قارن من جديد."
+      },
+      "materials": {
+        "en": [
+          "Squared paper and a pencil",
+          "A calculator or a phone",
+          "The activity sheet",
+          "A phone or tablet with Darsi, for the lab"
+        ],
+        "ar": [
+          "ورق مربعات وقلم رصاص",
+          "آلة حاسبة أو هاتف",
+          "ورقة النشاط",
+          "هاتف أو جهاز لوحي فيه «درسي»، للمختبر"
+        ]
+      },
+      "steps": [
+        {
+          "type": "video",
+          "id": "video",
+          "prompt": {
+            "en": "Watch",
+            "ar": "شاهد"
+          },
+          "title": {
+            "en": "Making descent work: rate, scale, batches and momentum",
+            "ar": "إنجاح النزول: المعدّل والمقياس والدفعات والزخم"
+          },
+          "src": null,
+          "duration": 216,
+          "sizeMB": 1.2,
+          "chapters": [
+            {
+              "at": 0,
+              "atBy": {
+                "en": 0,
+                "ar": 0,
+                "fr": 0,
+                "es": 0,
+                "de": 0,
+                "pt": 0
+              },
+              "label": {
+                "en": "Same model, two endings",
+                "ar": "النموذج نفسه ونهايتان"
+              }
+            },
+            {
+              "at": 29.7,
+              "atBy": {
+                "en": 29.7,
+                "ar": 31.3,
+                "fr": 30.4,
+                "es": 33.2,
+                "de": 30.7,
+                "pt": 33.6
+              },
+              "label": {
+                "en": "The rate dial",
+                "ar": "مقبض المعدّل"
+              }
+            },
+            {
+              "at": 53.1,
+              "atBy": {
+                "en": 53.1,
+                "ar": 54.2,
+                "fr": 55.1,
+                "es": 57.4,
+                "de": 54.8,
+                "pt": 55.1
+              },
+              "label": {
+                "en": "Scale your features",
+                "ar": "وحّد مقياس سماتك"
+              }
+            },
+            {
+              "at": 78.7,
+              "atBy": {
+                "en": 78.7,
+                "ar": 79.1,
+                "fr": 80.9,
+                "es": 85.5,
+                "de": 80.6,
+                "pt": 83.1
+              },
+              "label": {
+                "en": "Batches and momentum",
+                "ar": "الدفعات والزخم"
+              }
+            },
+            {
+              "at": 166.4,
+              "atBy": {
+                "en": 166.4,
+                "ar": 169,
+                "fr": 169.5,
+                "es": 180.9,
+                "de": 175.9,
+                "pt": 179.3
+              },
+              "label": {
+                "en": "Remember and try it",
+                "ar": "تذكّر وجرّب"
+              }
+            }
+          ],
+          "checkpoint": {
+            "at": 131.24,
+            "question": {
+              "type": "choice",
+              "id": "cp",
+              "prompt": {
+                "en": "On the bowl 2.5w² − 10w + 10.5, each step multiplies the gap to the bottom by 1 − 5 × rate. What happens at rate 0.3?",
+                "ar": "على الوعاء ⁦2.5w² − 10w + 10.5⁩، تضرب كل خطوة الفجوة إلى القاع في ⁦1 − 5 × rate⁩. ماذا يحدث عند المعدّل ٠٫٣؟"
+              },
+              "options": [
+                {
+                  "id": "a",
+                  "text": {
+                    "en": "It overshoots each time but still settles",
+                    "ar": "يتجاوز القاع كل مرة لكنه يستقر في النهاية"
+                  }
+                },
+                {
+                  "id": "b",
+                  "text": {
+                    "en": "It climbs away",
+                    "ar": "يصعد بعيدًا"
+                  }
+                },
+                {
+                  "id": "c",
+                  "text": {
+                    "en": "It lands on the bottom in one step",
+                    "ar": "ينزل إلى القاع في خطوة واحدة"
+                  }
+                }
+              ],
+              "answer": "a",
+              "explain": {
+                "en": "1 − 5 × 0.3 = −0.5: the sign flips, so w jumps past the bottom, but the gap halves each time, so it settles. Climbing starts below −1, beyond rate 0.4; one step lands at rate 0.2.",
+                "ar": "١ − ٥ × ٠٫٣ = −٠٫٥: تنقلب الإشارة فيقفز ⁦w⁩ فوق القاع، لكن الفجوة تنقسم نصفين كل مرة فيستقر. ويبدأ الصعود تحت −١، أي بعد المعدّل ٠٫٤، والخطوة الواحدة تصل عند المعدّل ٠٫٢."
+              }
+            },
+            "atBy": {
+              "en": 131.24,
+              "ar": 135.36,
+              "fr": 133.26,
+              "es": 139.76,
+              "de": 135.86,
+              "pt": 140.16
+            }
+          },
+          "transcript": {
+            "en": "Same model, same data, same starting weight. With rate 0.1 it settles at the bottom. With rate 0.5 it climbs away. Why does one number change everything? Today: make gradient descent actually work. We will tune the rate, put features on one scale, and take many cheap steps with a memory. One dial, one scale, many small steps. On this bowl, each step multiplies the gap to the bottom by 1 minus 5 times the rate. At 0.1 the factor is 0.5, so the gap halves. At 0.2 it is 0, one step and done. At 0.4 it is minus 1, a bounce forever, and beyond that it climbs. When one feature is in thousands and another in tenths, the bowl becomes a long thin valley, like a squared plus 25 b squared. The steep side forces the rate below 0.04, so the gentle side crawls. Standardise each feature to mean 0 and spread 1, and the bowl turns round, so rate 0.3 works. With 10,000 examples, one exact gradient costs a full pass. A mini-batch of 32 gives a noisy estimate, so you get about 312 steps for the same cost. Momentum adds a memory: v becomes 0.9 v plus the gradient. Pushes that agree add up to about ten times, and pushes that flip cancel out. In the lab, rank four pupils by two subjects. Add the raw marks, then add the z-scores. Mona and Omar swap places, because scale decides what counts as big. Quick check! On our bowl, each step multiplies the gap by 1 minus 5 times the rate. What happens at rate 0.3? It overshoots each time but still settles. The factor is minus 0.5, so the sign flips but the gap halves. Climbing starts only past rate 0.4, and one step lands exactly at 0.2. One last trap: a slope of zero is not always the bottom. In the middle of a squared minus b squared, the loss is lowest along a but highest along b. Big models have many such saddles, and noisy steps with momentum help roll off them. Each step multiplies the gap by 1 minus steepness times rate, so pick the rate from the steepest direction. Standardise so one rate fits every weight. Mini-batches are cheap, momentum remembers, and a zero slope may be a saddle. Tomorrow, write down two numbers you often compare, such as prices in pounds and distances in kilometres. Turn each into a z-score against a week of values. Does your comparison change?",
+            "ar": "نفس النموذج، ونفس البيانات، ونفس الوزن في الأول. بمعدّل 0٫1 بيستقر في القاع. وبمعدّل 0٫5 بيطلع لبعيد. ليه رقم واحد بيغيّر كل حاجة؟ النهارده: هنخلّي النزول بالتدرّج يشتغل بجد. هنضبط المعدّل، ونحط السمات على مقياس واحد، وناخد خطوات رخيصة كتير ليها ذاكرة. مقبض واحد، ومقياس واحد، وخطوات صغيرة كتير. على الوعاء ده، كل خطوة بتضرب المسافة للقاع في 1 ناقص 5 في المعدّل. عند 0٫1 المعامل 0٫5، فالمسافة بتتقسم نصين. عند 0٫2 بيبقى صفر، خطوة واحدة وخلاص. عند 0٫4 بيبقى سالب 1، ارتداد على طول، وبعد كده بيطلع. لما سمة تبقى بالآلاف وسمة تانية بالأعشار، الوعاء بيبقى وادي طويل ورفيع، زي a تربيع زائد 25 b تربيع. الجنب المنحدر بيجبر المعدّل يبقى أقل من 0٫04، فالجنب الهادي بيزحف. وحّد كل سمة لمتوسط صفر وانتشار 1، والوعاء يبقى مدوّر، فالمعدّل 0٫3 ينفع. مع 10٬000 مثال، التدرّج الدقيق الواحد بيكلّف مرور كامل. الدفعة الصغيرة من 32 بتدّي تقدير فيه شوشرة، فبتاخد حوالي 312 خطوة بنفس التكلفة. والزخم بيضيف ذاكرة: v بتبقى 0٫9 v زائد التدرّج. الدفعات اللي بتتفق بتتجمع لحد حوالي عشر أضعاف، واللي بتتقلب بتلغي بعض. في المختبر، رتّب أربع تلاميذ بمادتين. اجمع الدرجات الخام، وبعدين اجمع الدرجات المعيارية. منى وعمر بيبدّلوا أماكنهم، لأن المقياس هو اللي بيحدد إيه اللي يتحسب كبير. سؤال سريع! على الوعاء بتاعنا، كل خطوة بتضرب المسافة في 1 ناقص 5 في المعدّل. إيه اللي بيحصل عند المعدّل 0٫3؟ بيعدّي القاع كل مرة لكنه بيستقر في الآخر. المعامل سالب 0٫5، فالإشارة بتتقلب بس المسافة بتتقسم نصين. الطلوع بيبدأ بس بعد المعدّل 0٫4، والخطوة الواحدة بتوصل بالظبط عند 0٫2. فخ أخير: الميل صفر مش دايمًا القاع. في نص a تربيع ناقص b تربيع، الخسارة أقل حاجة على a بس أعلى حاجة على b. النماذج الكبيرة فيها سروج كتير زي دي، والخطوات اللي فيها شوشرة مع الزخم بتساعد تنزل منها. كل خطوة بتضرب المسافة في 1 ناقص الانحدار في المعدّل، فاختار المعدّل على حسب أكتر اتجاه منحدر. وحّد المقياس عشان معدّل واحد يناسب كل الأوزان. الدفعات الصغيرة رخيصة، والزخم بيفتكر، والميل صفر ممكن يكون سرج. بكرة، اكتب رقمين بتقارن بينهم كتير، زي الأسعار بالجنيه والمسافات بالكيلو. حوّل كل واحد لدرجة معيارية مقارنةً بقيم أسبوع. هل المقارنة بتاعتك بتتغيّر؟",
+            "fr": "Même modèle, mêmes données, même poids de départ. Avec un taux de 0,1, il se pose au fond. Avec un taux de 0,5, il s’envole. Pourquoi un seul nombre change-t-il tout ? Aujourd’hui : faire vraiment marcher la descente de gradient. Nous allons régler le taux, mettre les variables sur une même échelle et faire beaucoup de pas bon marché avec une mémoire. Un réglage, une échelle, beaucoup de petits pas. Sur ce bol, chaque pas multiplie l’écart au fond par 1 moins 5 fois le taux. À 0,1, le facteur vaut 0,5, donc l’écart est divisé par deux. À 0,2, il vaut 0 : un pas et c’est fini. À 0,4, il vaut moins 1, un rebond sans fin, et au-delà, ça s’envole. Quand une variable se compte en milliers et une autre en dixièmes, le bol devient une longue vallée étroite, comme a carré plus 25 b carré. Le côté raide force le taux sous 0,04, donc le côté doux avance à peine. Standardisez chaque variable à moyenne 0 et écart 1, et le bol devient rond, donc un taux de 0,3 fonctionne. Avec 10 000 exemples, un gradient exact coûte un passage complet. Un mini-lot de 32 donne une estimation bruitée, donc environ 312 pas pour le même coût. L’inertie ajoute une mémoire : v devient 0,9 v plus le gradient. Les poussées qui s’accordent s’additionnent jusqu’à environ dix fois, et celles qui s’inversent s’annulent. Dans l’atelier, classez quatre élèves sur deux matières. Additionnez les notes brutes, puis les scores z. Mona et Omar échangent leurs places, car l’échelle décide de ce qui compte comme grand. Petite question ! Sur notre bol, chaque pas multiplie l’écart par 1 moins 5 fois le taux. Que se passe-t-il avec un taux de 0,3 ? Il dépasse le fond à chaque fois mais finit par se poser. Le facteur vaut moins 0,5, donc le signe s’inverse mais l’écart est divisé par deux. L’envol ne commence qu’au-delà de 0,4, et un seul pas tombe pile à 0,2. Un dernier piège : une pente nulle n’est pas toujours le fond. Au milieu de a carré moins b carré, la perte est minimale selon a mais maximale selon b. Les grands modèles ont beaucoup de ces points-selles, et des pas bruités avec de l’inertie aident à en sortir. Chaque pas multiplie l’écart par 1 moins la raideur fois le taux, donc choisissez le taux d’après la direction la plus raide. Standardisez pour qu’un seul taux convienne à tous les poids. Les mini-lots coûtent peu, l’inertie se souvient, et une pente nulle peut être un point-selle. Demain, notez deux nombres que vous comparez souvent, comme des prix en livres et des distances en kilomètres. Transformez chacun en score z par rapport à une semaine de valeurs. Votre comparaison change-t-elle ?",
+            "es": "Mismo modelo, mismos datos, mismo peso inicial. Con tasa 0,1 se asienta en el fondo. Con tasa 0,5 se escapa hacia arriba. ¿Por qué un solo número lo cambia todo? Hoy: hacer que el descenso por gradiente funcione de verdad. Vamos a ajustar la tasa, poner las variables en una misma escala y dar muchos pasos baratos con memoria. Un dial, una escala, muchos pasos pequeños. En este cuenco, cada paso multiplica la distancia al fondo por 1 menos 5 veces la tasa. Con 0,1 el factor es 0,5, así que la distancia se reduce a la mitad. Con 0,2 es 0: un paso y listo. Con 0,4 es menos 1, un rebote sin fin, y más allá se escapa. Cuando una variable va en miles y otra en décimas, el cuenco se vuelve un valle largo y estrecho, como a al cuadrado más 25 b al cuadrado. El lado empinado obliga a una tasa por debajo de 0,04, así que el lado suave avanza a paso de tortuga. Estandariza cada variable a media 0 y dispersión 1, y el cuenco se vuelve redondo, así que la tasa 0,3 funciona. Con 10 000 ejemplos, un gradiente exacto cuesta una pasada completa. Un minilote de 32 da una estimación con ruido, así que obtienes unos 312 pasos por el mismo coste. La inercia añade memoria: v pasa a ser 0,9 v más el gradiente. Los empujes que coinciden se suman hasta unas diez veces, y los que se invierten se anulan. En el laboratorio, ordena a cuatro alumnos por dos asignaturas. Suma las notas brutas y luego los puntajes z. Mona y Omar cambian de lugar, porque la escala decide qué cuenta como grande. ¡Pregunta rápida! En nuestro cuenco, cada paso multiplica la distancia por 1 menos 5 veces la tasa. ¿Qué pasa con la tasa 0,3? Se pasa del fondo cada vez, pero acaba asentándose. El factor es menos 0,5, así que el signo cambia pero la distancia se reduce a la mitad. Solo se escapa por encima de 0,4, y un solo paso llega justo con 0,2. Una última trampa: una pendiente cero no siempre es el fondo. En el centro de a al cuadrado menos b al cuadrado, la pérdida es mínima a lo largo de a pero máxima a lo largo de b. Los modelos grandes tienen muchos puntos de silla así, y los pasos con ruido y con inercia ayudan a salir de ellos. Cada paso multiplica la distancia por 1 menos la inclinación por la tasa, así que elige la tasa según la dirección más empinada. Estandariza para que una sola tasa sirva para todos los pesos. Los minilotes son baratos, la inercia recuerda y una pendiente cero puede ser un punto de silla. Mañana, anota dos números que comparas a menudo, como precios en libras y distancias en kilómetros. Convierte cada uno en un puntaje z frente a una semana de valores. ¿Cambia tu comparación?",
+            "de": "Gleiches Modell, gleiche Daten, gleiches Startgewicht. Mit Rate 0,1 landet es am Boden. Mit Rate 0,5 klettert es davon. Warum ändert eine einzige Zahl alles? Heute: Gradientenabstieg wirklich zum Laufen bringen. Wir stellen die Rate ein, bringen die Merkmale auf eine Skala und machen viele billige Schritte mit Gedächtnis. Ein Regler, eine Skala, viele kleine Schritte. Auf dieser Schüssel multipliziert jeder Schritt den Abstand zum Boden mit 1 minus 5 mal die Rate. Bei 0,1 ist der Faktor 0,5, der Abstand halbiert sich also. Bei 0,2 ist er 0: ein Schritt und fertig. Bei 0,4 ist er minus 1, ein endloses Hin und Her, und darüber klettert es davon. Wenn ein Merkmal in Tausendern und ein anderes in Zehnteln vorliegt, wird die Schüssel zu einem langen, schmalen Tal, wie a Quadrat plus 25 b Quadrat. Die steile Seite zwingt die Rate unter 0,04, also kriecht die flache Seite. Standardisiere jedes Merkmal auf Mittelwert 0 und Streuung 1, dann wird die Schüssel rund, und Rate 0,3 funktioniert. Bei 10 000 Beispielen kostet ein exakter Gradient einen ganzen Durchlauf. Ein Mini-Batch von 32 liefert eine verrauschte Schätzung, also etwa 312 Schritte für dieselben Kosten. Momentum fügt ein Gedächtnis hinzu: v wird 0,9 v plus der Gradient. Stöße, die übereinstimmen, summieren sich auf etwa das Zehnfache, und Stöße, die kippen, heben sich auf. Ordne im Labor vier Schüler nach zwei Fächern. Addiere die Rohnoten, dann die z-Werte. Mona und Omar tauschen die Plätze, weil die Skala bestimmt, was als groß zählt. Kurze Frage! Auf unserer Schüssel multipliziert jeder Schritt den Abstand mit 1 minus 5 mal die Rate. Was passiert bei Rate 0,3? Es schießt jedes Mal über den Boden hinaus, landet aber trotzdem. Der Faktor ist minus 0,5, das Vorzeichen kippt also, aber der Abstand halbiert sich. Davonklettern beginnt erst über Rate 0,4, und ein einziger Schritt trifft genau bei 0,2. Eine letzte Falle: Steigung null ist nicht immer der Boden. In der Mitte von a Quadrat minus b Quadrat ist der Verlust entlang a am kleinsten, entlang b aber am größten. Große Modelle haben viele solcher Sattelpunkte, und verrauschte Schritte mit Momentum helfen, davon herunterzurollen. Jeder Schritt multipliziert den Abstand mit 1 minus Steilheit mal Rate, also wähle die Rate nach der steilsten Richtung. Standardisiere, damit eine Rate für alle Gewichte passt. Mini-Batches sind billig, Momentum erinnert sich, und Steigung null kann ein Sattel sein. Schreib morgen zwei Zahlen auf, die du oft vergleichst, etwa Preise in Pfund und Entfernungen in Kilometern. Wandle jede in einen z-Wert gegenüber einer Woche von Werten um. Ändert sich dein Vergleich?",
+            "pt": "Mesmo modelo, mesmos dados, mesmo peso inicial. Com taxa 0,1 ele se acomoda no fundo. Com taxa 0,5 ele sobe e foge. Por que um único número muda tudo? Hoje: fazer a descida do gradiente funcionar de verdade. Vamos ajustar a taxa, colocar as variáveis numa só escala e dar muitos passos baratos com memória. Um botão, uma escala, muitos passos pequenos. Nesta tigela, cada passo multiplica a distância ao fundo por 1 menos 5 vezes a taxa. Com 0,1 o fator é 0,5, então a distância cai pela metade. Com 0,2 é 0: um passo e pronto. Com 0,4 é menos 1, um vaivém sem fim, e acima disso ele foge. Quando uma variável está em milhares e outra em décimos, a tigela vira um vale longo e estreito, como a ao quadrado mais 25 b ao quadrado. O lado íngreme força a taxa abaixo de 0,04, então o lado suave anda devagar. Padronize cada variável para média 0 e dispersão 1, e a tigela fica redonda, então a taxa 0,3 funciona. Com 10 000 exemplos, um gradiente exato custa uma passagem completa. Um minilote de 32 dá uma estimativa com ruído, então você ganha cerca de 312 passos pelo mesmo custo. O momento adiciona memória: v passa a ser 0,9 v mais o gradiente. Empurrões que concordam somam até cerca de dez vezes, e os que se invertem se anulam. No laboratório, ordene quatro alunos por duas matérias. Some as notas brutas e depois os escores z. Mona e Omar trocam de lugar, porque a escala decide o que conta como grande. Pergunta rápida! Na nossa tigela, cada passo multiplica a distância por 1 menos 5 vezes a taxa. O que acontece com a taxa 0,3? Ele passa do fundo a cada vez, mas acaba se acomodando. O fator é menos 0,5, então o sinal se inverte mas a distância cai pela metade. Só foge acima de 0,4, e um único passo acerta exatamente com 0,2. Uma última armadilha: inclinação zero nem sempre é o fundo. No meio de a ao quadrado menos b ao quadrado, a perda é mínima ao longo de a, mas máxima ao longo de b. Modelos grandes têm muitos desses pontos de sela, e passos com ruído e momento ajudam a sair deles. Cada passo multiplica a distância por 1 menos a inclinação vezes a taxa, então escolha a taxa pela direção mais íngreme. Padronize para que uma taxa sirva para todos os pesos. Minilotes são baratos, o momento lembra, e inclinação zero pode ser uma sela. Amanhã, anote dois números que você compara com frequência, como preços em libras e distâncias em quilômetros. Transforme cada um num escore z em relação a uma semana de valores. Sua comparação muda?"
+          },
+          "sources": {
+            "en": "/media/ai-m2-4/video-en.mp4",
+            "ar": "/media/ai-m2-4/video-ar.mp4",
+            "fr": "/media/ai-m2-4/video-fr.mp4",
+            "es": "/media/ai-m2-4/video-es.mp4",
+            "de": "/media/ai-m2-4/video-de.mp4",
+            "pt": "/media/ai-m2-4/video-pt.mp4"
+          },
+          "captions": {
+            "en": "/media/ai-m2-4/captions-en.vtt",
+            "ar": "/media/ai-m2-4/captions-ar.vtt",
+            "fr": "/media/ai-m2-4/captions-fr.vtt",
+            "es": "/media/ai-m2-4/captions-es.vtt",
+            "de": "/media/ai-m2-4/captions-de.vtt",
+            "pt": "/media/ai-m2-4/captions-pt.vtt"
+          },
+          "light": {
+            "files": {
+              "audio/ar-EG.m4a": "/media/ai-m2-4/light/audio/ar-EG.m4a",
+              "audio/ar-EG.opus": "/media/ai-m2-4/light/audio/ar-EG.opus",
+              "audio/de.m4a": "/media/ai-m2-4/light/audio/de.m4a",
+              "audio/de.opus": "/media/ai-m2-4/light/audio/de.opus",
+              "audio/en.m4a": "/media/ai-m2-4/light/audio/en.m4a",
+              "audio/en.opus": "/media/ai-m2-4/light/audio/en.opus",
+              "audio/es.m4a": "/media/ai-m2-4/light/audio/es.m4a",
+              "audio/es.opus": "/media/ai-m2-4/light/audio/es.opus",
+              "audio/fr.m4a": "/media/ai-m2-4/light/audio/fr.m4a",
+              "audio/fr.opus": "/media/ai-m2-4/light/audio/fr.opus",
+              "audio/pt-BR.m4a": "/media/ai-m2-4/light/audio/pt-BR.m4a",
+              "audio/pt-BR.opus": "/media/ai-m2-4/light/audio/pt-BR.opus",
+              "manifest.json": "/media/ai-m2-4/light/manifest.json",
+              "scenes.json": "/media/ai-m2-4/light/scenes.json",
+              "timing/ar-EG.json": "/media/ai-m2-4/light/timing/ar-EG.json",
+              "timing/de.json": "/media/ai-m2-4/light/timing/de.json",
+              "timing/en.json": "/media/ai-m2-4/light/timing/en.json",
+              "timing/es.json": "/media/ai-m2-4/light/timing/es.json",
+              "timing/fr.json": "/media/ai-m2-4/light/timing/fr.json",
+              "timing/pt-BR.json": "/media/ai-m2-4/light/timing/pt-BR.json"
+            },
+            "langs": {
+              "en": "en",
+              "ar": "ar-EG",
+              "fr": "fr",
+              "es": "es",
+              "de": "de",
+              "pt": "pt-BR"
+            },
+            "sizeKB": {
+              "en": 473,
+              "ar": 480,
+              "fr": 478,
+              "es": 510,
+              "de": 495,
+              "pt": 507
+            }
+          }
+        },
+        {
+          "type": "read",
+          "id": "read",
+          "prompt": {
+            "en": "Read",
+            "ar": "اقرأ"
+          },
+          "title": {
+            "en": "The steepest direction sets the rate, so make the bowl round",
+            "ar": "الاتجاه الأشد انحدارًا يحدّد المعدّل، فاجعل الوعاء دائريًّا"
+          },
+          "body": {
+            "en": "Gradient descent has one dial you choose yourself: the learning rate. On the bowl L(w) = 2.5w² − 10w + 10.5, every step multiplies the distance to the bottom by 1 − 5 × rate. At rate 0.1 the factor is 0.5, so the gap halves each step and w settles. At 0.4 it is −1: w bounces between 0 and 4 forever. At 0.5 it is −1.5, and w climbs away. At 0.02 it is 0.9: safe, but slow. A steeper bowl needs a smaller rate, and the safe limit is set by the steepest direction.\n\nThat is why the scale of your inputs matters. Suppose a model uses flat area in square metres and the number of rooms. If one feature’s numbers spread five times wider than the other’s, the loss bowl is 25 times steeper along its weight: think of L(a, b) = a² + 25b². The b direction needs a rate below 0.04 or it climbs; at 0.03, a then shrinks by only 6% a step, and after 20 steps the loss is still 0.084. Standardise each feature first, z = (x − mean) ÷ SD, so every column has mean 0 and SD 1, and the bowl becomes round, like a² + b²: a rate of 0.3 reaches the bottom in 20 steps. Compute the mean and SD on the training data only, and use the same numbers for new data.\n\nWith 10,000 examples, the exact gradient means a pass through all of them for every step. A mini-batch uses a random handful instead, say 32: its gradient is an estimate, a little noisy, but about 312 steps cost the same as one full pass. The noise even helps it shake loose from flat places.\n\nMomentum gives the steps a memory: v = 0.9 × v + gradient, then w = w − rate × v. Pushes that agree from step to step add up, up to about ten times; pushes that flip back and forth across a narrow valley cancel out. So it speeds along the valley floor and calms the zig-zag.\n\nFinally, a slope of 0 does not always mean the bottom. At a saddle point, like the middle of L(a, b) = a² − b², the loss is lowest along a but highest along b, and the gradient is zero. In models with millions of weights, such flat places are common, and they slow training more than true dead ends; noise and momentum help descent move past them.",
+            "ar": "للانحدار التدريجي مقبض واحد تختاره بنفسك: معدّل التعلّم. على الوعاء ⁦L(w) = 2.5w² − 10w + 10.5⁩ تضرب كل خطوة المسافة إلى القاع في ⁦1 − 5 × rate⁩. عند المعدّل ٠٫١ يكون المعامل ٠٫٥، فتنقسم الفجوة نصفين في كل خطوة ويستقر ⁦w⁩. وعند ٠٫٤ يكون −١: يرتد ⁦w⁩ بين ٠ و٤ إلى الأبد. وعند ٠٫٥ يكون −١٫٥، فيصعد ⁦w⁩ بعيدًا. وعند ٠٫٠٢ يكون ٠٫٩: آمن لكنه بطيء. والوعاء الأشد انحدارًا يحتاج إلى معدّل أصغر، والحد الآمن يحدّده الاتجاه الأشد انحدارًا.\n\nلهذا يهم مقياس المُدخلات. افترض أن نموذجًا يستعمل مساحة الشقة بالمتر المربع وعدد الغرف. إذا انتشرت أرقام سمة أوسع من الأخرى بخمس مرات، صار وعاء الخسارة أشد انحدارًا على وزنها بخمس وعشرين مرة: تخيّل ⁦L(a, b) = a² + 25b²⁩. يحتاج اتجاه ⁦b⁩ إلى معدّل أقل من ٠٫٠٤ وإلا صعد، وعند ٠٫٠٣ لا يصغر ⁦a⁩ إلا ٦٪ في كل خطوة، وبعد ٢٠ خطوة تبقى الخسارة ٠٫٠٨٤. وحّد مقياس كل سمة أولًا، ⁦z = (x − mean) ÷ SD⁩، فيصير لكل عمود متوسط ٠ وانحراف معياري ١، ويصير الوعاء دائريًّا مثل ⁦a² + b²⁩: معدّل ٠٫٣ يصل إلى القاع في ٢٠ خطوة. احسب المتوسط والانحراف المعياري من بيانات التدريب وحدها، واستعمل الأرقام نفسها للبيانات الجديدة.\n\nومع ١٠٬٠٠٠ مثال يعني التدرّج الدقيق المرور عليها كلها في كل خطوة. أما الدفعة الصغيرة فتستعمل حفنة عشوائية بدلًا منها، ولتكن ٣٢: تدرّجها تقدير فيه بعض الضجيج، لكن نحو ٣١٢ خطوة تكلّف ما يكلّفه مرور كامل واحد. بل إن الضجيج يساعدها على الإفلات من الأماكن المستوية.\n\nوالزخم يعطي الخطوات ذاكرة: ⁦v = 0.9 × v + gradient⁩، ثم ⁦w = w − rate × v⁩. الدفعات المتّفقة من خطوة إلى أخرى تتراكم، حتى نحو عشرة أضعاف، والدفعات التي تنقلب ذهابًا وإيابًا عبر وادٍ ضيق يلغي بعضها بعضًا. فيسرع على أرض الوادي ويهدّئ التعرّج.\n\nوأخيرًا، الميل ٠ لا يعني القاع دائمًا. عند نقطة السرج، مثل منتصف ⁦L(a, b) = a² − b²⁩، تكون الخسارة أدنى ما يمكن على ⁦a⁩ وأعلى ما يمكن على ⁦b⁩، والتدرّج صفر. وفي النماذج التي لها ملايين الأوزان تكثر هذه الأماكن المستوية، وتبطئ التدريب أكثر من الطرق المسدودة الحقيقية، والضجيج والزخم يساعدان النزول على تجاوزها."
+          },
+          "keyTerms": [
+            {
+              "term": {
+                "en": "Learning rate",
+                "ar": "معدّل التعلّم"
+              },
+              "def": {
+                "en": "The number that scales each step against the gradient; too big bounces or climbs, too small crawls.",
+                "ar": "الرقم الذي يضرب كل خطوة عكس التدرّج، والكبير جدًا يرتد أو يصعد، والصغير جدًا يزحف."
+              }
+            },
+            {
+              "term": {
+                "en": "Standardising",
+                "ar": "توحيد المقياس"
+              },
+              "def": {
+                "en": "Rewriting each feature as z = (x − mean) ÷ SD, using the training data’s mean and SD.",
+                "ar": "إعادة كتابة كل سمة ⁦z = (x − mean) ÷ SD⁩ بمتوسط بيانات التدريب وانحرافها المعياري."
+              }
+            },
+            {
+              "term": {
+                "en": "Mini-batch",
+                "ar": "الدفعة الصغيرة"
+              },
+              "def": {
+                "en": "A small random set of examples whose gradient estimates the full one, cheaply.",
+                "ar": "مجموعة صغيرة عشوائية من الأمثلة يقدّر تدرّجها التدرّج الكامل بتكلفة قليلة."
+              }
+            },
+            {
+              "term": {
+                "en": "Momentum",
+                "ar": "الزخم"
+              },
+              "def": {
+                "en": "A running sum of past gradients that the step follows, so agreeing pushes add up and zig-zags cancel.",
+                "ar": "مجموع متراكم للتدرّجات السابقة تتبعه الخطوة، فتتراكم الدفعات المتّفقة ويلغي التعرّج بعضه بعضًا."
+              }
+            },
+            {
+              "term": {
+                "en": "Saddle point",
+                "ar": "نقطة السرج"
+              },
+              "def": {
+                "en": "A flat point that is lowest in some directions and highest in others, so the gradient is zero there.",
+                "ar": "نقطة مستوية هي الأدنى في بعض الاتجاهات والأعلى في غيرها، فيكون التدرّج صفرًا عندها."
+              }
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "id": "p1",
+          "prompt": {
+            "en": "Karim’s model uses flat area (50 to 200 m²) and rooms (1 to 5) without standardising. Training at rate 0.05 blows up; at 0.001 it crawls. What is the best fix?",
+            "ar": "يستعمل نموذج كريم مساحة الشقة (من ٥٠ إلى ٢٠٠ متر مربع) وعدد الغرف (من ١ إلى ٥) دون توحيد المقياس. ينفجر التدريب عند المعدّل ٠٫٠٥ ويزحف عند ٠٫٠٠١. ما أفضل حل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Standardise both features with the training mean and SD, then tune the rate again",
+                "ar": "توحيد مقياس السمتين بمتوسط التدريب وانحرافه المعياري، ثم ضبط المعدّل من جديد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pick a rate halfway, 0.025",
+                "ar": "اختيار معدّل في المنتصف، ٠٫٠٢٥"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Drop the area feature, it is too big",
+                "ar": "حذف سمة المساحة لأنها كبيرة جدًا"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "The wide feature makes the bowl steep along its weight, so the safe rate is tiny for everything. Standardising makes the bowl round, so one rate suits both weights. Dropping area throws away information.",
+            "ar": "السمة الواسعة تجعل الوعاء شديد الانحدار على وزنها، فيصير المعدّل الآمن ضئيلًا للجميع. وتوحيد المقياس يجعل الوعاء دائريًّا، فيناسب معدّل واحد الوزنين. أما حذف المساحة فيضيّع معلومات."
+          }
+        },
+        {
+          "type": "fill",
+          "id": "p2",
+          "prompt": {
+            "en": "A training set has 10,000 examples and a mini-batch of 32.",
+            "ar": "في مجموعة التدريب ١٠٬٠٠٠ مثال، والدفعة الصغيرة ٣٢."
+          },
+          "sentence": {
+            "en": [
+              "One pass through the data gives about ",
+              {
+                "blank": 0
+              },
+              " steps. With momentum 0.9, a push that repeats every step adds up to about ",
+              {
+                "blank": 1
+              },
+              " times its size."
+            ],
+            "ar": [
+              "يعطي المرور الواحد على البيانات نحو ",
+              {
+                "blank": 0
+              },
+              " خطوة. ومع زخم ٠٫٩ تتراكم الدفعة التي تتكرر في كل خطوة حتى نحو ",
+              {
+                "blank": 1
+              },
+              " أضعاف حجمها."
+            ]
+          },
+          "bank": {
+            "en": [
+              "312",
+              "10",
+              "32",
+              "0.9"
+            ],
+            "ar": [
+              "٣١٢",
+              "١٠",
+              "٣٢",
+              "٠٫٩"
+            ]
+          },
+          "answers": {
+            "en": [
+              "312",
+              "10"
+            ],
+            "ar": [
+              "٣١٢",
+              "١٠"
+            ]
+          },
+          "explain": {
+            "en": "10,000 ÷ 32 ≈ 312 steps per pass. A repeated push g builds v = g + 0.9g + 0.81g + … = g ÷ (1 − 0.9) = 10g.",
+            "ar": "١٠٬٠٠٠ ÷ ٣٢ ≈ ٣١٢ خطوة في المرور الواحد. والدفعة المتكررة ⁦g⁩ تبني ⁦v = g + 0.9g + 0.81g⁩ + … = ⁦g ÷ (1 − 0.9) = ١٠⁩g."
+          }
+        },
+        {
+          "type": "code",
+          "id": "p3",
+          "lang": "python",
+          "prompt": {
+            "en": "Finish the loop in descend so a and b step against the gradient (2·ka·a, 2·kb·b), and make report print “climbs” when the loss is over 1000. Compare the raw bowl a² + 25b² at rates 0.03 and 0.05 with the standardised bowl a² + b² at 0.3.",
+            "ar": "أكمل الحلقة في ⁦descend⁩ حتى يخطو ⁦a⁩ و⁦b⁩ عكس التدرّج ⁦(2*ka*a, 2*kb*b)⁩، واجعل ⁦report⁩ تطبع ⁦climbs⁩ حين تزيد الخسارة على ١٠٠٠. قارن الوعاء الخام ⁦a² + 25b²⁩ عند المعدّلين ٠٫٠٣ و٠٫٠٥ بالوعاء الموحّد ⁦a² + b²⁩ عند ٠٫٣."
+          },
+          "starter": "def descend(ka, kb, rate, n=20):\n    a, b = 1.0, 1.0\n    for i in range(n):\n        pass  # step a and b against 2*ka*a, 2*kb*b\n    return ka * a * a + kb * b * b\n\ndef report(name, ka, kb, rate):\n    L = descend(ka, kb, rate)\n    print(f\"{name} {rate}: {L:.3f}\")\n\nreport(\"raw\", 1, 25, 0.03)\nreport(\"raw\", 1, 25, 0.05)\nreport(\"scaled\", 1, 1, 0.3)\n",
+          "solution": "def descend(ka, kb, rate, n=20):\n    a, b = 1.0, 1.0\n    for i in range(n):\n        a = a - rate * 2 * ka * a\n        b = b - rate * 2 * kb * b\n    return ka * a * a + kb * b * b\n\ndef report(name, ka, kb, rate):\n    L = descend(ka, kb, rate)\n    if L > 1000:\n        print(f\"{name} {rate}: climbs\")\n    else:\n        print(f\"{name} {rate}: {L:.3f}\")\n\nreport(\"raw\", 1, 25, 0.03)\nreport(\"raw\", 1, 25, 0.05)\nreport(\"scaled\", 1, 1, 0.3)\n",
+          "tests": [
+            {
+              "output": "raw 0.03: 0.084\nraw 0.05: climbs\nscaled 0.3: 0.000",
+              "hint": {
+                "en": "Three lines: the raw bowl crawls to 0.084 at 0.03 and climbs at 0.05; the round bowl reaches 0.000.",
+                "ar": "ثلاثة أسطر: الوعاء الخام يزحف إلى ⁦0.084⁩ عند ٠٫٠٣ ويصعد عند ٠٫٠٥، والوعاء الدائري يصل إلى ⁦0.000⁩."
+              }
+            }
+          ],
+          "hints": [
+            {
+              "en": "Inside the loop: a = a - rate * 2 * ka * a, and the same for b with kb.",
+              "ar": "داخل الحلقة: ⁦a = a - rate * 2 * ka * a⁩، والمثل لـ⁦b⁩ مع ⁦kb⁩."
+            },
+            {
+              "en": "In report, test if L > 1000 before printing the number.",
+              "ar": "في ⁦report⁩ اختبر ⁦if L > 1000⁩ قبل طباعة الرقم."
+            }
+          ],
+          "explain": {
+            "en": "On the raw bowl the steep b direction caps the rate below 0.04, so a crawls (0.94 per step) and the loss is still 0.084. At 0.05, b’s factor is −1.5 and it climbs. Made round, the bowl takes a rate of 0.3 and reaches the bottom.",
+            "ar": "على الوعاء الخام يحدّ اتجاه ⁦b⁩ شديد الانحدار المعدّلَ تحت ٠٫٠٤، فيزحف ⁦a⁩ (٠٫٩٤ في كل خطوة) وتبقى الخسارة ٠٫٠٨٤. وعند ٠٫٠٥ يصير معامل ⁦b −١٫٥⁩ فيصعد. وحين يصير الوعاء دائريًّا يقبل معدّل ٠٫٣ ويصل إلى القاع."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "p4",
+          "prompt": {
+            "en": "A bigger learning rate always trains faster, as long as you are patient with the first few steps.",
+            "ar": "معدّل التعلّم الأكبر يدرّب أسرع دائمًا، ما دمت صبورًا في الخطوات الأولى."
+          },
+          "answer": false,
+          "explain": {
+            "en": "Past the limit set by the steepest direction, every step overshoots further: at rate 0.5 on the bowl the factor is −1.5, and w climbs away for good. Patience does not help; a smaller rate or standardised features do.",
+            "ar": "بعد الحد الذي يضعه الاتجاه الأشد انحدارًا تتجاوز كل خطوة القاع أكثر: عند المعدّل ٠٫٥ على الوعاء يكون المعامل −١٫٥، فيصعد ⁦w⁩ بعيدًا بلا رجعة. الصبر لا يفيد، وإنما يفيد معدّل أصغر أو سمات موحّدة المقياس."
+          }
+        },
+        {
+          "type": "lab",
+          "id": "lab",
+          "prompt": {
+            "en": "Try it: in Nearest text, switch Features between Raw and Standardised. Raw distance picks Note as the nearest neighbour, because length in characters swamps the digit count; standardised picks Advert. Then in Rank four pupils, switch between Add raw marks and Add z-scores and watch Mona and Omar swap. A descent on raw features is pulled the same way by the widest column.",
+            "ar": "جرّب: في «أقرب نص» بدّل «السمات» بين «خام» و«معياري». المسافة الخام تختار «ملاحظة» أقربَ جار، لأن الطول بالحروف يطغى على عدد الأرقام، أما المعيارية فتختار «إعلان». ثم في «رتّب أربعة تلاميذ» بدّل بين «اجمع العلامات الخام» و«اجمع درجات المعيارية» وشاهد منى وعمر يتبادلان المكان. والنزول على سمات خام يشدّه العمود الأوسع بالطريقة نفسها."
+          },
+          "tool": "mathnormal"
+        },
+        {
+          "type": "choice",
+          "id": "p5",
+          "prompt": {
+            "en": "Your team at a hospital in Alexandria trains a model on 200,000 patient records. Each epoch takes two hours with the full gradient, and the loss stalls on a long flat stretch. Dr Salma asks for a plan. Which is best?",
+            "ar": "يدرّب فريقك في مستشفى بالإسكندرية نموذجًا على ٢٠٠٬٠٠٠ سجل مريض. يستغرق كل مرور ساعتين بالتدرّج الكامل، وتتوقف الخسارة على مقطع مستوٍ طويل. تطلب د. سلمى خطة. أيها أفضل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Standardise with training-set statistics, use mini-batches with momentum, and tune the rate on a small run first",
+                "ar": "توحيد المقياس بإحصاءات مجموعة التدريب، واستعمال دفعات صغيرة مع الزخم، وضبط المعدّل على تشغيل صغير أولًا"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Keep the full gradient and raise the rate tenfold",
+                "ar": "الإبقاء على التدرّج الكامل ورفع المعدّل عشرة أضعاف"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Stop: a zero slope means the model is already at its best",
+                "ar": "التوقف: الميل الصفري يعني أن النموذج في أفضل حالاته"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "Mini-batches give hundreds of steps for the cost of one full pass, and their noise plus momentum carry descent across flat stretches and saddles. Standardising lets one rate fit all weights. A tenfold rate risks climbing, and a flat stretch is not proof of the bottom.",
+            "ar": "الدفعات الصغيرة تعطي مئات الخطوات بتكلفة مرور كامل واحد، وضجيجها مع الزخم يحملان النزول عبر المقاطع المستوية ونقاط السرج. وتوحيد المقياس يجعل معدّلًا واحدًا يناسب كل الأوزان. أما رفع المعدّل عشرة أضعاف فيخاطر بالصعود، والمقطع المستوي ليس دليلًا على القاع."
+          }
+        },
+        {
+          "type": "reflect",
+          "id": "reflect",
+          "prompt": {
+            "en": "Think of a time you learned a skill by small corrections, such as parking or a new recipe. When did big corrections make it worse, and what helped you settle?",
+            "ar": "فكّر في مرة تعلّمت فيها مهارة بتصحيحات صغيرة، مثل ركن السيارة أو وصفة جديدة. متى جعلت التصحيحات الكبيرة الأمر أسوأ، وما الذي ساعدك على الاستقرار؟"
+          },
+          "placeholder": {
+            "en": "For example: “Parking: when I turned the wheel a lot each time I zig-zagged; small turns in the same direction worked, a bit like momentum.”",
+            "ar": "مثلًا: «في ركن السيارة، حين كنت أدير المقود كثيرًا في كل مرة كنت أتعرّج، والدورات الصغيرة في الاتجاه نفسه نجحت، مثل الزخم قليلًا.»"
+          }
+        },
+        {
+          "type": "project",
+          "id": "project",
+          "prompt": {
+            "en": "Project: Fit your own line by descent (4 of 4): make it work and report",
+            "ar": "مشروع: طابق خطّك بالنزول (٤ من ٤): أنجِحه واكتب التقرير"
+          },
+          "task": {
+            "en": "Standardise x with the mean and SD of your training points, rerun your line fit, and try three learning rates. Add momentum 0.9 to the best one. Compare the number of steps needed to reach a loss within 1% of the best, before and after standardising.",
+            "ar": "وحّد مقياس ⁦x⁩ بمتوسط نقاط التدريب وانحرافها المعياري، وأعِد مطابقة الخط، وجرّب ثلاثة معدّلات تعلّم. أضف زخم ٠٫٩ إلى أفضلها. قارن عدد الخطوات اللازمة لبلوغ خسارة في حدود ١٪ من الأفضل، قبل توحيد المقياس وبعده."
+          },
+          "deliverable": {
+            "en": "A one-page report: your data and source, a table of rates and steps (with and without standardising and momentum), your final line converted back to the original units, and one paragraph on what you would change next time.",
+            "ar": "تقرير من صفحة واحدة: بياناتك ومصدرها، وجدول للمعدّلات والخطوات (مع توحيد المقياس والزخم ودونهما)، وخطك النهائي محوّلًا إلى الوحدات الأصلية، وفقرة واحدة عمّا ستغيّره في المرة القادمة."
+          },
+          "rubric": [
+            {
+              "criterion": {
+                "en": "I can: standardise features with training statistics and convert results back.",
+                "ar": "أستطيع: توحيد مقياس السمات بإحصاءات التدريب وتحويل النتائج إلى الوحدات الأصلية."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: choose a learning rate from evidence, not guesswork.",
+                "ar": "أستطيع: اختيار معدّل التعلّم بالدليل لا بالتخمين."
+              }
+            },
+            {
+              "criterion": {
+                "en": "I can: explain what momentum and mini-batches change.",
+                "ar": "أستطيع: شرح ما يغيّره الزخم والدفعات الصغيرة."
+              }
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "layout": "title",
+          "title": {
+            "en": "Making descent work: rate, scale, batches and momentum",
+            "ar": "إنجاح النزول: المعدّل والمقياس والدفعات والزخم"
+          },
+          "note": {
+            "en": "AI · Level 4 · Lesson 4",
+            "ar": "الذكاء الاصطناعي، المستوى ٤، الدرس ٤"
+          },
+          "narration": {
+            "en": "Same model, same data: Mona’s training settles and Karim’s blows up. The only difference is one column he didn’t standardise.",
+            "ar": "النموذج نفسه والبيانات نفسها: يستقر تدريب منى وينفجر تدريب كريم. الفرق الوحيد عمود لم يوحّد مقياسه."
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "In this lesson you will",
+            "ar": "في هذا الدرس سوف"
+          },
+          "bullets": {
+            "en": [
+              "Predict whether a learning rate will settle, bounce or climb.",
+              "Standardise features and say why it helps descent.",
+              "Explain what mini-batches and momentum change."
+            ],
+            "ar": [
+              "تتوقّع هل سيستقر معدّل التعلّم أم يرتد أم يصعد.",
+              "توحّد مقياس السمات وتقول لماذا يساعد النزول.",
+              "تشرح ما تغيّره الدفعات الصغيرة والزخم."
+            ]
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "Key ideas",
+            "ar": "الأفكار الأساسية"
+          },
+          "bullets": {
+            "en": [
+              "Each step multiplies the gap by 1 − (steepness × rate).",
+              "Standardise so one rate fits every weight.",
+              "Mini-batches are cheap; momentum remembers; a zero slope may be a saddle."
+            ],
+            "ar": [
+              "كل خطوة تضرب الفجوة في ⁦1 − (steepness × rate)⁩.",
+              "وحّد المقياس ليناسب معدّل واحد كل الأوزان.",
+              "الدفعات الصغيرة رخيصة، والزخم يتذكّر، والميل الصفري قد يكون نقطة سرج."
+            ]
+          }
+        },
+        {
+          "layout": "activity",
+          "title": {
+            "en": "Steps on a narrow bowl",
+            "ar": "خطوات على وعاء ضيق"
+          },
+          "bullets": {
+            "en": [
+              "Warm-up (2 min): Why did Karim’s blow up?",
+              "Compute (5 min): The factor for five rates.",
+              "Draw (6 min): Zig-zags on a narrow bowl.",
+              "Exit (2 min): What would you change first?"
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): لماذا انفجر تدريب كريم؟",
+              "الحساب (٥ دقائق): المعامل لخمسة معدّلات.",
+              "الرسم (٦ دقائق): التعرّج على وعاء ضيق.",
+              "الختام (دقيقتان): ماذا ستغيّر أولًا؟"
+            ]
+          },
+          "details": {
+            "en": [
+              "Warm-up (2 min): Read the hook and guess what the unstandardised column did to the bowl.",
+              "Compute (5 min): For the bowl 2.5w² − 10w + 10.5, work out 1 − 5 × rate for rates 0.02, 0.1, 0.2, 0.4 and 0.5, and label each settle, land, bounce or climb.",
+              "Draw (6 min): Sketch contours of a² + 25b² and of a² + b², and draw three steps from (1, 1) on each.",
+              "Exit (2 min): Write one sentence on what you would change first in Karim’s training."
+            ],
+            "ar": [
+              "التمهيد (دقيقتان): اقرأ مشكلة البداية وخمّن ماذا فعل العمود غير الموحّد بالوعاء.",
+              "الحساب (٥ دقائق): للوعاء ⁦2.5w² − 10w + 10.5⁩ احسب ⁦1 − 5 × rate⁩ للمعدّلات ٠٫٠٢ و٠٫١ و٠٫٢ و٠٫٤ و٠٫٥، وصِف كلًّا منها: يستقر أو يصل أو يرتد أو يصعد.",
+              "الرسم (٦ دقائق): ارسم كنتورات ⁦a² + 25b²⁩ و⁦a² + b²⁩، وارسم ثلاث خطوات من ⁦(1, 1)⁩ على كل منهما.",
+              "الختام (دقيقتان): اكتب جملة واحدة عمّا ستغيّره أولًا في تدريب كريم."
+            ]
+          }
+        },
+        {
+          "layout": "questions",
+          "title": {
+            "en": "Let’s discuss",
+            "ar": "لنتناقش"
+          },
+          "bullets": {
+            "en": [
+              "Why does the steepest direction set the rate?",
+              "Why use the training set’s mean and SD for new data?",
+              "When could a zero slope fool you?"
+            ],
+            "ar": [
+              "لماذا يحدّد الاتجاه الأشد انحدارًا المعدّل؟",
+              "لماذا نستعمل متوسط مجموعة التدريب وانحرافها المعياري للبيانات الجديدة؟",
+              "متى قد يخدعك الميل الصفري؟"
+            ]
+          }
+        },
+        {
+          "layout": "exit",
+          "title": {
+            "en": "Exit ticket",
+            "ar": "بطاقة الخروج"
+          },
+          "bullets": {
+            "en": [
+              "On the bowl 2.5w² − 10w + 10.5, will rate 0.35 settle, bounce or climb? Show the factor."
+            ],
+            "ar": [
+              "على الوعاء ⁦2.5w² − 10w + 10.5⁩، هل يستقر المعدّل ٠٫٣٥ أم يرتد أم يصعد؟ بيّن المعامل."
+            ]
+          },
+          "narration": {
+            "en": "Make the bowl round, then choose the rate.",
+            "ar": "اجعل الوعاء دائريًّا، ثم اختر المعدّل."
+          }
+        }
+      ],
+      "kit": [
+        {
+          "kind": "slides",
+          "title": {
+            "en": "Slides to revise: Making descent work: rate, scale, batches and momentum",
+            "ar": "شرائح للمراجعة: إنجاح النزول: المعدّل والمقياس والدفعات والزخم"
+          },
+          "pages": 6,
+          "base": "ai-m2-4/slides",
+          "formats": [
+            "pdf",
+            "pptx"
+          ]
+        },
+        {
+          "kind": "worksheet",
+          "title": {
+            "en": "Activity sheet: Making descent work: rate, scale, batches and momentum",
+            "ar": "ورقة النشاط: إنجاح النزول: المعدّل والمقياس والدفعات والزخم"
+          },
+          "pages": 3,
+          "base": "ai-m2-4/lesson-plan",
+          "formats": [
+            "pdf"
+          ]
+        },
+        {
+          "kind": "video",
+          "title": {
+            "en": "The lesson video (240p, to watch again or share)",
+            "ar": "فيديو الدرس (بدقة 240p، لتشاهده مجددًا أو تشاركه)"
+          },
+          "pages": 0,
+          "formats": [
+            "mp4"
+          ],
+          "path": "/media/ai-m2-4/video-{lang}"
+        }
+      ],
+      "competencies": [
+        "S.TA.A",
+        "S.TA.C",
+        "DS.3",
+        "CODE.2"
+      ]
+    },
+    {
+      "id": "ai-m2-check",
+      "title": {
+        "en": "Calculus and optimisation for AI: unit check",
+        "ar": "التفاضل والتحسين للذكاء الاصطناعي: اختبار الوحدة"
+      },
+      "minutes": 10,
+      "tryTomorrow": {
+        "en": "Pick one model you use every day, such as a keyboard’s next-word suggestion, and name the calculus inside its training: a loss, a gradient, the chain rule, a learning rate.",
+        "ar": "اختر نموذجًا تستعمله كل يوم، مثل اقتراح الكلمة التالية في لوحة المفاتيح، وسمِّ التفاضل الموجود في تدريبه: خسارة، وتدرّج، وقاعدة السلسلة، ومعدّل تعلّم."
+      },
+      "steps": [
+        {
+          "type": "fill",
+          "id": "q1",
+          "prompt": {
+            "en": "Use the bowl L(w) = 2.5w² − 10w + 10.5, whose slope is 5w − 10.",
+            "ar": "استعمل الوعاء ⁦L(w) = 2.5w² − 10w + 10.5⁩، وميله ⁦5w − 10⁩."
+          },
+          "sentence": {
+            "en": [
+              "At w = 1 the slope is ",
+              {
+                "blank": 0
+              },
+              ", and one step with rate 0.1 moves w to ",
+              {
+                "blank": 1
+              },
+              "."
+            ],
+            "ar": [
+              "عند ⁦w = 1⁩ يكون الميل ",
+              {
+                "blank": 0
+              },
+              "، وتنقل خطوة واحدة بمعدّل ٠٫١ الوزن ⁦w⁩ إلى ",
+              {
+                "blank": 1
+              },
+              "."
+            ]
+          },
+          "bank": {
+            "en": [
+              "−5",
+              "1.5",
+              "5",
+              "0.5"
+            ],
+            "ar": [
+              "−٥",
+              "١٫٥",
+              "٥",
+              "٠٫٥"
+            ]
+          },
+          "answers": {
+            "en": [
+              "−5",
+              "1.5"
+            ],
+            "ar": [
+              "−٥",
+              "١٫٥"
+            ]
+          },
+          "explain": {
+            "en": "5 × 1 − 10 = −5, and 1 − 0.1 × (−5) = 1.5. Revisit lesson 1, “Derivatives: how fast the loss changes”.",
+            "ar": "٥ × ١ − ١٠ = −٥، و١ − ٠٫١ × (−٥) = ١٫٥. راجع الدرس ١، «المشتقات: ما سرعة تغيّر الخسارة»."
+          }
+        },
+        {
+          "type": "choice",
+          "id": "q2",
+          "prompt": {
+            "en": "The loss is 10.5 at w = 0 and 0.5 at w = 2. What does (0.5 − 10.5) ÷ 2 = −5 tell you?",
+            "ar": "الخسارة ١٠٫٥ عند ⁦w = 0⁩ و٠٫٥ عند ⁦w = 2⁩. ماذا يخبرك ⁦(0.5 − 10.5) ÷ 2 = −5⁩؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The average slope from 0 to 2: a chord, not the slope at either end",
+                "ar": "متوسط الميل من ٠ إلى ٢: وتر، وليس الميل عند أي من الطرفين"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The slope at w = 0",
+                "ar": "الميل عند ⁦w = 0⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The slope at the bottom",
+                "ar": "الميل عند القاع"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "Rise over run between two points is a chord’s slope. The slope is −10 at w = 0 and 0 at the bottom. Revisit lesson 1.",
+            "ar": "الارتفاع على المسافة بين نقطتين هو ميل وتر. الميل −١٠ عند ⁦w = 0⁩ و٠ عند القاع. راجع الدرس ١."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "q3",
+          "prompt": {
+            "en": "The gradient of a loss always points straight at the lowest point.",
+            "ar": "تدرّج الخسارة يشير دائمًا مباشرة إلى أخفض نقطة."
+          },
+          "answer": false,
+          "explain": {
+            "en": "The gradient points uphill, at right angles to the contour where you stand. On an oval bowl, the step against it does not aim at the bottom. Revisit lesson 2, “Partial derivatives and the gradient”.",
+            "ar": "التدرّج يشير إلى الأعلى، عموديًّا على الكنتور حيث تقف. وفي الوعاء البيضاوي لا تتّجه الخطوة عكسه نحو القاع. راجع الدرس ٢، «المشتقات الجزئية والتدرّج»."
+          }
+        },
+        {
+          "type": "match",
+          "id": "q4",
+          "prompt": {
+            "en": "Match each term to its meaning.",
+            "ar": "طابق كل مصطلح مع معناه."
+          },
+          "pairs": [
+            {
+              "left": {
+                "en": "Partial derivative",
+                "ar": "المشتقة الجزئية"
+              },
+              "right": {
+                "en": "The slope along one weight, the others held still",
+                "ar": "الميل على وزن واحد مع تثبيت الباقي"
+              }
+            },
+            {
+              "left": {
+                "en": "Chain rule",
+                "ar": "قاعدة السلسلة"
+              },
+              "right": {
+                "en": "Rates along a chain of steps multiply",
+                "ar": "المعدّلات على سلسلة من الخطوات تُضرب"
+              }
+            },
+            {
+              "left": {
+                "en": "Mini-batch",
+                "ar": "الدفعة الصغيرة"
+              },
+              "right": {
+                "en": "A small random set whose gradient estimates the full one",
+                "ar": "مجموعة عشوائية صغيرة يقدّر تدرّجها التدرّج الكامل"
+              }
+            },
+            {
+              "left": {
+                "en": "Saddle point",
+                "ar": "نقطة السرج"
+              },
+              "right": {
+                "en": "A flat point, lowest one way and highest another",
+                "ar": "نقطة مستوية، الأدنى في اتجاه والأعلى في آخر"
+              }
+            }
+          ],
+          "explain": {
+            "en": "Revisit lesson 2 for partial derivatives, lesson 3 for the chain rule and lesson 4 for mini-batches and saddle points.",
+            "ar": "راجع الدرس ٢ للمشتقات الجزئية، والدرس ٣ لقاعدة السلسلة، والدرس ٤ للدفعات الصغيرة ونقاط السرج."
+          }
+        },
+        {
+          "type": "choice",
+          "id": "q5",
+          "prompt": {
+            "en": "For L(a, b) = a² + 4b², what is the gradient at (1, 1)?",
+            "ar": "للدالة ⁦L(a, b) = a² + 4b²⁩، ما التدرّج عند ⁦(1, 1)⁩؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "(2, 8)",
+                "ar": "⁦(2, 8)⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "(1, 4)",
+                "ar": "⁦(1, 4)⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "(2, 4)",
+                "ar": "⁦(2, 4)⁩"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "∂L/∂a = 2a = 2 and ∂L/∂b = 8b = 8. Revisit lesson 2.",
+            "ar": "⁦∂L/∂a = 2a = ٢⁩ و⁦∂L/∂b = 8b = ٨⁩. راجع الدرس ٢."
+          }
+        },
+        {
+          "type": "order",
+          "id": "q6",
+          "prompt": {
+            "en": "Put one training step with backpropagation in order.",
+            "ar": "رتّب خطوة تدريب واحدة بالانتشار العكسي."
+          },
+          "steps": [
+            {
+              "en": "Pass the input forward and keep every value",
+              "ar": "مرّر المُدخل إلى الأمام واحتفظ بكل قيمة"
+            },
+            {
+              "en": "Compare the answer with the target to get the error",
+              "ar": "قارن الإجابة بالهدف لتحصل على الخطأ"
+            },
+            {
+              "en": "Work out the blame at the output",
+              "ar": "احسب المسؤولية عند المخرج"
+            },
+            {
+              "en": "Multiply local derivatives back to every weight",
+              "ar": "اضرب المشتقات المحلية رجوعًا إلى كل وزن"
+            },
+            {
+              "en": "Move every weight a little against its gradient",
+              "ar": "حرّك كل وزن قليلًا عكس تدرّجه"
+            }
+          ],
+          "explain": {
+            "en": "Forward, error, blame at the output, blame passed back by the chain rule, then a small step for every weight. Revisit lesson 3, “The chain rule and backpropagation”.",
+            "ar": "إلى الأمام، ثم الخطأ، ثم المسؤولية عند المخرج، ثم تمرير المسؤولية إلى الخلف بقاعدة السلسلة، ثم خطوة صغيرة لكل وزن. راجع الدرس ٣، «قاعدة السلسلة والانتشار العكسي»."
+          }
+        },
+        {
+          "type": "multi",
+          "id": "q7",
+          "prompt": {
+            "en": "Mr Joseph’s model in your Cairo lab uses income in pounds (thousands) and age in years, unstandardised, and training blows up at rate 0.01. Which are true? Choose all that apply.",
+            "ar": "نموذج أ. جوزيف في معملك بالقاهرة يستعمل الدخل بالجنيه (بالآلاف) والعمر بالسنوات، دون توحيد المقياس، وينفجر التدريب عند المعدّل ٠٫٠١. أيّ العبارات صحيحة؟ اختر كل ما ينطبق."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The income weight’s direction is far steeper, so it limits the rate",
+                "ar": "اتجاه وزن الدخل أشد انحدارًا بكثير، فهو يحدّ المعدّل"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Standardising with the training mean and SD lets one rate suit both",
+                "ar": "توحيد المقياس بمتوسط التدريب وانحرافه المعياري يجعل معدّلًا واحدًا يناسب الاثنين"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Training longer at 0.01 will fix it",
+                "ar": "التدريب مدة أطول عند ٠٫٠١ سيصلحه"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Momentum can calm a zig-zag across a narrow valley",
+                "ar": "الزخم يستطيع تهدئة التعرّج عبر وادٍ ضيق"
+              }
+            },
+            {
+              "id": "e",
+              "text": {
+                "en": "Mean and SD should be computed on the test data",
+                "ar": "يجب حساب المتوسط والانحراف المعياري من بيانات الاختبار"
+              }
+            }
+          ],
+          "answers": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explain": {
+            "en": "The wide income column makes the bowl steep along its weight; standardising (with training statistics only) makes it round, and momentum calms zig-zags. A blow-up does not heal with time. Revisit lesson 4, “Making descent work”.",
+            "ar": "عمود الدخل الواسع يجعل الوعاء شديد الانحدار على وزنه، وتوحيد المقياس (بإحصاءات التدريب وحدها) يجعله دائريًّا، والزخم يهدّئ التعرّج. أما الانفجار فلا يُشفى بالوقت. راجع الدرس ٤، «إنجاح النزول»."
+          }
+        },
+        {
+          "type": "truefalse",
+          "id": "q8",
+          "prompt": {
+            "en": "If a chain-rule gradient and a finite-difference gradient disagree for one weight, one link of the chain is probably missing or wrong.",
+            "ar": "إذا اختلف تدرّج قاعدة السلسلة عن تدرّج الفرق المحدود لوزن واحد، فالأرجح أن حلقة من السلسلة مفقودة أو خاطئة."
+          },
+          "answer": true,
+          "explain": {
+            "en": "That is what a gradient check is for: dropping the x inside σ(w × x), for example, halves the chain’s answer while the finite difference stays right. Revisit lesson 3.",
+            "ar": "هذا هو الغرض من فحص التدرّج: إسقاط ⁦x⁩ داخل ⁦σ(w × x)⁩ مثلًا ينصّف جواب السلسلة بينما يبقى الفرق المحدود صحيحًا. راجع الدرس ٣."
+          }
+        },
+        {
+          "type": "fill",
+          "id": "q9",
+          "prompt": {
+            "en": "A sigmoid neuron answers y = 0.5 for target t = 1, with input x = 3.",
+            "ar": "تجيب خلية سيجمويد ⁦y = 0.5⁩ والهدف ⁦t = 1⁩، والمُدخل ⁦x = 3⁩."
+          },
+          "sentence": {
+            "en": [
+              "dy/dz = y(1 − y) = ",
+              {
+                "blank": 0
+              },
+              ", so dE/dw = (y − t) × dy/dz × x = ",
+              {
+                "blank": 1
+              },
+              "."
+            ],
+            "ar": [
+              "⁦dy/dz = y(1 − y) =⁩ ",
+              {
+                "blank": 0
+              },
+              "، إذن ⁦dE/dw = (y − t) × dy/dz × x⁩ = ",
+              {
+                "blank": 1
+              },
+              "."
+            ]
+          },
+          "bank": {
+            "en": [
+              "0.25",
+              "−0.375",
+              "0.5",
+              "−0.125"
+            ],
+            "ar": [
+              "٠٫٢٥",
+              "−٠٫٣٧٥",
+              "٠٫٥",
+              "−٠٫١٢٥"
+            ]
+          },
+          "answers": {
+            "en": [
+              "0.25",
+              "−0.375"
+            ],
+            "ar": [
+              "٠٫٢٥",
+              "−٠٫٣٧٥"
+            ]
+          },
+          "explain": {
+            "en": "0.5 × 0.5 = 0.25, and −0.5 × 0.25 × 3 = −0.375. Leaving out x would give −0.125. Revisit lesson 3.",
+            "ar": "٠٫٥ × ٠٫٥ = ٠٫٢٥، و−٠٫٥ × ٠٫٢٥ × ٣ = −٠٫٣٧٥. وإسقاط ⁦x⁩ يعطي −٠٫١٢٥. راجع الدرس ٣."
+          }
+        },
+        {
+          "type": "choice",
+          "id": "q10",
+          "prompt": {
+            "en": "On the bowl 2.5w² − 10w + 10.5, each step multiplies the gap to the bottom by 1 − 5 × rate. Which rate bounces between 0 and 4 for ever?",
+            "ar": "على الوعاء ⁦2.5w² − 10w + 10.5⁩، تضرب كل خطوة الفجوة إلى القاع في ⁦1 − 5 × rate⁩. أيّ معدّل يرتد بين ٠ و٤ إلى الأبد؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "0.4",
+                "ar": "٠٫٤"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "0.2",
+                "ar": "٠٫٢"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "0.5",
+                "ar": "٠٫٥"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "en": "1 − 5 × 0.4 = −1: the gap keeps its size and flips sign each step. 0.2 lands in one step; 0.5 climbs away. Revisit lesson 4.",
+            "ar": "١ − ٥ × ٠٫٤ = −١: تحتفظ الفجوة بحجمها وتنقلب إشارتها في كل خطوة. أما ٠٫٢ فيصل في خطوة واحدة، و٠٫٥ يصعد بعيدًا. راجع الدرس ٤."
+          }
+        }
+      ],
+      "slides": [
+        {
+          "layout": "title",
+          "title": {
+            "en": "Calculus and optimisation for AI: review",
+            "ar": "التفاضل والتحسين للذكاء الاصطناعي: مراجعة"
+          },
+          "note": {
+            "en": "AI · Level 4 · Unit check",
+            "ar": "الذكاء الاصطناعي، المستوى ٤، اختبار الوحدة"
+          },
+          "narration": {
+            "en": "Let’s look back at the whole unit and see what stuck.",
+            "ar": "لنراجع الوحدة كلها ونرَ ما الذي رسخ في أذهاننا."
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "In this unit",
+            "ar": "في هذه الوحدة"
+          },
+          "bullets": {
+            "en": [
+              "Derivatives and the slope of a loss",
+              "Partial derivatives and the gradient",
+              "The chain rule and backpropagation",
+              "Making descent work"
+            ],
+            "ar": [
+              "المشتقات وميل الخسارة",
+              "المشتقات الجزئية والتدرّج",
+              "قاعدة السلسلة والانتشار العكسي",
+              "إنجاح النزول"
+            ]
+          }
+        },
+        {
+          "layout": "bullets",
+          "title": {
+            "en": "The big ideas",
+            "ar": "الأفكار الكبرى"
+          },
+          "bullets": {
+            "en": [
+              "A chord is an average; the derivative is here and now",
+              "Feel the slope where you stand, then step",
+              "Multiply the links, then check",
+              "Make the bowl round, then choose the rate"
+            ],
+            "ar": [
+              "الوتر متوسط، والمشتقة هنا والآن",
+              "أحسّ بالميل حيث تقف، ثم اخطُ",
+              "اضرب الحلقات، ثم افحص",
+              "اجعل الوعاء دائريًّا، ثم اختر المعدّل"
+            ]
+          }
+        },
+        {
+          "layout": "activity",
+          "title": {
+            "en": "Revise in pairs",
+            "ar": "راجع مع زميل"
+          },
+          "bullets": {
+            "en": [
+              "Pairs (1 min): Find a partner.",
+              "Quiz (6 min): Answer together.",
+              "Check (3 min): Compare with the answers."
+            ],
+            "ar": [
+              "الأزواج (دقيقة واحدة): اختر زميلًا.",
+              "الاختبار (٦ دقائق): أجيبا معًا.",
+              "التصحيح (٣ دقائق): قارنا بالإجابات."
+            ]
+          },
+          "details": {
+            "en": [
+              "Pairs (1 min): Work with a partner and share one sheet for your answers.",
+              "Quiz (6 min): Read each question, agree on an answer and say why.",
+              "Check (3 min): Compare with the answers, then revisit the lesson each explanation names for any you missed."
+            ],
+            "ar": [
+              "الأزواج (دقيقة واحدة): اعمل مع زميل وتشاركا ورقة واحدة للإجابات.",
+              "الاختبار (٦ دقائق): اقرآ كل سؤال، واتفقا على إجابة وقولا لماذا.",
+              "التصحيح (٣ دقائق): قارنا بالإجابات، ثم راجعا الدرس الذي يذكره الشرح لكل سؤال أخطأتما فيه."
+            ]
+          }
+        },
+        {
+          "layout": "questions",
+          "title": {
+            "en": "Let’s discuss",
+            "ar": "لنتناقش"
+          },
+          "bullets": {
+            "en": [
+              "Which idea will you use first?",
+              "When would you measure a slope with no formula?",
+              "What would you check before trusting a training run?"
+            ],
+            "ar": [
+              "أيّ فكرة ستستعملها أولًا؟",
+              "متى تقيس ميلًا بلا قانون؟",
+              "ماذا تفحص قبل أن تثق بتشغيل تدريب؟"
+            ]
+          }
+        },
+        {
+          "layout": "exit",
+          "title": {
+            "en": "Exit ticket",
+            "ar": "بطاقة الخروج"
+          },
+          "bullets": {
+            "en": [
+              "One place in your studies where a gradient, the chain rule or standardising would help."
+            ],
+            "ar": [
+              "مكان واحد في دراستك يفيد فيه التدرّج أو قاعدة السلسلة أو توحيد المقياس."
+            ]
+          }
+        }
+      ],
+      "kit": [
+        {
+          "kind": "slides",
+          "title": {
+            "en": "Slides to revise: Calculus and optimisation for AI: unit check",
+            "ar": "شرائح للمراجعة: التفاضل والتحسين للذكاء الاصطناعي: اختبار الوحدة"
+          },
+          "pages": 6,
+          "base": "ai-m2-check/slides",
+          "formats": [
+            "pdf",
+            "pptx"
+          ]
+        },
+        {
+          "kind": "worksheet",
+          "title": {
+            "en": "Activity sheet: Calculus and optimisation for AI: unit check",
+            "ar": "ورقة النشاط: التفاضل والتحسين للذكاء الاصطناعي: اختبار الوحدة"
+          },
+          "pages": 4,
+          "base": "ai-m2-check/lesson-plan",
+          "formats": [
+            "pdf"
+          ]
+        }
+      ],
+      "competencies": [
+        "S.TA.A",
+        "S.TA.C",
+        "S.SD.A",
+        "DS.2",
+        "DS.3",
+        "CODE.2"
+      ]
+    }
+  ]
+}
