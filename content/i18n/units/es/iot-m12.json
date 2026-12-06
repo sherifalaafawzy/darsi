@@ -1,0 +1,2094 @@
+{
+ "title": {
+  "en": "Running models on tiny chips",
+  "t": "Ejecutar modelos en chips diminutos"
+ },
+ "summary": {
+  "en": "Check whether a model fits a microcontroller’s flash and RAM and store it in 8-bit integers, shrink it by pruning whole neurons or distilling, and measure its energy per inference. Then convert and run it with a device runtime, prove the board prepares its input exactly as in training, and make a battery last by sleeping, waking on an interrupt and reporting only changes, with short Python steps on your phone. Before this: “Models for tiny devices” (IoT, university).",
+  "t": "Comprueba si un modelo cabe en la memoria flash y la RAM de un microcontrolador y guárdalo en enteros de 8 bits, redúcelo podando neuronas enteras o destilando, y mide su energía por inferencia. Después conviértelo y ejecútalo con un entorno de ejecución del dispositivo, demuestra que la placa prepara su entrada exactamente como en el entrenamiento, y haz que una batería dure durmiendo, despertando con una interrupción y reportando solo los cambios, con pasos cortos de Python en tu celular. Antes de esto: «Modelos para dispositivos diminutos» (IoT, universidad)."
+ },
+ "lessons.0.title": {
+  "en": "Will it fit? Flash, RAM and 8-bit numbers",
+  "t": "¿Cabe? Flash, RAM y números de 8 bits"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Open your phone’s storage and memory settings and note which is closer to full.",
+  "t": "Abre la configuración de almacenamiento y memoria de tu celular y anota cuál está más cerca de llenarse."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "The activity sheet",
+   "A calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "La hoja de actividades",
+   "Una calculadora",
+   "Un celular o una laptop con Darsi, para el lab y el código"
+  ]
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "Will it fit? Flash, RAM and 8-bit numbers",
+  "t": "¿Cabe? Flash, RAM y números de 8 bits"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "A detector on a laptop",
+  "t": "Un detector en una laptop"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "Flash and RAM",
+  "t": "Flash y RAM"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "67,328 bytes: too big",
+  "t": "67.328 bytes: demasiado grande"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "One byte a number",
+  "t": "Un byte por número"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Both fit, then test again",
+  "t": "Ambos caben, y luego vuelve a probar"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "With a scale of 0.01 and a zero point of −28, what byte stores the real value 0?",
+  "t": "Con una escala de 0,01 y un punto cero de −28, ¿qué byte guarda el valor real 0?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "−28",
+  "t": "−28"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "0",
+  "t": "0"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "−128",
+  "t": "−128"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "q = round(0 ÷ 0.01) + (−28) = −28, and 0.01 × (−28 − (−28)) = 0 exactly. That zero is stored with no error is why the zero point exists.",
+  "t": "q = redondeo(0 ÷ 0,01) + (−28) = −28, y 0,01 × (−28 − (−28)) = 0 exacto. Guardar el cero sin error es la razón de ser del punto cero."
+ },
+ "lessons.0.steps.0.transcript": {
+  "en": "Your detector works, but it lives on a laptop. Nobody leaves a laptop beside a water pump. You want it on a board the size of a matchbox. Will it fit? Today: count what a model needs in flash and in RAM, and store its numbers in one byte each. A small board has two memories. Flash keeps the program and the weights when the power goes. RAM is the scratch paper the model writes on while it runs. RAM is usually the small one. Count the weights first. 490 inputs, two layers of 32 and 4 outputs give 16,832 weights. At four bytes each, that is 67,328 bytes. Our board keeps 64 KB for the model, so it does not fit. Now the scratch paper. While a layer runs, its input and its output must both be in RAM. In a small convolutional spotter, that peak is 8,490 numbers. As floats, that is 33,960 bytes, and the board has 32 KB. So we stop using four bytes a number and use one. Each value becomes a whole number from minus 128 to 127, with a scale and a zero point. Real equals scale times q minus the zero point. With a scale of 0.01 and a zero point of minus 28, half becomes 22, and zero is stored exactly. Quick check! With a scale of 0.01 and a zero point of minus 28, what byte stores the real value 0? It is minus 28. Zero divided by the scale is zero, plus the zero point gives minus 28, and reading it back gives exactly zero. That is why the zero point exists. Now the weights take 17,104 bytes and the peak 8,490. Both fit. The price is a little accuracy, so test the 8-bit model on the same held-out sources before you trust it. Remember: flash keeps the weights and RAM holds the arena. The arena must fit the largest input and output pair. One byte a number shrinks both about four times, and then you test again. Try it yourself: open your phone’s storage and memory settings and note which is closer to full.",
+  "t": "Tu detector funciona, pero vive en una laptop. Nadie deja una laptop junto a una bomba de agua. Lo quieres en una placa del tamaño de una caja de fósforos. ¿Cabe? Hoy: cuenta lo que un modelo necesita en flash y en RAM, y guarda cada uno de sus números en un byte. Una placa pequeña tiene dos memorias. La flash guarda el programa y los pesos cuando se va la luz. La RAM es el papel borrador donde el modelo escribe mientras corre. La RAM suele ser la pequeña. Primero cuenta los pesos. 490 entradas, dos capas de 32 y 4 salidas dan 16.832 pesos. A cuatro bytes cada uno, son 67.328 bytes. Nuestra placa reserva 64 KB para el modelo, así que no cabe. Ahora el papel borrador. Mientras una capa corre, su entrada y su salida tienen que estar las dos en la RAM. En un detector convolucional pequeño, ese pico son 8.490 números. Como flotantes, son 33.960 bytes, y la placa tiene 32 KB. Así que dejamos de usar cuatro bytes por número y usamos uno. Cada valor se vuelve un entero de menos 128 a 127, con una escala y un punto cero. El valor real es la escala por q menos el punto cero. Con una escala de 0,01 y un punto cero de menos 28, un medio se vuelve 22, y el cero se guarda exacto. ¡Pregunta rápida! Con una escala de 0,01 y un punto cero de menos 28, ¿qué byte guarda el valor real 0? Es menos 28. Cero entre la escala da cero, más el punto cero da menos 28, y al leerlo de vuelta da exactamente cero. Por eso existe el punto cero. Ahora los pesos ocupan 17.104 bytes y el pico 8.490. Ambos caben. El precio es un poco de precisión, así que prueba el modelo de 8 bits con las mismas fuentes apartadas antes de confiar en él. Recuerda: la flash guarda los pesos y la RAM contiene la arena. La arena debe caber el par de entrada y salida más grande. Un byte por número reduce ambos unas cuatro veces, y luego vuelves a probar. Pruébalo tú: abre la configuración de almacenamiento y memoria de tu celular y anota cuál está más cerca de llenarse."
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "Count flash, find the RAM peak, then store numbers in one byte",
+  "t": "Cuenta la flash, encuentra el pico de RAM y guarda los números en un byte"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "Your keyword spotter from “Models for tiny devices” works on a laptop. The hostel wants it on a small board beside the motor’s switch, for example a microcontroller with 256 KB of flash and 32 KB of RAM (here 1 KB = 1,000 bytes). Before you train anything new, check whether it fits.\n\nA microcontroller has two memories. Flash keeps what must survive a power cut: the program and the model’s weights. It is read many times and written rarely. RAM holds what changes while the model runs: the input window and the numbers each layer produces. RAM is usually the tighter limit: often a few tens to a few hundred KB, against hundreds of KB to a few MB of flash. MCUNet (Lin et al., 2020) found that a microcontroller’s memory is two to three orders of magnitude below a phone’s, and that peak RAM, not flash, is usually what stops a model.\n\nFlash: count the weights. The spotter takes 49 × 10 = 490 MFCC values, has two dense layers of 32 neurons and 4 outputs: 490 × 32 + 32 × 32 + 32 × 4 = 16,832 weights, plus 68 biases. Stored as 32-bit floats, 4 bytes each, the weights alone take 67,328 bytes. On a board that keeps 64 KB for the model, that does not fit.\n\nRAM: find the peak. A runtime such as LiteRT for Microcontrollers gives the model one fixed block of RAM, the tensor arena, and reuses it layer after layer. While a layer runs, its input and its output must both be in RAM, so the arena must hold the largest such pair. For a small convolutional spotter whose first layer turns the 490 inputs into 25 × 5 × 64 = 8,000 values, that pair is 490 + 8,000 = 8,490 numbers: 33,960 bytes as floats, more than 32 KB of RAM.\n\nThe fix is 8-bit integers. Integer quantization (Jacob et al., 2018, and the LiteRT 8-bit specification) stores each number q as one byte from −128 to 127 and recovers the real value with real = scale × (q − zero point). For an activation that runs from −1.0 to 1.55, the scale is (1.55 − (−1.0)) ÷ 255 = 0.01 and the zero point is −28, so 0 is stored exactly as −28. To store 0.5: 0.5 ÷ 0.01 = 50, plus −28 gives 22. Each value moves by at most half a scale step (0.005 here), and anything beyond the range is clipped to −128 or 127. Weights use a zero point of 0; biases stay as 32-bit integers.\n\nNow both fit. The weights take 16,832 bytes plus 68 × 4 = 272 bytes of biases: 17,104 bytes, about 3.9 times smaller than 67,328, not exactly 4 because the biases stay 32-bit. The arena’s peak falls to 8,490 bytes. Measured on real hardware the saving is similar: a 2026 study of plant-disease models found int8 files 2.83 to 3.67 times smaller than float32. The price is a small loss in accuracy, so you test the 8-bit model on the same held-out sources before you trust it.",
+  "t": "Tu detector de palabra clave de «Modelos para dispositivos diminutos» funciona en una laptop. La residencia lo quiere en una placa pequeña junto al interruptor del motor, por ejemplo un microcontrolador con 256 KB de flash y 32 KB de RAM (aquí 1 KB = 1.000 bytes). Antes de entrenar algo nuevo, comprueba si cabe.\n\nUn microcontrolador tiene dos memorias. La flash guarda lo que debe sobrevivir a un corte de luz: el programa y los pesos del modelo. Se lee muchas veces y se escribe pocas. La RAM guarda lo que cambia mientras el modelo corre: la ventana de entrada y los números que produce cada capa. La RAM suele ser el límite más estrecho: a menudo de unas decenas a unos cientos de KB, frente a cientos de KB o unos pocos MB de flash. MCUNet (Lin et al., 2020) encontró que la memoria de un microcontrolador está dos o tres órdenes de magnitud por debajo de la de un celular, y que el pico de RAM, no la flash, es lo que suele frenar a un modelo.\n\nFlash: cuenta los pesos. El detector toma 49 × 10 = 490 valores MFCC, tiene dos capas densas de 32 neuronas y 4 salidas: 490 × 32 + 32 × 32 + 32 × 4 = 16.832 pesos, más 68 sesgos. Guardados como flotantes de 32 bits, 4 bytes cada uno, solo los pesos ocupan 67.328 bytes. En una placa que reserva 64 KB para el modelo, no cabe.\n\nRAM: encuentra el pico. Un entorno de ejecución como LiteRT for Microcontrollers le da al modelo un único bloque fijo de RAM, la arena de tensores, y lo reutiliza capa tras capa. Mientras una capa corre, su entrada y su salida deben estar las dos en RAM, así que la arena debe contener el par más grande. Para un detector convolucional pequeño cuya primera capa convierte las 490 entradas en 25 × 5 × 64 = 8.000 valores, ese par es 490 + 8.000 = 8.490 números: 33.960 bytes como flotantes, más que 32 KB de RAM.\n\nLa solución son los enteros de 8 bits. La cuantización entera (Jacob et al., 2018, y la especificación de 8 bits de LiteRT) guarda cada número q como un byte de −128 a 127 y recupera el valor real con real = escala × (q − punto cero). Para una activación que va de −1,0 a 1,55, la escala es (1,55 − (−1,0)) ÷ 255 = 0,01 y el punto cero es −28, así que 0 se guarda exactamente como −28. Para guardar 0,5: 0,5 ÷ 0,01 = 50, más −28 da 22. Cada valor se mueve como mucho medio paso de escala (0,005 aquí), y todo lo que queda fuera del rango se recorta a −128 o 127. Los pesos usan un punto cero de 0; los sesgos siguen siendo enteros de 32 bits.\n\nAhora los dos caben. Los pesos ocupan 16.832 bytes más 68 × 4 = 272 bytes de sesgos: 17.104 bytes, unas 3,9 veces menos que 67.328, y no exactamente 4 porque los sesgos siguen en 32 bits. El pico de la arena baja a 8.490 bytes. Medido en hardware real, el ahorro es parecido: un estudio de 2026 sobre modelos de enfermedades de plantas encontró archivos int8 de 2,83 a 3,67 veces más pequeños que en float32. El precio es una pequeña pérdida de exactitud, así que pruebas el modelo de 8 bits con las mismas fuentes apartadas antes de confiar en él."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Flash",
+  "t": "Flash"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "Memory that keeps the program and the weights when the power is off.",
+  "t": "Memoria que guarda el programa y los pesos cuando no hay corriente."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "RAM",
+  "t": "RAM"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "Working memory for what changes while the model runs; usually the tighter limit.",
+  "t": "Memoria de trabajo para lo que cambia mientras el modelo corre; suele ser el límite más estrecho."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Tensor arena",
+  "t": "Arena de tensores"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "The one fixed block of RAM a microcontroller runtime reuses for every layer’s input and output.",
+  "t": "El único bloque fijo de RAM que un entorno de ejecución para microcontroladores reutiliza para la entrada y la salida de cada capa."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "int8 quantization",
+  "t": "Cuantización int8"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "Storing each number as a byte q, with real = scale × (q − zero point).",
+  "t": "Guardar cada número como un byte q, con real = escala × (q − punto cero)."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "Will the keyword spotter fit a board with 64 KB for the model and 32 KB of RAM?",
+  "t": "¿Cabrá el detector de palabra clave en una placa con 64 KB para el modelo y 32 KB de RAM?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "Yes, as it is: 32-bit weights take less than 64 KB",
+  "t": "Sí, tal como está: los pesos de 32 bits ocupan menos de 64 KB"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "Only after int8: weights and the arena’s peak both shrink about 4 times",
+  "t": "Solo después de int8: los pesos y el pico de la arena se reducen unas 4 veces"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "Never: a board this small cannot run any neural network",
+  "t": "Nunca: una placa tan pequeña no puede correr ninguna red neuronal"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "As floats the weights take 67,328 bytes and the arena’s peak 33,960, both over the limits. In int8 they take 17,104 and 8,490 bytes, and both fit.",
+  "t": "Como flotantes, los pesos ocupan 67.328 bytes y el pico de la arena 33.960, los dos por encima de los límites. En int8 ocupan 17.104 y 8.490 bytes, y los dos caben."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "An activation runs from −1.0 to 1.55, stored in int8 with scale 0.01 and zero point −28.",
+  "t": "Una activación va de −1,0 a 1,55, guardada en int8 con escala 0,01 y punto cero −28."
+ },
+ "lessons.0.steps.3.sentence": {
+  "en": [
+   "The real value 0.5 is stored as ",
+   {
+    "blank": 0
+   },
+   ", the byte −16 means ",
+   {
+    "blank": 1
+   },
+   ", and the real value 2.0 is clipped to ",
+   {
+    "blank": 2
+   },
+   "."
+  ],
+  "t": [
+   "El valor real 0,5 se guarda como ",
+   {
+    "blank": 0
+   },
+   ", el byte −16 significa ",
+   {
+    "blank": 1
+   },
+   ", y el valor real 2,0 se recorta a ",
+   {
+    "blank": 2
+   },
+   "."
+  ]
+ },
+ "lessons.0.steps.3.bank": {
+  "en": [
+   "22",
+   "0.12",
+   "127",
+   "50"
+  ],
+  "t": [
+   "22",
+   "0.12",
+   "127",
+   "50"
+  ]
+ },
+ "lessons.0.steps.3.answers": {
+  "en": [
+   "22",
+   "0.12",
+   "127"
+  ],
+  "t": [
+   "22",
+   "0.12",
+   "127"
+  ]
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "0.5 ÷ 0.01 = 50, and 50 − 28 = 22. The byte −16 means 0.01 × (−16 + 28) = 0.12. 2.0 would need 200 − 28 = 172, beyond 127, so it is clipped to 127 (which means 1.55). 50 forgets the zero point.",
+  "t": "0,5 ÷ 0,01 = 50, y 50 − 28 = 22. El byte −16 significa 0,01 × (−16 + 28) = 0,12. 2,0 necesitaría 200 − 28 = 172, más allá de 127, así que se recorta a 127 (que significa 1,55). 50 olvida el punto cero."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "Finish quantize(x, scale, zp) and dequantize(q, scale, zp). The program stores five real values in int8 and reads them back.",
+  "t": "Completa quantize(x, scale, zp) y dequantize(q, scale, zp). El programa guarda cinco valores reales en int8 y los vuelve a leer."
+ },
+ "lessons.0.steps.4.tests.0.hint": {
+  "en": "quantize must round x / scale, add zp, and keep the result between -128 and 127; dequantize returns scale * (q - zp).",
+  "t": "quantize debe redondear x / scale, sumar zp y mantener el resultado entre -128 y 127; dequantize devuelve scale * (q - zp)."
+ },
+ "lessons.0.steps.4.hints.0": {
+  "en": "quantize: q = round(x / scale) + zp, then max(-128, min(127, q)).",
+  "t": "quantize: q = round(x / scale) + zp, luego max(-128, min(127, q))."
+ },
+ "lessons.0.steps.4.hints.1": {
+  "en": "dequantize: return scale * (q - zp).",
+  "t": "dequantize: return scale * (q - zp)."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "0.5 → 50 − 28 = 22 → 0.5 exactly. 0.123 → 12 − 28 = −16 → 0.12, off by 0.003, less than half a step. 2.0 and −1.3 fall outside −1.0 to 1.55, so they are clipped to 127 (1.55) and −128 (−1.0). 0 → −28 → 0 exactly.",
+  "t": "0,5 → 50 − 28 = 22 → 0,5 exactamente. 0,123 → 12 − 28 = −16 → 0,12, con 0,003 de diferencia, menos de medio paso. 2,0 y −1,3 quedan fuera de −1,0 a 1,55, así que se recortan a 127 (1,55) y −128 (−1,0). 0 → −28 → 0 exactamente."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "Converting a model from float32 to int8 always makes its file exactly 4 times smaller.",
+  "t": "Convertir un modelo de float32 a int8 siempre hace su archivo exactamente 4 veces más pequeño."
+ },
+ "lessons.0.steps.5.explain": {
+  "en": "Biases stay 32-bit and files carry scales, zero points and structure, so the saving is a bit less: 3.9 times for the spotter, 2.83 to 3.67 times in a 2026 study on real models.",
+  "t": "Los sesgos siguen en 32 bits y los archivos llevan escalas, puntos cero y estructura, así que el ahorro es un poco menor: 3,9 veces para el detector, de 2,83 a 3,67 veces en un estudio de 2026 con modelos reales."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Try it: open Make it fit, step Memory, choose Custom network, set Layers 2 and Neurons 32, and switch Bits from 32 to 8; then try Neurons 64 with Bits 8 and see whether it still fits in 64 KB.",
+  "t": "Pruébalo: abre Haz que quepa, paso Memoria, elige Red personalizada, pon Capas en 2 y Neuronas en 32, y cambia Bits de 32 a 8; luego prueba Neuronas 64 con Bits 8 y mira si todavía cabe en 64 KB."
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "Your int8 spotter fits the board. Which steps should come before you install it beside the motor? Select all that apply.",
+  "t": "Tu detector int8 cabe en la placa. ¿Qué pasos deben venir antes de instalarlo junto al motor? Selecciona todas las que apliquen."
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "Test the int8 model on the same held-out sources as the float one",
+  "t": "Probar el modelo int8 con las mismas fuentes apartadas que el de flotantes"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "Check that the arena’s peak, not only the weights, fits in RAM",
+  "t": "Comprobar que el pico de la arena, no solo los pesos, cabe en la RAM"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "Assume accuracy is unchanged because only the storage changed",
+  "t": "Suponer que la exactitud no cambia porque solo cambió el almacenamiento"
+ },
+ "lessons.0.steps.7.options.3.text": {
+  "en": "Set each activation’s range from real recordings, so few values are clipped",
+  "t": "Fijar el rango de cada activación con grabaciones reales, para que se recorten pocos valores"
+ },
+ "lessons.0.steps.7.options.4.text": {
+  "en": "Drop the RAM check because the file is now smaller than flash",
+  "t": "Saltarse la comprobación de RAM porque el archivo ya es más pequeño que la flash"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "Rounding and clipping change the answers a little, so test again on held-out sources; RAM has its own limit, the arena’s peak; and ranges taken from real recordings keep clipping rare. Accuracy can change, and a file that fits flash says nothing about RAM.",
+  "t": "El redondeo y el recorte cambian un poco las respuestas, así que vuelve a probar con las fuentes apartadas; la RAM tiene su propio límite, el pico de la arena; y los rangos tomados de grabaciones reales hacen que el recorte sea raro. La exactitud puede cambiar, y un archivo que cabe en la flash no dice nada de la RAM."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Think of a device you own. Which would you guess runs out first, its storage or its working memory, and why?",
+  "t": "Piensa en un dispositivo que tengas. ¿Qué crees que se acaba primero, su almacenamiento o su memoria de trabajo, y por qué?"
+ },
+ "lessons.0.steps.8.placeholder": {
+  "en": "For example: “My old phone has space for photos, but apps close when I open the camera: its RAM runs out first.”",
+  "t": "Por ejemplo: «Mi celular viejo tiene espacio para fotos, pero las apps se cierran cuando abro la cámara: se le acaba primero la RAM»."
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "Project: Will your model fit? (capstone milestone 4, part 1)",
+  "t": "Proyecto: ¿cabrá tu modelo? (proyecto final, hito 4, parte 1)"
+ },
+ "lessons.0.steps.9.task": {
+  "en": "Choose a target (the phone’s browser or a named board with its flash and RAM from the datasheet). Count your model’s weights and biases, estimate the arena’s peak from its largest input-and-output pair, and do both in float32 and in int8. Quantize the model (Edge Impulse’s int8 option, a converter, or the capstone notebook) and test it on your held-out sources.",
+  "t": "Elige un destino (el navegador del celular o una placa concreta, con su flash y su RAM de la hoja de datos). Cuenta los pesos y sesgos de tu modelo, estima el pico de la arena con su par de entrada y salida más grande, y haz las dos cosas en float32 y en int8. Cuantiza el modelo (la opción int8 de Edge Impulse, un convertidor o el cuaderno del proyecto final) y pruébalo con tus fuentes apartadas."
+ },
+ "lessons.0.steps.9.deliverable": {
+  "en": "A table of flash and RAM in float32 and int8 against the target’s limits, and the test score before and after quantization.",
+  "t": "Una tabla de flash y RAM en float32 y en int8 frente a los límites del destino, y la puntuación de prueba antes y después de cuantizar."
+ },
+ "lessons.0.steps.9.rubric.0.criterion": {
+  "en": "I can: count a model’s flash and estimate its RAM peak.",
+  "t": "Puedo: contar la flash de un modelo y estimar su pico de RAM."
+ },
+ "lessons.0.steps.9.rubric.1.criterion": {
+  "en": "I can: store and recover a value with a scale and a zero point.",
+  "t": "Puedo: guardar y recuperar un valor con una escala y un punto cero."
+ },
+ "lessons.0.steps.9.rubric.2.criterion": {
+  "en": "I can: test a quantized model before I trust it.",
+  "t": "Puedo: probar un modelo cuantizado antes de confiar en él."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "Will it fit? Flash, RAM and 8-bit numbers",
+  "t": "¿Cabe? Flash, RAM y números de 8 bits"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 1",
+  "t": "IoT · Nivel 4 · Lección 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "Your detector works on a laptop. Will it fit on a matchbox-sized board?",
+  "t": "Tu detector funciona en una laptop. ¿Cabrá en una placa del tamaño de una caja de cerillos?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Count a model’s flash and find its RAM peak.",
+   "Store numbers in one byte with a scale and a zero point.",
+   "Decide whether a model fits a board, and test it again."
+  ],
+  "t": [
+   "Contar la flash de un modelo y encontrar su pico de RAM.",
+   "Guardar números en un byte con una escala y un punto cero.",
+   "Decidir si un modelo cabe en una placa, y volver a probarlo."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Flash keeps weights; RAM holds the arena",
+   "The arena’s peak: the largest input and output pair",
+   "real = scale × (q − zero point)",
+   "int8: about 4 times smaller, then test again"
+  ],
+  "t": [
+   "La flash guarda los pesos; la RAM, la arena",
+   "El pico de la arena: el par de entrada y salida más grande",
+   "real = escala × (q − punto cero)",
+   "int8: unas 4 veces más pequeño, y vuelve a probar"
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Bytes on paper",
+  "t": "Bytes en papel"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The suitcase and the desk.",
+   "Work (8 min): Float or int8?",
+   "Wrap-up (4 min): Five values, one byte each."
+  ],
+  "t": [
+   "Calentamiento (3 min): la maleta y el escritorio.",
+   "Trabajo (8 min): ¿flotante o int8?",
+   "Cierre (4 min): cinco valores, un byte cada uno."
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): Compare a suitcase (what you carry: flash) with a desk (where you spread out the work: RAM). Which is smaller when you study?",
+   "Work (8 min): On the sheet, compute the weights and the arena’s peak of the spotter in float32 and int8, and compare them with 64 KB and 32 KB.",
+   "Wrap-up (4 min): Quantize 0.5, 0.123 and 2.0 with scale 0.01 and zero point −28, and read them back."
+  ],
+  "t": [
+   "Calentamiento (3 min): compara una maleta (lo que llevas: la flash) con un escritorio (donde extiendes el trabajo: la RAM). ¿Cuál es más pequeño cuando estudias?",
+   "Trabajo (8 min): en la hoja, calcula los pesos y el pico de la arena del detector en float32 y en int8, y compáralos con 64 KB y 32 KB.",
+   "Cierre (4 min): cuantiza 0,5, 0,123 y 2,0 con escala 0,01 y punto cero −28, y vuelve a leerlos."
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why is RAM usually the tighter limit?",
+   "Why should zero be stored exactly?",
+   "What could go wrong if the range is set too narrow?"
+  ],
+  "t": [
+   "¿Por qué la RAM suele ser el límite más estrecho?",
+   "¿Por qué el cero debe guardarse exactamente?",
+   "¿Qué podría salir mal si el rango es demasiado estrecho?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "With scale 0.02 and zero point 0, what byte stores 0.5?"
+  ],
+  "t": [
+   "Con escala 0,02 y punto cero 0, ¿qué byte guarda 0,5?"
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "Yes, once its weights and its RAM peak are stored as 8-bit numbers, and it passes the test again.",
+  "t": "Sí, cuando sus pesos y su pico de RAM se guardan como números de 8 bits, y pasa la prueba otra vez."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: Will it fit? Flash, RAM and 8-bit numbers",
+  "t": "Diapositivas para repasar: ¿Cabe? Flash, RAM y números de 8 bits"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Activity sheet: Will it fit? Flash, RAM and 8-bit numbers",
+  "t": "Hoja de actividades: ¿Cabe? Flash, RAM y números de 8 bits"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.1.title": {
+  "en": "Smaller and faster: pruning, distillation and energy",
+  "t": "Más pequeño y más rápido: poda, destilación y energía"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Look at a battery-powered device at home and guess what uses most of its energy.",
+  "t": "Mira un dispositivo de pilas en tu casa y adivina qué usa la mayor parte de su energía."
+ },
+ "lessons.1.materials": {
+  "en": [
+   "The activity sheet",
+   "A calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "La hoja de actividades",
+   "Una calculadora",
+   "Un celular o una laptop con Darsi, para el lab y el código"
+  ]
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Smaller and faster: pruning, distillation and energy",
+  "t": "Más pequeño y más rápido: poda, destilación y energía"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "A cheaper board",
+  "t": "Una placa más barata"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Deleting weights backfires",
+  "t": "Borrar pesos sale al revés"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "Whole neurons, then a teacher",
+  "t": "Neuronas enteras, y luego un maestro"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "0.9 mJ an inference",
+  "t": "0,9 mJ por inferencia"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Benchmarks and your own meter",
+  "t": "Los benchmarks y tu propio medidor"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "One inference takes 20 ms at 15 mA from 3.0 V. What does it cost?",
+  "t": "Una inferencia tarda 20 ms a 15 mA con 3,0 V. ¿Cuánto cuesta?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "0.9 mJ",
+  "t": "0,9 mJ"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "900 J",
+  "t": "900 J"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "45 mJ",
+  "t": "45 mJ"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "3.0 V × 15 mA × 20 ms = 900 µJ = 0.9 mJ. 45 forgets the time; 900 J forgets that milliamps and milliseconds are thousandths.",
+  "t": "3,0 V × 15 mA × 20 ms = 900 µJ = 0,9 mJ. 45 olvida el tiempo; 900 J olvida que los miliamperios y los milisegundos son milésimas."
+ },
+ "lessons.1.steps.0.transcript": {
+  "en": "Your spotter fits now. But the hostel has a cheaper board in mind. And a question nobody likes: how long will the batteries last? Today: make a model smaller in a way the chip can use, and measure what one inference costs in energy. The obvious idea is to delete the smallest weights. Delete half, and 8,416 are left. But a plain table still keeps the zeros, so nothing shrinks. Keep only the survivors, and each one needs its address: you end up at 25,248 bytes, bigger than the 16,832 you started with. So remove whole neurons instead. Take each hidden layer from 32 to 24, and the network has 12,432 weights. That is 26% fewer, still a plain table, and faster on every chip. Retrain a little, and the rest pick up the work. Or teach a small student from a big teacher. The teacher does not just say normal. It says 70% normal, 25% dry, 5% off. The student learns which sounds look alike, and often learns more than from the labels alone. Then measure. 20 milliseconds at 15 milliamps from 3 volts is 0.9 millijoules. Once a second, all day, that is almost 78 joules. Two AA cells hold about 21,600 joules: about 278 days, for inference alone. Make it 8 milliseconds, and it is almost two years. Quick check! One inference takes 20 milliseconds at 15 milliamps from 3 volts. What does it cost? It is 0.9 millijoules. 3 times 15 times 20 is 900 microjoules. 45 forgets the time, and 900 joules forgets that milliamps and milliseconds are thousandths. Those are model numbers. MLPerf Tiny runs fixed reference models on four tasks and reports latency, and optionally energy, on real boards. It tells you what a board can do. Only your own meter tells you what your model does. Remember: zeros in a plain table save nothing. Remove whole neurons, or distil a small student from a teacher. Energy is volts times current times time, measured on the real board. Try it yourself: look at a battery-powered device at home and guess what uses most of its energy.",
+  "t": "Tu detector ya cabe. Pero el albergue piensa en una placa más barata. Y en una pregunta que a nadie le gusta: ¿cuánto durarán las pilas? Hoy: haz un modelo más pequeño de una forma que el chip pueda aprovechar, y mide cuánta energía cuesta una inferencia. La idea obvia es borrar los pesos más pequeños. Borra la mitad y quedan 8.416. Pero una tabla normal sigue guardando los ceros, así que nada se achica. Guarda solo los que quedan, y cada uno necesita su dirección: terminas en 25.248 bytes, más que los 16.832 del principio. Entonces quita neuronas enteras. Lleva cada capa oculta de 32 a 24, y la red tiene 12.432 pesos. Son 26 % menos, sigue siendo una tabla normal y es más rápida en cualquier chip. Reentrena un poco y las demás asumen el trabajo. O enseña a un alumno pequeño con un maestro grande. El maestro no dice solo normal. Dice 70 % normal, 25 % en seco, 5 % apagado. El alumno aprende qué sonidos se parecen, y a menudo aprende más que solo con las etiquetas. Luego mide. 20 milisegundos a 15 miliamperios con 3 voltios son 0,9 milijulios. Una vez por segundo, todo el día, son casi 78 julios. Dos pilas AA guardan unos 21.600 julios: unos 278 días, solo para la inferencia. Bájalo a 8 milisegundos y son casi dos años. ¡Pregunta rápida! Una inferencia tarda 20 milisegundos a 15 miliamperios con 3 voltios. ¿Cuánto cuesta? Son 0,9 milijulios. 3 por 15 por 20 son 900 microjulios. 45 olvida el tiempo, y 900 julios olvida que los miliamperios y los milisegundos son milésimas. Son números de modelo. MLPerf Tiny ejecuta modelos de referencia fijos en cuatro tareas e informa la latencia, y a veces la energía, en placas reales. Te dice lo que una placa puede hacer. Solo tu propio medidor te dice lo que hace tu modelo. Recuerda: los ceros en una tabla normal no ahorran nada. Quita neuronas enteras, o destila un alumno pequeño desde un maestro. La energía es voltios por corriente por tiempo, medida en la placa real. Pruébalo tú: mira un aparato a pilas en tu casa y adivina qué gasta la mayor parte de su energía."
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Prune neurons, distil from a teacher, then measure energy per inference",
+  "t": "Poda neuronas, destila desde un maestro y mide la energía por inferencia"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "Your int8 spotter fits. Now the hostel asks two more questions: can it be smaller still, so a cheaper board will do, and how long will the batteries last? Three tools make a model smaller, and one measurement tells you whether it was worth it.\n\nPruning by weight removes the weights closest to zero. Cut half of the spotter’s 16,832 weights and 8,416 are left, but a plain matrix still stores the zeros: the file is the same size and the chip does the same multiplications. To gain, you must store only the survivors, and each then needs its position. At one byte for the value and two for its index, 8,416 survivors take 25,248 bytes, more than the 16,832 you started with. Pruning by weight pays only when much more than half is removed, or when the runtime has kernels for sparse matrices, which most microcontroller runtimes do not.\n\nPruning by neuron removes whole neurons, and with them whole rows and columns. Take each hidden layer from 32 to 24 neurons and the network becomes 490 × 24 + 24 × 24 + 24 × 4 = 12,432 weights: 26% fewer, still a plain matrix, and every runtime runs it faster. You then retrain briefly so the remaining neurons take over the work. Deep Compression (Han et al., 2016) combined pruning, quantization and coding to shrink large networks many times over; on a tiny chip, structured pruning and int8 are usually what you can actually run.\n\nDistillation trains a small student network to copy a bigger teacher (Hinton et al., 2015). Instead of the hard label “normal”, the student learns from the teacher’s full answer, for example 70% normal, 25% dry, 5% off. Those soft answers say which classes look alike, so a small student often learns more from them than from the labels alone.\n\nThen measure. Latency is the time one inference takes on the real chip; energy per inference is volts × current × time. If the spotter runs for 20 ms at 15 mA from 3.0 V, one inference costs 3.0 × 15 × 20 ÷ 1,000 = 0.9 mJ. Once a second, that is 0.9 × 86,400 = 77,760 mJ, about 77.8 J a day. A pair of AA cells holds roughly 2 Ah at 3 V, 2 × 3 × 3,600 = 21,600 J, so inference alone would empty them in about 278 days. Cut the time to 8 ms with int8 kernels and it falls to 31.1 J a day: about 694 days. These are model figures; the board’s datasheet and a current meter give the real ones.\n\nTo compare with others fairly, use a shared benchmark. MLPerf Tiny (Banbury et al., 2021) fixes four tasks (keyword spotting, visual wake words, image classification and anomaly detection), a reference model and a dataset for each, and a quality target, then reports latency and, optionally, energy per inference on real boards. A number from a benchmark tells you what a board can do; only your own measurement tells you what your model does.",
+  "t": "Tu detector int8 cabe. Ahora la residencia hace dos preguntas más: ¿puede ser todavía más pequeño, para que sirva una placa más barata?, y ¿cuánto durarán las pilas? Tres herramientas hacen más pequeño un modelo, y una medición te dice si valió la pena.\n\nLa poda por pesos quita los pesos más cercanos a cero. Corta la mitad de los 16.832 pesos del detector y quedan 8.416, pero una matriz normal sigue guardando los ceros: el archivo tiene el mismo tamaño y el chip hace las mismas multiplicaciones. Para ganar, hay que guardar solo los sobrevivientes, y entonces cada uno necesita su posición. Con un byte para el valor y dos para su índice, 8.416 sobrevivientes ocupan 25.248 bytes, más que los 16.832 del principio. La poda por pesos solo compensa cuando se quita mucho más de la mitad, o cuando el entorno de ejecución tiene kernels para matrices dispersas, que la mayoría de los entornos para microcontroladores no tienen.\n\nLa poda por neuronas quita neuronas enteras, y con ellas filas y columnas enteras. Lleva cada capa oculta de 32 a 24 neuronas y la red queda en 490 × 24 + 24 × 24 + 24 × 4 = 12.432 pesos: 26 % menos, sigue siendo una matriz normal, y cualquier entorno de ejecución la corre más rápido. Después reentrenas un poco para que las neuronas que quedan se hagan cargo del trabajo. Deep Compression (Han et al., 2016) combinó poda, cuantización y codificación para reducir redes grandes muchas veces; en un chip diminuto, la poda estructurada y el int8 suelen ser lo que de verdad se puede correr.\n\nLa destilación entrena una red alumna pequeña para copiar a un maestro más grande (Hinton et al., 2015). En vez de la etiqueta dura «normal», el alumno aprende de la respuesta completa del maestro, por ejemplo 70 % normal, 25 % en seco, 5 % apagado. Esas respuestas suaves dicen qué clases se parecen, así que un alumno pequeño a menudo aprende más de ellas que solo de las etiquetas.\n\nLuego mide. La latencia es el tiempo que tarda una inferencia en el chip real; la energía por inferencia es voltios × corriente × tiempo. Si el detector corre 20 ms a 15 mA con 3,0 V, una inferencia cuesta 3,0 × 15 × 20 ÷ 1.000 = 0,9 mJ. Una vez por segundo, son 0,9 × 86.400 = 77.760 mJ, unos 77,8 J al día. Un par de pilas AA guarda más o menos 2 Ah a 3 V, 2 × 3 × 3.600 = 21.600 J, así que la inferencia sola las vaciaría en unos 278 días. Baja el tiempo a 8 ms con kernels int8 y cae a 31,1 J al día: unos 694 días. Son cifras de modelo; la hoja de datos de la placa y un medidor de corriente dan las reales.\n\nPara compararte con otros de forma justa, usa un benchmark común. MLPerf Tiny (Banbury et al., 2021) fija cuatro tareas (detección de palabra clave, palabras de activación visuales, clasificación de imágenes y detección de anomalías), un modelo de referencia y un conjunto de datos para cada una, y una meta de calidad, y luego reporta la latencia y, opcionalmente, la energía por inferencia en placas reales. Una cifra de benchmark te dice lo que puede hacer una placa; solo tu propia medición te dice lo que hace tu modelo."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Pruning by neuron",
+  "t": "Poda por neuronas"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "Removing whole neurons, so the matrices get smaller and every runtime runs faster.",
+  "t": "Quitar neuronas enteras, para que las matrices se achiquen y cualquier entorno de ejecución corra más rápido."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Distillation",
+  "t": "Destilación"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "Training a small student to copy a bigger teacher’s full answers.",
+  "t": "Entrenar a un alumno pequeño para copiar las respuestas completas de un maestro más grande."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "Energy per inference",
+  "t": "Energía por inferencia"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "Volts × current × time for one run of the model.",
+  "t": "Voltios × corriente × tiempo para una ejecución del modelo."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "MLPerf Tiny",
+  "t": "MLPerf Tiny"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "A shared benchmark of four tiny tasks that reports latency and energy on real boards.",
+  "t": "Un benchmark común de cuatro tareas diminutas que reporta latencia y energía en placas reales."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "You must cut the spotter’s size on a board whose runtime has no sparse kernels. Which change actually helps?",
+  "t": "Debes reducir el tamaño del detector en una placa cuyo entorno de ejecución no tiene kernels dispersos. ¿Qué cambio ayuda de verdad?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "Set the 50% smallest weights to zero and keep the same matrices",
+  "t": "Poner en cero el 50 % de los pesos más pequeños y mantener las mismas matrices"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "Remove 8 neurons from each hidden layer, then retrain briefly",
+  "t": "Quitar 8 neuronas de cada capa oculta y luego reentrenar un poco"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "Store each surviving weight with a 2-byte index",
+  "t": "Guardar cada peso sobreviviente con un índice de 2 bytes"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "Removing neurons gives 12,432 weights in plain matrices, 26% fewer and faster everywhere. Zeros in a plain matrix save nothing, and indices make 8,416 survivors cost 25,248 bytes.",
+  "t": "Quitar neuronas da 12.432 pesos en matrices normales, 26 % menos y más rápido en todas partes. Los ceros en una matriz normal no ahorran nada, y los índices hacen que 8.416 sobrevivientes cuesten 25.248 bytes."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "The spotter is 490 → 32 → 32 → 4. You prune each hidden layer to 16 neurons.",
+  "t": "El detector es 490 → 32 → 32 → 4. Podas cada capa oculta a 16 neuronas."
+ },
+ "lessons.1.steps.3.sentence": {
+  "en": [
+   "The first layer now has ",
+   {
+    "blank": 0
+   },
+   " weights, and the whole network ",
+   {
+    "blank": 1
+   },
+   ", against ",
+   {
+    "blank": 2
+   },
+   " before."
+  ],
+  "t": [
+   "La primera capa tiene ahora ",
+   {
+    "blank": 0
+   },
+   " pesos, y la red entera ",
+   {
+    "blank": 1
+   },
+   ", frente a ",
+   {
+    "blank": 2
+   },
+   " antes."
+  ]
+ },
+ "lessons.1.steps.3.bank": {
+  "en": [
+   "7,840",
+   "8,160",
+   "16,832",
+   "8,416"
+  ],
+  "t": [
+   "7,840",
+   "8,160",
+   "16,832",
+   "8,416"
+  ]
+ },
+ "lessons.1.steps.3.answers": {
+  "en": [
+   "7,840",
+   "8,160",
+   "16,832"
+  ],
+  "t": [
+   "7,840",
+   "8,160",
+   "16,832"
+  ]
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "490 × 16 = 7,840; then 16 × 16 = 256 and 16 × 4 = 64, so 8,160 in all, against 16,832. 8,416 is half the weights, which pruning by weight would leave.",
+  "t": "490 × 16 = 7.840; luego 16 × 16 = 256 y 16 × 4 = 64, así que 8.160 en total, frente a 16.832. 8.416 es la mitad de los pesos, lo que dejaría la poda por pesos."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Finish weights(sizes), which counts a dense network’s weights, and energy_mj(volts, ma, ms). The program compares the full and pruned spotter, then the energy of a 20 ms and an 8 ms inference.",
+  "t": "Completa weights(sizes), que cuenta los pesos de una red densa, y energy_mj(volts, ma, ms). El programa compara el detector completo y el podado, y luego la energía de una inferencia de 20 ms y otra de 8 ms."
+ },
+ "lessons.1.steps.4.tests.0.hint": {
+  "en": "weights must return a number: loop over the pairs of neighbouring sizes and add their products. energy_mj returns volts * ma * ms / 1000.",
+  "t": "weights debe devolver un número: recorre los pares de tamaños vecinos y suma sus productos. energy_mj devuelve volts * ma * ms / 1000."
+ },
+ "lessons.1.steps.4.hints.0": {
+  "en": "weights: for i in range(len(sizes) - 1): total += sizes[i] * sizes[i + 1].",
+  "t": "weights: for i in range(len(sizes) - 1): total += sizes[i] * sizes[i + 1]."
+ },
+ "lessons.1.steps.4.hints.1": {
+  "en": "energy_mj: return volts * ma * ms / 1000.",
+  "t": "energy_mj: return volts * ma * ms / 1000."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "16,832 and 12,432 weights (the lab and the code count weights only, no biases). 3.0 × 15 × 20 ÷ 1,000 = 0.9 mJ, and × 86,400 = 77,760 mJ (77.76 J) a day; at 8 ms, 0.36 mJ and 31,104 mJ (about 31.1 J) a day.",
+  "t": "16.832 y 12.432 pesos (el lab y el código cuentan solo pesos, sin sesgos). 3,0 × 15 × 20 ÷ 1.000 = 0,9 mJ, y × 86.400 = 77.760 mJ (77,76 J) al día; a 8 ms, 0,36 mJ y 31.104 mJ (unos 31,1 J) al día."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "A board’s MLPerf Tiny result tells you the latency of your own model on that board.",
+  "t": "El resultado MLPerf Tiny de una placa te dice la latencia de tu propio modelo en esa placa."
+ },
+ "lessons.1.steps.5.explain": {
+  "en": "MLPerf Tiny measures fixed reference models on fixed tasks. It is a fair way to compare boards; your own model’s latency and energy come only from running it there.",
+  "t": "MLPerf Tiny mide modelos de referencia fijos en tareas fijas. Es una forma justa de comparar placas; la latencia y la energía de tu propio modelo solo salen de correrlo ahí."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "Try it: open Make it fit, step Memory, choose Custom network, set Layers 2, Neurons 32 and Bits 8, then move Pruning from 0% to 50% and watch the size and the accuracy; the lab assumes pruned weights cost nothing to store, so ask whether your runtime would agree.",
+  "t": "Pruébalo: abre Haz que quepa, paso Memoria, elige Red personalizada, pon Capas en 2, Neuronas en 32 y Bits en 8, y luego mueve Poda de 0 % a 50 % y observa el tamaño y la exactitud; el lab supone que los pesos podados no cuestan nada de guardar, así que pregúntate si tu entorno de ejecución estaría de acuerdo."
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "You report your spotter’s speed and battery life to the hostel. Which statements are honest? Select all that apply.",
+  "t": "Le reportas a la residencia la velocidad y la duración de batería de tu detector. ¿Qué afirmaciones son honestas? Selecciona todas las que apliquen."
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "Latency measured on the real board, with the board named",
+  "t": "La latencia medida en la placa real, con el nombre de la placa"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "Battery life from inference alone, labelled as a model figure",
+  "t": "La duración de batería solo por la inferencia, señalada como cifra de modelo"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "The board’s MLPerf Tiny latency, presented as your model’s",
+  "t": "La latencia MLPerf Tiny de la placa, presentada como la de tu modelo"
+ },
+ "lessons.1.steps.7.options.3.text": {
+  "en": "Accuracy of the pruned model tested again on held-out sources",
+  "t": "La exactitud del modelo podado, probada otra vez con fuentes apartadas"
+ },
+ "lessons.1.steps.7.options.4.text": {
+  "en": "“Two years of battery”, leaving out the radio and the sensor",
+  "t": "«Dos años de batería», dejando fuera la radio y el sensor"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Measured latency on a named board, a clearly labelled model figure and a re-tested pruned model are honest. A benchmark number is not your model’s, and the radio and sensor often use more energy than inference.",
+  "t": "Una latencia medida en una placa con nombre, una cifra de modelo bien señalada y un modelo podado vuelto a probar son honestos. Una cifra de benchmark no es la de tu modelo, y la radio y el sensor a menudo gastan más energía que la inferencia."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "When would you accept a slightly less accurate model to make a battery last twice as long, and when would you not?",
+  "t": "¿Cuándo aceptarías un modelo un poco menos exacto para que una batería dure el doble, y cuándo no?"
+ },
+ "lessons.1.steps.8.placeholder": {
+  "en": "For example: “For counting how often the motor runs, yes. For a fire alarm, never: a missed alarm costs more than a battery.”",
+  "t": "Por ejemplo: «Para contar cuántas veces arranca el motor, sí. Para una alarma de incendio, nunca: una alarma perdida cuesta más que una batería»."
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Project: Shrink and measure (capstone milestone 4, part 2)",
+  "t": "Proyecto: reduce y mide (proyecto final, hito 4, parte 2)"
+ },
+ "lessons.1.steps.9.task": {
+  "en": "Try one structured shrink of your model (fewer neurons or filters, or a distilled student) and retrain it. Measure the latency of the original and the smaller model on your target (on a board, or in the phone’s browser with the capstone page’s timer), and compute energy per inference from the board’s current, or say that you could not measure it.",
+  "t": "Prueba una reducción estructurada de tu modelo (menos neuronas o filtros, o un alumno destilado) y reentrénalo. Mide la latencia del modelo original y del más pequeño en tu destino (en una placa, o en el navegador del celular con el cronómetro de la página del proyecto final), y calcula la energía por inferencia con la corriente de la placa, o di que no pudiste medirla."
+ },
+ "lessons.1.steps.9.deliverable": {
+  "en": "A table: weights, file size, test score, latency and energy for both models, with the board named and how each number was obtained.",
+  "t": "Una tabla: pesos, tamaño de archivo, puntuación de prueba, latencia y energía de los dos modelos, con el nombre de la placa y cómo se obtuvo cada número."
+ },
+ "lessons.1.steps.9.rubric.0.criterion": {
+  "en": "I can: choose a pruning method my runtime can use.",
+  "t": "Puedo: elegir un método de poda que mi entorno de ejecución pueda usar."
+ },
+ "lessons.1.steps.9.rubric.1.criterion": {
+  "en": "I can: compute energy per inference and a day’s energy.",
+  "t": "Puedo: calcular la energía por inferencia y la energía de un día."
+ },
+ "lessons.1.steps.9.rubric.2.criterion": {
+  "en": "I can: tell a benchmark figure from my own measurement.",
+  "t": "Puedo: distinguir una cifra de benchmark de mi propia medición."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Smaller and faster: pruning, distillation and energy",
+  "t": "Más pequeño y más rápido: poda, destilación y energía"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 2",
+  "t": "IoT · Nivel 4 · Lección 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "Can the spotter get smaller still, and how long will the batteries last?",
+  "t": "¿Puede el detector ser todavía más pequeño, y cuánto durarán las pilas?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Compare pruning by weight with pruning by neuron.",
+   "Explain how a student learns from a teacher’s soft answers.",
+   "Compute energy per inference and read a benchmark honestly."
+  ],
+  "t": [
+   "Comparar la poda por pesos con la poda por neuronas.",
+   "Explicar cómo aprende un alumno de las respuestas suaves de un maestro.",
+   "Calcular la energía por inferencia y leer un benchmark con honestidad."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Zeros in a plain matrix save nothing",
+   "Remove whole neurons: smaller and faster everywhere",
+   "Energy = volts × current × time",
+   "A benchmark compares boards; your meter measures your model"
+  ],
+  "t": [
+   "Los ceros en una matriz normal no ahorran nada",
+   "Quita neuronas enteras: más pequeño y más rápido en todas partes",
+   "Energía = voltios × corriente × tiempo",
+   "Un benchmark compara placas; tu medidor mide tu modelo"
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Trim and time",
+  "t": "Recortar y cronometrar"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): Holes in a timetable.",
+   "Work (8 min): Two prunings, one energy bill.",
+   "Wrap-up (4 min): An honest battery claim."
+  ],
+  "t": [
+   "Calentamiento (3 min): huecos en un horario.",
+   "Trabajo (8 min): dos podas, una factura de energía.",
+   "Cierre (4 min): una promesa de batería honesta."
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): A timetable with half its slots crossed out is still one page; only removing whole days makes it shorter. Link this to the two kinds of pruning.",
+   "Work (8 min): On the sheet, compute the pruned network’s weights and the stored size of 8,416 sparse weights, then the energy per inference and per day at 20 ms and 8 ms.",
+   "Wrap-up (4 min): Write one sentence about battery life that you could defend in front of the hostel manager."
+  ],
+  "t": [
+   "Calentamiento (3 min): un horario con la mitad de sus espacios tachados sigue ocupando una página; solo quitar días enteros lo acorta. Relaciónalo con los dos tipos de poda.",
+   "Trabajo (8 min): en la hoja, calcula los pesos de la red podada y el tamaño guardado de 8.416 pesos dispersos, y luego la energía por inferencia y por día a 20 ms y a 8 ms.",
+   "Cierre (4 min): escribe una frase sobre la duración de la batería que podrías defender frente al encargado de la residencia."
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why can deleting weights make a file bigger?",
+   "What does a teacher’s 25% “dry” teach a student?",
+   "What uses more energy in your device than inference?"
+  ],
+  "t": [
+   "¿Por qué borrar pesos puede hacer más grande un archivo?",
+   "¿Qué le enseña a un alumno el 25 % «en seco» de un maestro?",
+   "¿Qué gasta más energía que la inferencia en tu dispositivo?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "An inference takes 10 ms at 20 mA from 3.0 V. How many mJ does it cost?"
+  ],
+  "t": [
+   "Una inferencia tarda 10 ms a 20 mA con 3,0 V. ¿Cuántos mJ cuesta?"
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "Yes: remove whole neurons or distil, then measure energy on the real board.",
+  "t": "Sí: quita neuronas enteras o destila, y luego mide la energía en la placa real."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Smaller and faster: pruning, distillation and energy",
+  "t": "Diapositivas para repasar: Más pequeño y más rápido: poda, destilación y energía"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Activity sheet: Smaller and faster: pruning, distillation and energy",
+  "t": "Hoja de actividades: Más pequeño y más rápido: poda, destilación y energía"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.2.title": {
+  "en": "From notebook to chip: runtimes, converters and matching inputs",
+  "t": "Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Check the units on one reading your phone shows you, such as steps, speed or temperature, and how it was measured.",
+  "t": "Revisa las unidades de una lectura que te muestra tu celular, como los pasos, la velocidad o la temperatura, y cómo se midió."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "The activity sheet",
+   "A calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "La hoja de actividades",
+   "Una calculadora",
+   "Un celular o una laptop con Darsi, para el lab y el código"
+  ]
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "From notebook to chip: runtimes, converters and matching inputs",
+  "t": "Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "It always says dry",
+  "t": "Siempre dice en seco"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Converter and runtime",
+  "t": "Convertidor y entorno de ejecución"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "2.0 becomes 72",
+  "t": "2,0 se vuelve 72"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "Half the readings",
+  "t": "La mitad de las lecturas"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Compare every number",
+  "t": "Compara cada número"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "Training standardised RMS with mean 0.30 and std 0.05 in g. The board sends 3.924 m/s² unconverted. What score reaches the model?",
+  "t": "El entrenamiento estandarizó el RMS con media 0,30 y desviación 0,05 en g. La placa envía 3,924 m/s² sin convertir. ¿Qué puntaje llega al modelo?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "About 72.5",
+  "t": "Unos 72,5"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "2.0",
+  "t": "2,0"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "0.40",
+  "t": "0,40"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "(3.924 − 0.30) ÷ 0.05 = 72.48. Converted first, 3.924 ÷ 9.81 = 0.40 g gives the 2.0 the model learned from.",
+  "t": "(3,924 − 0,30) ÷ 0,05 = 72,48. Convertido primero, 3,924 ÷ 9,81 = 0,40 g da el 2,0 con el que aprendió el modelo."
+ },
+ "lessons.2.steps.0.transcript": {
+  "en": "The model fits. You copy it onto the board, shake the fan, and it says dry. Every time. The model is fine, but something before it is not. Today: follow a model from your notebook to the chip, and make sure the chip sees what the model learned from. Three things sit between your notebook and the chip. A converter turns the model into a file, usually 8-bit, using real windows to set the ranges. On a chip with no file system, that file becomes an array of bytes inside the program. A runtime runs that file, with only the operations your model needs. If one operation is missing, the model will not even load. So you swap that layer for one the runtime knows, such as ReLU, and train again. The third thing is the code that prepares each window, and that is where our fan went wrong. In training, a shake of 0.40 g became a score of 2: minus the mean, divided by the spread. On the board, the sensor reports metres per second squared, so the same shake arrives as 3.924. After the same maths, it is 72, and the model answers anyway, with full confidence. Another way to fail: training used 100 readings a second, but the board takes 50. The window is the same size and holds twice the time. Neither mistake gives an error message. Quick check! Training used a mean of 0.30 and a spread of 0.05 in g. The board sends 3.924 metres per second squared, unconverted. What score reaches the model? About 72.5. 3.924 minus 0.30, divided by 0.05, is 72.48. Only after converting to g, 3.924 divided by 9.81 is 0.40, would it give the 2 the model learned from. The fix is a boring test. Save a few raw windows, run them through the notebook and through the board, and compare every number. When they match, the chip sees what the model learned from. Remember: the converter makes the file and the runtime runs it, with only supported operations. The board must use the same rate, window, units and constants as training. Prove it by comparing the same windows, number by number. Try it yourself: check the units on one reading your phone shows you, such as steps, speed or temperature, and how it was measured.",
+  "t": "El modelo cabe. Lo copias a la placa, sacudes el ventilador y dice en seco. Cada vez. El modelo está bien, pero algo antes de él no. Hoy: sigue un modelo desde tu cuaderno hasta el chip, y asegúrate de que el chip vea aquello con lo que aprendió el modelo. Hay tres cosas entre tu cuaderno y el chip. Un convertidor transforma el modelo en un archivo, casi siempre de 8 bits, usando ventanas reales para fijar los rangos. En un chip sin sistema de archivos, ese archivo se vuelve un arreglo de bytes dentro del programa. Un entorno de ejecución corre ese archivo, solo con las operaciones que tu modelo necesita. Si falta una operación, el modelo ni siquiera carga. Entonces cambias esa capa por una que el entorno conozca, como ReLU, y vuelves a entrenar. Lo tercero es el código que prepara cada ventana, y ahí es donde falló nuestro ventilador. En el entrenamiento, una sacudida de 0,40 g se volvía un puntaje de 2: menos la media, dividido por la dispersión. En la placa, el sensor da metros por segundo al cuadrado, así que la misma sacudida llega como 3,924. Tras la misma cuenta, da 72, y el modelo responde igual, con toda confianza. Otra forma de fallar: el entrenamiento usó 100 lecturas por segundo, pero la placa toma 50. La ventana tiene el mismo tamaño y abarca el doble de tiempo. Ninguno de los dos errores da un mensaje de error. ¡Pregunta rápida! El entrenamiento usó una media de 0,30 y una dispersión de 0,05 en g. La placa envía 3,924 metros por segundo al cuadrado, sin convertir. ¿Qué puntaje llega al modelo? Unos 72,5. 3,924 menos 0,30, dividido por 0,05, es 72,48. Solo después de convertir a g, 3,924 dividido por 9,81 da 0,40, se obtendría el 2 con el que aprendió el modelo. La solución es una prueba aburrida. Guarda unas cuantas ventanas crudas, pásalas por el cuaderno y por la placa, y compara cada número. Cuando coinciden, el chip ve aquello con lo que aprendió el modelo. Recuerda: el convertidor hace el archivo y el entorno de ejecución lo corre, solo con operaciones admitidas. La placa debe usar la misma frecuencia, ventana, unidades y constantes que el entrenamiento. Demuéstralo comparando las mismas ventanas, número por número. Pruébalo tú: revisa las unidades de una lectura que te muestra tu celular, como los pasos, la velocidad o la temperatura, y cómo se midió."
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Convert, run with the right operators, and prepare every window exactly as in training",
+  "t": "Convierte, ejecuta con los operadores correctos y prepara cada ventana exactamente como en el entrenamiento"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "A model that fits on paper still has to run. Between your notebook and the board sit three things: a converter, a runtime and the code that prepares each window. Most failures in the field come from the third.\n\nThe converter turns a trained model into a file the chip can load. A Keras model becomes a LiteRT flatbuffer (a .tflite file), usually quantized to int8 on the way, using a few hundred real windows to set each activation’s range; a PyTorch model can go to ExecuTorch instead. On a microcontroller with no file system, the file is then written into the program as a C array of bytes.\n\nThe runtime runs that file. LiteRT for Microcontrollers is a small interpreter: you give it the model, the tensor arena from the last lesson and an operator resolver, the list of operations (fully connected, convolution, ReLU, softmax…) your model uses. Registering only those keeps the program small. If the converter used an operation the runtime does not support, the model will not load: you replace that layer with a supported one, for example ReLU instead of an unusual activation, and train again. You also choose the arena’s size yourself: start generous, run one inference, read how many bytes were really used (arena_used_bytes in LiteRT Micro) and trim it, with a margin.\n\nPre-processing must match training exactly. The model never sees the motor; it sees numbers that your code made from it. If training used a sample rate of 100 readings a second, 1-second windows, RMS in g and standardisation z = (x − mean) ÷ std with mean 0.30 and std 0.05, the board must do the same, with the same constants copied from training, not recomputed on the board.\n\nSmall slips break this. A phone or a board that reports acceleration in m/s² instead of g gives 3.924 for the same 0.40 g shake: standardised, that is (3.924 − 0.30) ÷ 0.05 = 72.48 instead of 2.0, and the model answers nonsense with full confidence. A sensor set to 50 readings a second fills a 100-reading window with 2 seconds of motion instead of 1. Neither shows up as an error message.\n\nThe test that catches them is simple. Save a handful of raw windows, run them through the notebook and through the board’s code, and compare the features and the model’s outputs number by number. If they agree to a few decimal places, the chip is seeing what the model learned from. If not, fix the pipeline before you touch the model.",
+  "t": "Un modelo que cabe en el papel todavía tiene que correr. Entre tu cuaderno y la placa hay tres cosas: un convertidor, un entorno de ejecución y el código que prepara cada ventana. La mayoría de las fallas en el campo vienen de la tercera.\n\nEl convertidor transforma un modelo entrenado en un archivo que el chip puede cargar. Un modelo de Keras se vuelve un flatbuffer de LiteRT (un archivo .tflite), casi siempre cuantizado a int8 por el camino, usando unos cientos de ventanas reales para fijar el rango de cada activación; un modelo de PyTorch puede ir a ExecuTorch en su lugar. En un microcontrolador sin sistema de archivos, el archivo se escribe luego dentro del programa como un arreglo de bytes en C.\n\nEl entorno de ejecución corre ese archivo. LiteRT for Microcontrollers es un intérprete pequeño: le das el modelo, la arena de tensores de la lección anterior y un resolvedor de operadores, la lista de operaciones (totalmente conectada, convolución, ReLU, softmax…) que usa tu modelo. Registrar solo esas mantiene pequeño el programa. Si el convertidor usó una operación que el entorno no admite, el modelo no carga: reemplazas esa capa por una admitida, por ejemplo ReLU en vez de una activación poco común, y vuelves a entrenar. También eliges tú el tamaño de la arena: empieza con holgura, corre una inferencia, lee cuántos bytes se usaron de verdad (arena_used_bytes en LiteRT Micro) y recórtala, con un margen.\n\nEl preprocesamiento debe coincidir exactamente con el entrenamiento. El modelo nunca ve el motor; ve los números que tu código sacó de él. Si el entrenamiento usó una frecuencia de muestreo de 100 lecturas por segundo, ventanas de 1 segundo, RMS en g y la estandarización z = (x − media) ÷ desviación con media 0,30 y desviación 0,05, la placa debe hacer lo mismo, con las mismas constantes copiadas del entrenamiento, no recalculadas en la placa.\n\nPequeños descuidos rompen esto. Un celular o una placa que reporta la aceleración en m/s² en vez de g da 3,924 para la misma sacudida de 0,40 g: estandarizado, eso es (3,924 − 0,30) ÷ 0,05 = 72,48 en vez de 2,0, y el modelo responde disparates con toda confianza. Un sensor configurado a 50 lecturas por segundo llena una ventana de 100 lecturas con 2 segundos de movimiento en vez de 1. Ninguno de los dos aparece como mensaje de error.\n\nLa prueba que los atrapa es sencilla. Guarda un puñado de ventanas crudas, pásalas por el cuaderno y por el código de la placa, y compara las características y las salidas del modelo número por número. Si coinciden hasta unos cuantos decimales, el chip ve aquello con lo que aprendió el modelo. Si no, arregla la cadena de procesamiento antes de tocar el modelo."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Converter",
+  "t": "Convertidor"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "A tool that turns a trained model into a file a device runtime can load, often quantizing it.",
+  "t": "Una herramienta que transforma un modelo entrenado en un archivo que un entorno de ejecución del dispositivo puede cargar, a menudo cuantizándolo."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Runtime",
+  "t": "Entorno de ejecución"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "The small program on the chip that loads the model and runs its operations.",
+  "t": "El programa pequeño en el chip que carga el modelo y ejecuta sus operaciones."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "Operator support",
+  "t": "Soporte de operadores"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "Whether the runtime can run every operation the converted model uses.",
+  "t": "Si el entorno de ejecución puede correr cada operación que usa el modelo convertido."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Matching pre-processing",
+  "t": "Preprocesamiento igual"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "The same rate, window, units and scaling constants on the device as in training.",
+  "t": "La misma frecuencia, ventana, unidades y constantes de escala en el dispositivo que en el entrenamiento."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "Your converted spotter refuses to load: the runtime reports an unsupported operation. What is the best next step?",
+  "t": "Tu detector convertido no quiere cargar: el entorno de ejecución reporta una operación no admitida. ¿Cuál es el mejor siguiente paso?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "Replace that layer with a supported one, such as ReLU, and retrain",
+  "t": "Reemplazar esa capa por una admitida, como ReLU, y reentrenar"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "Make the tensor arena bigger until it loads",
+  "t": "Agrandar la arena de tensores hasta que cargue"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "Skip quantization so the operation runs as a float",
+  "t": "Saltarse la cuantización para que la operación corra en flotante"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "A missing operation cannot be fixed with memory or with floats; the model must use only operations the runtime has. Swap the layer and retrain, then convert again.",
+  "t": "Una operación que falta no se arregla con memoria ni con flotantes; el modelo debe usar solo operaciones que el entorno tenga. Cambia la capa y reentrena, y luego vuelve a convertir."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "Training used 100 readings a second and 1-second windows of 100 readings. The board’s sensor is set to 50 readings a second.",
+  "t": "El entrenamiento usó 100 lecturas por segundo y ventanas de 1 segundo con 100 lecturas. El sensor de la placa está configurado a 50 lecturas por segundo."
+ },
+ "lessons.2.steps.3.sentence": {
+  "en": [
+   "A window of 100 readings now covers ",
+   {
+    "blank": 0
+   },
+   " seconds; one second holds only ",
+   {
+    "blank": 1
+   },
+   " readings, but the model still expects ",
+   {
+    "blank": 2
+   },
+   " inputs."
+  ],
+  "t": [
+   "Una ventana de 100 lecturas ahora cubre ",
+   {
+    "blank": 0
+   },
+   " segundos; un segundo tiene solo ",
+   {
+    "blank": 1
+   },
+   " lecturas, pero el modelo sigue esperando ",
+   {
+    "blank": 2
+   },
+   " entradas."
+  ]
+ },
+ "lessons.2.steps.3.bank": {
+  "en": [
+   "2",
+   "50",
+   "100",
+   "0.5"
+  ],
+  "t": [
+   "2",
+   "50",
+   "100",
+   "0.5"
+  ]
+ },
+ "lessons.2.steps.3.answers": {
+  "en": [
+   "2",
+   "50",
+   "100"
+  ],
+  "t": [
+   "2",
+   "50",
+   "100"
+  ]
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "100 ÷ 50 = 2 seconds; one second at 50 a second is 50 readings; the model’s input shape is still 100. Set the sensor to 100 a second (or resample) so the board matches training.",
+  "t": "100 ÷ 50 = 2 segundos; un segundo a 50 por segundo son 50 lecturas; la forma de entrada del modelo sigue siendo 100. Configura el sensor a 100 por segundo (o remuestrea) para que la placa coincida con el entrenamiento."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Finish standardize(x, mean, std) and to_g(ms2). The program standardises the same shake three ways: as in training, as the board sends it, and converted first.",
+  "t": "Completa standardize(x, mean, std) y to_g(ms2). El programa estandariza la misma sacudida de tres formas: como en el entrenamiento, como la envía la placa y convertida primero."
+ },
+ "lessons.2.steps.4.tests.0.hint": {
+  "en": "standardize returns (x - mean) / std; to_g returns ms2 / 9.81.",
+  "t": "standardize devuelve (x - mean) / std; to_g devuelve ms2 / 9.81."
+ },
+ "lessons.2.steps.4.hints.0": {
+  "en": "standardize: return (x - mean) / std.",
+  "t": "standardize: return (x - mean) / std."
+ },
+ "lessons.2.steps.4.hints.1": {
+  "en": "to_g: return ms2 / 9.81.",
+  "t": "to_g: return ms2 / 9.81."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "(0.40 − 0.30) ÷ 0.05 = 2.0. Unconverted, (3.924 − 0.30) ÷ 0.05 = 72.48. Converted, 3.924 ÷ 9.81 = 0.40, so 2.0 again: the units must match before the constants are used.",
+  "t": "(0,40 − 0,30) ÷ 0,05 = 2,0. Sin convertir, (3,924 − 0,30) ÷ 0,05 = 72,48. Convertido, 3,924 ÷ 9,81 = 0,40, así que otra vez 2,0: las unidades deben coincidir antes de usar las constantes."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "If the board computes the mean and std of its own first minute of data, its standardisation will match training.",
+  "t": "Si la placa calcula la media y la desviación de su propio primer minuto de datos, su estandarización coincidirá con el entrenamiento."
+ },
+ "lessons.2.steps.5.explain": {
+  "en": "The model learned with the training constants (mean 0.30, std 0.05). New constants from one minute of one motor shift every score; copy the training constants to the board.",
+  "t": "El modelo aprendió con las constantes del entrenamiento (media 0,30, desviación 0,05). Constantes nuevas sacadas de un minuto de un solo motor desplazan cada puntaje; copia las constantes del entrenamiento a la placa."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Try it: open From shaking to numbers, choose Water motor, pick Recording Hostel normal and read RMS and Top bin; then set Sensor noise to 0.03 g and read them again. The model has not changed; only its input has.",
+  "t": "Pruébalo: abre De las sacudidas a los números, elige Motor de agua, escoge Grabación Residencia normal y lee RMS e Intervalo de arriba; luego pon Ruido del sensor en 0,03 g y vuelve a leerlos. El modelo no cambió; solo cambió su entrada."
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "Before the spotter goes beside the motor, which checks show that the board sees what the model learned from? Select all that apply.",
+  "t": "Antes de que el detector vaya junto al motor, ¿qué comprobaciones muestran que la placa ve aquello con lo que aprendió el modelo? Selecciona todas las que apliquen."
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "Run the same raw windows on laptop and board and compare the features",
+  "t": "Pasar las mismas ventanas crudas por la laptop y por la placa y comparar las características"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "Check the sensor’s rate and units against training",
+  "t": "Comprobar la frecuencia y las unidades del sensor frente al entrenamiento"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Trust the model because it scored well in the notebook",
+  "t": "Confiar en el modelo porque sacó buena puntuación en el cuaderno"
+ },
+ "lessons.2.steps.7.options.3.text": {
+  "en": "Copy the scaling constants from training into the board’s code",
+  "t": "Copiar las constantes de escala del entrenamiento al código de la placa"
+ },
+ "lessons.2.steps.7.options.4.text": {
+  "en": "Retrain on the board whenever its answers look odd",
+  "t": "Reentrenar en la placa cada vez que sus respuestas se vean raras"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "Comparing the same windows, checking rate and units, and copying the constants make the board’s input match training. A good notebook score says nothing about the board’s pipeline, and retraining hides the bug instead of fixing it.",
+  "t": "Comparar las mismas ventanas, revisar frecuencia y unidades, y copiar las constantes hacen que la entrada de la placa coincida con el entrenamiento. Una buena puntuación en el cuaderno no dice nada de la cadena de la placa, y reentrenar esconde el error en vez de arreglarlo."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Recall a time a tool gave a wrong answer because its input was in the wrong form or unit. How was it found?",
+  "t": "Recuerda una vez en que una herramienta dio una respuesta equivocada porque su entrada estaba en la forma o la unidad equivocada. ¿Cómo se descubrió?"
+ },
+ "lessons.2.steps.8.placeholder": {
+  "en": "For example: “A spreadsheet read dates as month/day, and our totals by week were wrong until someone checked one row by hand.”",
+  "t": "Por ejemplo: «Una hoja de cálculo leía las fechas como mes/día, y nuestros totales por semana estuvieron mal hasta que alguien revisó una fila a mano»."
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "Project: Deploy and compare (capstone milestone 4, part 3)",
+  "t": "Proyecto: despliega y compara (proyecto final, hito 4, parte 3)"
+ },
+ "lessons.2.steps.9.task": {
+  "en": "Convert your quantized model and run it on your target (a board with LiteRT Micro, Edge Impulse’s deployment, or the capstone’s browser page). Save five raw windows, run them through your notebook and through the target, and compare the features and outputs. Write down the operations the model uses and the arena size you settled on.",
+  "t": "Convierte tu modelo cuantizado y córrelo en tu destino (una placa con LiteRT Micro, el despliegue de Edge Impulse o la página del navegador del proyecto final). Guarda cinco ventanas crudas, pásalas por tu cuaderno y por el destino, y compara las características y las salidas. Anota las operaciones que usa el modelo y el tamaño de arena que elegiste."
+ },
+ "lessons.2.steps.9.deliverable": {
+  "en": "A comparison table for five windows (features and outputs, notebook against target), the operator list, the arena size, and any mismatch you found and fixed.",
+  "t": "Una tabla de comparación de cinco ventanas (características y salidas, cuaderno frente a destino), la lista de operadores, el tamaño de la arena y cualquier diferencia que encontraste y arreglaste."
+ },
+ "lessons.2.steps.9.rubric.0.criterion": {
+  "en": "I can: convert a model and run it with a device runtime.",
+  "t": "Puedo: convertir un modelo y correrlo con un entorno de ejecución del dispositivo."
+ },
+ "lessons.2.steps.9.rubric.1.criterion": {
+  "en": "I can: make device pre-processing match training.",
+  "t": "Puedo: hacer que el preprocesamiento del dispositivo coincida con el entrenamiento."
+ },
+ "lessons.2.steps.9.rubric.2.criterion": {
+  "en": "I can: prove the match by comparing the same windows.",
+  "t": "Puedo: demostrar la coincidencia comparando las mismas ventanas."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "From notebook to chip: runtimes, converters and matching inputs",
+  "t": "Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 3",
+  "t": "IoT · Nivel 4 · Lección 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "The model fits. So why does the board say “dry” every time?",
+  "t": "El modelo cabe. Entonces, ¿por qué la placa dice «en seco» cada vez?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Follow a model from notebook to converter to runtime.",
+   "Fix an unsupported operation and size the arena.",
+   "Prove the board’s pre-processing matches training."
+  ],
+  "t": [
+   "Seguir un modelo del cuaderno al convertidor y al entorno de ejecución.",
+   "Arreglar una operación no admitida y dimensionar la arena.",
+   "Demostrar que el preprocesamiento de la placa coincide con el entrenamiento."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "Converter → file; runtime → runs it",
+   "Only supported operations will load",
+   "Same rate, window, units and constants",
+   "Compare the same windows, number by number"
+  ],
+  "t": [
+   "Convertidor → archivo; entorno de ejecución → lo corre",
+   "Solo cargan las operaciones admitidas",
+   "Misma frecuencia, ventana, unidades y constantes",
+   "Compara las mismas ventanas, número por número"
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Spot the mismatch",
+  "t": "Encuentra la diferencia"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The recipe in cups and grams.",
+   "Work (8 min): Three ways to standardise.",
+   "Wrap-up (4 min): A checklist for the board."
+  ],
+  "t": [
+   "Calentamiento (3 min): la receta en tazas y gramos.",
+   "Trabajo (8 min): tres formas de estandarizar.",
+   "Cierre (4 min): una lista de verificación para la placa."
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): A recipe written in grams, followed with cups: what goes wrong, and would the cook notice before tasting?",
+   "Work (8 min): On the sheet, standardise one shake as in training, as the board sends it, and converted first, then work out what 50 readings a second does to a 100-reading window.",
+   "Wrap-up (4 min): Write a four-line checklist (rate, window, units, constants) to tick before any deployment."
+  ],
+  "t": [
+   "Calentamiento (3 min): una receta escrita en gramos, seguida con tazas: ¿qué sale mal, y lo notaría quien cocina antes de probar?",
+   "Trabajo (8 min): en la hoja, estandariza una sacudida como en el entrenamiento, como la envía la placa y convertida primero, y luego averigua qué le hacen 50 lecturas por segundo a una ventana de 100 lecturas.",
+   "Cierre (4 min): escribe una lista de verificación de cuatro líneas (frecuencia, ventana, unidades, constantes) para marcar antes de cualquier despliegue."
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Why does a mismatch give no error message?",
+   "Why copy constants instead of recomputing them?",
+   "Who should own the board’s pre-processing code?"
+  ],
+  "t": [
+   "¿Por qué una diferencia no da ningún mensaje de error?",
+   "¿Por qué copiar las constantes en vez de recalcularlas?",
+   "¿Quién debería encargarse del código de preprocesamiento de la placa?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "Mean 0.30, std 0.05. A board sends 0.35 g. What score should reach the model?"
+  ],
+  "t": [
+   "Media 0,30, desviación 0,05. Una placa envía 0,35 g. ¿Qué puntaje debería llegar al modelo?"
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Because its input did not match training: same rate, units and constants fix it.",
+  "t": "Porque su entrada no coincidía con el entrenamiento: la misma frecuencia, unidades y constantes lo arreglan."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: From notebook to chip: runtimes, converters and matching inputs",
+  "t": "Diapositivas para repasar: Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Activity sheet: From notebook to chip: runtimes, converters and matching inputs",
+  "t": "Hoja de actividades: Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.3.title": {
+  "en": "Asleep most of the time: duty cycles and reporting by exception",
+  "t": "Dormido casi siempre: ciclos de trabajo y reporte por excepción"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Check which app drains your phone’s battery most, and whether it needs to run that often.",
+  "t": "Revisa qué app gasta más la batería de tu celular, y si de verdad necesita correr tan seguido."
+ },
+ "lessons.3.materials": {
+  "en": [
+   "The activity sheet",
+   "A calculator",
+   "A phone or laptop with Darsi, for the lab and the code"
+  ],
+  "t": [
+   "La hoja de actividades",
+   "Una calculadora",
+   "Un celular o una laptop con Darsi, para el lab y el código"
+  ]
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ver"
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Asleep most of the time: duty cycles and reporting by exception",
+  "t": "Dormido casi siempre: ciclos de trabajo y reporte por excepción"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Six days on a battery",
+  "t": "Seis días con una batería"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "Wake, decide, sleep",
+  "t": "Despierta, decide, duerme"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Let the sensor watch",
+  "t": "Deja que el sensor vigile"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "The radio costs most",
+  "t": "La radio cuesta más"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Report only changes",
+  "t": "Reporta solo los cambios"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "A LoRa message draws 40 mA for 1.5 s. Sent every minute, what does the radio average?",
+  "t": "Un mensaje LoRa consume 40 mA durante 1,5 s. Enviado cada minuto, ¿cuál es la media de la radio?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "1.0 mA",
+  "t": "1,0 mA"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "40 mA",
+  "t": "40 mA"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "0.04 mA",
+  "t": "0,04 mA"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "40 × 1.5 = 60 mA·s every 60 s, so 1.0 mA on average: twenty-five times the 0.04 mA of the duty-cycled model. 40 mA is the peak; 0.04 mA is the inference alone.",
+  "t": "40 × 1,5 = 60 mA·s cada 60 s, así que 1,0 mA de media: veinticinco veces los 0,04 mA del modelo con ciclo de trabajo. 40 mA es el pico; 0,04 mA es solo la inferencia."
+ },
+ "lessons.3.steps.0.transcript": {
+  "en": "Left on all day, our spotter empties its battery in under six days. Nobody is climbing to the roof every week. So we teach it to sleep. Today: make a device last for months by keeping it asleep, and by sending only what matters. Wake every ten seconds. Listen and decide in twenty milliseconds. Sleep the rest. Awake two tenths of a percent of the time. The average current drops from fifteen milliamps to about four hundredths. Better still, let the sensor watch for us. Many accelerometers can wait for shaking on their own, using almost nothing, and tap the chip on the shoulder when it starts. Motor off? The model never even runs. Now the expensive part: the radio. A LoRa message draws about forty milliamps for one and a half seconds. That is much longer, and much hungrier, than one inference. To compare them, spread each burst over its period. Current times time gives charge, and charge divided by the period gives the average. The average, not the peak, decides how long the battery lasts. Quick check! A LoRa message draws forty milliamps for one and a half seconds, sent once every minute. What does the radio average? One milliamp. Forty times one and a half is sixty, spread over sixty seconds. That is twenty-five times the model, and about eighty days of battery. So stop reporting that everything is fine. Send only when something changes: started, stopped, running dry. Plus one message a day that says, I am still here, so silence never looks like health. Seven messages a day. On paper, about five years. Paper is generous, so call it a ceiling, not a promise. Remember: the average current sets battery life, so sleep almost all the time. Let the sensor wake the chip. Decide on the device, and send only what changed. Try it yourself: check which app drains your phone’s battery most, and whether it needs to run that often.",
+  "t": "Encendido todo el día, nuestro detector vacía su batería en menos de seis días. Nadie va a subir a la azotea cada semana. Así que le enseñamos a dormir. Hoy: haz que un dispositivo dure meses manteniéndolo dormido, y enviando solo lo que importa. Despierta cada diez segundos. Escucha y decide en veinte milisegundos. Duerme el resto. Despierto dos décimas por ciento del tiempo. La corriente media baja de quince miliamperios a unas cuatro centésimas. Mejor aún, deja que el sensor vigile por nosotros. Muchos acelerómetros pueden esperar la vibración solos, casi sin gastar nada, y avisarle al chip cuando empieza. ¿Motor apagado? El modelo ni siquiera corre. Ahora la parte cara: la radio. Un mensaje LoRa consume unos cuarenta miliamperios durante un segundo y medio. Eso es mucho más largo, y mucho más hambriento, que una inferencia. Para compararlas, reparte cada ráfaga en su periodo. La corriente por el tiempo da la carga, y la carga dividida por el periodo da la media. La media, no el pico, decide cuánto dura la batería. ¡Pregunta rápida! Un mensaje LoRa consume cuarenta miliamperios durante un segundo y medio, enviado una vez por minuto. ¿Cuál es la media de la radio? Un miliamperio. Cuarenta por uno y medio es sesenta, repartido en sesenta segundos. Eso es veinticinco veces el modelo, y unos ochenta días de batería. Así que deja de reportar que todo está bien. Envía solo cuando algo cambia: arrancó, paró, trabaja en seco. Más un mensaje al día que diga: sigo aquí, para que el silencio nunca parezca salud. Siete mensajes al día. En papel, unos cinco años. El papel es generoso, así que tómalo como un techo, no una promesa. Recuerda: la corriente media fija la duración de la batería, así que duerme casi todo el tiempo. Deja que el sensor despierte al chip. Decide en el dispositivo, y envía solo lo que cambió. Pruébalo tú: revisa qué app gasta más la batería de tu celular, y si de verdad necesita correr tan seguido."
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Leer"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "Average current sets battery life: sleep, wake on an interrupt, and send only what changed",
+  "t": "La corriente media fija la duración de la batería: duerme, despierta con una interrupción y envía solo lo que cambió"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "The spotter fits, runs and matches training. Left on all the time at 15 mA, it would empty a 2,000 mAh battery in 2,000 ÷ 15 = 133 hours: under six days. Edge devices last for months because they are asleep almost all the time.\n\nA duty cycle is the share of time a device is awake. Say the spotter wakes every 10 seconds, records and decides in 20 ms at 15 mA, and sleeps at 0.01 mA (10 µA) the rest of the time. Its awake share is 0.02 ÷ 10 = 0.2%, and its average current is the charge in one period divided by the period: (15 × 0.02 + 0.01 × 9.98) ÷ 10 ≈ 0.04 mA. Average current, not peak current, sets battery life.\n\nA wake-up interrupt does even better. Many accelerometers can watch for motion themselves at a few microamps and raise a pin when the shaking passes a threshold. The microcontroller sleeps until that pin wakes it: when the motor is off, the model never runs at all. The sensor’s own buffer (a FIFO) can also collect the window while the chip sleeps, so the chip wakes once to read a whole second instead of a hundred times.\n\nThen the radio, which usually costs more than everything else. A LoRa radio drawing about 40 mA for 1.5 s per message (a model figure; it depends on the radio, the settings and the distance) costs 40 × 1.5 ÷ 60 = 1.0 mA on average if the device reports every minute: twenty-five times the inference. The battery lasts about 80 days.\n\nReporting by exception means sending only when something changes: the motor starts, stops, or runs dry, plus one daily “I am alive” message so silence is never mistaken for health. At seven messages a day, the radio’s average falls to 40 × 1.5 × 7 ÷ 86,400 ≈ 0.005 mA, and the arithmetic says about 1,858 days. In practice the battery’s own self-discharge, the cold and the sensor set a lower limit, so treat five years as a ceiling, not a promise. This is also the privacy win of edge AI: the data stays on the device, and only decisions leave.\n\nThe design order is therefore: decide on the device, wake only when needed, buffer in the sensor, and send only what changed. Measure each mode’s current with a meter and keep the numbers in your report; the battery lab lets you see where the energy goes.",
+  "t": "El detector cabe, corre y coincide con el entrenamiento. Encendido todo el tiempo a 15 mA, vaciaría una batería de 2.000 mAh en 2.000 ÷ 15 = 133 horas: menos de seis días. Los dispositivos en el borde duran meses porque están dormidos casi todo el tiempo.\n\nUn ciclo de trabajo es la parte del tiempo en que un dispositivo está despierto. Digamos que el detector despierta cada 10 segundos, graba y decide en 20 ms a 15 mA, y duerme a 0,01 mA (10 µA) el resto del tiempo. Su parte despierta es 0,02 ÷ 10 = 0,2 %, y su corriente media es la carga de un periodo dividida por el periodo: (15 × 0,02 + 0,01 × 9,98) ÷ 10 ≈ 0,04 mA. La corriente media, no la de pico, fija la duración de la batería.\n\nUna interrupción de despertar lo hace todavía mejor. Muchos acelerómetros pueden vigilar el movimiento por su cuenta con unos pocos microamperios y activar un pin cuando la sacudida pasa un umbral. El microcontrolador duerme hasta que ese pin lo despierta: cuando el motor está apagado, el modelo nunca corre. El búfer propio del sensor (una FIFO) también puede juntar la ventana mientras el chip duerme, así que el chip despierta una vez para leer un segundo entero en vez de cien veces.\n\nLuego la radio, que suele costar más que todo lo demás. Una radio LoRa que consume unos 40 mA durante 1,5 s por mensaje (una cifra de modelo; depende de la radio, la configuración y la distancia) cuesta 40 × 1,5 ÷ 60 = 1,0 mA de media si el dispositivo reporta cada minuto: veinticinco veces la inferencia. La batería dura unos 80 días.\n\nReportar por excepción significa enviar solo cuando algo cambia: el motor arranca, para o trabaja en seco, más un mensaje diario de «sigo vivo» para que el silencio nunca se confunda con salud. Con siete mensajes al día, la media de la radio baja a 40 × 1,5 × 7 ÷ 86.400 ≈ 0,005 mA, y la cuenta da unos 1.858 días. En la práctica, la autodescarga de la batería, el frío y el sensor ponen un límite más bajo, así que toma cinco años como un techo, no una promesa. Esta es también la ventaja de privacidad de la IA en el dispositivo: los datos se quedan en el dispositivo, y solo salen las decisiones.\n\nPor eso el orden de diseño es: decide en el dispositivo, despierta solo cuando haga falta, guarda en el búfer del sensor y envía solo lo que cambió. Mide la corriente de cada modo con un medidor y guarda las cifras en tu reporte; el lab de batería te deja ver a dónde va la energía."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Duty cycle",
+  "t": "Ciclo de trabajo"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "The share of time a device is awake.",
+  "t": "La parte del tiempo en que un dispositivo está despierto."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Average current",
+  "t": "Corriente media"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "The charge used in one period divided by the period; it sets battery life.",
+  "t": "La carga usada en un periodo dividida por el periodo; fija la duración de la batería."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Wake-up interrupt",
+  "t": "Interrupción de despertar"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "A signal from a sensor that wakes a sleeping chip only when something happens.",
+  "t": "Una señal de un sensor que despierta a un chip dormido solo cuando pasa algo."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Report by exception",
+  "t": "Reporte por excepción"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "Sending only when the state changes, plus a regular sign of life.",
+  "t": "Enviar solo cuando cambia el estado, más una señal de vida regular."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "The spotter reports every minute and lasts about 80 days. Which single change makes the biggest difference?",
+  "t": "El detector reporta cada minuto y dura unos 80 días. ¿Qué cambio por sí solo hace la mayor diferencia?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "Make inference twice as fast",
+  "t": "Hacer la inferencia el doble de rápida"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "Report only when the state changes, plus once a day",
+  "t": "Reportar solo cuando cambia el estado, más una vez al día"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "Use a bigger model so fewer messages are wrong",
+  "t": "Usar un modelo más grande para que menos mensajes estén mal"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "The radio averages 1.0 mA against 0.04 mA for inference. Seven messages a day cut the radio to about 0.005 mA; halving inference saves only about 0.02 mA.",
+  "t": "La radio consume 1,0 mA de media frente a 0,04 mA de la inferencia. Siete mensajes al día bajan la radio a unos 0,005 mA; reducir la inferencia a la mitad solo ahorra unos 0,02 mA."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "A device is awake for 50 ms at 20 mA every 5 s, and sleeps at 0 mA otherwise (to keep the sums simple).",
+  "t": "Un dispositivo está despierto 50 ms a 20 mA cada 5 s, y duerme a 0 mA el resto del tiempo (para que las cuentas sean simples)."
+ },
+ "lessons.3.steps.3.sentence": {
+  "en": [
+   "Its duty cycle is ",
+   {
+    "blank": 0
+   },
+   "%, its average current is ",
+   {
+    "blank": 1
+   },
+   " mA, and a 2,000 mAh battery lasts ",
+   {
+    "blank": 2
+   },
+   " hours."
+  ],
+  "t": [
+   "Su ciclo de trabajo es ",
+   {
+    "blank": 0
+   },
+   " %, su corriente media es ",
+   {
+    "blank": 1
+   },
+   " mA, y una batería de 2.000 mAh dura ",
+   {
+    "blank": 2
+   },
+   " horas."
+  ]
+ },
+ "lessons.3.steps.3.bank": {
+  "en": [
+   "1",
+   "0.2",
+   "10,000",
+   "100"
+  ],
+  "t": [
+   "1",
+   "0.2",
+   "10,000",
+   "100"
+  ]
+ },
+ "lessons.3.steps.3.answers": {
+  "en": [
+   "1",
+   "0.2",
+   "10,000"
+  ],
+  "t": [
+   "1",
+   "0.2",
+   "10,000"
+  ]
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "0.05 ÷ 5 = 1%. 20 × 1% = 0.2 mA. 2,000 ÷ 0.2 = 10,000 hours, about 417 days. 100 would be the hours at the full 20 mA.",
+  "t": "0,05 ÷ 5 = 1 %. 20 × 1 % = 0,2 mA. 2.000 ÷ 0,2 = 10.000 horas, unos 417 días. 100 serían las horas con los 20 mA todo el tiempo."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "Finish avg_ma(active_ma, active_s, sleep_ma, period_s) and days(mah, ma). The program compares always-on, reporting every minute and reporting by exception on a 2,000 mAh battery.",
+  "t": "Completa avg_ma(active_ma, active_s, sleep_ma, period_s) y days(mah, ma). El programa compara siempre encendido, reportar cada minuto y reportar por excepción con una batería de 2.000 mAh."
+ },
+ "lessons.3.steps.4.tests.0.hint": {
+  "en": "avg_ma returns (active_ma * active_s + sleep_ma * (period_s - active_s)) / period_s; days returns mah / ma / 24.",
+  "t": "avg_ma devuelve (active_ma * active_s + sleep_ma * (period_s - active_s)) / period_s; days devuelve mah / ma / 24."
+ },
+ "lessons.3.steps.4.hints.0": {
+  "en": "avg_ma: the charge while awake is active_ma * active_s; asleep, sleep_ma * (period_s - active_s). Divide their sum by period_s.",
+  "t": "avg_ma: la carga despierto es active_ma * active_s; dormido, sleep_ma * (period_s - active_s). Divide su suma entre period_s."
+ },
+ "lessons.3.steps.4.hints.1": {
+  "en": "days: mah / ma gives hours; divide by 24.",
+  "t": "days: mah / ma da horas; divide entre 24."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "Always on: 2,000 ÷ 15 ÷ 24 = 5.6 days. Inference every 10 s averages 0.04 mA. Adding 1.0 mA of radio gives about 80 days; seven messages a day add only 0.005 mA, so the arithmetic says 1,858 days, which self-discharge will cut in practice.",
+  "t": "Siempre encendido: 2.000 ÷ 15 ÷ 24 = 5,6 días. Una inferencia cada 10 s da 0,04 mA de media. Sumar 1,0 mA de radio da unos 80 días; siete mensajes al día suman solo 0,005 mA, así que la cuenta da 1.858 días, que la autodescarga recortará en la práctica."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "If a device sends nothing for a whole day, you can assume the motor is fine.",
+  "t": "Si un dispositivo no envía nada en todo un día, puedes suponer que el motor está bien."
+ },
+ "lessons.3.steps.5.explain": {
+  "en": "Silence can also mean a flat battery, a broken radio or a crashed device. That is why reporting by exception keeps a daily “I am alive” message: a missing one is itself an alert.",
+  "t": "El silencio también puede significar una batería agotada, una radio rota o un dispositivo colgado. Por eso el reporte por excepción mantiene un mensaje diario de «sigo vivo»: que falte uno ya es una alerta."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Try it: open Battery vs how often to send, choose LoRa (long range) and 2 AA batteries, set Report every to 1 minute and read Battery lasts and Where the energy goes; then set it to 6 hours and compare Sleeping, Sending and Leaking on its own.",
+  "t": "Pruébalo: abre Batería frente a frecuencia de envío, elige LoRa (largo alcance) y 2 pilas AA, pon Informar cada en 1 minuto y lee La batería dura y A dónde va la energía; luego ponlo en 6 horas y compara Durmiendo, Enviando y Fuga propia."
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "Which design choices make the hostel’s motor detector last longer without hiding a fault? Select all that apply.",
+  "t": "¿Qué decisiones de diseño hacen que el detector del motor de la residencia dure más sin esconder una falla? Selecciona todas las que apliquen."
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "Wake the chip on a motion interrupt from the accelerometer",
+  "t": "Despertar el chip con una interrupción de movimiento del acelerómetro"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Send a message when the state changes, plus one a day",
+  "t": "Enviar un mensaje cuando cambia el estado, más uno al día"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Send raw readings every minute so nothing is missed",
+  "t": "Enviar las lecturas crudas cada minuto para no perderse nada"
+ },
+ "lessons.3.steps.7.options.3.text": {
+  "en": "Let the sensor’s FIFO collect the window while the chip sleeps",
+  "t": "Dejar que la FIFO del sensor junte la ventana mientras el chip duerme"
+ },
+ "lessons.3.steps.7.options.4.text": {
+  "en": "Stop the daily message to save the last bit of energy",
+  "t": "Quitar el mensaje diario para ahorrar la última gota de energía"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "A motion interrupt, change-only messages with a daily sign of life, and a sensor FIFO all cut current without losing faults. Raw readings every minute waste the radio and send data nobody needs, and dropping the daily message makes a dead device look healthy.",
+  "t": "Una interrupción de movimiento, mensajes solo con cambios y una señal de vida diaria, y una FIFO en el sensor bajan la corriente sin perder fallas. Las lecturas crudas cada minuto desperdician la radio y envían datos que nadie necesita, y quitar el mensaje diario hace que un dispositivo muerto parezca sano."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Which device or app around you “reports” far more often than anyone needs? What would reporting by exception look like for it?",
+  "t": "¿Qué dispositivo o app a tu alrededor «reporta» mucho más seguido de lo que nadie necesita? ¿Cómo sería para él reportar por excepción?"
+ },
+ "lessons.3.steps.8.placeholder": {
+  "en": "For example: “The class group chat gets a ‘present’ from everyone each morning. We only need to hear from who is absent, and a check that the chat works.”",
+  "t": "Por ejemplo: «El chat del grupo de la clase recibe un “presente” de todos cada mañana. Solo necesitamos saber quién falta, y una prueba de que el chat funciona»."
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "Project: A power budget (capstone milestone 4, part 4)",
+  "t": "Proyecto: un presupuesto de energía (proyecto final, hito 4, parte 4)"
+ },
+ "lessons.3.steps.9.task": {
+  "en": "Write the power budget of your device: each mode (sleep, sense, infer, send) with its current and time, from a meter or the datasheets, named as measured or assumed. Choose a wake-up method and a reporting rule (what changes are sent, and the sign of life), and compute the average current and the battery life, with a sentence on what will limit it in practice.",
+  "t": "Escribe el presupuesto de energía de tu dispositivo: cada modo (dormir, medir, inferir, enviar) con su corriente y su tiempo, de un medidor o de las hojas de datos, indicando si son medidos o supuestos. Elige un método para despertar y una regla de reporte (qué cambios se envían, y la señal de vida), y calcula la corriente media y la duración de la batería, con una frase sobre lo que la limitará en la práctica."
+ },
+ "lessons.3.steps.9.deliverable": {
+  "en": "A table of modes, currents and times, the average current, the battery life, and your reporting rule.",
+  "t": "Una tabla de modos, corrientes y tiempos, la corriente media, la duración de la batería y tu regla de reporte."
+ },
+ "lessons.3.steps.9.rubric.0.criterion": {
+  "en": "I can: compute average current from a duty cycle.",
+  "t": "Puedo: calcular la corriente media a partir de un ciclo de trabajo."
+ },
+ "lessons.3.steps.9.rubric.1.criterion": {
+  "en": "I can: find which mode dominates a power budget.",
+  "t": "Puedo: encontrar qué modo domina un presupuesto de energía."
+ },
+ "lessons.3.steps.9.rubric.2.criterion": {
+  "en": "I can: design reporting by exception that never hides a dead device.",
+  "t": "Puedo: diseñar un reporte por excepción que nunca esconda un dispositivo muerto."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Asleep most of the time: duty cycles and reporting by exception",
+  "t": "Dormido casi siempre: ciclos de trabajo y reporte por excepción"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "IoT · Level 4 · Lesson 4",
+  "t": "IoT · Nivel 4 · Lección 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "Left on, the spotter lasts six days. How can it last for years?",
+  "t": "Encendido, el detector dura seis días. ¿Cómo puede durar años?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "En esta lección vas a"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Compute a duty cycle and an average current.",
+   "Use a wake-up interrupt and a sensor buffer.",
+   "Design reporting by exception with a sign of life."
+  ],
+  "t": [
+   "Calcular un ciclo de trabajo y una corriente media.",
+   "Usar una interrupción de despertar y un búfer en el sensor.",
+   "Diseñar un reporte por excepción con una señal de vida."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Ideas clave"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Average current sets battery life",
+   "Wake on an interrupt, buffer in the sensor",
+   "The radio usually costs most",
+   "Send changes, plus a daily “I am alive”"
+  ],
+  "t": [
+   "La corriente media fija la duración de la batería",
+   "Despierta con una interrupción, guarda en el búfer del sensor",
+   "La radio suele costar más",
+   "Envía los cambios, más un «sigo vivo» diario"
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "A day in milliamps",
+  "t": "Un día en miliamperios"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Warm-up (3 min): The night guard who only calls when something happens.",
+   "Work (8 min): Three designs, three battery lives.",
+   "Wrap-up (4 min): Your reporting rule."
+  ],
+  "t": [
+   "Calentamiento (3 min): el vigilante nocturno que solo llama cuando pasa algo.",
+   "Trabajo (8 min): tres diseños, tres duraciones de batería.",
+   "Cierre (4 min): tu regla de reporte."
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Warm-up (3 min): A night guard can phone every ten minutes to say “all quiet”, or only when something happens and once at dawn. Which is better, and why the call at dawn?",
+   "Work (8 min): On the sheet, compute the average current and battery life for always on, reporting every minute and reporting by exception.",
+   "Wrap-up (4 min): Write which changes your device would send, and how anyone would notice it had died."
+  ],
+  "t": [
+   "Calentamiento (3 min): un vigilante nocturno puede llamar cada diez minutos para decir «todo tranquilo», o solo cuando pasa algo y una vez al amanecer. ¿Qué es mejor, y por qué la llamada al amanecer?",
+   "Trabajo (8 min): en la hoja, calcula la corriente media y la duración de la batería con siempre encendido, reportar cada minuto y reportar por excepción.",
+   "Cierre (4 min): escribe qué cambios enviaría tu dispositivo, y cómo se daría cuenta alguien de que murió."
+  ]
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Why does average current matter more than peak?",
+   "When is a five-year figure misleading?",
+   "What does reporting by exception do for privacy?"
+  ],
+  "t": [
+   "¿Por qué importa más la corriente media que el pico?",
+   "¿Cuándo es engañosa una cifra de cinco años?",
+   "¿Qué aporta el reporte por excepción a la privacidad?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "A device averages 0.5 mA on a 2,000 mAh battery. How many days does it last?"
+  ],
+  "t": [
+   "Un dispositivo consume 0,5 mA de media con una batería de 2.000 mAh. ¿Cuántos días dura?"
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "By sleeping, waking on an interrupt and sending only what changed.",
+  "t": "Durmiendo, despertando con una interrupción y enviando solo lo que cambió."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Asleep most of the time: duty cycles and reporting by exception",
+  "t": "Diapositivas para repasar: Dormido casi siempre: ciclos de trabajo y reporte por excepción"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Activity sheet: Asleep most of the time: duty cycles and reporting by exception",
+  "t": "Hoja de actividades: Dormido casi siempre: ciclos de trabajo y reporte por excepción"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "El video de la lección (240p, para volver a verlo o compartirlo)"
+ },
+ "lessons.4.title": {
+  "en": "Running models on tiny chips: unit check",
+  "t": "Ejecutar modelos en chips diminutos: control de la unidad"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Pick one battery device you use and estimate how long it sleeps each day.",
+  "t": "Elige un dispositivo de pilas que uses y calcula cuánto tiempo duerme cada día."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Running models on tiny chips: review",
+  "t": "Ejecutar modelos en chips diminutos: repaso"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "IoT · Level 4 · Unit check",
+  "t": "IoT · Nivel 4 · Control de la unidad"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Let’s look back at the whole unit and see what stuck.",
+  "t": "Miremos atrás toda la unidad y veamos qué se quedó."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this unit",
+  "t": "En esta unidad"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "Flash, RAM and int8",
+   "Pruning, distillation and energy",
+   "Converters, runtimes and matching inputs",
+   "Duty cycles and reporting by exception"
+  ],
+  "t": [
+   "Flash, RAM e int8",
+   "Poda, destilación y energía",
+   "Convertidores, entornos de ejecución y entradas iguales",
+   "Ciclos de trabajo y reporte por excepción"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Las grandes ideas"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "Check flash and the RAM peak before training more",
+   "Remove whole neurons; measure energy on the board",
+   "Same rate, units and constants as training",
+   "Send changes, plus a daily sign of life"
+  ],
+  "t": [
+   "Revisa la flash y el pico de RAM antes de entrenar más",
+   "Quita neuronas enteras; mide la energía en la placa",
+   "Misma frecuencia, unidades y constantes que en el entrenamiento",
+   "Envía los cambios, más una señal de vida diaria"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Revise in pairs",
+  "t": "Repasen en parejas"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Pairs (1 min): Find a partner.",
+   "Quiz (6 min): Answer together.",
+   "Check (3 min): Compare with the answers."
+  ],
+  "t": [
+   "Parejas (1 min): busca a alguien con quien trabajar.",
+   "Quiz (6 min): respondan juntos.",
+   "Revisión (3 min): comparen con las respuestas."
+  ]
+ },
+ "lessons.4.slides.3.details": {
+  "en": [
+   "Pairs (1 min): Work with a partner and share one sheet for your answers.",
+   "Quiz (6 min): Read each question, agree on an answer and say which lesson it comes from.",
+   "Check (3 min): Compare with the answers and revisit the lesson behind each one you got wrong."
+  ],
+  "t": [
+   "Parejas (1 min): trabaja con alguien y compartan una sola hoja para sus respuestas.",
+   "Quiz (6 min): lean cada pregunta, pónganse de acuerdo en una respuesta y digan de qué lección viene.",
+   "Revisión (3 min): comparen con las respuestas y repasen la lección de cada una que fallaron."
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Conversemos"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Which limit hit your own project first: flash, RAM or energy?",
+   "Which pipeline mismatch would be hardest to notice?",
+   "What would your device send, and when?"
+  ],
+  "t": [
+   "¿Qué límite alcanzó primero tu propio proyecto: la flash, la RAM o la energía?",
+   "¿Qué diferencia en la cadena de procesamiento sería la más difícil de notar?",
+   "¿Qué enviaría tu dispositivo, y cuándo?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Boleto de salida"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One number from your project you measured, and one you only assumed."
+  ],
+  "t": [
+   "Un número de tu proyecto que mediste, y otro que solo supusiste."
+  ]
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A network is 100 → 16 → 4, weights only, no biases.",
+  "t": "Una red es 100 → 16 → 4, solo pesos, sin sesgos."
+ },
+ "lessons.4.steps.0.sentence": {
+  "en": [
+   "It has ",
+   {
+    "blank": 0
+   },
+   " weights, which take ",
+   {
+    "blank": 1
+   },
+   " bytes as float32, and int8 saves ",
+   {
+    "blank": 2
+   },
+   " bytes."
+  ],
+  "t": [
+   "Tiene ",
+   {
+    "blank": 0
+   },
+   " pesos, que ocupan ",
+   {
+    "blank": 1
+   },
+   " bytes en float32, y el int8 ahorra ",
+   {
+    "blank": 2
+   },
+   " bytes."
+  ]
+ },
+ "lessons.4.steps.0.bank": {
+  "en": [
+   "1,664",
+   "6,656",
+   "4,992",
+   "416"
+  ],
+  "t": [
+   "1,664",
+   "6,656",
+   "4,992",
+   "416"
+  ]
+ },
+ "lessons.4.steps.0.answers": {
+  "en": [
+   "1,664",
+   "6,656",
+   "4,992"
+  ],
+  "t": [
+   "1,664",
+   "6,656",
+   "4,992"
+  ]
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "100 × 16 + 16 × 4 = 1,664 weights; × 4 bytes = 6,656 as float32; one byte each, 1,664 as int8, which saves 6,656 − 1,664 = 4,992 bytes. Revisit lesson 1, “Will it fit? Flash, RAM and 8-bit numbers”.",
+  "t": "100 × 16 + 16 × 4 = 1.664 pesos; × 4 bytes = 6.656 en float32; con un byte cada uno, 1.664 en int8, lo que ahorra 6.656 − 1.664 = 4.992 bytes. Repasa la lección 1, «¿Cabe? Flash, RAM y números de 8 bits»."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "What must the tensor arena be able to hold?",
+  "t": "¿Qué debe poder contener la arena de tensores?"
+ },
+ "lessons.4.steps.1.options.0.text": {
+  "en": "The largest input-and-output pair of any one layer",
+  "t": "El par de entrada y salida más grande de una sola capa"
+ },
+ "lessons.4.steps.1.options.1.text": {
+  "en": "All the model’s weights",
+  "t": "Todos los pesos del modelo"
+ },
+ "lessons.4.steps.1.options.2.text": {
+  "en": "Every layer’s output at the same time",
+  "t": "La salida de todas las capas al mismo tiempo"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "While a layer runs, its input and output must both be in RAM, and the runtime reuses the arena layer after layer. The weights live in flash. Revisit lesson 1, “Will it fit? Flash, RAM and 8-bit numbers”.",
+  "t": "Mientras una capa corre, su entrada y su salida deben estar las dos en RAM, y el entorno de ejecución reutiliza la arena capa tras capa. Los pesos viven en la flash. Repasa la lección 1, «¿Cabe? Flash, RAM y números de 8 bits»."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "Setting half of a model’s weights to zero halves its file on a runtime without sparse kernels.",
+  "t": "Poner en cero la mitad de los pesos de un modelo reduce su archivo a la mitad en un entorno de ejecución sin kernels dispersos."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "A plain matrix still stores the zeros, and storing survivors with indices can make the file bigger. Removing whole neurons shrinks it. Revisit lesson 2, “Smaller and faster: pruning, distillation and energy”.",
+  "t": "Una matriz normal sigue guardando los ceros, y guardar los sobrevivientes con índices puede agrandar el archivo. Quitar neuronas enteras lo reduce. Repasa la lección 2, «Más pequeño y más rápido: poda, destilación y energía»."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "An inference takes 10 ms at 30 mA from 3.0 V. What does it cost?",
+  "t": "Una inferencia tarda 10 ms a 30 mA con 3,0 V. ¿Cuánto cuesta?"
+ },
+ "lessons.4.steps.3.options.0.text": {
+  "en": "0.9 mJ",
+  "t": "0,9 mJ"
+ },
+ "lessons.4.steps.3.options.1.text": {
+  "en": "90 mJ",
+  "t": "90 mJ"
+ },
+ "lessons.4.steps.3.options.2.text": {
+  "en": "0.3 mJ",
+  "t": "0,3 mJ"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "3.0 × 30 × 10 ÷ 1,000 = 0.9 mJ. 0.3 forgets the volts; 90 forgets to divide by 1,000. Revisit lesson 2, “Smaller and faster: pruning, distillation and energy”.",
+  "t": "3,0 × 30 × 10 ÷ 1.000 = 0,9 mJ. 0,3 olvida los voltios; 90 olvida dividir entre 1.000. Repasa la lección 2, «Más pequeño y más rápido: poda, destilación y energía»."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "Match each tool to what it does.",
+  "t": "Relaciona cada herramienta con lo que hace."
+ },
+ "lessons.4.steps.4.pairs.0.left": {
+  "en": "Converter",
+  "t": "Convertidor"
+ },
+ "lessons.4.steps.4.pairs.0.right": {
+  "en": "Turns a trained model into a file the chip can load",
+  "t": "Transforma un modelo entrenado en un archivo que el chip puede cargar"
+ },
+ "lessons.4.steps.4.pairs.1.left": {
+  "en": "Runtime",
+  "t": "Entorno de ejecución"
+ },
+ "lessons.4.steps.4.pairs.1.right": {
+  "en": "Loads the file and runs its operations on the chip",
+  "t": "Carga el archivo y ejecuta sus operaciones en el chip"
+ },
+ "lessons.4.steps.4.pairs.2.left": {
+  "en": "Distillation",
+  "t": "Destilación"
+ },
+ "lessons.4.steps.4.pairs.2.right": {
+  "en": "Trains a small student from a bigger teacher’s answers",
+  "t": "Entrena a un alumno pequeño con las respuestas de un maestro más grande"
+ },
+ "lessons.4.steps.4.pairs.3.left": {
+  "en": "MLPerf Tiny",
+  "t": "MLPerf Tiny"
+ },
+ "lessons.4.steps.4.pairs.3.right": {
+  "en": "Compares boards on fixed reference tasks",
+  "t": "Compara placas en tareas de referencia fijas"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "The converter makes the file and the runtime runs it; distillation makes a smaller model; MLPerf Tiny compares boards, not your own model. Revisit lessons 2 and 3.",
+  "t": "El convertidor hace el archivo y el entorno de ejecución lo corre; la destilación hace un modelo más pequeño; MLPerf Tiny compara placas, no tu propio modelo. Repasa las lecciones 2 y 3."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Training standardised with mean 0.30 and std 0.05. The board reports 0.45 g. What should reach the model?",
+  "t": "El entrenamiento estandarizó con media 0,30 y desviación 0,05. La placa reporta 0,45 g. ¿Qué debería llegar al modelo?"
+ },
+ "lessons.4.steps.5.options.0.text": {
+  "en": "3.0",
+  "t": "3,0"
+ },
+ "lessons.4.steps.5.options.1.text": {
+  "en": "0.45",
+  "t": "0,45"
+ },
+ "lessons.4.steps.5.options.2.text": {
+  "en": "9.0",
+  "t": "9,0"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "(0.45 − 0.30) ÷ 0.05 = 3.0, using the training constants. 0.45 skips the scaling the model learned with; 9.0 divides by the wrong number. Revisit lesson 3, “From notebook to chip: runtimes, converters and matching inputs”.",
+  "t": "(0,45 − 0,30) ÷ 0,05 = 3,0, usando las constantes del entrenamiento. 0,45 se salta la escala con la que aprendió el modelo; 9,0 divide entre el número equivocado. Repasa la lección 3, «Del cuaderno al chip: entornos de ejecución, convertidores y entradas iguales»."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "Put the steps from a trained model to a trusted device in order.",
+  "t": "Ordena los pasos para ir de un modelo entrenado a un dispositivo confiable."
+ },
+ "lessons.4.steps.6.steps.0": {
+  "en": "Quantize to int8 with real windows setting the ranges",
+  "t": "Cuantizar a int8 con ventanas reales que fijen los rangos"
+ },
+ "lessons.4.steps.6.steps.1": {
+  "en": "Test the int8 model on held-out sources",
+  "t": "Probar el modelo int8 con fuentes apartadas"
+ },
+ "lessons.4.steps.6.steps.2": {
+  "en": "Convert and load it with the runtime’s operators",
+  "t": "Convertirlo y cargarlo con los operadores del entorno de ejecución"
+ },
+ "lessons.4.steps.6.steps.3": {
+  "en": "Compare the same raw windows on laptop and board",
+  "t": "Comparar las mismas ventanas crudas en la laptop y en la placa"
+ },
+ "lessons.4.steps.6.steps.4": {
+  "en": "Measure current in each mode and set the reporting rule",
+  "t": "Medir la corriente de cada modo y fijar la regla de reporte"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Quantize, then re-test; only a tested model is worth converting; once it runs, prove the inputs match; then budget the power. Revisit lessons 1, 3 and 4.",
+  "t": "Cuantiza y vuelve a probar; solo vale la pena convertir un modelo probado; cuando ya corre, demuestra que las entradas coinciden; luego haz el presupuesto de energía. Repasa las lecciones 1, 3 y 4."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "Which of these lower a battery device’s average current? Select all that apply.",
+  "t": "¿Cuáles de estas opciones bajan la corriente media de un dispositivo de pilas? Selecciona todas las que apliquen."
+ },
+ "lessons.4.steps.7.options.0.text": {
+  "en": "Waking on a motion interrupt",
+  "t": "Despertar con una interrupción de movimiento"
+ },
+ "lessons.4.steps.7.options.1.text": {
+  "en": "Sending only changes, plus a daily sign of life",
+  "t": "Enviar solo los cambios, más una señal de vida diaria"
+ },
+ "lessons.4.steps.7.options.2.text": {
+  "en": "A higher peak current for the same awake time",
+  "t": "Una corriente de pico más alta con el mismo tiempo despierto"
+ },
+ "lessons.4.steps.7.options.3.text": {
+  "en": "A sensor FIFO that collects windows while the chip sleeps",
+  "t": "Una FIFO en el sensor que junta ventanas mientras el chip duerme"
+ },
+ "lessons.4.steps.7.options.4.text": {
+  "en": "Reporting raw readings every minute",
+  "t": "Reportar lecturas crudas cada minuto"
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Interrupts, change-only reporting and a sensor FIFO all shorten the awake or sending time. A higher peak and frequent raw reports raise the average. Revisit lesson 4, “Asleep most of the time: duty cycles and reporting by exception”.",
+  "t": "Las interrupciones, el reporte solo de cambios y una FIFO en el sensor acortan el tiempo despierto o enviando. Un pico más alto y los reportes crudos frecuentes suben la media. Repasa la lección 4, «Dormido casi siempre: ciclos de trabajo y reporte por excepción»."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "A device is awake for 100 ms at 10 mA every 10 s and sleeps at 0 mA otherwise.",
+  "t": "Un dispositivo está despierto 100 ms a 10 mA cada 10 s y duerme a 0 mA el resto del tiempo."
+ },
+ "lessons.4.steps.8.sentence": {
+  "en": [
+   "Its duty cycle is ",
+   {
+    "blank": 0
+   },
+   "%, its average current ",
+   {
+    "blank": 1
+   },
+   " mA, and a 1,000 mAh battery lasts ",
+   {
+    "blank": 2
+   },
+   " hours."
+  ],
+  "t": [
+   "Su ciclo de trabajo es ",
+   {
+    "blank": 0
+   },
+   " %, su corriente media ",
+   {
+    "blank": 1
+   },
+   " mA, y una batería de 1.000 mAh dura ",
+   {
+    "blank": 2
+   },
+   " horas."
+  ]
+ },
+ "lessons.4.steps.8.bank": {
+  "en": [
+   "1",
+   "0.1",
+   "10,000",
+   "100"
+  ],
+  "t": [
+   "1",
+   "0.1",
+   "10,000",
+   "100"
+  ]
+ },
+ "lessons.4.steps.8.answers": {
+  "en": [
+   "1",
+   "0.1",
+   "10,000"
+  ],
+  "t": [
+   "1",
+   "0.1",
+   "10,000"
+  ]
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "0.1 ÷ 10 = 1%; 10 × 1% = 0.1 mA; 1,000 ÷ 0.1 = 10,000 hours. 100 hours would be the battery at a constant 10 mA. Revisit lesson 4, “Asleep most of the time: duty cycles and reporting by exception”.",
+  "t": "0,1 ÷ 10 = 1 %; 10 × 1 % = 0,1 mA; 1.000 ÷ 0,1 = 10.000 horas. 100 horas sería la batería con 10 mA todo el tiempo. Repasa la lección 4, «Dormido casi siempre: ciclos de trabajo y reporte por excepción»."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "Your detector has sent nothing for two days. What does a good reporting-by-exception design tell you?",
+  "t": "Tu detector no ha enviado nada en dos días. ¿Qué te dice un buen diseño de reporte por excepción?"
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "Something is wrong: two daily signs of life are missing",
+  "t": "Algo anda mal: faltan dos señales de vida diarias"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "The motor ran normally for two days",
+  "t": "El motor funcionó normal durante dos días"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "The battery is saving energy as designed",
+  "t": "La batería está ahorrando energía según el diseño"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "The daily “I am alive” message exists so that silence is never mistaken for health; two missing ones are an alert. Revisit lesson 4, “Asleep most of the time: duty cycles and reporting by exception”.",
+  "t": "El mensaje diario de «sigo vivo» existe para que el silencio nunca se confunda con salud; que falten dos es una alerta. Repasa la lección 4, «Dormido casi siempre: ciclos de trabajo y reporte por excepción»."
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Running models on tiny chips: unit check",
+  "t": "Diapositivas para repasar: Ejecutar modelos en chips diminutos: control de la unidad"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Activity sheet: Running models on tiny chips: unit check",
+  "t": "Hoja de actividades: Ejecutar modelos en chips diminutos: control de la unidad"
+ }
+}
