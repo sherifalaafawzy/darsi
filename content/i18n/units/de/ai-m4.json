@@ -1,0 +1,2000 @@
+{
+ "title": {
+  "en": "Statistics for judging models",
+  "t": "Statistik zur Bewertung von Modellen"
+ },
+ "summary": {
+  "en": "Give a model’s accuracy with an honest interval, choosing the Wilson interval when tests are small, and plan how big a test must be. Compare two models fairly on the same questions with McNemar’s test, and see why many tries and public leaderboards fool you. Find leakage, split by group or time, and use k-fold cross-validation with a final test set. Then check whether a model’s percentages are honest with a reliability diagram, fix them with temperature scaling, and adjust when the world shifts, all with short Python programs on your phone.",
+  "t": "Gib die Genauigkeit eines Modells mit einem ehrlichen Intervall an, wähle bei kleinen Tests das Wilson-Intervall und plane, wie groß ein Test sein muss. Vergleiche zwei Modelle fair auf denselben Fragen mit dem McNemar-Test und sieh, warum viele Versuche und öffentliche Bestenlisten dich täuschen. Finde Datenlecks, teile nach Gruppe oder Zeit auf und nutze k-fache Kreuzvalidierung mit einem finalen Testsatz. Prüfe dann mit einem Zuverlässigkeitsdiagramm, ob die Prozentangaben eines Modells ehrlich sind, korrigiere sie mit Temperaturskalierung und passe sie an, wenn sich die Welt verschiebt, alles mit kurzen Python-Programmen auf deinem Handy."
+ },
+ "lessons.0.title": {
+  "en": "How sure is an accuracy? Intervals and test size",
+  "t": "Wie sicher ist eine Genauigkeit? Intervalle und Testgröße"
+ },
+ "lessons.0.tryTomorrow": {
+  "en": "Find an accuracy or a survey result quoted with its sample size, such as “85% of 200 users”. Work out its margin, 2 × √(p(1 − p) ÷ n), before you believe it.",
+  "t": "Such eine Genauigkeit oder ein Umfrageergebnis, das mit seiner Stichprobengröße genannt wird, etwa „85 % von 200 Nutzern“. Rechne seine Marge aus, 2 × √(p(1 − p) ÷ n), bevor du es glaubst."
+ },
+ "lessons.0.materials": {
+  "en": [
+   "A calculator or a phone",
+   "The activity sheet",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Ein Taschenrechner oder ein Handy",
+   "Das Arbeitsblatt",
+   "Ein Handy oder Tablet mit Darsi, für das Labor"
+  ]
+ },
+ "lessons.0.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.0.steps.0.title": {
+  "en": "How sure is an accuracy? Intervals and test size",
+  "t": "Wie sicher ist eine Genauigkeit? Intervalle und Testgröße"
+ },
+ "lessons.0.steps.0.chapters.0.label": {
+  "en": "A score is a sample",
+  "t": "Ein Ergebnis ist eine Stichprobe"
+ },
+ "lessons.0.steps.0.chapters.1.label": {
+  "en": "The ± rule",
+  "t": "Die ±-Regel"
+ },
+ "lessons.0.steps.0.chapters.2.label": {
+  "en": "When ± breaks: Wilson",
+  "t": "Wenn ± versagt: Wilson"
+ },
+ "lessons.0.steps.0.chapters.3.label": {
+  "en": "Planning a test",
+  "t": "Einen Test planen"
+ },
+ "lessons.0.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Merken und ausprobieren"
+ },
+ "lessons.0.steps.0.checkpoint.question.prompt": {
+  "en": "A filter gets 85 of 100 test texts right. About what is its 95% interval with the ± rule?",
+  "t": "Ein Filter hat 85 von 100 Testtexten richtig. Wie groß ist ungefähr sein 95-%-Intervall nach der ±-Regel?"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.0.text": {
+  "en": "78% to 92%: ± 7 points",
+  "t": "78 % bis 92 %: ± 7 Punkte"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.1.text": {
+  "en": "70% to 100%: ± 15 points",
+  "t": "70 % bis 100 %: ± 15 Punkte"
+ },
+ "lessons.0.steps.0.checkpoint.question.options.2.text": {
+  "en": "84% to 86%: ± 1 point",
+  "t": "84 % bis 86 %: ± 1 Punkt"
+ },
+ "lessons.0.steps.0.checkpoint.question.explain": {
+  "en": "2 × √(0.85 × 0.15 ÷ 100) ≈ 0.07, so 85% ± 7 points: 78% to 92%.",
+  "t": "2 × √(0.85 × 0.15 ÷ 100) ≈ 0.07, also 85 % ± 7 Punkte: 78 % bis 92 %."
+ },
+ "lessons.0.steps.0.transcript": {
+  "en": "Mr Joseph’s spam filter got 18 of 20 test texts right: 90 percent. A friend’s filter got 85 of 100: 85 percent. So is Mr Joseph’s filter better? Today: put an honest interval around a test score, fix it when the test is small, and plan how big a test must be. A score without its interval is a guess. A test score is a sample. Give the same filter another 20 texts and it might get 17 right, or 19. Before you compare two scores, ask how far each one could wobble. Each answer is right or wrong, so the standard error of the score is the square root of p times one minus p, over n. A 95 percent interval goes about two standard errors either side. For 18 of 20, that is 0.90 plus or minus 0.13: from 77 percent up to the cap of 100. Quick check! A filter gets 85 of 100 test texts right. About what is its 95 percent interval? Pause and choose. Two times the square root of 0.85 times 0.15, over 100, is about 0.07. So 78 to 92 percent. Put it under the first filter’s 77 to 100: they overlap almost completely, so this test cannot pick a winner. What does the 95 percent mean? Repeat the test many times and build an interval each time: about 19 in 20 of them hold the true accuracy. Any single interval either holds it or does not. The plus-or-minus rule breaks on small tests and near 100 percent. For 20 of 20 it says 100 plus or minus zero, as if 20 texts proved perfection. The Wilson interval leans towards the middle: 20 of 20 gives 83 to 100 percent, and 18 of 20 gives 69 to 97. You can plan a test before you run it. You need about four times p times one minus p, over the margin squared. At 85 percent, plus or minus 5 points needs 204 questions; halving the margin to 2.5 points needs 816, four times as many. Remember three things. Give every score with its interval. On small tests or near 100 percent, use Wilson. And plan the test size before you start. Tomorrow, find one accuracy claim in an advert, an app or the news. Find out how many questions it was tested on, or guess. Then work out its plus-or-minus: is the claim as sure as it sounds?",
+  "t": "Der Spamfilter von Mr Joseph hat 18 von 20 Testtexten richtig: 90 Prozent. Der Filter eines Freundes hat 85 von 100 richtig: 85 Prozent. Ist der Filter von Mr Joseph also besser? Heute: ein ehrliches Intervall um ein Testergebnis legen, es korrigieren, wenn der Test klein ist, und planen, wie groß ein Test sein muss. Ein Ergebnis ohne sein Intervall ist eine Vermutung. Ein Testergebnis ist eine Stichprobe. Gib demselben Filter 20 andere Texte, und er hat vielleicht 17 richtig, oder 19. Bevor du zwei Ergebnisse vergleichst, frag, wie weit jedes schwanken könnte. Jede Antwort ist richtig oder falsch, also ist der Standardfehler des Ergebnisses die Wurzel aus p mal eins minus p, geteilt durch n. Ein 95-Prozent-Intervall reicht etwa zwei Standardfehler zu jeder Seite. Bei 18 von 20 sind das 0,90 plus minus 0,13: von 77 Prozent bis zur Obergrenze von 100. Kurzer Check! Ein Filter hat 85 von 100 Testtexten richtig. Wie groß ist ungefähr sein 95-Prozent-Intervall? Halte an und wähle. Zwei mal die Wurzel aus 0,85 mal 0,15, geteilt durch 100, ergibt etwa 0,07. Also 78 bis 92 Prozent. Leg es unter die 77 bis 100 des ersten Filters: Sie überlappen fast vollständig, also kann dieser Test keinen Sieger bestimmen. Was bedeuten die 95 Prozent? Wiederhole den Test viele Male und bilde jedes Mal ein Intervall: Etwa 19 von 20 enthalten die wahre Genauigkeit. Ein einzelnes Intervall enthält sie oder eben nicht. Die Plus-minus-Regel versagt bei kleinen Tests und nahe 100 Prozent. Bei 20 von 20 sagt sie 100 plus minus null, als ob 20 Texte Perfektion bewiesen. Das Wilson-Intervall neigt sich zur Mitte: 20 von 20 ergibt 83 bis 100 Prozent, und 18 von 20 ergibt 69 bis 97. Du kannst einen Test planen, bevor du ihn durchführst. Du brauchst etwa vier mal p mal eins minus p, geteilt durch die Marge zum Quadrat. Bei 85 Prozent braucht eine Marge von plus minus 5 Punkten 204 Fragen; halbierst du sie auf 2,5 Punkte, brauchst du 816, viermal so viele. Merk dir drei Dinge. Gib jedes Ergebnis mit seinem Intervall an. Bei kleinen Tests oder nahe 100 Prozent nimm Wilson. Und plane die Testgröße, bevor du anfängst. Such morgen eine Genauigkeitsangabe in einer Werbung, einer App oder den Nachrichten. Finde heraus, mit wie vielen Fragen sie getestet wurde, oder schätze. Rechne dann ihr Plus-minus aus: Ist die Angabe so sicher, wie sie klingt?"
+ },
+ "lessons.0.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.0.steps.1.title": {
+  "en": "A score without its interval is a guess",
+  "t": "Ein Ergebnis ohne sein Intervall ist eine Vermutung"
+ },
+ "lessons.0.steps.1.body": {
+  "en": "A test score is a sample. Mr Joseph’s spam filter got 18 of 20 test texts right, 90%; a friend’s filter got 85 of 100, 85%. Which one is better? Neither number means much until you know how far it could wobble.\n\nFrom the last unit: a 0/1 score with accuracy p has variance p(1 − p), and an average of n scores has standard error √(p(1 − p) ÷ n). A 95% confidence interval goes about two standard errors either side: p ± 2√(p(1 − p) ÷ n). For 18 of 20 that is 0.90 ± 0.13, from 77% to 103%, cut back to 100%. For 85 of 100 it is 0.85 ± 0.07, from 78% to 92%. The two filters overlap almost completely, so the small test cannot tell them apart.\n\nWhat does the 95% mean? It describes the method, not this one interval: if you repeated the test many times and built an interval each time, about 95 in 100 of those intervals would contain the true accuracy. Any single interval either contains it or does not.\n\nThe ± rule breaks down on small tests and near 0% or 100%. For 20 of 20 it gives 100% ± 0, as if a perfect score on 20 texts proved perfection. The Wilson interval fixes this by solving for the accuracies that are within two standard errors of the score, so it leans towards 50%: 18 of 20 gives 69% to 97%, 85 of 100 gives 77% to 91%, and 20 of 20 gives 83% to 100%. Use it whenever n is small or the score is extreme.\n\nYou can also plan a test before you run it. To get a margin m at an expected accuracy p, you need about n = 4p(1 − p) ÷ m² questions. At 85%, a margin of ±5 points needs 204 questions; ±2 points needs 1,275. Halving the margin always costs four times the questions.",
+  "t": "Ein Testergebnis ist eine Stichprobe. Der Spamfilter von Mr Joseph hat 18 von 20 Testtexten richtig, 90 %; der Filter eines Freundes hat 85 von 100 richtig, 85 %. Welcher ist besser? Keine der beiden Zahlen sagt viel, solange du nicht weißt, wie weit sie schwanken könnte.\n\nAus der letzten Einheit: Ein 0/1-Ergebnis mit Genauigkeit p hat die Varianz p(1 − p), und ein Mittelwert aus n Ergebnissen hat den Standardfehler √(p(1 − p) ÷ n). Ein 95-%-Konfidenzintervall reicht etwa zwei Standardfehler zu jeder Seite: p ± 2√(p(1 − p) ÷ n). Bei 18 von 20 sind das 0.90 ± 0.13, von 77 % bis 103 %, gekappt auf 100 %. Bei 85 von 100 sind es 0.85 ± 0.07, von 78 % bis 92 %. Die beiden Filter überlappen fast vollständig, also kann der kleine Test sie nicht unterscheiden.\n\nWas bedeuten die 95 %? Sie beschreiben die Methode, nicht dieses eine Intervall: Wenn du den Test viele Male wiederholst und jedes Mal ein Intervall bildest, enthalten etwa 95 von 100 dieser Intervalle die wahre Genauigkeit. Ein einzelnes Intervall enthält sie oder eben nicht.\n\nDie ±-Regel versagt bei kleinen Tests und nahe 0 % oder 100 %. Bei 20 von 20 ergibt sie 100 % ± 0, als ob ein perfektes Ergebnis auf 20 Texten Perfektion bewiese. Das Wilson-Intervall behebt das, indem es die Genauigkeiten sucht, die weniger als zwei Standardfehler vom Ergebnis entfernt sind; es neigt sich daher zu 50 %: 18 von 20 ergibt 69 % bis 97 %, 85 von 100 ergibt 77 % bis 91 %, und 20 von 20 ergibt 83 % bis 100 %. Nutze es immer, wenn n klein oder das Ergebnis extrem ist.\n\nDu kannst einen Test auch planen, bevor du ihn durchführst. Für eine Marge m bei einer erwarteten Genauigkeit p brauchst du etwa n = 4p(1 − p) ÷ m² Fragen. Bei 85 % braucht eine Marge von ±5 Punkten 204 Fragen; ±2 Punkte brauchen 1275. Die Marge zu halbieren kostet immer viermal so viele Fragen."
+ },
+ "lessons.0.steps.1.keyTerms.0.term": {
+  "en": "Standard error",
+  "t": "Standardfehler"
+ },
+ "lessons.0.steps.1.keyTerms.0.def": {
+  "en": "How much an average such as an accuracy wobbles from test to test: √(p(1 − p) ÷ n).",
+  "t": "Wie stark ein Mittelwert, etwa eine Genauigkeit, von Test zu Test schwankt: √(p(1 − p) ÷ n)."
+ },
+ "lessons.0.steps.1.keyTerms.1.term": {
+  "en": "Confidence interval",
+  "t": "Konfidenzintervall"
+ },
+ "lessons.0.steps.1.keyTerms.1.def": {
+  "en": "A range built by a method that catches the true value in about 95 of 100 repeats; roughly the score ± two standard errors.",
+  "t": "Ein Bereich, gebildet mit einer Methode, die den wahren Wert in etwa 95 von 100 Wiederholungen trifft; grob das Ergebnis ± zwei Standardfehler."
+ },
+ "lessons.0.steps.1.keyTerms.2.term": {
+  "en": "Wilson interval",
+  "t": "Wilson-Intervall"
+ },
+ "lessons.0.steps.1.keyTerms.2.def": {
+  "en": "An interval for a proportion that stays sensible for small tests and scores near 0% or 100%.",
+  "t": "Ein Intervall für einen Anteil, das bei kleinen Tests und Ergebnissen nahe 0 % oder 100 % vernünftig bleibt."
+ },
+ "lessons.0.steps.1.keyTerms.3.term": {
+  "en": "Margin of error",
+  "t": "Fehlermarge"
+ },
+ "lessons.0.steps.1.keyTerms.3.def": {
+  "en": "Half the width of an interval; to halve it you need four times the questions.",
+  "t": "Die halbe Breite eines Intervalls; um sie zu halbieren, brauchst du viermal so viele Fragen."
+ },
+ "lessons.0.steps.2.prompt": {
+  "en": "What does the 95% in a 95% confidence interval describe?",
+  "t": "Was beschreiben die 95 % in einem 95-%-Konfidenzintervall?"
+ },
+ "lessons.0.steps.2.options.0.text": {
+  "en": "The method: about 95 in 100 intervals built this way contain the true accuracy",
+  "t": "Die Methode: Etwa 95 von 100 so gebildeten Intervallen enthalten die wahre Genauigkeit"
+ },
+ "lessons.0.steps.2.options.1.text": {
+  "en": "95% of the test questions were answered right",
+  "t": "95 % der Testfragen wurden richtig beantwortet"
+ },
+ "lessons.0.steps.2.options.2.text": {
+  "en": "The model will be right 95% of the time",
+  "t": "Das Modell wird in 95 % der Fälle richtig liegen"
+ },
+ "lessons.0.steps.2.explain": {
+  "en": "The 95% is a property of the recipe. Repeat the test many times, build an interval each time, and about 95 in 100 of them catch the true accuracy.",
+  "t": "Die 95 % sind eine Eigenschaft des Rezepts. Wiederhole den Test viele Male, bilde jedes Mal ein Intervall, und etwa 95 von 100 treffen die wahre Genauigkeit."
+ },
+ "lessons.0.steps.3.prompt": {
+  "en": "A model gets 160 of 200 test questions right.",
+  "t": "Ein Modell beantwortet 160 von 200 Testfragen richtig."
+ },
+ "lessons.0.steps.3.sentence": {
+  "en": [
+   "Its accuracy is 0.8 ± about ",
+   {
+    "blank": 0
+   },
+   ", so the interval runs from about ",
+   {
+    "blank": 1
+   },
+   " to 86%."
+  ],
+  "t": [
+   "Seine Genauigkeit ist 0.8 ± etwa ",
+   {
+    "blank": 0
+   },
+   ", also reicht das Intervall von etwa ",
+   {
+    "blank": 1
+   },
+   " bis 86%."
+  ]
+ },
+ "lessons.0.steps.3.bank": {
+  "en": [
+   "0.06",
+   "74%",
+   "0.03",
+   "80%"
+  ],
+  "t": [
+   "0.06",
+   "74%",
+   "0.03",
+   "80%"
+  ]
+ },
+ "lessons.0.steps.3.answers": {
+  "en": [
+   "0.06",
+   "74%"
+  ],
+  "t": [
+   "0.06",
+   "74%"
+  ]
+ },
+ "lessons.0.steps.3.explain": {
+  "en": "2 × √(0.8 × 0.2 ÷ 200) ≈ 0.057, about 0.06, so 0.8 ± 0.06 runs from 74% to 86%. 0.03 is one standard error, not two.",
+  "t": "2 × √(0.8 × 0.2 ÷ 200) ≈ 0.057, etwa 0.06, also reicht 0.8 ± 0.06 von 74 % bis 86 %. 0.03 ist ein Standardfehler, nicht zwei."
+ },
+ "lessons.0.steps.4.prompt": {
+  "en": "Finish margin() with the ± rule and the half-width inside wilson(). Print the ± for 18 of 20, the Wilson interval for 18 of 20, 85 of 100 and 20 of 20, and the test size for ± 0.05 at 85%.",
+  "t": "Vervollständige margin() mit der ±-Regel und die halbe Breite in wilson(). Gib das ± für 18 von 20 aus, das Wilson-Intervall für 18 von 20, 85 von 100 und 20 von 20, und die Testgröße für ± 0.05 bei 85 %."
+ },
+ "lessons.0.steps.4.tests.0.hint": {
+  "en": "The ± for 18 of 20 is 0.13; Wilson gives 0.69 to 0.97, 0.77 to 0.91 and 0.83 to 1.00; the plan is 204.",
+  "t": "Das ± für 18 von 20 ist 0.13; Wilson ergibt 0.69 bis 0.97, 0.77 bis 0.91 und 0.83 bis 1.00; der Plan ergibt 204."
+ },
+ "lessons.0.steps.4.hints.0": {
+  "en": "Two standard errors: 2 * math.sqrt(p * (1 - p) / n).",
+  "t": "Zwei Standardfehler: 2 * math.sqrt(p * (1 - p) / n)."
+ },
+ "lessons.0.steps.4.hints.1": {
+  "en": "In wilson, half is z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d.",
+  "t": "In wilson ist half gleich z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d."
+ },
+ "lessons.0.steps.4.explain": {
+  "en": "The ± rule gives a useless 1.00 ± 0 for 20 of 20, while Wilson says the truth could be as low as 83%. The plan line shows the price of a tight margin before you collect a single question.",
+  "t": "Die ±-Regel liefert für 20 von 20 ein nutzloses 1.00 ± 0, während Wilson sagt, dass die Wahrheit bis auf 83 % sinken könnte. Die Planzeile zeigt den Preis einer engen Marge, bevor du eine einzige Frage sammelst."
+ },
+ "lessons.0.steps.5.prompt": {
+  "en": "A filter’s 95% interval is 78% to 92%, so there is a 95% chance that its true accuracy lies between 78% and 92%.",
+  "t": "Das 95-%-Intervall eines Filters reicht von 78 % bis 92 %, also liegt seine wahre Genauigkeit mit 95 % Wahrscheinlichkeit zwischen 78 % und 92 %."
+ },
+ "lessons.0.steps.5.explain": {
+  "en": "This is the most common misreading, even among researchers. The 95% belongs to the method: about 95 in 100 intervals built this way catch the truth. This particular interval either contains the true accuracy or it does not; the honest reading is “accuracies from 78% to 92% fit this test”.",
+  "t": "Das ist die häufigste Fehldeutung, sogar unter Forschenden. Die 95 % gehören zur Methode: Etwa 95 von 100 so gebildeten Intervallen treffen die Wahrheit. Dieses eine Intervall enthält die wahre Genauigkeit oder nicht; die ehrliche Lesart ist „Genauigkeiten von 78 % bis 92 % passen zu diesem Test“."
+ },
+ "lessons.0.steps.6.prompt": {
+  "en": "Try it: with the preset Your 18 of 20 and mode One model, keep True accuracy at 85% and Test size at 20, then press Run 100 tests: about 40 runs score 18 or more (0.40), and the Margin is ± 13 with a Range of 77–100%. Set Test size to 200 and run again: the dots crowd towards 85%. Then try 118. Why can an 85% filter look like a 90% one on 20 texts, but hardly ever on 118?",
+  "t": "Probier es: Mit dem Preset Deine 18 von 20 und dem Modus Ein Modell lässt du Wahre Genauigkeit auf 85 % und Testgröße auf 20 und drückst 100 Tests starten: Etwa 40 Durchgänge erreichen 18 oder mehr (0.40), und die Marge ist ± 13 bei einem Bereich von 77–100 %. Stell Testgröße auf 200 und starte erneut: Die Punkte rücken zu 85 % zusammen. Probier dann 118. Warum kann ein 85-%-Filter bei 20 Texten wie ein 90-%-Filter aussehen, bei 118 aber kaum je?"
+ },
+ "lessons.0.steps.7.prompt": {
+  "en": "A start-up in Alexandria says its Arabic handwriting reader is “100% accurate”: it read all 30 of 30 test pages correctly. The faculty is about to buy it for marking. Mr Joseph, your TA, asks what you would say. What do you say?",
+  "t": "Ein Start-up in Alexandria sagt, sein Leser für arabische Handschrift sei „zu 100 % genau“: Er hat alle 30 von 30 Testseiten richtig gelesen. Die Fakultät will ihn zum Korrigieren kaufen. Mr Joseph, dein Tutor, fragt, was du dazu sagen würdest. Was sagst du?"
+ },
+ "lessons.0.steps.7.options.0.text": {
+  "en": "30 of 30 fits a true accuracy as low as about 88% (Wilson); ask for a few hundred unseen pages from our own students before trusting it for marks",
+  "t": "30 von 30 passt zu einer wahren Genauigkeit von nur etwa 88 % (Wilson); verlange ein paar hundert neue Seiten unserer eigenen Studierenden, bevor man ihm Noten anvertraut"
+ },
+ "lessons.0.steps.7.options.1.text": {
+  "en": "A perfect score proves it never makes mistakes",
+  "t": "Ein perfektes Ergebnis beweist, dass er nie Fehler macht"
+ },
+ "lessons.0.steps.7.options.2.text": {
+  "en": "Any test result is useless, so the claim cannot be checked",
+  "t": "Jedes Testergebnis ist nutzlos, also lässt sich die Behauptung nicht prüfen"
+ },
+ "lessons.0.steps.7.explain": {
+  "en": "The ± rule says 100% ± 0, which is wrong. Wilson with two standard errors gives 88% to 100%: up to about 1 page in 8 misread is still consistent with 30 of 30. A larger test on the faculty’s own handwriting narrows it.",
+  "t": "Die ±-Regel sagt 100 % ± 0, und das ist falsch. Wilson mit zwei Standardfehlern ergibt 88 % bis 100 %: Bis zu etwa 1 von 8 falsch gelesenen Seiten passt noch zu 30 von 30. Ein größerer Test mit der Handschrift der eigenen Studierenden macht das Intervall enger."
+ },
+ "lessons.0.steps.8.prompt": {
+  "en": "Think of a claim you saw this week based on a small test, such as “9 of 10 users prefer it”. What interval would you put around it?",
+  "t": "Denk an eine Behauptung aus dieser Woche, die auf einem kleinen Test beruhte, etwa „9 von 10 Nutzern bevorzugen es“. Welches Intervall würdest du darum legen?"
+ },
+ "lessons.0.steps.8.placeholder": {
+  "en": "For example: “9 of 10 has a Wilson interval of roughly 60% to 98%, so it says very little.”",
+  "t": "Zum Beispiel: „9 von 10 hat ein Wilson-Intervall von grob 60 % bis 98 %, sagt also sehr wenig.“"
+ },
+ "lessons.0.steps.9.prompt": {
+  "en": "Project: Judge a model honestly (1 of 4): an interval and a test plan",
+  "t": "Projekt: Ein Modell ehrlich beurteilen (1 von 4): ein Intervall und ein Testplan"
+ },
+ "lessons.0.steps.9.task": {
+  "en": "Pick a small classifier you can test, such as your spam scorer from the last unit or a free image classifier. Test it on at least 50 examples it never saw, give its accuracy with both the ± interval and the Wilson interval, and plan how many examples you would need for a margin of ± 3 points.",
+  "t": "Wähle einen kleinen Klassifikator, den du testen kannst, etwa deinen Spam-Bewerter aus der letzten Einheit oder einen kostenlosen Bildklassifikator. Teste ihn an mindestens 50 Beispielen, die er nie gesehen hat, gib seine Genauigkeit mit dem ±-Intervall und dem Wilson-Intervall an und plane, wie viele Beispiele du für eine Marge von ± 3 Punkten bräuchtest."
+ },
+ "lessons.0.steps.9.deliverable": {
+  "en": "Your test set description, the hits and n, both intervals with your code, the planned test size with its working, and one sentence on what the interval lets you claim. No personal data.",
+  "t": "Die Beschreibung deines Testsatzes, die Treffer und n, beide Intervalle mit deinem Code, die geplante Testgröße mit Rechenweg und ein Satz dazu, was dich das Intervall behaupten lässt. Keine persönlichen Daten."
+ },
+ "lessons.0.steps.9.rubric.0.criterion": {
+  "en": "I can: give an accuracy with a 95% interval and read it correctly.",
+  "t": "Ich kann: eine Genauigkeit mit einem 95-%-Intervall angeben und es richtig lesen."
+ },
+ "lessons.0.steps.9.rubric.1.criterion": {
+  "en": "I can: choose the Wilson interval for small tests or extreme scores.",
+  "t": "Ich kann: bei kleinen Tests oder extremen Ergebnissen das Wilson-Intervall wählen."
+ },
+ "lessons.0.steps.9.rubric.2.criterion": {
+  "en": "I can: plan a test size for a margin I need.",
+  "t": "Ich kann: eine Testgröße für die Marge planen, die ich brauche."
+ },
+ "lessons.0.slides.0.title": {
+  "en": "How sure is an accuracy? Intervals and test size",
+  "t": "Wie sicher ist eine Genauigkeit? Intervalle und Testgröße"
+ },
+ "lessons.0.slides.0.note": {
+  "en": "AI · Level 4 · Lesson 1",
+  "t": "KI, Niveau 4, Lektion 1"
+ },
+ "lessons.0.slides.0.narration": {
+  "en": "A filter scores 18 of 20, another 85 of 100. Which one would you trust?",
+  "t": "Ein Filter schafft 18 von 20, ein anderer 85 von 100. Welchem würdest du trauen?"
+ },
+ "lessons.0.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "In dieser Lektion wirst du"
+ },
+ "lessons.0.slides.1.bullets": {
+  "en": [
+   "Give an accuracy with a 95% interval.",
+   "Say what the 95% does and does not mean.",
+   "Use the Wilson interval and plan a test size."
+  ],
+  "t": [
+   "Eine Genauigkeit mit einem 95-%-Intervall angeben.",
+   "Sagen, was die 95 % bedeuten und was nicht.",
+   "Das Wilson-Intervall nutzen und eine Testgröße planen."
+  ]
+ },
+ "lessons.0.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Kernideen"
+ },
+ "lessons.0.slides.2.bullets": {
+  "en": [
+   "Interval ≈ p ± 2√(p(1 − p) ÷ n).",
+   "The 95% belongs to the method, not to one interval.",
+   "Small n or extreme scores: use Wilson. Half the margin, four times the questions."
+  ],
+  "t": [
+   "Intervall ≈ p ± 2√(p(1 − p) ÷ n).",
+   "Die 95 % gehören zur Methode, nicht zu einem Intervall.",
+   "Kleines n oder extremes Ergebnis: Wilson. Halbe Marge, viermal so viele Fragen."
+  ]
+ },
+ "lessons.0.slides.3.title": {
+  "en": "Two filters, two intervals",
+  "t": "Zwei Filter, zwei Intervalle"
+ },
+ "lessons.0.slides.3.bullets": {
+  "en": [
+   "Warm-up (2 min): 18 of 20 or 85 of 100?",
+   "Compute (5 min): Both ± intervals.",
+   "Fix (6 min): Wilson and a test plan.",
+   "Exit (2 min): 160 of 200."
+  ],
+  "t": [
+   "Einstieg (2 Min.): 18 von 20 oder 85 von 100?",
+   "Rechnen (5 Min.): beide ±-Intervalle.",
+   "Korrigieren (6 Min.): Wilson und ein Testplan.",
+   "Abschluss (2 Min.): 160 von 200."
+  ]
+ },
+ "lessons.0.slides.3.details": {
+  "en": [
+   "Warm-up (2 min): Read the hook and vote for one filter.",
+   "Compute (5 min): Work out 0.90 ± 0.13 for 18 of 20 and 0.85 ± 0.07 for 85 of 100, and draw both intervals on one line.",
+   "Fix (6 min): Compare with Wilson (69% to 97%, 77% to 91%), see why 20 of 20 breaks the ± rule, and plan the test size for ± 5 points at 85% (204).",
+   "Exit (2 min): Answer the exit ticket."
+  ],
+  "t": [
+   "Einstieg (2 Min.): Lies den Aufhänger und stimm für einen Filter ab.",
+   "Rechnen (5 Min.): Rechne 0.90 ± 0.13 für 18 von 20 und 0.85 ± 0.07 für 85 von 100 aus und zeichne beide Intervalle auf eine Linie.",
+   "Korrigieren (6 Min.): Vergleiche mit Wilson (69 % bis 97 %, 77 % bis 91 %), sieh, warum 20 von 20 die ±-Regel bricht, und plane die Testgröße für ± 5 Punkte bei 85 % (204).",
+   "Abschluss (2 Min.): Beantworte das Exit-Ticket."
+  ]
+ },
+ "lessons.0.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Besprechen wir"
+ },
+ "lessons.0.slides.4.bullets": {
+  "en": [
+   "Why can a small test flatter a model?",
+   "How many questions would you need for ± 2 points?",
+   "How would you explain a 95% interval to a manager in one sentence?"
+  ],
+  "t": [
+   "Warum kann ein kleiner Test ein Modell schönfärben?",
+   "Wie viele Fragen bräuchtest du für ± 2 Punkte?",
+   "Wie würdest du einer Chefin ein 95-%-Intervall in einem Satz erklären?"
+  ]
+ },
+ "lessons.0.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Exit-Ticket"
+ },
+ "lessons.0.slides.5.bullets": {
+  "en": [
+   "A model gets 160 of 200 questions right. Give its 95% interval with the ± rule, and say how many questions would halve the margin."
+  ],
+  "t": [
+   "Ein Modell beantwortet 160 von 200 Fragen richtig. Gib sein 95-%-Intervall nach der ±-Regel an und sag, wie viele Fragen die Marge halbieren würden."
+  ]
+ },
+ "lessons.0.slides.5.narration": {
+  "en": "A score without its interval is a guess.",
+  "t": "Ein Ergebnis ohne sein Intervall ist eine Vermutung."
+ },
+ "lessons.0.kit.0.title": {
+  "en": "Slides to revise: How sure is an accuracy? Intervals and test size",
+  "t": "Folien zum Wiederholen: Wie sicher ist eine Genauigkeit? Intervalle und Testgröße"
+ },
+ "lessons.0.kit.1.title": {
+  "en": "Activity sheet: How sure is an accuracy? Intervals and test size",
+  "t": "Arbeitsblatt: Wie sicher ist eine Genauigkeit? Intervalle und Testgröße"
+ },
+ "lessons.0.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum Wiederansehen oder Teilen)"
+ },
+ "lessons.1.title": {
+  "en": "Is model A really better? Paired tests and McNemar",
+  "t": "Ist Modell A wirklich besser? Gepaarte Tests und McNemar"
+ },
+ "lessons.1.tryTomorrow": {
+  "en": "Next time you see “A beats B”, ask two questions: were they tested on the same examples, and how many versions were tried before this one?",
+  "t": "Wenn du das nächste Mal „A schlägt B“ siehst, stell zwei Fragen: Wurden sie an denselben Beispielen getestet, und wie viele Versionen wurden vor dieser ausprobiert?"
+ },
+ "lessons.1.materials": {
+  "en": [
+   "A calculator or a phone",
+   "The activity sheet",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Ein Taschenrechner oder ein Handy",
+   "Das Arbeitsblatt",
+   "Ein Handy oder Tablet mit Darsi, für das Labor"
+  ]
+ },
+ "lessons.1.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.1.steps.0.title": {
+  "en": "Is model A really better? Paired tests and McNemar",
+  "t": "Ist Modell A wirklich besser? Gepaarte Tests und McNemar"
+ },
+ "lessons.1.steps.0.chapters.0.label": {
+  "en": "Two scores, one test",
+  "t": "Zwei Ergebnisse, ein Test"
+ },
+ "lessons.1.steps.0.chapters.1.label": {
+  "en": "Pair the questions",
+  "t": "Die Fragen paaren"
+ },
+ "lessons.1.steps.0.chapters.2.label": {
+  "en": "McNemar and the p-value",
+  "t": "McNemar und der p-Wert"
+ },
+ "lessons.1.steps.0.chapters.3.label": {
+  "en": "Many tries, one winner",
+  "t": "Viele Versuche, ein Sieger"
+ },
+ "lessons.1.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Merken und ausprobieren"
+ },
+ "lessons.1.steps.0.checkpoint.question.prompt": {
+  "en": "Both models answer the same 500 questions. Which questions tell you which model is better?",
+  "t": "Beide Modelle beantworten dieselben 500 Fragen. Welche Fragen zeigen dir, welches Modell besser ist?"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.0.text": {
+  "en": "Only the 45 where exactly one model is right",
+  "t": "Nur die 45, bei denen genau ein Modell richtig liegt"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.1.text": {
+  "en": "The 400 where both are right",
+  "t": "Die 400, bei denen beide richtig liegen"
+ },
+ "lessons.1.steps.0.checkpoint.question.options.2.text": {
+  "en": "All 500 equally",
+  "t": "Alle 500 gleichermaßen"
+ },
+ "lessons.1.steps.0.checkpoint.question.explain": {
+  "en": "Questions both models get right, or both get wrong, cannot separate them. Only the 30 + 15 discordant pairs carry the comparison.",
+  "t": "Fragen, die beide Modelle richtig oder beide falsch beantworten, können sie nicht trennen. Nur die 30 + 15 ungleichen Paare tragen den Vergleich."
+ },
+ "lessons.1.steps.0.transcript": {
+  "en": "Two Arabic question-answering models sit the same 500 exam questions. Model A gets 86 percent, model B 83. Their intervals overlap, so is the test unable to tell them apart? Today: compare two models on the same questions, measure the gap with McNemar’s test, and see why many tries can fool you. Pair the questions before you compare. Give each score its interval: A runs from 83 to 89 percent, B from 80 to 86. Side by side, they overlap. But comparing two separate intervals throws information away: both models answered the very same questions. Pair them up, question by question. On 400 questions both are right, and on 55 both are wrong. On 30, only A is right; on 15, only B is right. Quick check! Both models answered the same 500 questions. Which questions tell you which model is better? Pause and choose. Only the 45 where exactly one model is right. A question both get right, or both get wrong, cannot separate them. So the real contest is 30 against 15. If the two models were equally good, each of those 45 would be a coin toss: about 22 or 23 each way. McNemar’s test measures how far 30 against 15 is from that: 15 squared, over 45, is 5.0. Anything above 3.84 happens less than 5 percent of the time by luck. Here the p-value is about 0.025. That is the chance of a gap at least this big if the models were equally good. It is not the chance that they are equal, and it does not say a 3-point gain matters. Two traps remain. Try 20 versions on the same test and keep the best, and the chance that one wins by luck alone is about 64 percent. And a public leaderboard you can submit to again and again slowly trains on its test set, so keep a final test aside and use it once. Remember three things. Compare models on the same questions and count only the disagreements. Read a p-value as luck under equal models, not as proof. And keep one final test that you use once. Tomorrow, compare two apps that do the same job, like two translators or two voice typers, on the same ten sentences. Write down where only one gets it right. Is the split really lopsided, or close to even?",
+  "t": "Zwei Frage-Antwort-Modelle für Arabisch bekommen dieselben 500 Prüfungsfragen. Modell A schafft 86 Prozent, Modell B 83. Ihre Intervalle überlappen: Kann der Test sie also nicht unterscheiden? Heute: zwei Modelle auf denselben Fragen vergleichen, den Abstand mit dem McNemar-Test messen und sehen, warum viele Versuche dich täuschen können. Bilde Paare aus den Fragen, bevor du vergleichst. Gib jedem Ergebnis sein Intervall: A reicht von 83 bis 89 Prozent, B von 80 bis 86. Nebeneinander überlappen sie. Aber zwei getrennte Intervalle zu vergleichen verschenkt Information: Beide Modelle haben genau dieselben Fragen beantwortet. Bilde Paare, Frage für Frage. Bei 400 Fragen liegen beide richtig, bei 55 beide falsch. Bei 30 liegt nur A richtig, bei 15 nur B. Kurzer Check! Beide Modelle haben dieselben 500 Fragen beantwortet. Welche Fragen verraten dir, welches Modell besser ist? Halte an und wähle. Nur die 45, bei denen genau ein Modell richtig liegt. Eine Frage, die beide richtig oder beide falsch beantworten, kann sie nicht trennen. Der echte Wettkampf heißt also 30 gegen 15. Wären beide Modelle gleich gut, wäre jede dieser 45 Fragen ein Münzwurf: etwa 22 oder 23 für jede Seite. Der McNemar-Test misst, wie weit 30 gegen 15 davon entfernt ist: 15 zum Quadrat, geteilt durch 45, ergibt 5,0. Alles über 3,84 kommt durch Zufall in weniger als 5 Prozent der Fälle vor. Hier liegt der p-Wert bei etwa 0,025. Das ist die Wahrscheinlichkeit für einen mindestens so großen Abstand, wenn die Modelle gleich gut wären. Es ist nicht die Wahrscheinlichkeit, dass sie gleich sind, und er sagt nicht, dass 3 Punkte Gewinn wichtig sind. Zwei Fallen bleiben. Probier 20 Versionen am selben Test und behalte die beste, dann liegt die Chance, dass eine allein durch Glück gewinnt, bei etwa 64 Prozent. Und eine öffentliche Bestenliste, bei der man immer wieder einreichen kann, trainiert langsam auf ihrem Test, also leg einen finalen Test beiseite und nutze ihn nur einmal. Merk dir drei Dinge. Vergleiche Modelle auf denselben Fragen und zähle nur die Abweichungen. Lies einen p-Wert als Zufall bei gleichen Modellen, nicht als Beweis. Und behalte einen finalen Test, den du nur einmal nutzt. Vergleiche morgen zwei Apps, die dasselbe tun, etwa zwei Übersetzer oder zwei Diktier-Apps, an denselben zehn Sätzen. Notiere, wo nur eine richtig liegt. Ist die Verteilung wirklich einseitig, oder fast ausgeglichen?"
+ },
+ "lessons.1.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.1.steps.1.title": {
+  "en": "Compare on the same questions, and count only the disagreements",
+  "t": "Vergleiche auf denselben Fragen und zähle nur die Abweichungen"
+ },
+ "lessons.1.steps.1.body": {
+  "en": "Two Arabic question-answering models are tested on the same 500 exam questions. Model A gets 430 right (86%), model B gets 415 (83%). Their 95% intervals, 83% to 89% and 80% to 86%, overlap, so comparing the two intervals says “can’t tell”. But that throws information away: both models answered the same questions.\n\nPair them up, question by question. On 400 questions both are right and on 55 both are wrong; those 455 say nothing about which model is better. Only the discordant pairs matter: 30 questions where A is right and B is wrong, and 15 where B is right and A is wrong.\n\nNow ask the null model, a reminder from statistics: if A and B were equally good, each discordant question would be a coin toss, and the split would be close to 22 or 23 each way. McNemar’s test measures how far 30 against 15 is from that: (b − c)² ÷ (b + c) = (30 − 15)² ÷ 45 = 5.0. A value above 3.84 happens less than 5% of the time under the null model; here the p-value is about 0.025. The pairing found a real difference the separate intervals missed.\n\nRead a p-value carefully. It is the probability of a gap at least this big if the models were equally good. It is not the probability that they are equally good, and it says nothing about whether a 3-point gain matters for your students.\n\nTwo traps remain. Try 20 versions against the same test and keep the best, and the chance that at least one beats the 5% line by luck alone is 1 − 0.95²⁰ ≈ 64%. And a public leaderboard that lets teams submit again and again is a test set being trained on slowly: scores climb while true skill stays flat. Keep a final test set aside and use it once.",
+  "t": "Zwei Frage-Antwort-Modelle für Arabisch werden auf denselben 500 Prüfungsfragen getestet. Modell A hat 430 richtig (86 %), Modell B 415 (83 %). Ihre 95-%-Intervalle, 83 % bis 89 % und 80 % bis 86 %, überlappen, also sagt der Vergleich der beiden Intervalle „nicht zu entscheiden“. Aber das verschenkt Information: Beide Modelle haben dieselben Fragen beantwortet.\n\nBilde Paare, Frage für Frage. Bei 400 Fragen liegen beide richtig und bei 55 beide falsch; diese 455 sagen nichts darüber, welches Modell besser ist. Nur die ungleichen Paare zählen: 30 Fragen, bei denen A richtig und B falsch liegt, und 15, bei denen B richtig und A falsch liegt.\n\nFrag jetzt das Nullmodell, eine Erinnerung aus der Statistik: Wären A und B gleich gut, wäre jede ungleiche Frage ein Münzwurf, und die Aufteilung läge nahe bei 22 oder 23 für jede Seite. Der McNemar-Test misst, wie weit 30 gegen 15 davon entfernt ist: (b − c)² ÷ (b + c) = (30 − 15)² ÷ 45 = 5.0. Ein Wert über 3.84 kommt unter dem Nullmodell in weniger als 5 % der Fälle vor; hier liegt der p-Wert bei etwa 0.025. Das Paaren hat einen echten Unterschied gefunden, den die getrennten Intervalle übersehen haben.\n\nLies einen p-Wert sorgfältig. Er ist die Wahrscheinlichkeit für einen mindestens so großen Abstand, wenn die Modelle gleich gut wären. Er ist nicht die Wahrscheinlichkeit, dass sie gleich gut sind, und er sagt nichts darüber, ob 3 Punkte Gewinn für deine Studierenden wichtig sind.\n\nZwei Fallen bleiben. Probier 20 Versionen am selben Test und behalte die beste, dann liegt die Chance, dass mindestens eine allein durch Glück die 5-%-Linie schlägt, bei 1 − 0.95²⁰ ≈ 64 %. Und eine öffentliche Bestenliste, bei der Teams immer wieder einreichen dürfen, ist ein Testsatz, auf dem langsam trainiert wird: Die Ergebnisse steigen, während das wahre Können gleich bleibt. Leg einen finalen Testsatz beiseite und nutze ihn nur einmal."
+ },
+ "lessons.1.steps.1.keyTerms.0.term": {
+  "en": "Paired comparison",
+  "t": "Gepaarter Vergleich"
+ },
+ "lessons.1.steps.1.keyTerms.0.def": {
+  "en": "Comparing two models question by question on the same test set, instead of comparing two overall scores.",
+  "t": "Zwei Modelle Frage für Frage auf demselben Testsatz vergleichen, statt zwei Gesamtergebnisse zu vergleichen."
+ },
+ "lessons.1.steps.1.keyTerms.1.term": {
+  "en": "Discordant pair",
+  "t": "Ungleiches Paar"
+ },
+ "lessons.1.steps.1.keyTerms.1.def": {
+  "en": "A question where one model is right and the other is wrong.",
+  "t": "Eine Frage, bei der ein Modell richtig und das andere falsch liegt."
+ },
+ "lessons.1.steps.1.keyTerms.2.term": {
+  "en": "McNemar’s test",
+  "t": "McNemar-Test"
+ },
+ "lessons.1.steps.1.keyTerms.2.def": {
+  "en": "A test on the discordant pairs: (b − c)² ÷ (b + c); above 3.84 is significant at 5%.",
+  "t": "Ein Test auf den ungleichen Paaren: (b − c)² ÷ (b + c); über 3.84 ist signifikant auf dem 5-%-Niveau."
+ },
+ "lessons.1.steps.1.keyTerms.3.term": {
+  "en": "p-value",
+  "t": "p-Wert"
+ },
+ "lessons.1.steps.1.keyTerms.3.def": {
+  "en": "The probability of a result at least this extreme if the null model were true; not the probability that the null model is true.",
+  "t": "Die Wahrscheinlichkeit für ein mindestens so extremes Ergebnis, wenn das Nullmodell stimmte; nicht die Wahrscheinlichkeit, dass das Nullmodell stimmt."
+ },
+ "lessons.1.steps.2.prompt": {
+  "en": "Why is McNemar’s test better than comparing the two models’ separate intervals?",
+  "t": "Warum ist der McNemar-Test besser, als die getrennten Intervalle der beiden Modelle zu vergleichen?"
+ },
+ "lessons.1.steps.2.options.0.text": {
+  "en": "It uses the pairing: the same questions, so shared easy and hard questions cancel out",
+  "t": "Er nutzt die Paarung: dieselben Fragen, also heben sich gemeinsame leichte und schwere Fragen auf"
+ },
+ "lessons.1.steps.2.options.1.text": {
+  "en": "It needs fewer questions to be answered",
+  "t": "Er braucht weniger beantwortete Fragen"
+ },
+ "lessons.1.steps.2.options.2.text": {
+  "en": "It always finds a difference",
+  "t": "Er findet immer einen Unterschied"
+ },
+ "lessons.1.steps.2.explain": {
+  "en": "Most of the wobble in each score comes from which questions happened to be in the test. On the same questions that wobble is shared, so only the disagreements are left to judge.",
+  "t": "Der Großteil der Schwankung jedes Ergebnisses kommt daher, welche Fragen zufällig im Test waren. Auf denselben Fragen ist diese Schwankung gemeinsam, also bleiben nur die Abweichungen zu beurteilen."
+ },
+ "lessons.1.steps.3.prompt": {
+  "en": "On 200 shared questions, model A alone is right on 12 and model B alone is right on 4.",
+  "t": "Bei 200 gemeinsamen Fragen liegt nur Modell A bei 12 richtig und nur Modell B bei 4."
+ },
+ "lessons.1.steps.3.sentence": {
+  "en": [
+   "McNemar gives (12 − 4)² ÷ 16 = ",
+   {
+    "blank": 0
+   },
+   ", which is ",
+   {
+    "blank": 1
+   },
+   " the 3.84 line."
+  ],
+  "t": [
+   "McNemar ergibt (12 − 4)² ÷ 16 = ",
+   {
+    "blank": 0
+   },
+   ", und das liegt ",
+   {
+    "blank": 1
+   },
+   " der Linie bei 3.84."
+  ]
+ },
+ "lessons.1.steps.3.bank": {
+  "en": [
+   "4.0",
+   "above",
+   "0.5",
+   "below"
+  ],
+  "t": [
+   "4.0",
+   "über",
+   "0.5",
+   "unter"
+  ]
+ },
+ "lessons.1.steps.3.answers": {
+  "en": [
+   "4.0",
+   "above"
+  ],
+  "t": [
+   "4.0",
+   "über"
+  ]
+ },
+ "lessons.1.steps.3.explain": {
+  "en": "8² ÷ 16 = 64 ÷ 16 = 4.0, just above 3.84, so the gap is significant at 5% (p ≈ 0.046), though only just.",
+  "t": "8² ÷ 16 = 64 ÷ 16 = 4.0, knapp über 3.84, also ist der Abstand auf dem 5-%-Niveau signifikant (p ≈ 0.046), wenn auch nur knapp."
+ },
+ "lessons.1.steps.4.prompt": {
+  "en": "Finish mcnemar(): count the questions where only a is right and where only b is right. Print both accuracies, the two counts, the statistic with whether it passes 3.84, and the chance of a false win in 20 tries.",
+  "t": "Vervollständige mcnemar(): Zähle die Fragen, bei denen nur a richtig liegt, und die, bei denen nur b richtig liegt. Gib beide Genauigkeiten aus, die beiden Anzahlen, die Teststatistik samt der Angabe, ob sie 3.84 überschreitet, und die Chance auf einen Scheinsieg in 20 Versuchen."
+ },
+ "lessons.1.steps.4.tests.0.hint": {
+  "en": "Accuracies 0.86 and 0.83; 30 and 15 discordant; chi2 5.00, True; 0.64.",
+  "t": "Genauigkeiten 0.86 und 0.83; 30 und 15 ungleich; chi2 5.00, True; 0.64."
+ },
+ "lessons.1.steps.4.hints.0": {
+  "en": "Walk both lists together: sum(1 for x, y in zip(a, b) if x == 1 and y == 0).",
+  "t": "Geh beide Listen gemeinsam durch: sum(1 for x, y in zip(a, b) if x == 1 and y == 0)."
+ },
+ "lessons.1.steps.4.hints.1": {
+  "en": "b_only is the same with x == 0 and y == 1.",
+  "t": "b_only ist dasselbe mit x == 0 und y == 1."
+ },
+ "lessons.1.steps.4.explain": {
+  "en": "A 3-point gap that separate intervals could not settle passes McNemar, because 455 of the 500 questions cancel out. The last line is the warning: try enough versions and one will pass by luck.",
+  "t": "Ein Abstand von 3 Punkten, den getrennte Intervalle nicht entscheiden konnten, besteht McNemar, weil sich 455 der 500 Fragen aufheben. Die letzte Zeile ist die Warnung: Probier genug Versionen, und eine besteht durch Glück."
+ },
+ "lessons.1.steps.5.prompt": {
+  "en": "McNemar gives p = 0.03, so there is only a 3% chance that the two models are equally good.",
+  "t": "McNemar ergibt p = 0.03, also besteht nur eine Chance von 3 %, dass die beiden Modelle gleich gut sind."
+ },
+ "lessons.1.steps.5.explain": {
+  "en": "A p-value is worked out assuming the models are equally good: it is the chance of a split at least this lopsided under that assumption. It is not the chance that the assumption is true, and a small p says nothing about whether the gain is big enough to matter.",
+  "t": "Ein p-Wert wird unter der Annahme berechnet, dass die Modelle gleich gut sind: Er ist die Chance auf eine mindestens so einseitige Aufteilung unter dieser Annahme. Er ist nicht die Chance, dass die Annahme stimmt, und ein kleines p sagt nichts darüber, ob der Gewinn groß genug ist, um wichtig zu sein."
+ },
+ "lessons.1.steps.6.prompt": {
+  "en": "Try it: with the preset Your 18 of 20, press Run 100 tests and read the Range for your filter (77–100%) and for Friend 85 of 100 (78–92%): the intervals overlap, so the two scores alone cannot rank the filters. Now choose mode Two models and tick Same 20 texts. Why is a comparison on the same texts fairer, and which counts would you need to run McNemar’s test?",
+  "t": "Probier es: Mit dem Preset Deine 18 von 20 drückst du 100 Tests starten und liest den Bereich für deinen Filter (77–100 %) und für Freund 85 von 100 (78–92 %): Die Intervalle überlappen, also können die beiden Ergebnisse allein die Filter nicht ordnen. Wähl jetzt den Modus Zwei Modelle und hak Dieselben 20 Texte an. Warum ist ein Vergleich auf denselben Texten fairer, und welche Anzahlen bräuchtest du für den McNemar-Test?"
+ },
+ "lessons.1.steps.7.prompt": {
+  "en": "Your team in Cairo has tried 20 variations of a grading model on the faculty’s one test set of 300 essays. Variation 17 beats the current model, with McNemar p = 0.04. The team lead wants to announce it. Mr Joseph, your TA, asks your view. What do you say?",
+  "t": "Dein Team in Kairo hat 20 Varianten eines Bewertungsmodells am einzigen Testsatz der Fakultät mit 300 Aufsätzen ausprobiert. Variante 17 schlägt das aktuelle Modell, mit McNemar p = 0.04. Die Teamleiterin will es verkünden. Mr Joseph, dein Tutor, fragt nach deiner Meinung. Was sagst du?"
+ },
+ "lessons.1.steps.7.options.0.text": {
+  "en": "With 20 tries, a p of 0.04 is easy to get by luck (about a 64% chance of at least one); confirm variation 17 once on a fresh test set it has never been chosen on",
+  "t": "Bei 20 Versuchen bekommt man ein p von 0.04 leicht durch Glück (etwa 64 % Chance auf mindestens eins); bestätige Variante 17 einmal auf einem neuen Testsatz, auf dem sie nie ausgewählt wurde"
+ },
+ "lessons.1.steps.7.options.1.text": {
+  "en": "Announce it: p is below 0.05",
+  "t": "Verkündet es: p liegt unter 0.05"
+ },
+ "lessons.1.steps.7.options.2.text": {
+  "en": "Average the p-values of all 20 tries",
+  "t": "Bildet den Mittelwert der p-Werte aller 20 Versuche"
+ },
+ "lessons.1.steps.7.explain": {
+  "en": "Each try has a 5% chance of a false win, so 20 tries give 1 − 0.95²⁰ ≈ 64%. Choosing the best on a test set turns it into a training set; a fresh held-out set used once gives an honest answer.",
+  "t": "Jeder Versuch hat 5 % Chance auf einen Scheinsieg, also ergeben 20 Versuche 1 − 0.95²⁰ ≈ 64 %. Wer auf einem Testsatz den besten auswählt, macht ihn zum Trainingssatz; ein neuer, zurückgehaltener Satz, einmal genutzt, gibt eine ehrliche Antwort."
+ },
+ "lessons.1.steps.8.prompt": {
+  "en": "Think of a “best of” list you trust, such as top apps or top phones. How many candidates were tried, and on whose test?",
+  "t": "Denk an eine „Beste“-Liste, der du traust, etwa Top-Apps oder Top-Handys. Wie viele Kandidaten wurden ausprobiert, und mit wessen Test?"
+ },
+ "lessons.1.steps.8.placeholder": {
+  "en": "For example: “A site tested 30 phones on one battery test, so the winner may partly be luck.”",
+  "t": "Zum Beispiel: „Eine Website hat 30 Handys mit einem einzigen Akkutest geprüft, also verdankt der Sieger seinen Platz vielleicht zum Teil dem Glück.“"
+ },
+ "lessons.1.steps.9.prompt": {
+  "en": "Project: Judge a model honestly (2 of 4): beat a baseline, fairly",
+  "t": "Projekt: Ein Modell ehrlich beurteilen (2 von 4): eine Basislinie fair schlagen"
+ },
+ "lessons.1.steps.9.task": {
+  "en": "Choose a simple baseline for your classifier from part 1, such as always predicting the most common class or a one-word rule. Run both on the same test set, record each example as right or wrong for both, and run McNemar’s test.",
+  "t": "Wähle eine einfache Basislinie für deinen Klassifikator aus Teil 1, etwa immer die häufigste Klasse vorhersagen oder eine Ein-Wort-Regel. Lass beide auf demselben Testsatz laufen, notiere für jedes Beispiel, ob jedes Modell richtig oder falsch liegt, und führe den McNemar-Test durch."
+ },
+ "lessons.1.steps.9.deliverable": {
+  "en": "Both accuracies, the four counts (both right, A only, B only, both wrong), the McNemar statistic and your reading of it, and a note of how many variations you tried before this run. No personal data.",
+  "t": "Beide Genauigkeiten, die vier Anzahlen (beide richtig, nur A, nur B, beide falsch), die McNemar-Statistik mit deiner Deutung und eine Notiz, wie viele Varianten du vor diesem Durchlauf ausprobiert hast. Keine persönlichen Daten."
+ },
+ "lessons.1.steps.9.rubric.0.criterion": {
+  "en": "I can: compare two models on the same test set with McNemar’s test.",
+  "t": "Ich kann: zwei Modelle auf demselben Testsatz mit dem McNemar-Test vergleichen."
+ },
+ "lessons.1.steps.9.rubric.1.criterion": {
+  "en": "I can: say what a p-value does and does not mean.",
+  "t": "Ich kann: sagen, was ein p-Wert bedeutet und was nicht."
+ },
+ "lessons.1.steps.9.rubric.2.criterion": {
+  "en": "I can: spot many comparisons and leaderboard overfitting.",
+  "t": "Ich kann: viele Vergleiche und Überanpassung an Bestenlisten erkennen."
+ },
+ "lessons.1.slides.0.title": {
+  "en": "Is model A really better? Paired tests and McNemar",
+  "t": "Ist Modell A wirklich besser? Gepaarte Tests und McNemar"
+ },
+ "lessons.1.slides.0.note": {
+  "en": "AI · Level 4 · Lesson 2",
+  "t": "KI, Niveau 4, Lektion 2"
+ },
+ "lessons.1.slides.0.narration": {
+  "en": "Model A scores 86%, model B 83%, on the same 500 questions. Is A really better?",
+  "t": "Modell A schafft 86 %, Modell B 83 %, auf denselben 500 Fragen. Ist A wirklich besser?"
+ },
+ "lessons.1.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "In dieser Lektion wirst du"
+ },
+ "lessons.1.slides.1.bullets": {
+  "en": [
+   "Compare two models question by question.",
+   "Run McNemar’s test on the discordant pairs.",
+   "Read a p-value and spot many comparisons."
+  ],
+  "t": [
+   "Zwei Modelle Frage für Frage vergleichen.",
+   "Den McNemar-Test auf den ungleichen Paaren durchführen.",
+   "Einen p-Wert lesen und viele Vergleiche erkennen."
+  ]
+ },
+ "lessons.1.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Kernideen"
+ },
+ "lessons.1.slides.2.bullets": {
+  "en": [
+   "Same questions: only disagreements count.",
+   "McNemar = (b − c)² ÷ (b + c); above 3.84 passes at 5%.",
+   "20 tries at 5%: a 64% chance of a false win."
+  ],
+  "t": [
+   "Gleiche Fragen: Nur Abweichungen zählen.",
+   "McNemar = (b − c)² ÷ (b + c); über 3.84 besteht auf dem 5-%-Niveau.",
+   "20 Versuche bei 5 %: 64 % Chance auf einen Scheinsieg."
+  ]
+ },
+ "lessons.1.slides.3.title": {
+  "en": "Who wins the disagreements?",
+  "t": "Wer gewinnt die Abweichungen?"
+ },
+ "lessons.1.slides.3.bullets": {
+  "en": [
+   "Warm-up (2 min): 86 or 83?",
+   "Pair (5 min): Fill the two-by-two table.",
+   "Test (6 min): McNemar and 20 tries.",
+   "Exit (2 min): 12 against 4."
+  ],
+  "t": [
+   "Einstieg (2 Min.): 86 oder 83?",
+   "Paaren (5 Min.): Füll die Vierfeldertafel aus.",
+   "Testen (6 Min.): McNemar und 20 Versuche.",
+   "Abschluss (2 Min.): 12 gegen 4."
+  ]
+ },
+ "lessons.1.slides.3.details": {
+  "en": [
+   "Warm-up (2 min): Read the hook and vote: is A better?",
+   "Pair (5 min): Fill a two-by-two table for 500 questions: both right 400, A only 30, B only 15, both wrong 55; check the accuracies 86% and 83%.",
+   "Test (6 min): Work out (30 − 15)² ÷ 45 = 5.0 and compare with 3.84; then work out 1 − 0.95²⁰ ≈ 0.64.",
+   "Exit (2 min): Answer the exit ticket."
+  ],
+  "t": [
+   "Einstieg (2 Min.): Lies den Aufhänger und stimm ab: Ist A besser?",
+   "Paaren (5 Min.): Füll eine Vierfeldertafel für 500 Fragen aus: beide richtig 400, nur A 30, nur B 15, beide falsch 55; prüf die Genauigkeiten 86 % und 83 %.",
+   "Testen (6 Min.): Rechne (30 − 15)² ÷ 45 = 5.0 aus und vergleiche mit 3.84; rechne dann 1 − 0.95²⁰ ≈ 0.64 aus.",
+   "Abschluss (2 Min.): Beantworte das Exit-Ticket."
+  ]
+ },
+ "lessons.1.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Besprechen wir"
+ },
+ "lessons.1.slides.4.bullets": {
+  "en": [
+   "Why do the 400 questions both models get right not count?",
+   "What would you tell a team that tried 20 versions?",
+   "Is a significant 1-point gain worth shipping?"
+  ],
+  "t": [
+   "Warum zählen die 400 Fragen nicht, die beide Modelle richtig beantworten?",
+   "Was würdest du einem Team sagen, das 20 Versionen ausprobiert hat?",
+   "Lohnt sich ein signifikanter Gewinn von 1 Punkt für den Einsatz?"
+  ]
+ },
+ "lessons.1.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Exit-Ticket"
+ },
+ "lessons.1.slides.5.bullets": {
+  "en": [
+   "On shared questions, model A alone is right on 12 and model B alone on 4. Work out McNemar’s statistic and say whether it passes 3.84."
+  ],
+  "t": [
+   "Bei gemeinsamen Fragen liegt nur Modell A bei 12 richtig und nur Modell B bei 4. Rechne die McNemar-Statistik aus und sag, ob sie 3.84 überschreitet."
+  ]
+ },
+ "lessons.1.slides.5.narration": {
+  "en": "Same questions, count the disagreements, and test once.",
+  "t": "Gleiche Fragen, Abweichungen zählen, einmal testen."
+ },
+ "lessons.1.kit.0.title": {
+  "en": "Slides to revise: Is model A really better? Paired tests and McNemar",
+  "t": "Folien zum Wiederholen: Ist Modell A wirklich besser? Gepaarte Tests und McNemar"
+ },
+ "lessons.1.kit.1.title": {
+  "en": "Activity sheet: Is model A really better? Paired tests and McNemar",
+  "t": "Arbeitsblatt: Ist Modell A wirklich besser? Gepaarte Tests und McNemar"
+ },
+ "lessons.1.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum Wiederansehen oder Teilen)"
+ },
+ "lessons.2.title": {
+  "en": "Validation done right: cross-validation and leakage",
+  "t": "Richtig validieren: Kreuzvalidierung und Datenlecks"
+ },
+ "lessons.2.tryTomorrow": {
+  "en": "Open a dataset or a photo folder you use and look for groups: several items from one person, place or moment. Write down how you would split it so a test would be honest.",
+  "t": "Öffne einen Datensatz oder einen Fotoordner, den du nutzt, und such nach Gruppen: mehrere Einträge von derselben Person, demselben Ort oder demselben Moment. Notiere, wie du ihn aufteilen würdest, damit ein Test ehrlich wäre."
+ },
+ "lessons.2.materials": {
+  "en": [
+   "Squared paper and a pencil",
+   "The activity sheet",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Kariertes Papier und ein Bleistift",
+   "Das Arbeitsblatt",
+   "Ein Handy oder Tablet mit Darsi, für das Labor"
+  ]
+ },
+ "lessons.2.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.2.steps.0.title": {
+  "en": "Validation done right: cross-validation and leakage",
+  "t": "Richtig validieren: Kreuzvalidierung und Datenlecks"
+ },
+ "lessons.2.steps.0.chapters.0.label": {
+  "en": "95% that wasn’t",
+  "t": "95 %, die keine waren"
+ },
+ "lessons.2.steps.0.chapters.1.label": {
+  "en": "Doors for leakage",
+  "t": "Türen für Lecks"
+ },
+ "lessons.2.steps.0.chapters.2.label": {
+  "en": "Group and time splits",
+  "t": "Aufteilung nach Gruppe und Zeit"
+ },
+ "lessons.2.steps.0.chapters.3.label": {
+  "en": "k-fold and nesting",
+  "t": "k-fach und verschachtelt"
+ },
+ "lessons.2.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Merken und ausprobieren"
+ },
+ "lessons.2.steps.0.checkpoint.question.prompt": {
+  "en": "A plant model scores 95% when its photos are split at random, but 70% on plants it never saw. What went wrong?",
+  "t": "Ein Pflanzenmodell schafft 95 %, wenn seine Fotos zufällig aufgeteilt werden, aber 70 % bei Pflanzen, die es nie gesehen hat. Was ist schiefgelaufen?"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.0.text": {
+  "en": "Photos of the same plant were on both sides of the split",
+  "t": "Fotos derselben Pflanze lagen auf beiden Seiten der Aufteilung"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.1.text": {
+  "en": "The test set was too big",
+  "t": "Der Testsatz war zu groß"
+ },
+ "lessons.2.steps.0.checkpoint.question.options.2.text": {
+  "en": "95% was a rounding error",
+  "t": "Die 95 % waren ein Rundungsfehler"
+ },
+ "lessons.2.steps.0.checkpoint.question.explain": {
+  "en": "With 4 photos per plant split at random, almost every test plant was also in training, so the model was partly tested on plants it knew. That is leakage.",
+  "t": "Bei 4 Fotos pro Pflanze und zufälliger Aufteilung war fast jede Testpflanze auch im Training, also wurde das Modell teils an Pflanzen getestet, die es kannte. Das ist ein Datenleck."
+ },
+ "lessons.2.steps.0.transcript": {
+  "en": "A plant-disease app scored 95 percent in testing. On a farm full of plants it had never seen, it scored 70. Where did 25 points go? Today: find the doors that let test answers leak into training, split your data the way the model will be used, and reuse a small dataset fairly with cross-validation. Split the way the model will be used. The app learned from 200 leaf photos of 50 plants, 4 photos each. The photos were shuffled and split at random: 160 to train, 40 to test. The arithmetic was fine, so the problem is in the split. Quick check! The app scored 95 percent on the random split, but 70 on plants it never saw. What went wrong? Pause and choose. Photos of the same plant sat on both sides of the split. So the model could recognise the plant instead of the disease. That is leakage: information from the test getting into training. Leakage has many doors: duplicates on both sides, several rows from one person split across the line, data from the future, and averages worked out on all the data, test rows included. Use training statistics only. A 2023 review found leakage in 294 published papers across 17 fields. The fix is to split the way the model will be used. If it will meet new plants, split by plant, so all of one plant’s photos stay on the same side. If it will predict next month, train on earlier data and test on later data. Choosing settings is part of training, so judge them on validation data and keep the test set for one final score. With little data, k-fold cross-validation reuses it fairly: with 5 folds of 200 photos, each fold tests 40 and trains on 160. Report the mean and spread of the 5 scores, like 0.82, from 0.75 to 0.90. One last trap: if cross-validation picks the best setting, the winner’s score is a little optimistic, because it was chosen for being high. Nested cross-validation adds an outer loop that scores the whole choosing procedure. A final untouched test set does the same job more simply. Remember three things. Leakage hides in the split, so ask what the test shares with training. Split by group or by time, the way the model will be used. And choose settings on validation data, keeping the test for the end. Tomorrow, look at your photo gallery and imagine training a model on it. Which photos would be near-duplicates, or of the same person or place? How would you split them so the test is really new?",
+  "t": "Eine App, die Pflanzenkrankheiten erkennt, kam im Test auf 95 Prozent. Auf einem Hof voller Pflanzen, die sie nie gesehen hatte, kam sie auf 70. Wo sind die 25 Punkte geblieben? Heute: die Türen finden, durch die Testantworten ins Training sickern, deine Daten so aufteilen, wie das Modell genutzt wird, und einen kleinen Datensatz mit Kreuzvalidierung fair wiederverwenden. Teile so auf, wie das Modell genutzt wird. Die App hat aus 200 Blattfotos von 50 Pflanzen gelernt, 4 Fotos pro Pflanze. Die Fotos wurden gemischt und zufällig aufgeteilt: 160 zum Training, 40 zum Testen. Die Rechnung stimmte, also liegt das Problem in der Aufteilung. Kurzer Check! Die App kam bei der zufälligen Aufteilung auf 95 Prozent, aber bei nie gesehenen Pflanzen auf 70. Was ist schiefgelaufen? Halte an und wähle. Fotos derselben Pflanze lagen auf beiden Seiten der Aufteilung. Also konnte das Modell die Pflanze erkennen statt der Krankheit. Das ist ein Datenleck: Information aus dem Test, die ins Training gelangt. Lecks haben viele Türen: Duplikate auf beiden Seiten, mehrere Zeilen einer Person auf beide Seiten verteilt, Daten aus der Zukunft und Mittelwerte, die über alle Daten berechnet wurden, Testzeilen eingeschlossen. Nutze nur Statistiken aus dem Training. Eine Übersicht von 2023 fand Lecks in 294 veröffentlichten Arbeiten aus 17 Fachgebieten. Die Lösung: so aufteilen, wie das Modell genutzt wird. Wenn es neue Pflanzen treffen wird, teile nach Pflanze auf, damit alle Fotos einer Pflanze auf derselben Seite bleiben. Wenn es den nächsten Monat vorhersagen soll, trainiere mit früheren Daten und teste mit späteren. Einstellungen zu wählen gehört zum Training, also beurteile sie auf Validierungsdaten und heb den Testsatz für ein einziges Endergebnis auf. Bei wenig Daten nutzt die k-fache Kreuzvalidierung sie fair mehrfach: Bei 5 Teilen aus 200 Fotos testet jeder Teil 40 und trainiert mit 160. Gib Mittelwert und Spannweite der 5 Ergebnisse an, etwa 0,82, von 0,75 bis 0,90. Eine letzte Falle: Wenn die Kreuzvalidierung die beste Einstellung auswählt, ist das Ergebnis des Siegers etwas zu optimistisch, weil es gewählt wurde, weil es hoch war. Verschachtelte Kreuzvalidierung fügt eine äußere Schleife hinzu, die das ganze Auswahlverfahren bewertet. Ein unberührter finaler Testsatz erledigt dasselbe einfacher. Merk dir drei Dinge. Lecks verstecken sich in der Aufteilung, also frag, was der Test mit dem Training teilt. Teile nach Gruppe oder Zeit auf, so wie das Modell genutzt wird. Und wähle Einstellungen auf Validierungsdaten, den Test hebst du fürs Ende auf. Schau dir morgen die Fotogalerie auf deinem Handy an und stell dir vor, du trainierst ein Modell damit. Welche Fotos wären fast Duplikate oder zeigen dieselbe Person oder denselben Ort? Wie würdest du sie aufteilen, damit der Test wirklich neu ist?"
+ },
+ "lessons.2.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.2.steps.1.title": {
+  "en": "Split the data the way the model will be used",
+  "t": "Teile die Daten so auf, wie das Modell genutzt wird"
+ },
+ "lessons.2.steps.1.body": {
+  "en": "A plant-disease model is trained on 200 leaf photos taken from 50 plants, 4 photos each. Split the photos at random into training and test, and it scores 95%. Try it on plants it has never seen, and it scores 70%. Nothing was wrong with the arithmetic: the test was not new. Photos of the same plant sat on both sides, so the model could recognise the plant instead of the disease. This is leakage: information from the test getting into training.\n\nLeakage has many doors. Duplicates or near-duplicates on both sides. Several rows from one person, one plant or one patient split across the line. Data from the future used to predict the past. Preprocessing worked out on all the data, such as standardising with the mean of the test rows too; from the calculus unit, use training statistics only. A 2023 review found leakage in 294 published papers across 17 fields.\n\nThe fix is to split the way the model will be used. If it will meet new plants, split by plant: a group split keeps all of one plant’s photos on the same side. If it will predict next month, use a time split: train on earlier data, test on later data.\n\nChoosing settings is part of training. When you try several settings, such as how bendy a curve may be, judge them on a validation set, and keep the test set for one final score. With little data, k-fold cross-validation reuses it fairly: cut the data into k folds, train on k − 1 and test on the one left, k times. With 5 folds of 200 photos, each fold tests 40 and trains on 160, and you report the mean and spread of the 5 scores, such as 0.82, from 0.75 to 0.90.\n\nOne last trap: if cross-validation picks the best setting, the winner’s score is a little optimistic, because it was chosen for being high. Nested cross-validation adds an outer loop that scores the whole choosing procedure; a final untouched test set does the same job more simply.",
+  "t": "Ein Modell für Pflanzenkrankheiten wird mit 200 Blattfotos von 50 Pflanzen trainiert, je 4 Fotos. Teile die Fotos zufällig in Training und Test, und es schafft 95 %. Probier es an Pflanzen, die es nie gesehen hat, und es schafft 70 %. An der Rechnung war nichts falsch: Der Test war nicht neu. Fotos derselben Pflanze lagen auf beiden Seiten, also konnte das Modell die Pflanze erkennen statt der Krankheit. Das ist ein Datenleck: Information aus dem Test, die ins Training gelangt.\n\nLecks haben viele Türen. Duplikate oder Beinahe-Duplikate auf beiden Seiten. Mehrere Zeilen von einer Person, einer Pflanze oder einem Patienten, über die Linie verteilt. Daten aus der Zukunft, mit denen die Vergangenheit vorhergesagt wird. Vorverarbeitung, die auf allen Daten berechnet wurde, etwa Standardisieren auch mit dem Mittelwert der Testzeilen; aus der Analysis-Einheit: Nutze nur Trainingsstatistiken. Eine Übersichtsarbeit von 2023 fand Lecks in 294 veröffentlichten Artikeln aus 17 Fachgebieten.\n\nDie Lösung: so aufteilen, wie das Modell genutzt wird. Soll es neue Pflanzen sehen, teile nach Pflanze: Eine Gruppenaufteilung hält alle Fotos einer Pflanze auf derselben Seite. Soll es den nächsten Monat vorhersagen, nutze eine Zeitaufteilung: Trainiere auf früheren Daten, teste auf späteren.\n\nEinstellungen zu wählen gehört zum Training. Wenn du mehrere Einstellungen ausprobierst, etwa wie biegsam eine Kurve sein darf, beurteile sie auf einem Validierungssatz und heb den Testsatz für ein einziges Endergebnis auf. Bei wenig Daten nutzt k-fache Kreuzvalidierung sie fair mehrfach: Schneide die Daten in k Teile, trainiere auf k − 1 und teste auf dem übrigen, k-mal. Bei 5 Teilen aus 200 Fotos testet jeder Teil 40 und trainiert auf 160, und du gibst Mittelwert und Spannweite der 5 Ergebnisse an, etwa 0.82, von 0.75 bis 0.90.\n\nEine letzte Falle: Wenn die Kreuzvalidierung die beste Einstellung auswählt, ist das Ergebnis des Siegers etwas zu optimistisch, weil es dafür ausgewählt wurde, hoch zu sein. Verschachtelte Kreuzvalidierung fügt eine äußere Schleife hinzu, die das ganze Auswahlverfahren bewertet; ein finaler, unberührter Testsatz erledigt dasselbe einfacher."
+ },
+ "lessons.2.steps.1.keyTerms.0.term": {
+  "en": "Leakage",
+  "t": "Datenleck"
+ },
+ "lessons.2.steps.1.keyTerms.0.def": {
+  "en": "Information from the test data getting into training, which makes a test score look better than real use.",
+  "t": "Information aus den Testdaten, die ins Training gelangt und ein Testergebnis besser aussehen lässt als den echten Einsatz."
+ },
+ "lessons.2.steps.1.keyTerms.1.term": {
+  "en": "Validation set",
+  "t": "Validierungssatz"
+ },
+ "lessons.2.steps.1.keyTerms.1.def": {
+  "en": "Data kept aside for choosing settings, separate from the test set used for one final score.",
+  "t": "Daten, die zum Wählen von Einstellungen beiseitegelegt werden, getrennt vom Testsatz für ein einziges Endergebnis."
+ },
+ "lessons.2.steps.1.keyTerms.2.term": {
+  "en": "k-fold cross-validation",
+  "t": "k-fache Kreuzvalidierung"
+ },
+ "lessons.2.steps.1.keyTerms.2.def": {
+  "en": "Cutting the data into k folds and testing on each fold in turn after training on the others.",
+  "t": "Die Daten in k Teile schneiden und reihum auf jedem Teil testen, nachdem auf den anderen trainiert wurde."
+ },
+ "lessons.2.steps.1.keyTerms.3.term": {
+  "en": "Group split",
+  "t": "Gruppenaufteilung"
+ },
+ "lessons.2.steps.1.keyTerms.3.def": {
+  "en": "A split that keeps all rows from one person, plant or source on the same side.",
+  "t": "Eine Aufteilung, die alle Zeilen einer Person, Pflanze oder Quelle auf derselben Seite hält."
+ },
+ "lessons.2.steps.2.prompt": {
+  "en": "You try 12 settings for a model. Where should you compare them?",
+  "t": "Du probierst 12 Einstellungen für ein Modell aus. Wo solltest du sie vergleichen?"
+ },
+ "lessons.2.steps.2.options.0.text": {
+  "en": "On a validation set or with cross-validation, keeping the test set for one final score",
+  "t": "Auf einem Validierungssatz oder mit Kreuzvalidierung, und den Testsatz für ein einziges Endergebnis aufheben"
+ },
+ "lessons.2.steps.2.options.1.text": {
+  "en": "On the test set, since it is the most honest",
+  "t": "Auf dem Testsatz, weil er am ehrlichsten ist"
+ },
+ "lessons.2.steps.2.options.2.text": {
+  "en": "On the training set, since it is the biggest",
+  "t": "Auf dem Trainingssatz, weil er am größten ist"
+ },
+ "lessons.2.steps.2.explain": {
+  "en": "Choosing among 12 settings on the test set uses it to train, so its score stops being honest. The training set rewards memorising. A validation set, or cross-validation, is made for choosing.",
+  "t": "Wer unter 12 Einstellungen auf dem Testsatz auswählt, trainiert damit, also ist sein Ergebnis nicht mehr ehrlich. Der Trainingssatz belohnt Auswendiglernen. Ein Validierungssatz oder Kreuzvalidierung ist zum Auswählen gemacht."
+ },
+ "lessons.2.steps.3.prompt": {
+  "en": "You run 5-fold cross-validation on 200 photos.",
+  "t": "Du führst eine 5-fache Kreuzvalidierung mit 200 Fotos durch."
+ },
+ "lessons.2.steps.3.sentence": {
+  "en": [
+   "Each fold tests ",
+   {
+    "blank": 0
+   },
+   " photos and trains on ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "Jeder Teil testet ",
+   {
+    "blank": 0
+   },
+   " Fotos und trainiert auf ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.2.steps.3.bank": {
+  "en": [
+   "40",
+   "160",
+   "50",
+   "200"
+  ],
+  "t": [
+   "40",
+   "160",
+   "50",
+   "200"
+  ]
+ },
+ "lessons.2.steps.3.answers": {
+  "en": [
+   "40",
+   "160"
+  ],
+  "t": [
+   "40",
+   "160"
+  ]
+ },
+ "lessons.2.steps.3.explain": {
+  "en": "200 ÷ 5 = 40 photos in each test fold, and the other 4 folds, 160 photos, train the model. Every photo is tested exactly once.",
+  "t": "200 ÷ 5 = 40 Fotos in jedem Testteil, und die anderen 4 Teile, 160 Fotos, trainieren das Modell. Jedes Foto wird genau einmal getestet."
+ },
+ "lessons.2.steps.4.prompt": {
+  "en": "Finish k_fold() so each fold tests one block of indices, and leaked() so it lists the groups that appear in both test and training. Print the 5 folds of 10 rows, the mean and range of 5 fold scores, and the leaked groups for a random-looking split and for a group split.",
+  "t": "Vervollständige k_fold(), sodass jeder Teil einen Block von Indizes testet, und leaked(), sodass es die Gruppen auflistet, die sowohl im Test als auch im Training vorkommen. Gib die 5 Teile aus 10 Zeilen aus, Mittelwert und Spannweite von 5 Teilergebnissen und die undichten Gruppen für eine zufällig wirkende Aufteilung und für eine Gruppenaufteilung."
+ },
+ "lessons.2.steps.4.tests.0.hint": {
+  "en": "Folds test [0, 1], [2, 3] … [8, 9] with 8 rows to train; mean 0.82 from 0.75 to 0.90; the first split leaks a b c, the group split none.",
+  "t": "Die Teile testen [0, 1], [2, 3] … [8, 9] mit 8 Zeilen zum Training; Mittelwert 0.82 von 0.75 bis 0.90; die erste Aufteilung lässt a b c durchsickern, die Gruppenaufteilung keine."
+ },
+ "lessons.2.steps.4.hints.0": {
+  "en": "A block of indices: list(range(i * size, (i + 1) * size)).",
+  "t": "Ein Block von Indizes: list(range(i * size, (i + 1) * size))."
+ },
+ "lessons.2.steps.4.hints.1": {
+  "en": "The leaked groups are the intersection: set(groups[j] for j in test) & train_groups.",
+  "t": "Die undichten Gruppen sind die Schnittmenge: set(groups[j] for j in test) & train_groups."
+ },
+ "lessons.2.steps.4.explain": {
+  "en": "Splitting rows 1, 3 and 5 leaves their partners in training, so groups a, b and c leak. Testing whole groups d and e leaks nothing. A leakage check like leaked() is worth running before every reported score.",
+  "t": "Werden die Zeilen 1, 3 und 5 getestet, bleiben ihre Partner im Training, also sickern die Gruppen a, b und c durch. Ganze Gruppen d und e zu testen lässt nichts durchsickern. Ein Leck-Check wie leaked() lohnt sich vor jedem gemeldeten Ergebnis."
+ },
+ "lessons.2.steps.5.prompt": {
+  "en": "Splitting the data at random always gives an honest test score.",
+  "t": "Die Daten zufällig aufzuteilen ergibt immer ein ehrliches Testergebnis."
+ },
+ "lessons.2.steps.5.explain": {
+  "en": "A random split is honest only when every row is independent. Several photos of one plant, several essays by one student, or rows from later dates all leak across a random split. Split by group or by time to match how the model will be used.",
+  "t": "Eine zufällige Aufteilung ist nur ehrlich, wenn jede Zeile unabhängig ist. Mehrere Fotos einer Pflanze, mehrere Aufsätze eines Studierenden oder Zeilen von späteren Daten sickern alle durch eine zufällige Aufteilung. Teile nach Gruppe oder Zeit auf, passend zum Einsatz des Modells."
+ },
+ "lessons.2.steps.6.prompt": {
+  "en": "Try it: drag Freedom (how bendy the curve may be) up to 9 with Few (10): the Error on training examples drops to almost nothing while the Error on new examples shoots up. Choose Many (40): the curve calms down. Set Freedom to 1: both errors are high. Now imagine you kept moving Freedom until the error on the squares was lowest. What have the squares become, and what would you need for an honest final score?",
+  "t": "Probier es: Zieh Freiheit (wie biegsam die Kurve sein darf) mit Wenige (10) auf 9 hoch: Der Fehler bei den Trainingsbeispielen fällt fast auf null, während der Fehler bei neuen Beispielen in die Höhe schießt. Wähl Viele (40): Die Kurve beruhigt sich. Stell Freiheit auf 1: Beide Fehler sind hoch. Stell dir jetzt vor, du hättest Freiheit so lange verschoben, bis der Fehler auf den Quadraten am niedrigsten war. Was sind die Quadrate dann geworden, und was bräuchtest du für ein ehrliches Endergebnis?"
+ },
+ "lessons.2.steps.7.prompt": {
+  "en": "A student team in Cairo predicts which students will drop a course, using 12 weekly activity rows for each of 300 students. They shuffle all 3,600 rows, split them at random and report 97%. Mr Joseph, your TA, asks what you would check. What do you say?",
+  "t": "Ein Studierendenteam in Kairo sagt vorher, welche Studierenden einen Kurs abbrechen, mit 12 wöchentlichen Aktivitätszeilen für jeden von 300 Studierenden. Es mischt alle 3600 Zeilen, teilt sie zufällig auf und meldet 97 %. Mr Joseph, dein Tutor, fragt, was du prüfen würdest. Was sagst du?"
+ },
+ "lessons.2.steps.7.options.0.text": {
+  "en": "The same students, and later weeks, sit on both sides; split by student and train on earlier weeks only, and expect a lower but honest score",
+  "t": "Dieselben Studierenden und spätere Wochen liegen auf beiden Seiten; teile nach Studierenden auf, trainiere nur auf früheren Wochen und rechne mit einem niedrigeren, aber ehrlichen Ergebnis"
+ },
+ "lessons.2.steps.7.options.1.text": {
+  "en": "97% is high, so the model is ready",
+  "t": "97 % ist hoch, also ist das Modell fertig"
+ },
+ "lessons.2.steps.7.options.2.text": {
+  "en": "Add more weekly rows to the same split",
+  "t": "Füg derselben Aufteilung mehr wöchentliche Zeilen hinzu"
+ },
+ "lessons.2.steps.7.explain": {
+  "en": "Each student’s 12 rows are split across the line, and rows from weeks after a student dropped reveal the answer. A group split by student plus a time split removes both leaks.",
+  "t": "Die 12 Zeilen jedes Studierenden sind über die Linie verteilt, und Zeilen aus Wochen nach dem Abbruch verraten die Antwort. Eine Gruppenaufteilung nach Studierenden plus eine Zeitaufteilung beseitigt beide Lecks."
+ },
+ "lessons.2.steps.8.prompt": {
+  "en": "Think of a dataset you know, such as your own photos or messages. If you trained a model on it, how could leakage sneak in?",
+  "t": "Denk an einen Datensatz, den du kennst, etwa deine eigenen Fotos oder Nachrichten. Wenn du ein Modell darauf trainieren würdest, wie könnte sich ein Leck einschleichen?"
+ },
+ "lessons.2.steps.8.placeholder": {
+  "en": "For example: “Many of my photos are bursts of the same moment, so a random split would leak.”",
+  "t": "Zum Beispiel: „Viele meiner Fotos sind Serienaufnahmen desselben Moments, also würde eine zufällige Aufteilung lecken.“"
+ },
+ "lessons.2.steps.9.prompt": {
+  "en": "Project: Judge a model honestly (3 of 4): cross-validation with a leakage audit",
+  "t": "Projekt: Ein Modell ehrlich beurteilen (3 von 4): Kreuzvalidierung mit Leck-Prüfung"
+ },
+ "lessons.2.steps.9.task": {
+  "en": "Run 5-fold cross-validation on your classifier from parts 1 and 2, and report the mean and range of the fold scores. Then audit for leakage: look for duplicates, groups (such as one sender or one author) and dates, re-split by group or time if needed, and compare the scores.",
+  "t": "Führe eine 5-fache Kreuzvalidierung mit deinem Klassifikator aus Teil 1 und 2 durch und gib Mittelwert und Spannweite der Teilergebnisse an. Prüfe dann auf Lecks: Such nach Duplikaten, Gruppen (etwa einem Absender oder einer Autorin) und Daten, teile bei Bedarf nach Gruppe oder Zeit neu auf und vergleiche die Ergebnisse."
+ },
+ "lessons.2.steps.9.deliverable": {
+  "en": "Your fold code, the five scores with mean and range, your leakage checklist with what you found, and the score after any re-split, with one sentence on which number you would report. No personal data.",
+  "t": "Dein Code für die Teile, die fünf Ergebnisse mit Mittelwert und Spannweite, deine Leck-Checkliste mit deinen Funden und das Ergebnis nach einer eventuellen Neuaufteilung, mit einem Satz dazu, welche Zahl du melden würdest. Keine persönlichen Daten."
+ },
+ "lessons.2.steps.9.rubric.0.criterion": {
+  "en": "I can: run k-fold cross-validation and report its mean and spread.",
+  "t": "Ich kann: eine k-fache Kreuzvalidierung durchführen und Mittelwert und Streuung angeben."
+ },
+ "lessons.2.steps.9.rubric.1.criterion": {
+  "en": "I can: find leakage from duplicates, groups, time and preprocessing.",
+  "t": "Ich kann: Lecks durch Duplikate, Gruppen, Zeit und Vorverarbeitung finden."
+ },
+ "lessons.2.steps.9.rubric.2.criterion": {
+  "en": "I can: choose a group or time split that matches how a model will be used.",
+  "t": "Ich kann: eine Gruppen- oder Zeitaufteilung wählen, die zum Einsatz eines Modells passt."
+ },
+ "lessons.2.slides.0.title": {
+  "en": "Validation done right: cross-validation and leakage",
+  "t": "Richtig validieren: Kreuzvalidierung und Datenlecks"
+ },
+ "lessons.2.slides.0.note": {
+  "en": "AI · Level 4 · Lesson 3",
+  "t": "KI, Niveau 4, Lektion 3"
+ },
+ "lessons.2.slides.0.narration": {
+  "en": "A plant model scores 95% in testing and 70% in the field. Where did 25 points go?",
+  "t": "Ein Pflanzenmodell schafft im Test 95 % und auf dem Feld 70 %. Wo sind 25 Punkte geblieben?"
+ },
+ "lessons.2.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "In dieser Lektion wirst du"
+ },
+ "lessons.2.slides.1.bullets": {
+  "en": [
+   "Spot leakage before it inflates a score.",
+   "Choose a group split or a time split.",
+   "Run k-fold cross-validation and keep a final test set."
+  ],
+  "t": [
+   "Ein Leck erkennen, bevor es ein Ergebnis aufbläht.",
+   "Eine Gruppen- oder Zeitaufteilung wählen.",
+   "Eine k-fache Kreuzvalidierung durchführen und einen finalen Testsatz behalten."
+  ]
+ },
+ "lessons.2.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Kernideen"
+ },
+ "lessons.2.slides.2.bullets": {
+  "en": [
+   "Leakage: test information gets into training.",
+   "Split the way the model will be used: by group, by time.",
+   "Choose on validation or k-fold; test once at the end."
+  ],
+  "t": [
+   "Leck: Testinformation gelangt ins Training.",
+   "Aufteilen, wie das Modell genutzt wird: nach Gruppe, nach Zeit.",
+   "Auf Validierung oder k-fach auswählen; am Ende einmal testen."
+  ]
+ },
+ "lessons.2.slides.3.title": {
+  "en": "Folds on paper",
+  "t": "Teile auf Papier"
+ },
+ "lessons.2.slides.3.bullets": {
+  "en": [
+   "Warm-up (2 min): 95% or 70%?",
+   "Split (5 min): Random versus by plant.",
+   "Fold (6 min): Five folds and their scores.",
+   "Exit (2 min): 200 photos, 5 folds."
+  ],
+  "t": [
+   "Einstieg (2 Min.): 95 % oder 70 %?",
+   "Aufteilen (5 Min.): zufällig oder nach Pflanze.",
+   "Teile (6 Min.): fünf Teile und ihre Ergebnisse.",
+   "Abschluss (2 Min.): 200 Fotos, 5 Teile."
+  ]
+ },
+ "lessons.2.slides.3.details": {
+  "en": [
+   "Warm-up (2 min): Read the hook and guess why the scores differ.",
+   "Split (5 min): Draw 10 plants with 4 photos each; split the photos at random and count how many test plants are also in training, then split by plant.",
+   "Fold (6 min): Cut 200 photos into 5 folds of 40 and work out the mean and range of the scores 0.80, 0.85, 0.75, 0.90 and 0.80.",
+   "Exit (2 min): Answer the exit ticket."
+  ],
+  "t": [
+   "Einstieg (2 Min.): Lies den Aufhänger und rate, warum sich die Ergebnisse unterscheiden.",
+   "Aufteilen (5 Min.): Zeichne 10 Pflanzen mit je 4 Fotos; teile die Fotos zufällig auf und zähle, wie viele Testpflanzen auch im Training sind, dann teile nach Pflanze auf.",
+   "Teile (6 Min.): Schneide 200 Fotos in 5 Teile zu 40 und rechne Mittelwert und Spannweite der Ergebnisse 0.80, 0.85, 0.75, 0.90 und 0.80 aus.",
+   "Abschluss (2 Min.): Beantworte das Exit-Ticket."
+  ]
+ },
+ "lessons.2.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Besprechen wir"
+ },
+ "lessons.2.slides.4.bullets": {
+  "en": [
+   "Where could leakage hide in data about students?",
+   "When is a time split better than a group split?",
+   "Why is the best setting’s cross-validation score a little optimistic?"
+  ],
+  "t": [
+   "Wo könnte sich ein Leck in Daten über Studierende verstecken?",
+   "Wann ist eine Zeitaufteilung besser als eine Gruppenaufteilung?",
+   "Warum ist das Kreuzvalidierungsergebnis der besten Einstellung etwas zu optimistisch?"
+  ]
+ },
+ "lessons.2.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Exit-Ticket"
+ },
+ "lessons.2.slides.5.bullets": {
+  "en": [
+   "You have 300 essays from 75 students, 4 each. How would you split them for 5-fold cross-validation without leakage, and how many essays are in each test fold?"
+  ],
+  "t": [
+   "Du hast 300 Aufsätze von 75 Studierenden, je 4. Wie würdest du sie für eine 5-fache Kreuzvalidierung ohne Leck aufteilen, und wie viele Aufsätze liegen in jedem Testteil?"
+  ]
+ },
+ "lessons.2.slides.5.narration": {
+  "en": "Split the data the way the model will be used.",
+  "t": "Teile die Daten so auf, wie das Modell genutzt wird."
+ },
+ "lessons.2.kit.0.title": {
+  "en": "Slides to revise: Validation done right: cross-validation and leakage",
+  "t": "Folien zum Wiederholen: Richtig validieren: Kreuzvalidierung und Datenlecks"
+ },
+ "lessons.2.kit.1.title": {
+  "en": "Activity sheet: Validation done right: cross-validation and leakage",
+  "t": "Arbeitsblatt: Richtig validieren: Kreuzvalidierung und Datenlecks"
+ },
+ "lessons.2.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum Wiederansehen oder Teilen)"
+ },
+ "lessons.3.title": {
+  "en": "Can you trust its 90%? Calibration and dataset shift",
+  "t": "Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung"
+ },
+ "lessons.3.tryTomorrow": {
+  "en": "Note an app’s percentage each time you see it this week, such as rain chances, and whether it came true. Are its 70% days right about 7 times in 10?",
+  "t": "Notiere diese Woche jedes Mal, wenn du die Prozentangabe einer App siehst, etwa Regenwahrscheinlichkeiten, ob sie eingetroffen ist. Liegen ihre 70-%-Tage etwa 7 von 10 Malen richtig?"
+ },
+ "lessons.3.materials": {
+  "en": [
+   "A calculator or a phone",
+   "Squared paper and a pencil",
+   "The activity sheet",
+   "A phone or tablet with Darsi, for the lab"
+  ],
+  "t": [
+   "Ein Taschenrechner oder ein Handy",
+   "Kariertes Papier und ein Bleistift",
+   "Das Arbeitsblatt",
+   "Ein Handy oder Tablet mit Darsi, für das Labor"
+  ]
+ },
+ "lessons.3.steps.0.prompt": {
+  "en": "Watch",
+  "t": "Ansehen"
+ },
+ "lessons.3.steps.0.title": {
+  "en": "Can you trust its 90%? Calibration and dataset shift",
+  "t": "Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung"
+ },
+ "lessons.3.steps.0.chapters.0.label": {
+  "en": "Honest percentages",
+  "t": "Ehrliche Prozente"
+ },
+ "lessons.3.steps.0.chapters.1.label": {
+  "en": "The reliability diagram",
+  "t": "Das Zuverlässigkeitsdiagramm"
+ },
+ "lessons.3.steps.0.chapters.2.label": {
+  "en": "Temperature scaling",
+  "t": "Temperaturskalierung"
+ },
+ "lessons.3.steps.0.chapters.3.label": {
+  "en": "When the world shifts",
+  "t": "Wenn sich die Welt verschiebt"
+ },
+ "lessons.3.steps.0.chapters.4.label": {
+  "en": "Remember and try it",
+  "t": "Merken und ausprobieren"
+ },
+ "lessons.3.steps.0.checkpoint.question.prompt": {
+  "en": "On the 20 days an app said 90% rain, it rained on 12. What is wrong with the app?",
+  "t": "An den 20 Tagen, an denen eine App 90 % Regen ansagte, regnete es an 12. Was stimmt mit der App nicht?"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.0.text": {
+  "en": "It is over-confident: its 90% behaves like 60%",
+  "t": "Sie ist zu selbstsicher: Ihre 90 % verhalten sich wie 60 %"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.1.text": {
+  "en": "Nothing: rain is random",
+  "t": "Nichts: Regen ist zufällig"
+ },
+ "lessons.3.steps.0.checkpoint.question.options.2.text": {
+  "en": "It is under-confident",
+  "t": "Sie ist zu unsicher"
+ },
+ "lessons.3.steps.0.checkpoint.question.explain": {
+  "en": "12 of 20 is 60%, so its 90% days are far less rainy than it claims. A calibrated app’s 90% days would be rainy about 18 times in 20.",
+  "t": "12 von 20 sind 60 %, also sind ihre 90-%-Tage viel weniger regnerisch, als sie behauptet. Die 90-%-Tage einer kalibrierten App wären etwa 18 von 20 Malen regnerisch."
+ },
+ "lessons.3.steps.0.transcript": {
+  "en": "One weather app says 70 percent rain. Another says 90 percent, and sounds much surer. But when an app says 90 percent, how often should it actually rain? Today: check whether a model’s percentages keep their promise, fix them with one number, and adjust them when the world changes. A model’s 90 percent should come true 9 times in 10. App A said 70 percent on 20 days, and it rained on 14 of them: 70 percent. Its percentages are honest; that is called calibration. Calibration is separate from accuracy: a model can be right often and still sound surer than it is. Quick check! On the 20 days app B said 90 percent rain, it rained on 12. What is wrong with app B? Pause and choose. It is over-confident. 12 of 20 is 60 percent, so its 90 percent behaves like 60. A calibrated app’s 90 percent days would be rainy about 18 times in 20. To check a classifier, group its predictions by confidence and compare each group’s confidence with its accuracy. Drawn as a chart, that is a reliability diagram. Take 1,000 predictions: 200 at 0.6 are right 55 percent of the time, 300 at 0.8 are right 70 percent, and 500 at 0.9 are right 78 percent. Overall the model sounds 81 percent sure but is right 71 percent of the time. The expected calibration error averages the gaps, weighted by group size: 0.2 times 0.05, plus 0.3 times 0.10, plus 0.5 times 0.12, is 0.10. That is ten points of over-confidence, common in large modern networks. The repair is cheap. Temperature scaling divides every score by one number, T, before softmax, and you fit T on validation data so confidence matches accuracy. A T above 1 softens the percentages, and because the order of the scores never changes, accuracy stays exactly the same. The world moves, too. Inputs change, like new phone cameras or a new dialect, and class frequencies change: a spam filter tuned when 1 text in 10 was spam meets a mailbox where 1 in 100 is. Multiply its odds by the change in prior odds, 1 to 99 over 1 to 9, which is 1 over 11: a 50 percent flag now means about 8 percent, and 90 percent drops to 45. Remember three things. A calibrated model’s 90 percent comes true about 9 times in 10, so check it with a reliability diagram. Temperature scaling fixes confidence without changing accuracy. And after launch, watch for shift and recalibrate when the world moves. Tomorrow, write down your weather app’s rain chance each morning for a week, and whether it rained. On the days it said 60 percent or more, how often did it rain? Is your app honest?",
+  "t": "Eine Wetter-App sagt 70 Prozent Regen. Eine andere sagt 90 Prozent und klingt viel sicherer. Aber wenn eine App 90 Prozent sagt, wie oft sollte es dann wirklich regnen? Heute: prüfen, ob die Prozentangaben eines Modells ihr Versprechen halten, sie mit einer einzigen Zahl korrigieren und anpassen, wenn sich die Welt ändert. Die 90 Prozent eines Modells sollten 9 von 10 Malen eintreffen. App A sagte an 20 Tagen 70 Prozent, und an 14 davon hat es geregnet: 70 Prozent. Ihre Prozentangaben sind ehrlich; das nennt man Kalibrierung. Kalibrierung ist etwas anderes als Genauigkeit: Ein Modell kann oft richtig liegen und trotzdem sicherer klingen, als es ist. Kurzer Check! An den 20 Tagen, an denen App B 90 Prozent Regen sagte, hat es an 12 geregnet. Was stimmt mit App B nicht? Halte an und wähle. Sie ist übersicher. 12 von 20 sind 60 Prozent, also verhalten sich ihre 90 Prozent wie 60. Bei einer kalibrierten App wären die 90-Prozent-Tage etwa 18 von 20 Mal regnerisch. Um einen Klassifikator zu prüfen, gruppiere seine Vorhersagen nach Konfidenz und vergleiche die Konfidenz jeder Gruppe mit ihrer Genauigkeit. Als Grafik gezeichnet ist das ein Zuverlässigkeitsdiagramm. Nimm 1000 Vorhersagen: 200 bei 0,6 liegen zu 55 Prozent richtig, 300 bei 0,8 zu 70 Prozent und 500 bei 0,9 zu 78 Prozent. Insgesamt klingt das Modell zu 81 Prozent sicher, liegt aber nur zu 71 Prozent richtig. Der erwartete Kalibrierungsfehler mittelt die Lücken, gewichtet nach Gruppengröße: 0,2 mal 0,05 plus 0,3 mal 0,10 plus 0,5 mal 0,12 ergibt 0,10. Das sind zehn Punkte Übersicherheit, verbreitet bei großen modernen Netzen. Die Reparatur ist billig. Temperaturskalierung teilt jeden Score vor dem Softmax durch eine einzige Zahl T, und du passt T auf Validierungsdaten an, bis die Konfidenz zur Genauigkeit passt. Ein T über 1 macht die Prozente weicher, und weil sich die Reihenfolge der Scores nie ändert, bleibt die Genauigkeit genau gleich. Auch die Welt bewegt sich. Eingaben ändern sich, etwa durch neue Handykameras oder einen neuen Dialekt, und Klassenhäufigkeiten ändern sich: Ein Spamfilter, eingestellt, als 1 von 10 Texten Spam war, trifft auf ein Postfach, in dem es 1 von 100 ist. Multipliziere seine Chance mit der Änderung der A-priori-Chance, 1 zu 99 geteilt durch 1 zu 9, also 1 durch 11: Eine Markierung mit 50 Prozent bedeutet jetzt etwa 8 Prozent, und 90 Prozent fallen auf 45. Merk dir drei Dinge. Die 90 Prozent eines kalibrierten Modells treffen etwa 9 von 10 Malen ein, also prüfe sie mit einem Zuverlässigkeitsdiagramm. Temperaturskalierung korrigiert die Konfidenz, ohne die Genauigkeit zu ändern. Und nach dem Start achte auf Verschiebungen und kalibriere neu, wenn sich die Welt bewegt. Notiere ab morgen eine Woche lang jeden Morgen die Regenwahrscheinlichkeit deiner Wetter-App und ob es geregnet hat. An den Tagen mit 60 Prozent oder mehr, wie oft hat es geregnet? Ist deine App ehrlich?"
+ },
+ "lessons.3.steps.1.prompt": {
+  "en": "Read",
+  "t": "Lesen"
+ },
+ "lessons.3.steps.1.title": {
+  "en": "A percentage is a promise you can count",
+  "t": "Eine Prozentangabe ist ein Versprechen, das man nachzählen kann"
+ },
+ "lessons.3.steps.1.body": {
+  "en": "A model that says 90% should be right about 9 times in 10 when it says so. That property is calibration, and it is separate from accuracy. A weather app said 70% rain on 20 days and it rained on 14: its 70% is honest. An over-sure app said 90% on 20 days and was right on only 12, 60%: it sounds surer than it is.\n\nTo check a classifier, group its predictions by confidence and compare each group’s confidence with its accuracy; drawn as a chart, this is a reliability diagram. Take 1,000 predictions: 200 at 0.6 confidence are right 55% of the time, 300 at 0.8 are right 70%, and 500 at 0.9 are right 78%. Overall the model sounds 81% sure and is right 71% of the time. The expected calibration error averages the gaps, weighted by group size: 0.2 × 0.05 + 0.3 × 0.10 + 0.5 × 0.12 = 0.10, ten points of over-confidence. Large modern networks are often accurate and over-confident at the same time.\n\nThe repair is cheap. Temperature scaling, from the last unit, divides every score by one number T before softmax. Fit T on a validation set so the confidences match the accuracies; a T above 1 softens them. Because the order of the scores never changes, accuracy stays exactly the same.\n\nCalibration is checked on data like the test set, but the world moves. Under covariate shift the inputs change: new phone cameras, a new dialect, a sensor drifting with the season. Under prior shift the class frequencies change. A spam filter tuned when 1 text in 10 was spam meets a mailbox where 1 in 100 is. Bayes’ rule from this unit says what to do: multiply the model’s odds by the change in prior odds, (1 : 99) ÷ (1 : 9) = 1 ÷ 11. A flag that meant 50% now means 1 ÷ 12 ≈ 8%, and a 90% message drops to 45%.\n\nSo watch the inputs and the outcomes after launch, compare them with the training data, and recalibrate, or retrain, when they move.",
+  "t": "Ein Modell, das 90 % sagt, sollte in etwa 9 von 10 Fällen richtig liegen, wenn es das sagt. Diese Eigenschaft heißt Kalibrierung, und sie ist etwas anderes als Genauigkeit. Eine Wetter-App sagte an 20 Tagen 70 % Regen an, und es regnete an 14: Ihre 70 % sind ehrlich. Eine zu sichere App sagte an 20 Tagen 90 % an und lag nur an 12 richtig, 60 %: Sie klingt sicherer, als sie ist.\n\nUm einen Klassifikator zu prüfen, gruppiere seine Vorhersagen nach Konfidenz und vergleiche die Konfidenz jeder Gruppe mit ihrer Genauigkeit; als Diagramm gezeichnet ist das ein Zuverlässigkeitsdiagramm. Nimm 1000 Vorhersagen: 200 mit Konfidenz 0.6 liegen in 55 % der Fälle richtig, 300 mit 0.8 in 70 % und 500 mit 0.9 in 78 %. Insgesamt klingt das Modell zu 81 % sicher und liegt in 71 % der Fälle richtig. Der erwartete Kalibrierungsfehler mittelt die Abstände, gewichtet nach Gruppengröße: 0.2 × 0.05 + 0.3 × 0.10 + 0.5 × 0.12 = 0.10, zehn Punkte Selbstüberschätzung. Große moderne Netze sind oft genau und zugleich zu selbstsicher.\n\nDie Reparatur ist billig. Temperaturskalierung aus der letzten Einheit teilt jeden Wert vor Softmax durch dieselbe Zahl T. Passe T auf einem Validierungssatz so an, dass die Konfidenzen zu den Genauigkeiten passen; ein T über 1 macht sie weicher. Weil sich die Reihenfolge der Werte nie ändert, bleibt die Genauigkeit genau gleich.\n\nKalibrierung wird auf Daten wie dem Testsatz geprüft, aber die Welt bewegt sich. Bei einer Verschiebung der Eingaben (covariate shift) ändern sich die Eingaben: neue Handykameras, ein neuer Dialekt, ein Sensor, der mit der Jahreszeit driftet. Bei einer Verschiebung der A-priori-Wahrscheinlichkeiten (prior shift) ändern sich die Klassenhäufigkeiten. Ein Spamfilter, eingestellt, als 1 von 10 Texten Spam war, trifft auf ein Postfach, in dem es 1 von 100 ist. Die Bayes-Regel aus dieser Einheit sagt, was zu tun ist: Multipliziere die Chance des Modells mit der Änderung der A-priori-Chance, (1 : 99) ÷ (1 : 9) = 1 ÷ 11. Eine Warnung, die 50 % bedeutete, bedeutet jetzt 1 ÷ 12 ≈ 8 %, und eine 90-%-Nachricht fällt auf 45 %.\n\nBeobachte also nach dem Start die Eingaben und die Ergebnisse, vergleiche sie mit den Trainingsdaten und kalibriere neu oder trainiere neu, wenn sie sich verschieben."
+ },
+ "lessons.3.steps.1.keyTerms.0.term": {
+  "en": "Calibration",
+  "t": "Kalibrierung"
+ },
+ "lessons.3.steps.1.keyTerms.0.def": {
+  "en": "Agreement between what a model says and how often it is right: its 80% predictions are right about 80% of the time.",
+  "t": "Übereinstimmung zwischen dem, was ein Modell sagt, und wie oft es richtig liegt: Seine 80-%-Vorhersagen liegen in etwa 80 % der Fälle richtig."
+ },
+ "lessons.3.steps.1.keyTerms.1.term": {
+  "en": "Reliability diagram",
+  "t": "Zuverlässigkeitsdiagramm"
+ },
+ "lessons.3.steps.1.keyTerms.1.def": {
+  "en": "A chart of each confidence group’s accuracy against its confidence; a calibrated model sits on the diagonal.",
+  "t": "Ein Diagramm der Genauigkeit jeder Konfidenzgruppe gegen ihre Konfidenz; ein kalibriertes Modell liegt auf der Diagonale."
+ },
+ "lessons.3.steps.1.keyTerms.2.term": {
+  "en": "Expected calibration error",
+  "t": "Erwarteter Kalibrierungsfehler"
+ },
+ "lessons.3.steps.1.keyTerms.2.def": {
+  "en": "The average gap between confidence and accuracy over the groups, weighted by group size.",
+  "t": "Der mittlere Abstand zwischen Konfidenz und Genauigkeit über die Gruppen, gewichtet nach Gruppengröße."
+ },
+ "lessons.3.steps.1.keyTerms.3.term": {
+  "en": "Dataset shift",
+  "t": "Datenverschiebung"
+ },
+ "lessons.3.steps.1.keyTerms.3.def": {
+  "en": "A change between training data and real use, in the inputs (covariate shift) or in the class frequencies (prior shift).",
+  "t": "Eine Änderung zwischen Trainingsdaten und echtem Einsatz, bei den Eingaben (covariate shift) oder bei den Klassenhäufigkeiten (prior shift)."
+ },
+ "lessons.3.steps.2.prompt": {
+  "en": "You fit temperature scaling with T = 1.5 on a validation set. What changes?",
+  "t": "Du passt eine Temperaturskalierung mit T = 1.5 auf einem Validierungssatz an. Was ändert sich?"
+ },
+ "lessons.3.steps.2.options.0.text": {
+  "en": "The confidences soften; the predicted classes and the accuracy stay the same",
+  "t": "Die Konfidenzen werden weicher; die vorhergesagten Klassen und die Genauigkeit bleiben gleich"
+ },
+ "lessons.3.steps.2.options.1.text": {
+  "en": "The accuracy rises",
+  "t": "Die Genauigkeit steigt"
+ },
+ "lessons.3.steps.2.options.2.text": {
+  "en": "Some predictions switch class",
+  "t": "Manche Vorhersagen wechseln die Klasse"
+ },
+ "lessons.3.steps.2.explain": {
+  "en": "Dividing every score by the same positive T keeps their order, so every predicted class, and so the accuracy, stays put. Only how sure the model sounds changes.",
+  "t": "Jeden Wert durch dasselbe positive T zu teilen erhält ihre Reihenfolge, also bleibt jede vorhergesagte Klasse und damit die Genauigkeit gleich. Nur wie sicher das Modell klingt, ändert sich."
+ },
+ "lessons.3.steps.3.prompt": {
+  "en": "A model makes 500 predictions at 0.9 confidence and 390 of them are right.",
+  "t": "Ein Modell macht 500 Vorhersagen mit Konfidenz 0.9, und 390 davon sind richtig."
+ },
+ "lessons.3.steps.3.sentence": {
+  "en": [
+   "That group’s accuracy is ",
+   {
+    "blank": 0
+   },
+   ", so its gap is ",
+   {
+    "blank": 1
+   },
+   " points of over-confidence."
+  ],
+  "t": [
+   "Die Genauigkeit dieser Gruppe ist ",
+   {
+    "blank": 0
+   },
+   ", also beträgt ihr Abstand ",
+   {
+    "blank": 1
+   },
+   " Punkte Selbstüberschätzung."
+  ]
+ },
+ "lessons.3.steps.3.bank": {
+  "en": [
+   "78%",
+   "12",
+   "90%",
+   "22"
+  ],
+  "t": [
+   "78%",
+   "12",
+   "90%",
+   "22"
+  ]
+ },
+ "lessons.3.steps.3.answers": {
+  "en": [
+   "78%",
+   "12"
+  ],
+  "t": [
+   "78%",
+   "12"
+  ]
+ },
+ "lessons.3.steps.3.explain": {
+  "en": "390 ÷ 500 = 0.78, and 0.90 − 0.78 = 0.12: twelve points of over-confidence in the biggest group.",
+  "t": "390 ÷ 500 = 0.78, und 0.90 − 0.78 = 0.12: zwölf Punkte Selbstüberschätzung in der größten Gruppe."
+ },
+ "lessons.3.steps.4.prompt": {
+  "en": "Finish calibration() so it adds up the weighted gaps, and prior_shift() so it multiplies the odds by the change in prior odds. Print the overall confidence and accuracy, the ECE, and what 50% and 90% become when spam drops from 1 in 10 to 1 in 100.",
+  "t": "Vervollständige calibration(), sodass es die gewichteten Abstände addiert, und prior_shift(), sodass es die Chance mit der Änderung der A-priori-Chance multipliziert. Gib die Gesamtkonfidenz und -genauigkeit aus, den ECE und was aus 50 % und 90 % wird, wenn Spam von 1 in 10 auf 1 in 100 fällt."
+ },
+ "lessons.3.steps.4.tests.0.hint": {
+  "en": "0.81 and 0.71; ECE 0.10; 0.50 becomes 0.08 and 0.90 becomes 0.45.",
+  "t": "0.81 und 0.71; ECE 0.10; aus 0.50 wird 0.08 und aus 0.90 wird 0.45."
+ },
+ "lessons.3.steps.4.hints.0": {
+  "en": "The ECE is sum(n / total * abs(acc - conf) for n, conf, acc in groups).",
+  "t": "Der ECE ist sum(n / total * abs(acc - conf) for n, conf, acc in groups)."
+ },
+ "lessons.3.steps.4.hints.1": {
+  "en": "Prior odds are new / (1 - new) and old / (1 - old); multiply by their ratio.",
+  "t": "Die A-priori-Chancen sind new / (1 - new) und old / (1 - old); multipliziere mit ihrem Verhältnis."
+ },
+ "lessons.3.steps.4.explain": {
+  "en": "Ten points of over-confidence hide behind a model that is 71% accurate. And the same scores mean much less when the base rate falls: a 50% flag becomes 8%, the 9 in 108 from the Bayes lesson.",
+  "t": "Zehn Punkte Selbstüberschätzung verstecken sich hinter einem Modell mit 71 % Genauigkeit. Und dieselben Werte bedeuten viel weniger, wenn die Basisrate fällt: Aus einer 50-%-Warnung werden 8 %, die 9 von 108 aus der Bayes-Lektion."
+ },
+ "lessons.3.steps.5.prompt": {
+  "en": "A model with high accuracy is also well calibrated.",
+  "t": "Ein Modell mit hoher Genauigkeit ist auch gut kalibriert."
+ },
+ "lessons.3.steps.5.explain": {
+  "en": "Accuracy counts how often the top class is right; calibration asks whether the percentages are honest. Large modern networks are often more accurate than older ones and more over-confident at the same time, so you check both.",
+  "t": "Genauigkeit zählt, wie oft die oberste Klasse richtig ist; Kalibrierung fragt, ob die Prozentangaben ehrlich sind. Große moderne Netze sind oft genauer als ältere und zugleich selbstsicherer, als sie sein sollten, also prüfst du beides."
+ },
+ "lessons.3.steps.6.prompt": {
+  "en": "Try it: with the Message sorter preset, open Check it. Compare Weather app, 70% days (it rained on 14 of 20) with Over-sure app, 90% days (it rained on only 12 of 20). Then go back and slide Temperature from 1 to 2: the percentages soften but Scam stays first. Which app needs recalibrating, and in which direction should its temperature move?",
+  "t": "Probier es: Öffne mit dem Preset Nachrichten-Sortierer den Bereich Prüfen. Vergleiche Wetter-App, 70%-Tage (es regnete an 14 von 20) mit Zu sichere App, 90%-Tage (es regnete nur an 12 von 20). Geh dann zurück und schieb Temperatur von 1 auf 2: Die Prozente werden weicher, aber Betrug bleibt vorn. Welche App muss neu kalibriert werden, und in welche Richtung sollte sich ihre Temperatur bewegen?"
+ },
+ "lessons.3.steps.7.prompt": {
+  "en": "The faculty in Alexandria installs a spam filter that was tuned on a public dataset where 1 text in 10 was spam. In the faculty’s mail only about 1 in 100 is spam, and staff complain that “50% spam” warnings are almost always wrong. Mr Joseph, your TA, asks what you would do. What do you say?",
+  "t": "Die Fakultät in Alexandria installiert einen Spamfilter, der auf einem öffentlichen Datensatz eingestellt wurde, in dem 1 von 10 Texten Spam war. In der Post der Fakultät ist nur etwa 1 von 100 Spam, und die Mitarbeitenden beschweren sich, dass „50 % Spam“-Warnungen fast immer falsch sind. Mr Joseph, dein Tutor, fragt, was du tun würdest. Was sagst du?"
+ },
+ "lessons.3.steps.7.options.0.text": {
+  "en": "It is prior shift: adjust the odds for 1 in 100 (a 50% warning really means about 8%), then recalibrate on a labelled sample of the faculty’s own mail and keep monitoring",
+  "t": "Das ist eine Verschiebung der A-priori-Wahrscheinlichkeiten: Passe die Chance für 1 von 100 an (eine 50-%-Warnung bedeutet eigentlich etwa 8 %), kalibriere dann an einer beschrifteten Stichprobe aus der eigenen Post der Fakultät neu und beobachte weiter"
+ },
+ "lessons.3.steps.7.options.1.text": {
+  "en": "Staff are wrong: the filter was 90% accurate in testing",
+  "t": "Die Mitarbeitenden irren sich: Der Filter war im Test zu 90 % genau"
+ },
+ "lessons.3.steps.7.options.2.text": {
+  "en": "Raise the temperature until every warning reads 50%",
+  "t": "Erhöht die Temperatur, bis jede Warnung 50 % anzeigt"
+ },
+ "lessons.3.steps.7.explain": {
+  "en": "The base rate fell from 1 in 10 to 1 in 100, so the model’s odds should be multiplied by (1 : 99) ÷ (1 : 9) = 1 ÷ 11: 50% becomes about 8%. A labelled sample of local mail checks the fix, and monitoring catches the next shift.",
+  "t": "Die Basisrate fiel von 1 in 10 auf 1 in 100, also muss die Chance des Modells mit (1 : 99) ÷ (1 : 9) = 1 ÷ 11 multipliziert werden: Aus 50 % werden etwa 8 %. Eine beschriftete Stichprobe der lokalen Post prüft die Korrektur, und Beobachtung erkennt die nächste Verschiebung."
+ },
+ "lessons.3.steps.8.prompt": {
+  "en": "Think of an app that gives you a confidence or a chance, such as a delivery estimate or a health tracker. Has the world it was built for shifted since?",
+  "t": "Denk an eine App, die dir eine Konfidenz oder eine Wahrscheinlichkeit gibt, etwa eine Lieferzeitschätzung oder einen Gesundheitstracker. Hat sich die Welt, für die sie gebaut wurde, seitdem verschoben?"
+ },
+ "lessons.3.steps.8.placeholder": {
+  "en": "For example: “My map app’s arrival times were built before the new bridge opened, so its estimates may now be off.”",
+  "t": "Zum Beispiel: „Die Ankunftszeiten meiner Karten-App wurden gebaut, bevor die neue Brücke eröffnet wurde, also könnten ihre Schätzungen jetzt danebenliegen.“"
+ },
+ "lessons.3.steps.9.prompt": {
+  "en": "Project: Judge a model honestly (4 of 4): calibration, shift and a verdict",
+  "t": "Projekt: Ein Modell ehrlich beurteilen (4 von 4): Kalibrierung, Verschiebung und ein Urteil"
+ },
+ "lessons.3.steps.9.task": {
+  "en": "Group your classifier’s test predictions into three or more confidence bins, draw a reliability diagram and work out the ECE. If you can, fit a temperature on validation data and compare. Then imagine one realistic shift, in the inputs or the class frequencies, and work out what it would do to one prediction.",
+  "t": "Gruppiere die Testvorhersagen deines Klassifikators in drei oder mehr Konfidenzklassen, zeichne ein Zuverlässigkeitsdiagramm und rechne den ECE aus. Wenn du kannst, passe eine Temperatur auf Validierungsdaten an und vergleiche. Stell dir dann eine realistische Verschiebung vor, bei den Eingaben oder den Klassenhäufigkeiten, und rechne aus, was sie mit einer Vorhersage machen würde."
+ },
+ "lessons.3.steps.9.deliverable": {
+  "en": "Your bins table and reliability diagram, the ECE before and after any temperature, your shift scenario with its worked numbers, and a final paragraph judging your model across all four parts: interval, baseline test, cross-validation and calibration. No personal data.",
+  "t": "Deine Klassentabelle und dein Zuverlässigkeitsdiagramm, der ECE vor und nach einer eventuellen Temperatur, dein Verschiebungsszenario mit Rechnung und ein abschließender Absatz, der dein Modell über alle vier Teile beurteilt: Intervall, Test gegen eine Basislinie, Kreuzvalidierung und Kalibrierung. Keine persönlichen Daten."
+ },
+ "lessons.3.steps.9.rubric.0.criterion": {
+  "en": "I can: check calibration with a reliability diagram and the ECE.",
+  "t": "Ich kann: die Kalibrierung mit einem Zuverlässigkeitsdiagramm und dem ECE prüfen."
+ },
+ "lessons.3.steps.9.rubric.1.criterion": {
+  "en": "I can: explain what temperature scaling fixes and what it leaves alone.",
+  "t": "Ich kann: erklären, was Temperaturskalierung korrigiert und was sie unverändert lässt."
+ },
+ "lessons.3.steps.9.rubric.2.criterion": {
+  "en": "I can: name a dataset shift and adjust for a change in prior.",
+  "t": "Ich kann: eine Datenverschiebung benennen und eine geänderte A-priori-Wahrscheinlichkeit ausgleichen."
+ },
+ "lessons.3.slides.0.title": {
+  "en": "Can you trust its 90%? Calibration and dataset shift",
+  "t": "Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung"
+ },
+ "lessons.3.slides.0.note": {
+  "en": "AI · Level 4 · Lesson 4",
+  "t": "KI, Niveau 4, Lektion 4"
+ },
+ "lessons.3.slides.0.narration": {
+  "en": "An app says 90% and is right 12 times in 20. Would you trust its next 90%?",
+  "t": "Eine App sagt 90 % und liegt 12 von 20 Malen richtig. Würdest du ihren nächsten 90 % trauen?"
+ },
+ "lessons.3.slides.1.title": {
+  "en": "In this lesson you will",
+  "t": "In dieser Lektion wirst du"
+ },
+ "lessons.3.slides.1.bullets": {
+  "en": [
+   "Check calibration with a reliability diagram.",
+   "Work out the expected calibration error.",
+   "Spot dataset shift and adjust for a new prior."
+  ],
+  "t": [
+   "Die Kalibrierung mit einem Zuverlässigkeitsdiagramm prüfen.",
+   "Den erwarteten Kalibrierungsfehler ausrechnen.",
+   "Eine Datenverschiebung erkennen und eine neue A-priori-Wahrscheinlichkeit ausgleichen."
+  ]
+ },
+ "lessons.3.slides.2.title": {
+  "en": "Key ideas",
+  "t": "Kernideen"
+ },
+ "lessons.3.slides.2.bullets": {
+  "en": [
+   "Calibrated: its 80% is right about 80% of the time.",
+   "ECE = Σ (n ÷ N) × |accuracy − confidence|; temperature fixes it without changing accuracy.",
+   "Prior shift: multiply the odds by the change in prior odds."
+  ],
+  "t": [
+   "Kalibriert: Seine 80 % liegen in etwa 80 % der Fälle richtig.",
+   "ECE = Σ (n ÷ N) × |Genauigkeit − Konfidenz|; die Temperatur korrigiert ihn, ohne die Genauigkeit zu ändern.",
+   "A-priori-Verschiebung: Multipliziere die Chance mit der Änderung der A-priori-Chance."
+  ]
+ },
+ "lessons.3.slides.3.title": {
+  "en": "Draw the diagonal",
+  "t": "Zeichne die Diagonale"
+ },
+ "lessons.3.slides.3.bullets": {
+  "en": [
+   "Warm-up (2 min): Trust the 90%?",
+   "Plot (5 min): Three bins on a reliability diagram.",
+   "Shift (6 min): ECE and a new prior.",
+   "Exit (2 min): 390 of 500."
+  ],
+  "t": [
+   "Einstieg (2 Min.): Den 90 % trauen?",
+   "Zeichnen (5 Min.): drei Klassen in einem Zuverlässigkeitsdiagramm.",
+   "Verschiebung (6 Min.): ECE und eine neue A-priori-Wahrscheinlichkeit.",
+   "Abschluss (2 Min.): 390 von 500."
+  ]
+ },
+ "lessons.3.slides.3.details": {
+  "en": [
+   "Warm-up (2 min): Read the hook and decide whether you would trust the app.",
+   "Plot (5 min): Plot the three groups (0.6, 55%), (0.8, 70%) and (0.9, 78%) against the diagonal.",
+   "Shift (6 min): Work out the ECE, 0.10; then move spam from 1 in 10 to 1 in 100 and turn a 50% flag into about 8%.",
+   "Exit (2 min): Answer the exit ticket."
+  ],
+  "t": [
+   "Einstieg (2 Min.): Lies den Aufhänger und entscheide, ob du der App trauen würdest.",
+   "Zeichnen (5 Min.): Trag die drei Gruppen (0.6, 55 %), (0.8, 70 %) und (0.9, 78 %) gegen die Diagonale ein.",
+   "Verschiebung (6 Min.): Rechne den ECE aus, 0.10; dann senke Spam von 1 in 10 auf 1 in 100 und mach aus einer 50-%-Warnung etwa 8 %.",
+   "Abschluss (2 Min.): Beantworte das Exit-Ticket."
+  ]
+ },
+ "lessons.3.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Besprechen wir"
+ },
+ "lessons.3.slides.4.bullets": {
+  "en": [
+   "Why can an accurate model still be over-confident?",
+   "Why does temperature scaling leave accuracy unchanged?",
+   "What would you monitor after launching a model on campus?"
+  ],
+  "t": [
+   "Warum kann ein genaues Modell trotzdem zu selbstsicher sein?",
+   "Warum lässt Temperaturskalierung die Genauigkeit unverändert?",
+   "Was würdest du nach dem Start eines Modells auf dem Campus beobachten?"
+  ]
+ },
+ "lessons.3.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Exit-Ticket"
+ },
+ "lessons.3.slides.5.bullets": {
+  "en": [
+   "A model makes 500 predictions at 0.9 confidence and 390 are right. Give that group’s accuracy and its gap, and say which way the temperature should move."
+  ],
+  "t": [
+   "Ein Modell macht 500 Vorhersagen mit Konfidenz 0.9, und 390 sind richtig. Gib die Genauigkeit dieser Gruppe und ihren Abstand an und sag, in welche Richtung sich die Temperatur bewegen sollte."
+  ]
+ },
+ "lessons.3.slides.5.narration": {
+  "en": "Count the promises, and watch the world move.",
+  "t": "Zähl die Versprechen nach und sieh zu, wie sich die Welt bewegt."
+ },
+ "lessons.3.kit.0.title": {
+  "en": "Slides to revise: Can you trust its 90%? Calibration and dataset shift",
+  "t": "Folien zum Wiederholen: Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung"
+ },
+ "lessons.3.kit.1.title": {
+  "en": "Activity sheet: Can you trust its 90%? Calibration and dataset shift",
+  "t": "Arbeitsblatt: Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung"
+ },
+ "lessons.3.kit.2.title": {
+  "en": "The lesson video (240p, to watch again or share)",
+  "t": "Das Lektionsvideo (240p, zum Wiederansehen oder Teilen)"
+ },
+ "lessons.4.title": {
+  "en": "Statistics for judging models: unit check",
+  "t": "Statistik zur Bewertung von Modellen: Einheitencheck"
+ },
+ "lessons.4.tryTomorrow": {
+  "en": "Find one claim about an AI model, in an advert, a news story or a paper, and write the four questions this unit taught you to ask: how big was the test, was it paired, could it leak, and are its percentages honest?",
+  "t": "Such eine Behauptung über ein KI-Modell, in einer Werbung, einem Nachrichtenartikel oder einem Fachartikel, und schreib die vier Fragen auf, die du in dieser Einheit gelernt hast: Wie groß war der Test, war er gepaart, konnte etwas durchsickern, und sind seine Prozentangaben ehrlich?"
+ },
+ "lessons.4.steps.0.prompt": {
+  "en": "A model gets 64 of 80 test questions right.",
+  "t": "Ein Modell beantwortet 64 von 80 Testfragen richtig."
+ },
+ "lessons.4.steps.0.sentence": {
+  "en": [
+   "Its accuracy is ",
+   {
+    "blank": 0
+   },
+   ", with a 95% margin of about ± ",
+   {
+    "blank": 1
+   },
+   "."
+  ],
+  "t": [
+   "Seine Genauigkeit ist ",
+   {
+    "blank": 0
+   },
+   ", mit einer 95-%-Marge von etwa ± ",
+   {
+    "blank": 1
+   },
+   "."
+  ]
+ },
+ "lessons.4.steps.0.bank": {
+  "en": [
+   "0.8",
+   "0.09",
+   "0.04",
+   "0.64"
+  ],
+  "t": [
+   "0.8",
+   "0.09",
+   "0.04",
+   "0.64"
+  ]
+ },
+ "lessons.4.steps.0.answers": {
+  "en": [
+   "0.8",
+   "0.09"
+  ],
+  "t": [
+   "0.8",
+   "0.09"
+  ]
+ },
+ "lessons.4.steps.0.explain": {
+  "en": "64 ÷ 80 = 0.8, and 2 × √(0.8 × 0.2 ÷ 80) ≈ 0.09. 0.04 is one standard error, not two. Revisit lesson 1, “How sure is an accuracy? Intervals and test size”.",
+  "t": "64 ÷ 80 = 0.8, und 2 × √(0.8 × 0.2 ÷ 80) ≈ 0.09. 0.04 ist ein Standardfehler, nicht zwei. Wiederhole Lektion 1, „Wie sicher ist eine Genauigkeit? Intervalle und Testgröße“."
+ },
+ "lessons.4.steps.1.prompt": {
+  "en": "You expect about 80% accuracy and want a margin of ± 4 points. About how many test questions do you need?",
+  "t": "Du erwartest etwa 80 % Genauigkeit und willst eine Marge von ± 4 Punkten. Wie viele Testfragen brauchst du ungefähr?"
+ },
+ "lessons.4.steps.1.options.0.text": {
+  "en": "400",
+  "t": "400"
+ },
+ "lessons.4.steps.1.options.1.text": {
+  "en": "100",
+  "t": "100"
+ },
+ "lessons.4.steps.1.options.2.text": {
+  "en": "1,600",
+  "t": "1600"
+ },
+ "lessons.4.steps.1.explain": {
+  "en": "n = 4p(1 − p) ÷ m² = 4 × 0.8 × 0.2 ÷ 0.04² = 400. 100 questions give ± 8 points; 1,600 give ± 2. Revisit lesson 1.",
+  "t": "n = 4p(1 − p) ÷ m² = 4 × 0.8 × 0.2 ÷ 0.04² = 400. 100 Fragen ergeben ± 8 Punkte; 1600 ergeben ± 2. Wiederhole Lektion 1."
+ },
+ "lessons.4.steps.2.prompt": {
+  "en": "If two models’ separate 95% intervals overlap, a paired test on the same questions cannot find a difference.",
+  "t": "Wenn sich die getrennten 95-%-Intervalle zweier Modelle überlappen, kann ein gepaarter Test auf denselben Fragen keinen Unterschied finden."
+ },
+ "lessons.4.steps.2.explain": {
+  "en": "Overlapping intervals often hide a real difference. On the same questions, the questions both models get right or wrong cancel out, and McNemar’s test judges only the disagreements: 30 against 15 on 500 questions passed although the intervals overlapped. Revisit lesson 2, “Is model A really better? Paired tests and McNemar”.",
+  "t": "Überlappende Intervalle verbergen oft einen echten Unterschied. Auf denselben Fragen heben sich die Fragen auf, die beide Modelle richtig oder falsch beantworten, und der McNemar-Test beurteilt nur die Abweichungen: 30 gegen 15 bei 500 Fragen bestand, obwohl sich die Intervalle überlappten. Wiederhole Lektion 2, „Ist Modell A wirklich besser? Gepaarte Tests und McNemar“."
+ },
+ "lessons.4.steps.3.prompt": {
+  "en": "Match each term to its meaning.",
+  "t": "Ordne jedem Begriff seine Bedeutung zu."
+ },
+ "lessons.4.steps.3.pairs.0.left": {
+  "en": "Wilson interval",
+  "t": "Wilson-Intervall"
+ },
+ "lessons.4.steps.3.pairs.0.right": {
+  "en": "An interval that stays sensible for small tests and perfect scores",
+  "t": "Ein Intervall, das bei kleinen Tests und perfekten Ergebnissen vernünftig bleibt"
+ },
+ "lessons.4.steps.3.pairs.1.left": {
+  "en": "McNemar’s test",
+  "t": "McNemar-Test"
+ },
+ "lessons.4.steps.3.pairs.1.right": {
+  "en": "A test that compares two models on their disagreements",
+  "t": "Ein Test, der zwei Modelle anhand ihrer Abweichungen vergleicht"
+ },
+ "lessons.4.steps.3.pairs.2.left": {
+  "en": "Group split",
+  "t": "Gruppenaufteilung"
+ },
+ "lessons.4.steps.3.pairs.2.right": {
+  "en": "Keeping all rows from one person or source on one side",
+  "t": "Alle Zeilen einer Person oder Quelle auf einer Seite halten"
+ },
+ "lessons.4.steps.3.pairs.3.left": {
+  "en": "Expected calibration error",
+  "t": "Erwarteter Kalibrierungsfehler"
+ },
+ "lessons.4.steps.3.pairs.3.right": {
+  "en": "The average gap between confidence and accuracy",
+  "t": "Der mittlere Abstand zwischen Konfidenz und Genauigkeit"
+ },
+ "lessons.4.steps.3.explain": {
+  "en": "Revisit lesson 1 for the Wilson interval, lesson 2 for McNemar’s test, lesson 3 for group splits and lesson 4 for calibration.",
+  "t": "Wiederhole Lektion 1 für das Wilson-Intervall, Lektion 2 für den McNemar-Test, Lektion 3 für Gruppenaufteilungen und Lektion 4 für Kalibrierung."
+ },
+ "lessons.4.steps.4.prompt": {
+  "en": "On shared questions, model A alone is right on 20 and model B alone on 8. What does McNemar’s test say?",
+  "t": "Bei gemeinsamen Fragen liegt nur Modell A bei 20 richtig und nur Modell B bei 8. Was sagt der McNemar-Test?"
+ },
+ "lessons.4.steps.4.options.0.text": {
+  "en": "About 5.1, above 3.84: a real difference at 5%",
+  "t": "Etwa 5.1, über 3.84: ein echter Unterschied auf dem 5-%-Niveau"
+ },
+ "lessons.4.steps.4.options.1.text": {
+  "en": "12, the gap between the counts",
+  "t": "12, der Abstand zwischen den Anzahlen"
+ },
+ "lessons.4.steps.4.options.2.text": {
+  "en": "About 1.4, below 3.84: no difference",
+  "t": "Etwa 1.4, unter 3.84: kein Unterschied"
+ },
+ "lessons.4.steps.4.explain": {
+  "en": "(20 − 8)² ÷ (20 + 8) = 144 ÷ 28 ≈ 5.1, above 3.84. Revisit lesson 2.",
+  "t": "(20 − 8)² ÷ (20 + 8) = 144 ÷ 28 ≈ 5.1, über 3.84. Wiederhole Lektion 2."
+ },
+ "lessons.4.steps.5.prompt": {
+  "en": "Put the steps of an honest evaluation in order.",
+  "t": "Bring die Schritte einer ehrlichen Bewertung in die richtige Reihenfolge."
+ },
+ "lessons.4.steps.5.steps.0": {
+  "en": "Split by group or time, and put a final test set aside",
+  "t": "Nach Gruppe oder Zeit aufteilen und einen finalen Testsatz beiseitelegen"
+ },
+ "lessons.4.steps.5.steps.1": {
+  "en": "Choose settings with k-fold cross-validation on the rest",
+  "t": "Einstellungen mit k-facher Kreuzvalidierung auf dem Rest wählen"
+ },
+ "lessons.4.steps.5.steps.2": {
+  "en": "Train the chosen model on all the non-test data",
+  "t": "Das gewählte Modell auf allen Nicht-Testdaten trainieren"
+ },
+ "lessons.4.steps.5.steps.3": {
+  "en": "Score it once on the test set, with an interval",
+  "t": "Es einmal auf dem Testsatz bewerten, mit einem Intervall"
+ },
+ "lessons.4.steps.5.steps.4": {
+  "en": "Check its calibration and watch for shift after launch",
+  "t": "Seine Kalibrierung prüfen und nach dem Start auf Verschiebungen achten"
+ },
+ "lessons.4.steps.5.explain": {
+  "en": "Split first so nothing leaks, choose on folds, train, test once with an interval, then keep checking after launch. Revisit lesson 3, “Validation done right: cross-validation and leakage”.",
+  "t": "Zuerst aufteilen, damit nichts durchsickert, auf den Teilen auswählen, trainieren, einmal mit Intervall testen und nach dem Start weiter prüfen. Wiederhole Lektion 3, „Richtig validieren: Kreuzvalidierung und Datenlecks“."
+ },
+ "lessons.4.steps.6.prompt": {
+  "en": "A teammate in your Cairo lab says “our model is 95% accurate”. Mr Joseph asks which questions to ask first. Which are worth asking? Choose all that apply.",
+  "t": "Ein Teamkollege in deinem Labor in Kairo sagt: „Unser Modell ist zu 95 % genau.“ Mr Joseph fragt, welche Fragen man zuerst stellen sollte. Welche lohnen sich? Wähle alle zutreffenden aus."
+ },
+ "lessons.4.steps.6.options.0.text": {
+  "en": "How many test examples, and what is the interval?",
+  "t": "Wie viele Testbeispiele, und wie lautet das Intervall?"
+ },
+ "lessons.4.steps.6.options.1.text": {
+  "en": "Were the test examples kept apart by group and time?",
+  "t": "Wurden die Testbeispiele nach Gruppe und Zeit getrennt gehalten?"
+ },
+ "lessons.4.steps.6.options.2.text": {
+  "en": "How many versions were tried on this test set?",
+  "t": "Wie viele Versionen wurden an diesem Testsatz ausprobiert?"
+ },
+ "lessons.4.steps.6.options.3.text": {
+  "en": "What did it score on its training data?",
+  "t": "Was hat es auf seinen Trainingsdaten erreicht?"
+ },
+ "lessons.4.steps.6.options.4.text": {
+  "en": "Is 95% a round enough number?",
+  "t": "Sind 95 % eine ausreichend runde Zahl?"
+ },
+ "lessons.4.steps.6.explain": {
+  "en": "Test size and interval, leakage and repeated tries decide whether 95% can be trusted. A training score says nothing about new data, and roundness is not evidence. Revisit lessons 1 to 3.",
+  "t": "Testgröße und Intervall, Lecks und wiederholte Versuche entscheiden, ob man den 95 % trauen kann. Ein Trainingsergebnis sagt nichts über neue Daten, und eine runde Zahl ist kein Beleg. Wiederhole die Lektionen 1 bis 3."
+ },
+ "lessons.4.steps.7.prompt": {
+  "en": "Temperature scaling can raise a model’s accuracy.",
+  "t": "Temperaturskalierung kann die Genauigkeit eines Modells erhöhen."
+ },
+ "lessons.4.steps.7.explain": {
+  "en": "Dividing every score by the same T keeps their order, so every predicted class stays the same. Temperature fixes how sure the model sounds, not how often it is right. Revisit lesson 4, “Can you trust its 90%? Calibration and dataset shift”.",
+  "t": "Jeden Wert durch dasselbe T zu teilen erhält ihre Reihenfolge, also bleibt jede vorhergesagte Klasse gleich. Die Temperatur korrigiert, wie sicher das Modell klingt, nicht wie oft es richtig liegt. Wiederhole Lektion 4, „Kann man seinen 90 % trauen? Kalibrierung und Datenverschiebung“."
+ },
+ "lessons.4.steps.8.prompt": {
+  "en": "You run 5-fold cross-validation on 300 essays from 75 students, 4 essays each, with a group split by student.",
+  "t": "Du führst eine 5-fache Kreuzvalidierung mit 300 Aufsätzen von 75 Studierenden durch, je 4 Aufsätze, mit einer Gruppenaufteilung nach Studierenden."
+ },
+ "lessons.4.steps.8.sentence": {
+  "en": [
+   "Each test fold holds ",
+   {
+    "blank": 0
+   },
+   " students and ",
+   {
+    "blank": 1
+   },
+   " essays."
+  ],
+  "t": [
+   "Jeder Testteil enthält ",
+   {
+    "blank": 0
+   },
+   " Studierende und ",
+   {
+    "blank": 1
+   },
+   " Aufsätze."
+  ]
+ },
+ "lessons.4.steps.8.bank": {
+  "en": [
+   "15",
+   "60",
+   "75",
+   "4"
+  ],
+  "t": [
+   "15",
+   "60",
+   "75",
+   "4"
+  ]
+ },
+ "lessons.4.steps.8.answers": {
+  "en": [
+   "15",
+   "60"
+  ],
+  "t": [
+   "15",
+   "60"
+  ]
+ },
+ "lessons.4.steps.8.explain": {
+  "en": "75 ÷ 5 = 15 students per fold, with all 4 of each student’s essays: 15 × 4 = 60 essays. Revisit lesson 3.",
+  "t": "75 ÷ 5 = 15 Studierende pro Teil, mit allen 4 Aufsätzen jedes Studierenden: 15 × 4 = 60 Aufsätze. Wiederhole Lektion 3."
+ },
+ "lessons.4.steps.9.prompt": {
+  "en": "A spam filter tuned where 1 text in 10 was spam says 75% on a message. In a mailbox where 1 in 100 is spam, about what does that 75% mean?",
+  "t": "Ein Spamfilter, eingestellt dort, wo 1 von 10 Texten Spam war, zeigt bei einer Nachricht 75 %. In einem Postfach, in dem 1 von 100 Spam ist, was bedeuten diese 75 % ungefähr?"
+ },
+ "lessons.4.steps.9.options.0.text": {
+  "en": "About 21%",
+  "t": "Etwa 21 %"
+ },
+ "lessons.4.steps.9.options.1.text": {
+  "en": "Still 75%",
+  "t": "Immer noch 75 %"
+ },
+ "lessons.4.steps.9.options.2.text": {
+  "en": "About 7.5%",
+  "t": "Etwa 7.5 %"
+ },
+ "lessons.4.steps.9.explain": {
+  "en": "Odds 3 to 1, times (1 : 99) ÷ (1 : 9) = 1 ÷ 11, give 3 to 11, which is 3 ÷ 14 ≈ 21%. Dividing by 10 forgets that odds, not percentages, scale. Revisit lesson 4.",
+  "t": "Eine Chance von 3 zu 1, mal (1 : 99) ÷ (1 : 9) = 1 ÷ 11, ergibt 3 zu 11, also 3 ÷ 14 ≈ 21 %. Wer durch 10 teilt, vergisst, dass Chancen skalieren, nicht Prozente. Wiederhole Lektion 4."
+ },
+ "lessons.4.slides.0.title": {
+  "en": "Statistics for judging models: review",
+  "t": "Statistik zur Bewertung von Modellen: Wiederholung"
+ },
+ "lessons.4.slides.0.note": {
+  "en": "AI · Level 4 · Unit check",
+  "t": "KI, Niveau 4, Einheitstest"
+ },
+ "lessons.4.slides.0.narration": {
+  "en": "Let’s look back at the whole unit and see what stuck.",
+  "t": "Schauen wir auf die ganze Einheit zurück und sehen, was hängen geblieben ist."
+ },
+ "lessons.4.slides.1.title": {
+  "en": "In this unit",
+  "t": "In dieser Einheit"
+ },
+ "lessons.4.slides.1.bullets": {
+  "en": [
+   "Intervals for accuracy and planning a test",
+   "Paired comparisons and McNemar’s test",
+   "Cross-validation, splits and leakage",
+   "Calibration and dataset shift"
+  ],
+  "t": [
+   "Intervalle für Genauigkeit und Testplanung",
+   "Gepaarte Vergleiche und der McNemar-Test",
+   "Kreuzvalidierung, Aufteilungen und Lecks",
+   "Kalibrierung und Datenverschiebung"
+  ]
+ },
+ "lessons.4.slides.2.title": {
+  "en": "The big ideas",
+  "t": "Die großen Ideen"
+ },
+ "lessons.4.slides.2.bullets": {
+  "en": [
+   "A score without its interval is a guess",
+   "Same questions, count the disagreements, and test once",
+   "Split the data the way the model will be used",
+   "Count the promises, and watch the world move"
+  ],
+  "t": [
+   "Ein Ergebnis ohne sein Intervall ist eine Vermutung",
+   "Gleiche Fragen, Abweichungen zählen, einmal testen",
+   "Teile die Daten so auf, wie das Modell genutzt wird",
+   "Zähl die Versprechen nach und sieh zu, wie sich die Welt bewegt"
+  ]
+ },
+ "lessons.4.slides.3.title": {
+  "en": "Revise in pairs",
+  "t": "Zu zweit wiederholen"
+ },
+ "lessons.4.slides.3.bullets": {
+  "en": [
+   "Pairs (1 min): Find a partner.",
+   "Quiz (6 min): Answer together.",
+   "Check (3 min): Compare with the answers."
+  ],
+  "t": [
+   "Paare (1 Min.): Such dir einen Partner.",
+   "Quiz (6 Min.): Antwortet gemeinsam.",
+   "Prüfen (3 Min.): Vergleicht mit den Antworten."
+  ]
+ },
+ "lessons.4.slides.3.details": {
+  "en": [
+   "Pairs (1 min): Work with a partner and share one sheet for your answers.",
+   "Quiz (6 min): Read each question, agree on an answer and say why.",
+   "Check (3 min): Compare with the answers, then revisit the lesson each explanation names for any you missed."
+  ],
+  "t": [
+   "Paare (1 Min.): Arbeite mit einem Partner und teilt euch ein Blatt für die Antworten.",
+   "Quiz (6 Min.): Lest jede Frage, einigt euch auf eine Antwort und sagt, warum.",
+   "Prüfen (3 Min.): Vergleicht mit den Antworten und wiederholt dann bei Fehlern die Lektion, die jede Erklärung nennt."
+  ]
+ },
+ "lessons.4.slides.4.title": {
+  "en": "Let’s discuss",
+  "t": "Lasst uns diskutieren"
+ },
+ "lessons.4.slides.4.bullets": {
+  "en": [
+   "Which check will you run first on your next model?",
+   "Where have you seen a small test oversold?",
+   "What would you watch after launching a model on campus?"
+  ],
+  "t": [
+   "Welche Prüfung machst du bei deinem nächsten Modell zuerst?",
+   "Wo hast du einen kleinen Test gesehen, der überverkauft wurde?",
+   "Was würdest du nach dem Start eines Modells auf dem Campus beobachten?"
+  ]
+ },
+ "lessons.4.slides.5.title": {
+  "en": "Exit ticket",
+  "t": "Exit-Ticket"
+ },
+ "lessons.4.slides.5.bullets": {
+  "en": [
+   "One model you use whose claims you would now check, and the first question you would ask."
+  ],
+  "t": [
+   "Ein Modell, das du nutzt und dessen Behauptungen du jetzt prüfen würdest, und die erste Frage, die du stellen würdest."
+  ]
+ },
+ "lessons.4.kit.0.title": {
+  "en": "Slides to revise: Statistics for judging models: unit check",
+  "t": "Folien zum Wiederholen: Statistik zur Bewertung von Modellen: Einheitencheck"
+ },
+ "lessons.4.kit.1.title": {
+  "en": "Activity sheet: Statistics for judging models: unit check",
+  "t": "Arbeitsblatt: Statistik zur Bewertung von Modellen: Einheitencheck"
+ }
+}
